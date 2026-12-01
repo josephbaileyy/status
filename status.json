@@ -1,6 +1,6 @@
 {
   "schema": "omnifold-status/1",
-  "heartbeat_utc": "2026-12-01T21:22:05Z",
+  "heartbeat_utc": "2026-12-01T21:37:53Z",
   "heartbeat_interval_min": 60,
   "source": "director session (laptop)",
   "state": "ok",
@@ -10,7 +10,7 @@
     "urgent": false,
     "items": [
       "Deposit update timing: two weeks from 12-01 falls inside your away window (12/12-12/27). Before you leave, after, or when Ben is done?",
-      "Claude Code updates on the VM: daily update with a smoke test and rollback (proposed), or one pinned version for the trip?"
+      "Hosting while you're away: laptop at home, a free cloud tier, or the Google credit if it covers the VM (checked 12-02)?"
     ]
   },
   "lanes": [
@@ -59,9 +59,9 @@
     {
       "name": "Hub VM",
       "owner": "director",
-      "state": "ok",
-      "line": "Signed in; Remote Control running and restart-tested (no prompts). Your model/effort settings copied. Next: start-at-boot, the watchdog, the charter record.",
-      "updated_utc": "2026-12-01T21:22:05Z"
+      "state": "stopped",
+      "line": "Stopped 12-01 to avoid charges while we pick a free hosting option (disk kept, about $0.37/day). Setup and sign-in are preserved.",
+      "updated_utc": "2026-12-01T21:37:53Z"
     }
   ],
   "recent_merges": [
