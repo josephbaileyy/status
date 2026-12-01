@@ -1,33 +1,105 @@
 {
   "schema": "omnifold-status/1",
-  "heartbeat_utc": "2026-12-01T20:30:07Z",
+  "heartbeat_utc": "2026-12-01T20:42:13Z",
   "heartbeat_interval_min": 60,
   "source": "director session (laptop)",
-  "state": "ok",
-  "state_note": "All lanes working. No NERSC job outside its approval.",
+  "state": "degraded",
+  "state_note": "PG replay run 9 lost its connection when the laptop slept; no verdict. Other lanes working.",
   "joseph_needed": {
     "needed": true,
     "urgent": false,
     "items": [
-      "Deposit update timing: two weeks from 12-01 falls inside your away window (12/12-12/27). Before you leave, after, or when Ben is done?"
+      "Keep the laptop lid open and plugged in while NERSC runs are live today (closing it killed run 9's connection at 10:22 PT).",
+      "Deposit update timing: two weeks from 12-01 falls inside your away window (12/12-12/27). Before you leave, after, or when Ben is done?",
+      "Remote Control test from your iPhone (instructions in the terminal)."
     ]
   },
   "lanes": [
-    {"name": "PG replay, B3 run 9", "owner": "tune-generator", "state": "running", "line": "Launched once on NERSC at 17:38Z under cov2d's ack. Up to about 2.5 h.", "updated_utc": "2026-12-01T17:38:00Z"},
-    {"name": "Access-time test rev 4", "owner": "cov2d", "state": "queued", "line": "Approved. Runs after run 9 ends: one connect, four old CFS test files read from the DTN and a compute job.", "updated_utc": "2026-12-01T19:20:00Z"},
-    {"name": "IBU coverage pilot", "owner": "tier3-design", "state": "waiting", "line": "Waits on the rev 4 access-time result for its CFS read route.", "updated_utc": "2026-12-01T19:20:00Z"},
-    {"name": "E_avail 139.57 switch, Part 2 code", "owner": "ibu-chi", "state": "running", "line": "Last fix round done; mutation run 9 (208 mutants) running, about 5 h. Then one scoped check and the binding.", "updated_utc": "2026-12-01T20:00:00Z"},
-    {"name": "NuWro 17.01 runnability, N2c", "owner": "limitation-resolver", "state": "queued", "line": "Last attempt approved (one 30-min debug job). If it fails, the early comparison uses G18_02b alone.", "updated_utc": "2026-12-01T18:30:00Z"},
-    {"name": "Note: PTMC and OOFVC wording", "owner": "journal-editor, rewrite-helper", "state": "running", "line": "All merged on main (#1601-#1603). Next: the v1-inclusion decision record and the note/v1 PR. Overleaf untouched until then.", "updated_utc": "2026-12-01T20:21:17Z"},
-    {"name": "Hub VM", "owner": "director", "state": "ok", "line": "Created 12-01 (e2-standard-4, us-west1). $150/mo budget with alerts. Nothing runs on it yet.", "updated_utc": "2026-12-01T20:30:00Z"}
+    {
+      "name": "PG replay, B3 run 9",
+      "owner": "tune-generator",
+      "state": "stopped",
+      "line": "Ended rc 4 at 20:38Z: the ssh channel died when the laptop slept at 18:22Z. No verdict, no relaunch. Next: a read-only state check, then keepalive fixes before run 10.",
+      "updated_utc": "2026-12-01T20:38:48Z"
+    },
+    {
+      "name": "Access-time test rev 4",
+      "owner": "cov2d",
+      "state": "queued",
+      "line": "Approved; may connect now that run 9 has ended (one connect, four old CFS test files from the DTN and a compute job).",
+      "updated_utc": "2026-12-01T20:42:13Z"
+    },
+    {
+      "name": "IBU coverage pilot",
+      "owner": "tier3-design",
+      "state": "waiting",
+      "line": "Waits on the rev 4 access-time result for its CFS read route.",
+      "updated_utc": "2026-12-01T19:20:00Z"
+    },
+    {
+      "name": "E_avail 139.57 switch, Part 2 code",
+      "owner": "ibu-chi",
+      "state": "running",
+      "line": "Last fix round done; mutation run 9 (208 mutants) running, about 5 h. Then one scoped check and the binding.",
+      "updated_utc": "2026-12-01T20:00:00Z"
+    },
+    {
+      "name": "NuWro 17.01 runnability, N2c",
+      "owner": "limitation-resolver",
+      "state": "queued",
+      "line": "Last attempt approved (one 30-min debug job). If it fails, the early comparison uses G18_02b alone.",
+      "updated_utc": "2026-12-01T18:30:00Z"
+    },
+    {
+      "name": "Note: PTMC and OOFVC wording",
+      "owner": "journal-editor, rewrite-helper",
+      "state": "running",
+      "line": "Merged on main (#1601-#1603). v1-inclusion record #1605 and note/v1 PR #1604 approved; a one-line comment fix, then the Overleaf sync.",
+      "updated_utc": "2026-12-01T20:42:13Z"
+    },
+    {
+      "name": "Hub VM",
+      "owner": "director",
+      "state": "ok",
+      "line": "Created 12-01 (e2-standard-4, us-west1). $150/mo budget with alerts. Nothing runs on it yet.",
+      "updated_utc": "2026-12-01T20:30:00Z"
+    }
   ],
   "recent_merges": [
-    {"pr": 1603, "merged_utc": "2026-12-01T20:21:17Z", "title": "Note v2: OOFVC wording, \"this reclassification\" and MINERvA's released comparison code"},
-    {"pr": 1602, "merged_utc": "2026-12-01T19:38:27Z", "title": "Note v2: define \"the production convention\""},
-    {"pr": 1601, "merged_utc": "2026-12-01T19:00:37Z", "title": "Note v2: the PTMC passage in seven sentences"},
-    {"pr": 1600, "merged_utc": "2026-12-01T18:14:31Z", "title": "Receipts: the final rc11 build's SHA256SUMS"},
-    {"pr": 1598, "merged_utc": "2026-12-01T18:13:42Z", "title": "cov2d access-time probe rev 3/3.1"},
-    {"pr": 1599, "merged_utc": "2026-12-01T17:55:59Z", "title": "Decision: Overleaf syncs from note/v1"},
-    {"pr": 1597, "merged_utc": "2026-12-01T17:31:38Z", "title": "PG round 14 (B3 run 8's STOP fixed)"}
+    {
+      "pr": 1603,
+      "merged_utc": "2026-12-01T20:21:17Z",
+      "title": "Note v2: OOFVC wording, \"this reclassification\" and MINERvA's released comparison code"
+    },
+    {
+      "pr": 1602,
+      "merged_utc": "2026-12-01T19:38:27Z",
+      "title": "Note v2: define \"the production convention\""
+    },
+    {
+      "pr": 1601,
+      "merged_utc": "2026-12-01T19:00:37Z",
+      "title": "Note v2: the PTMC passage in seven sentences"
+    },
+    {
+      "pr": 1600,
+      "merged_utc": "2026-12-01T18:14:31Z",
+      "title": "Receipts: the final rc11 build's SHA256SUMS"
+    },
+    {
+      "pr": 1598,
+      "merged_utc": "2026-12-01T18:13:42Z",
+      "title": "cov2d access-time probe rev 3/3.1"
+    },
+    {
+      "pr": 1599,
+      "merged_utc": "2026-12-01T17:55:59Z",
+      "title": "Decision: Overleaf syncs from note/v1"
+    },
+    {
+      "pr": 1597,
+      "merged_utc": "2026-12-01T17:31:38Z",
+      "title": "PG round 14 (B3 run 8's STOP fixed)"
+    }
   ]
 }
