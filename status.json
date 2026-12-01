@@ -1,6 +1,6 @@
 {
   "schema": "omnifold-status/1",
-  "heartbeat_utc": "2026-12-01T20:42:13Z",
+  "heartbeat_utc": "2026-12-01T20:46:21Z",
   "heartbeat_interval_min": 60,
   "source": "director session (laptop)",
   "state": "degraded",
@@ -10,8 +10,7 @@
     "urgent": false,
     "items": [
       "Keep the laptop lid open and plugged in while NERSC runs are live today (closing it killed run 9's connection at 10:22 PT).",
-      "Deposit update timing: two weeks from 12-01 falls inside your away window (12/12-12/27). Before you leave, after, or when Ben is done?",
-      "Remote Control test from your iPhone (instructions in the terminal)."
+      "Deposit update timing: two weeks from 12-01 falls inside your away window (12/12-12/27). Before you leave, after, or when Ben is done?"
     ]
   },
   "lanes": [
@@ -25,9 +24,9 @@
     {
       "name": "Access-time test rev 4",
       "owner": "cov2d",
-      "state": "queued",
-      "line": "Approved; may connect now that run 9 has ended (one connect, four old CFS test files from the DTN and a compute job).",
-      "updated_utc": "2026-12-01T20:42:13Z"
+      "state": "running",
+      "line": "One connect launched 20:42Z after a clear guard: four old CFS test files read from the DTN and a compute job.",
+      "updated_utc": "2026-12-01T20:46:21Z"
     },
     {
       "name": "IBU coverage pilot",
@@ -61,8 +60,8 @@
       "name": "Hub VM",
       "owner": "director",
       "state": "ok",
-      "line": "Created 12-01 (e2-standard-4, us-west1). $150/mo budget with alerts. Nothing runs on it yet.",
-      "updated_utc": "2026-12-01T20:30:00Z"
+      "line": "Created 12-01 (e2-standard-4, us-west1), $150/mo budget with alerts. Remote Control test from the iPhone passed (school account). Nothing runs on the VM yet.",
+      "updated_utc": "2026-12-01T20:46:21Z"
     }
   ],
   "recent_merges": [
