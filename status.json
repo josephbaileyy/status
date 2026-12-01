@@ -1,10 +1,10 @@
 {
   "schema": "omnifold-status/1",
-  "heartbeat_utc": "2026-12-01T21:37:53Z",
+  "heartbeat_utc": "2026-12-01T23:12:14Z",
   "heartbeat_interval_min": 60,
   "source": "director session (laptop)",
   "state": "ok",
-  "state_note": "All lanes working. Run 9 lost its connection earlier (no verdict); diagnosis is local, nothing left on NERSC.",
+  "state_note": "All lanes working. One lane stalled in the 3pm wifi gap and was nudged; no NERSC connect overlapped.",
   "joseph_needed": {
     "needed": true,
     "urgent": false,
@@ -18,8 +18,8 @@
       "name": "PG replay, B3 run 9",
       "owner": "tune-generator",
       "state": "waiting",
-      "line": "Run 9 never got past its start-up on NERSC (no output dir, nothing to clean). Local diagnosis next, then fixes before run 10.",
-      "updated_utc": "2026-12-01T21:22:05Z"
+      "line": "Run 9 diagnosed (stall outside our code). Round 15 adds stage markers, a hung-mount timeout and keepalive; its test chain is running.",
+      "updated_utc": "2026-12-01T23:12:14Z"
     },
     {
       "name": "Access-time test rev 4",
@@ -32,22 +32,22 @@
       "name": "IBU coverage pilot",
       "owner": "tier3-design",
       "state": "running",
-      "line": "BINDING-3 code being written: CFS reads on dtn01, the universes file staged on dtn01, the read helper byte-unchanged.",
-      "updated_utc": "2026-12-01T21:22:05Z"
+      "line": "Guard and remap fixed after reviews; core and GPU campaigns 100% killed; connect campaign rerunning. Then BINDING-3.",
+      "updated_utc": "2026-12-01T23:12:14Z"
     },
     {
       "name": "E_avail 139.57 switch, Part 2 code",
       "owner": "ibu-chi",
       "state": "running",
-      "line": "Last fix round done; mutation run 9 (208 mutants) running, about 5 h. Then one scoped check and the binding.",
-      "updated_utc": "2026-12-01T20:00:00Z"
+      "line": "Mutation run 9 finishing; one survivor led to a real fix (two new tests). Re-classification + a short supplementary run, then the binding.",
+      "updated_utc": "2026-12-01T23:12:14Z"
     },
     {
-      "name": "NuWro 17.01 runnability, N2c",
+      "name": "Generator comparison V3-early",
       "owner": "limitation-resolver",
-      "state": "running",
-      "line": "Last attempt submitted: NERSC job 62377628 (30-min debug). Results fetched after it ends.",
-      "updated_utc": "2026-12-01T21:22:05Z"
+      "state": "ok",
+      "line": "NuWro 17.01 loads but did not generate (our run card used a newer key). Proceeding with GENIE G18_02b alone, sealed until COVFIX reads its twin. Amendment V3E bound.",
+      "updated_utc": "2026-12-01T23:12:14Z"
     },
     {
       "name": "Note: PTMC and OOFVC wording",
