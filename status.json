@@ -1,15 +1,16 @@
 {
   "schema": "omnifold-status/1",
-  "heartbeat_utc": "2026-12-02T02:43:17Z",
+  "heartbeat_utc": "2026-12-02T07:02:03Z",
   "heartbeat_interval_min": 60,
   "source": "director session (laptop)",
-  "state": "ok",
-  "state_note": "All lanes working. The 6 pm wifi gap: no lane stalled; the watchdog test restarted 3 test sessions as designed.",
+  "state": "degraded",
+  "state_note": "NERSC logins hanging since ~00:05Z (health probes failed 03:23Z, 05:28Z); all NERSC work held, next probe ~13:00Z. Local work continues.",
   "joseph_needed": {
     "needed": true,
     "urgent": false,
     "items": [
-      "Deposit update timing: two weeks from 12-01 falls inside your away window (12/12-12/27). Before you leave, after, or when Ben is done?"
+      "Six fixes for the abstract, title and \u00a71 (from the claims audit): pass to Ben, or approve the \u00a71 ones for us?",
+      "Deposit update timing vs your trip (12/12-12/27)."
     ]
   },
   "lanes": [
@@ -17,8 +18,8 @@
       "name": "PG replay, B3 run 9",
       "owner": "tune-generator",
       "state": "waiting",
-      "line": "Round 15 merged (#1613). Run 10 driver verified; launch on 12-02 cert.",
-      "updated_utc": "2026-12-02T02:43:17Z"
+      "line": "Run 10 bound and dry-run on the new cert; queued behind a passing NERSC health probe.",
+      "updated_utc": "2026-12-02T07:02:03Z"
     },
     {
       "name": "Access-time test rev 4",
@@ -31,15 +32,15 @@
       "name": "IBU coverage pilot",
       "owner": "tier3-design",
       "state": "waiting",
-      "line": "BINDING-3 bound (#1614); purge done. The 2.3 h stage moves to 12-02 daytime.",
-      "updated_utc": "2026-12-02T02:43:17Z"
+      "line": "BINDING-3 bound; stage queued behind a passing NERSC health probe.",
+      "updated_utc": "2026-12-02T07:02:03Z"
     },
     {
       "name": "E_avail 139.57 switch, Part 2 code",
       "owner": "ibu-chi",
-      "state": "running",
-      "line": "Code merged (#1596, 209/209). Binding 1 (pscratch re-dumps, one compute job) in review.",
-      "updated_utc": "2026-12-02T02:43:17Z"
+      "state": "waiting",
+      "line": "BINDING-1 bound (#1616); submit queued last behind NERSC health. Now a v1 candidate; downstream timeline due ~18:00Z.",
+      "updated_utc": "2026-12-02T07:02:03Z"
     },
     {
       "name": "Generator comparison V3-early",
@@ -52,8 +53,8 @@
       "name": "Note: PTMC and OOFVC wording",
       "owner": "journal-editor, rewrite-helper",
       "state": "running",
-      "line": "v1-inclusion record and the note/v1 update merged; one comment-only note/v1 PR, then the Overleaf sync after Joseph confirms Ben has no unsaved edits.",
-      "updated_utc": "2026-12-01T21:22:05Z"
+      "line": "v1 claims audit (Grok+codex): batch 1 merged and synced to Overleaf; batches 2-4 in review. Joseph: nothing is v2-only (DECISION #1628).",
+      "updated_utc": "2026-12-02T07:02:03Z"
     },
     {
       "name": "Hub VM",
