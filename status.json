@@ -1,16 +1,15 @@
 {
   "schema": "omnifold-status/1",
-  "heartbeat_utc": "2026-12-01T23:12:14Z",
+  "heartbeat_utc": "2026-12-02T02:43:17Z",
   "heartbeat_interval_min": 60,
   "source": "director session (laptop)",
   "state": "ok",
-  "state_note": "All lanes working. One lane stalled in the 3pm wifi gap and was nudged; no NERSC connect overlapped.",
+  "state_note": "All lanes working. The 6 pm wifi gap: no lane stalled; the watchdog test restarted 3 test sessions as designed.",
   "joseph_needed": {
     "needed": true,
     "urgent": false,
     "items": [
-      "Deposit update timing: two weeks from 12-01 falls inside your away window (12/12-12/27). Before you leave, after, or when Ben is done?",
-      "Hosting while you're away: laptop at home, a free cloud tier, or the Google credit if it covers the VM (checked 12-02)?"
+      "Deposit update timing: two weeks from 12-01 falls inside your away window (12/12-12/27). Before you leave, after, or when Ben is done?"
     ]
   },
   "lanes": [
@@ -18,8 +17,8 @@
       "name": "PG replay, B3 run 9",
       "owner": "tune-generator",
       "state": "waiting",
-      "line": "Run 9 diagnosed (stall outside our code). Round 15 adds stage markers, a hung-mount timeout and keepalive; its test chain is running.",
-      "updated_utc": "2026-12-01T23:12:14Z"
+      "line": "Round 15 merged (#1613). Run 10 driver verified; launch on 12-02 cert.",
+      "updated_utc": "2026-12-02T02:43:17Z"
     },
     {
       "name": "Access-time test rev 4",
@@ -31,16 +30,16 @@
     {
       "name": "IBU coverage pilot",
       "owner": "tier3-design",
-      "state": "running",
-      "line": "Guard and remap fixed after reviews; core and GPU campaigns 100% killed; connect campaign rerunning. Then BINDING-3.",
-      "updated_utc": "2026-12-01T23:12:14Z"
+      "state": "waiting",
+      "line": "BINDING-3 bound (#1614); purge done. The 2.3 h stage moves to 12-02 daytime.",
+      "updated_utc": "2026-12-02T02:43:17Z"
     },
     {
       "name": "E_avail 139.57 switch, Part 2 code",
       "owner": "ibu-chi",
       "state": "running",
-      "line": "Mutation run 9 finishing; one survivor led to a real fix (two new tests). Re-classification + a short supplementary run, then the binding.",
-      "updated_utc": "2026-12-01T23:12:14Z"
+      "line": "Code merged (#1596, 209/209). Binding 1 (pscratch re-dumps, one compute job) in review.",
+      "updated_utc": "2026-12-02T02:43:17Z"
     },
     {
       "name": "Generator comparison V3-early",
@@ -60,45 +59,45 @@
       "name": "Hub VM",
       "owner": "director",
       "state": "stopped",
-      "line": "Stopped 12-01 to avoid charges while we pick a free hosting option (disk kept, about $0.37/day). Setup and sign-in are preserved.",
-      "updated_utc": "2026-12-01T21:37:53Z"
+      "line": "Stopped to avoid cost. Trip host will be the family desktop (12/12-13). Watchdog auto-continue tested OK on the laptop.",
+      "updated_utc": "2026-12-02T02:43:17Z"
     }
   ],
   "recent_merges": [
     {
-      "pr": 1603,
-      "merged_utc": "2026-12-01T20:21:17Z",
-      "title": "Note v2: OOFVC wording, \"this reclassification\" and MINERvA's released comparison code"
+      "pr": 1596,
+      "merged_utc": "2026-12-02T02:43:17Z",
+      "title": "EAVAIL139 Part 2 code (209/209)"
     },
     {
-      "pr": 1602,
-      "merged_utc": "2026-12-01T19:38:27Z",
-      "title": "Note v2: define \"the production convention\""
+      "pr": 1615,
+      "merged_utc": "2026-12-02T02:43:17Z",
+      "title": "IBUCOV-F purge receipt"
     },
     {
-      "pr": 1601,
-      "merged_utc": "2026-12-01T19:00:37Z",
-      "title": "Note v2: the PTMC passage in seven sentences"
+      "pr": 1614,
+      "merged_utc": "2026-12-02T02:43:17Z",
+      "title": "IBUCOV-F BINDING-3"
     },
     {
-      "pr": 1600,
-      "merged_utc": "2026-12-01T18:14:31Z",
-      "title": "Receipts: the final rc11 build's SHA256SUMS"
+      "pr": 1613,
+      "merged_utc": "2026-12-02T02:43:17Z",
+      "title": "PG round 15 (diagnosability)"
     },
     {
-      "pr": 1598,
-      "merged_utc": "2026-12-01T18:13:42Z",
-      "title": "cov2d access-time probe rev 3/3.1"
+      "pr": 1612,
+      "merged_utc": "2026-12-02T02:43:17Z",
+      "title": "IBUCOV-F re-stage package"
     },
     {
-      "pr": 1599,
-      "merged_utc": "2026-12-01T17:55:59Z",
-      "title": "Decision: Overleaf syncs from note/v1"
+      "pr": 1611,
+      "merged_utc": "2026-12-02T02:43:17Z",
+      "title": "FDBIAS Amendment V3E"
     },
     {
-      "pr": 1597,
-      "merged_utc": "2026-12-01T17:31:38Z",
-      "title": "PG round 14 (B3 run 8's STOP fixed)"
+      "pr": 1610,
+      "merged_utc": "2026-12-02T02:43:17Z",
+      "title": "FDBIAS N2c receipts"
     }
   ]
 }
