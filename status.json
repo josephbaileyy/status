@@ -1,104 +1,118 @@
 {
   "schema": "omnifold-status/1",
-  "heartbeat_utc": "2026-12-02T07:02:03Z",
+  "heartbeat_utc": "2026-12-03T17:14:03Z",
   "heartbeat_interval_min": 60,
-  "source": "director session (laptop)",
-  "state": "degraded",
-  "state_note": "NERSC logins hanging since ~00:05Z (health probes failed 03:23Z, 05:28Z); all NERSC work held, next probe ~13:00Z. Local work continues.",
+  "source": "director session (laptop), updated by hand",
+  "state": "ok",
+  "state_note": "NERSC reachable all day; every connect today was fenced and acked by cov2d, and no protected file moved. No NERSC window is open now.",
   "joseph_needed": {
-    "needed": true,
+    "needed": false,
     "urgent": false,
     "items": [
-      "Six fixes for the abstract, title and \u00a71 (from the claims audit): pass to Ben, or approve the \u00a71 ones for us?",
-      "Deposit update timing vs your trip (12/12-12/27)."
+      "Before 12/12: desktop hub setup (Claude Code pinned, watchdog), GCP credit check, PC data saved."
     ]
   },
   "lanes": [
     {
-      "name": "PG replay, B3 run 9",
+      "name": "PG replay, B3",
       "owner": "tune-generator",
-      "state": "waiting",
-      "line": "Run 10 bound and dry-run on the new cert; queued behind a passing NERSC health probe.",
-      "updated_utc": "2026-12-02T07:02:03Z"
+      "state": "running",
+      "line": "Run 11 (12-03) stopped at the new read check; no protected file was touched (atime sweep clean). Cause found: the check did not allow the replay's own code folder. Round 17 fix in progress, then a fresh fence and run 12.",
+      "updated_utc": "2026-12-03T17:14:03Z"
     },
     {
-      "name": "Access-time test rev 4",
+      "name": "Access-time fences",
       "owner": "cov2d",
       "state": "ok",
-      "line": "Rev 4 PASSED for the DTN and compute routes; narrow lift ruled. Receipts PR pending its gate.",
-      "updated_utc": "2026-12-01T21:22:05Z"
+      "line": "Fenced and acked every NERSC step today; two unexplained reads of unprotected paths were investigated and logged.",
+      "updated_utc": "2026-12-03T17:14:03Z"
     },
     {
-      "name": "IBU coverage pilot",
+      "name": "IBU coverage",
       "owner": "tier3-design",
       "state": "waiting",
-      "line": "BINDING-3 bound; stage queued behind a passing NERSC health probe.",
-      "updated_utc": "2026-12-02T07:02:03Z"
+      "line": "Amendment 2 bound (#1670); purge and redeploy done (#1674, #1675). GPU reproduction run next, after its own fence.",
+      "updated_utc": "2026-12-03T17:14:03Z"
     },
     {
-      "name": "E_avail 139.57 switch, Part 2 code",
+      "name": "E_avail 139.57 switch",
       "owner": "ibu-chi",
-      "state": "waiting",
-      "line": "BINDING-1 bound (#1616); submit queued last behind NERSC health. Now a v1 candidate; downstream timeline due ~18:00Z.",
-      "updated_utc": "2026-12-02T07:02:03Z"
-    },
-    {
-      "name": "Generator comparison V3-early",
-      "owner": "limitation-resolver",
       "state": "ok",
-      "line": "NuWro 17.01 loads but did not generate (our run card used a newer key). Proceeding with GENIE G18_02b alone, sealed until COVFIX reads its twin. Amendment V3E bound.",
-      "updated_utc": "2026-12-01T23:12:14Z"
+      "line": "Run 2 completed cleanly; readout accepted (#1673). Fetch-gate fix bound (#1679).",
+      "updated_utc": "2026-12-03T17:14:03Z"
     },
     {
-      "name": "Note: PTMC and OOFVC wording",
+      "name": "FDBIAS bias term",
+      "owner": "limitation-resolver",
+      "state": "running",
+      "line": "A0-L package v2.2 bound (#1680) and re-run (#1682): held as expected until a retained set is bound. Package (a) last-pass receipts running.",
+      "updated_utc": "2026-12-03T17:14:03Z"
+    },
+    {
+      "name": "Note",
       "owner": "journal-editor, rewrite-helper",
       "state": "running",
-      "line": "v1 claims audit (Grok+codex): batch 1 merged and synced to Overleaf; batches 2-4 in review. Joseph: nothing is v2-only (DECISION #1628).",
-      "updated_utc": "2026-12-02T07:02:03Z"
+      "line": "W and flux sentences are in v1 and on Overleaf (#1671, #1677). Ledger batch 2 for Ben is final. Next: claims-audit batches 3-4.",
+      "updated_utc": "2026-12-03T17:14:03Z"
     },
     {
-      "name": "Hub VM",
+      "name": "Hub",
       "owner": "director",
       "state": "stopped",
-      "line": "Stopped to avoid cost. Trip host will be the family desktop (12/12-13). Watchdog auto-continue tested OK on the laptop.",
-      "updated_utc": "2026-12-02T02:43:17Z"
+      "line": "VM stopped (cost). Trip host will be the family desktop (12/12-13). Usage-limit watchdog running on the laptop until 12-04 17:00Z.",
+      "updated_utc": "2026-12-03T17:14:03Z"
     }
   ],
   "recent_merges": [
     {
-      "pr": 1596,
-      "merged_utc": "2026-12-02T02:43:17Z",
-      "title": "EAVAIL139 Part 2 code (209/209)"
+      "pr": 1682,
+      "merged_utc": "2026-12-03T16:39:13Z",
+      "title": "[record] FDBIAS A0-L v2.2 run-2 (b5d82620 SUPERSEDED-BY run-2)"
     },
     {
-      "pr": 1615,
-      "merged_utc": "2026-12-02T02:43:17Z",
-      "title": "IBUCOV-F purge receipt"
+      "pr": 1681,
+      "merged_utc": "2026-12-03T17:11:57Z",
+      "title": "[covfix-pg] B3 run 11: binding (deploy 85e5eb9a), dry run, receipts to follow"
     },
     {
-      "pr": 1614,
-      "merged_utc": "2026-12-02T02:43:17Z",
-      "title": "IBUCOV-F BINDING-3"
+      "pr": 1680,
+      "merged_utc": "2026-12-03T15:35:50Z",
+      "title": "[decision] FDBIAS A0-L package v2.2 bound"
     },
     {
-      "pr": 1613,
-      "merged_utc": "2026-12-02T02:43:17Z",
-      "title": "PG round 15 (diagnosability)"
+      "pr": 1679,
+      "merged_utc": "2026-12-03T15:09:12Z",
+      "title": "[decision] EAVAIL139 binding 1 amendment 3 bound (QOS gate)"
     },
     {
-      "pr": 1612,
-      "merged_utc": "2026-12-02T02:43:17Z",
-      "title": "IBUCOV-F re-stage package"
+      "pr": 1678,
+      "merged_utc": "2026-12-03T15:14:33Z",
+      "title": "[covfix-pg] round 16: the FLUXU remedy (no FLUXU read, read lists, a runtime read check)"
     },
     {
-      "pr": 1611,
-      "merged_utc": "2026-12-02T02:43:17Z",
-      "title": "FDBIAS Amendment V3E"
+      "pr": 1677,
+      "merged_utc": "2026-12-03T12:40:28Z",
+      "title": "[note/v1] N1 (Sec. 2.2 W) and N2 (Sec. 3.1 flux): byte copies from main c2bf6450 (#1671)"
     },
     {
-      "pr": 1610,
-      "merged_utc": "2026-12-02T02:43:17Z",
-      "title": "FDBIAS N2c receipts"
+      "pr": 1676,
+      "merged_utc": "2026-12-03T12:46:41Z",
+      "title": "[binding] EAVAIL139 binding 1 AMENDMENT 3 (draft): fetch gate accepts QOS regular_1"
+    },
+    {
+      "pr": 1675,
+      "merged_utc": "2026-12-03T12:48:39Z",
+      "title": "[receipt] IBUCOV-F 2026-12-03: redeploy-m3 to M\u2033 (rc 0)"
+    },
+    {
+      "pr": 1674,
+      "merged_utc": "2026-12-03T12:14:57Z",
+      "title": "[receipt] IBUCOV-F 2026-12-03: M\u2033 launchers and purge-m3 (rc 0)"
+    },
+    {
+      "pr": 1673,
+      "merged_utc": "2026-12-03T12:13:29Z",
+      "title": "[receipt] EAVAIL139 run2 fetch of job 62487548 (launcher rc 7: QOS gate)"
     }
   ]
 }
