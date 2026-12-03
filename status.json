@@ -1,6 +1,6 @@
 {
-  "schema": "omnifold-status/1",
-  "heartbeat_utc": "2026-12-03T17:14:03Z",
+  "schema": "omnifold-status/2",
+  "heartbeat_utc": "2026-12-03T17:30:57Z",
   "heartbeat_interval_min": 60,
   "source": "director session (laptop), updated by hand",
   "state": "ok",
@@ -18,49 +18,91 @@
       "owner": "tune-generator",
       "state": "running",
       "line": "Run 11 (12-03) stopped at the new read check; no protected file was touched (atime sweep clean). Cause found: the check did not allow the replay's own code folder. Round 17 fix in progress, then a fresh fence and run 12.",
-      "updated_utc": "2026-12-03T17:14:03Z"
+      "updated_utc": "2026-12-03T17:30:57Z",
+      "eta_text": "run 12 on 12-04, daytime",
+      "eta_basis": "the round-17 test chain ends about 03:00Z 12-04 (tune-generator); then CI, PR, a dry run and cov2d's go-ahead; runs 10 and 11 took under 10 min",
+      "next": [
+        "Round-17 test chain (634 + 176 broken-code checks), running since 17:19Z",
+        "PR, dry run, run 12 binding and go-ahead",
+        "Run 12 (one launch)"
+      ]
     },
     {
       "name": "Access-time fences",
       "owner": "cov2d",
       "state": "ok",
       "line": "Fenced and acked every NERSC step today; two unexplained reads of unprotected paths were investigated and logged.",
-      "updated_utc": "2026-12-03T17:14:03Z"
+      "updated_utc": "2026-12-03T17:30:57Z",
+      "eta_text": "ongoing",
+      "next": [
+        "Fence and go-ahead for each NERSC step as lanes ask"
+      ]
     },
     {
       "name": "IBU coverage",
       "owner": "tier3-design",
       "state": "waiting",
       "line": "Amendment 2 bound (#1670); purge and redeploy done (#1674, #1675). GPU reproduction run next, after its own fence.",
-      "updated_utc": "2026-12-03T17:14:03Z"
+      "updated_utc": "2026-12-03T17:30:57Z",
+      "eta_text": "GPU repro 12-04; bulk not yet priced",
+      "eta_basis": "the repro needs its own fence and go-ahead; its GPU job length is not yet measured",
+      "next": [
+        "GPU reproduction run against the CPU pilot, then fetch",
+        "If identical: bulk run on the GPU allocation, with its own binding",
+        "IBU comparison table for the note"
+      ]
     },
     {
       "name": "E_avail 139.57 switch",
       "owner": "ibu-chi",
       "state": "ok",
       "line": "Run 2 completed cleanly; readout accepted (#1673). Fetch-gate fix bound (#1679).",
-      "updated_utc": "2026-12-03T17:14:03Z"
+      "updated_utc": "2026-12-03T17:30:57Z",
+      "eta_text": "decision before the 12/11 numbers freeze (soft)",
+      "eta_basis": "run 2 is done; the downstream steps are not yet scheduled",
+      "next": [
+        "Decide whether the 139.57 MeV switch is adopted into v1",
+        "If adopted: rerun downstream numbers and update the note"
+      ]
     },
     {
       "name": "FDBIAS bias term",
       "owner": "limitation-resolver",
       "state": "running",
       "line": "A0-L package v2.2 bound (#1680) and re-run (#1682): held as expected until a retained set is bound. Package (a) last-pass receipts running.",
-      "updated_utc": "2026-12-03T17:14:03Z"
+      "updated_utc": "2026-12-03T17:30:57Z",
+      "eta_text": "package (a) review 12-04",
+      "eta_basis": "its final receipts are still running; then the director's read, cov2d's fence and one remote check",
+      "next": [
+        "Package (a): final receipts, director's read, fence, one remote check",
+        "Bind a retained set so A0-L can give a verdict"
+      ]
     },
     {
       "name": "Note",
       "owner": "journal-editor, rewrite-helper",
       "state": "running",
       "line": "W and flux sentences are in v1 and on Overleaf (#1671, #1677). Ledger batch 2 for Ben is final. Next: claims-audit batches 3-4.",
-      "updated_utc": "2026-12-03T17:14:03Z"
+      "updated_utc": "2026-12-03T17:30:57Z",
+      "eta_text": "batch 4 into v1 by 12-04",
+      "eta_basis": "the two-family read is running; binding, checks and the v1 copy usually take a few hours after it",
+      "next": [
+        "Claims-audit batch 4: two-family read (running), then bind, PR, v1 copy, Overleaf sync",
+        "Ledger batch 2 to Ben (Joseph sends)",
+        "Ledger batch 3 (no deadline)"
+      ]
     },
     {
       "name": "Hub",
       "owner": "director",
       "state": "stopped",
       "line": "VM stopped (cost). Trip host will be the family desktop (12/12-13). Usage-limit watchdog running on the laptop until 12-04 17:00Z.",
-      "updated_utc": "2026-12-03T17:14:03Z"
+      "updated_utc": "2026-12-03T17:30:57Z",
+      "eta_text": "before 12/12",
+      "next": [
+        "Family desktop set up as the trip host",
+        "Watchdog moved there; permission-prompt allowlist approved by Joseph"
+      ]
     }
   ],
   "recent_merges": [
@@ -113,6 +155,61 @@
       "pr": 1673,
       "merged_utc": "2026-12-03T12:13:29Z",
       "title": "[receipt] EAVAIL139 run2 fetch of job 62487548 (launcher rc 7: QOS gate)"
+    }
+  ],
+  "queue": [
+    {
+      "item": "Run-period robustness check (pre-posting item 3)",
+      "state": "queued",
+      "owner": "not yet assigned",
+      "eta_text": "before posting"
+    },
+    {
+      "item": "IBU comparison table for the note (pre-posting item 2)",
+      "state": "waiting",
+      "owner": "tier3-design",
+      "after": "IBU coverage bulk run"
+    },
+    {
+      "item": "Numbers freeze (soft)",
+      "state": "queued",
+      "owner": "all lanes",
+      "eta_utc": "2026-12-11T08:00:00Z"
+    },
+    {
+      "item": "Permission-prompt allowlist for the trip",
+      "state": "running",
+      "owner": "director, then Joseph approves",
+      "after": "real prompts collected by the watchdog",
+      "eta_text": "before 12/12"
+    },
+    {
+      "item": "Desktop hub: Claude Code pinned, setup script, Ubuntu USB, cert hand-off",
+      "state": "queued",
+      "owner": "director and Joseph",
+      "eta_text": "before 12/12"
+    },
+    {
+      "item": "GCP credit check; save the PC data; delete GCP disks once the hub works",
+      "state": "queued",
+      "owner": "Joseph"
+    },
+    {
+      "item": "Backup: list the NERSC recovery path in a cov2d window",
+      "state": "queued",
+      "owner": "minerva-lib, cov2d"
+    },
+    {
+      "item": "Deposit update (one combined update)",
+      "state": "waiting",
+      "owner": "Joseph",
+      "after": "Ben's read, about two weeks"
+    },
+    {
+      "item": "Posting (soft: during the trip)",
+      "state": "waiting",
+      "owner": "Joseph",
+      "after": "Ben's read and the freeze"
     }
   ]
 }

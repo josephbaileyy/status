@@ -47,6 +47,13 @@ ul { list-style: none; margin: 0; padding: 0; }
 .lane-name { font-weight: 600; }
 .owner, .when { color: var(--muted); font-size: .85rem; }
 .line { margin: 4px 0 0; overflow-wrap: anywhere; }
+.eta { margin: 6px 0 0; font-size: .9rem; }
+.eta b { font-weight: 600; }
+.next { margin: 6px 0 0 0; padding-left: 0; font-size: .9rem; color: var(--muted); }
+.next li::before { content: "→ "; }
+.q { padding: 10px 0; border-top: 1px solid var(--line); }
+.q:first-child { border-top: 0; padding-top: 0; }
+.q-item { font-weight: 600; overflow-wrap: anywhere; }
 .merge { padding: 6px 0; border-top: 1px solid var(--line); font-size: .92rem; overflow-wrap: anywhere; }
 .merge:first-child { border-top: 0; }
 a { color: var(--info); }
@@ -72,11 +79,14 @@ footer { margin-top: 32px; color: var(--muted); font-size: .8rem; }
   <h2>Lanes</h2>
   <div class="card"><ul id="lanes"></ul></div>
 
+  <h2>Queued next and open items</h2>
+  <div class="card"><ul id="queue"></ul></div>
+
   <h2>Recently merged</h2>
   <div class="card"><ul id="merges"></ul></div>
 
   <footer>
-    Stale means no check-in for more than two heartbeat intervals.
+    Stale means no check-in for more than two heartbeat intervals. Completion times are estimates, shown in your local time, and each says what it rests on.
     Repository: <a href="https://github.com/josephbaileyy/MINERvA-OmniFold">josephbaileyy/MINERvA-OmniFold</a>.
   </footer>
 </main>
@@ -125,9 +135,29 @@ footer { margin-top: 32px; color: var(--muted); font-size: .8rem; }
       if (l.owner) left.appendChild(el("span", "owner", "  · " + l.owner));
       head.appendChild(left); head.appendChild(el("span", "pill s-" + (l.state || "queued"), l.state || ""));
       li.appendChild(head); li.appendChild(el("p", "line", l.line || ""));
+      if (l.eta_utc || l.eta_text) {
+        var e = el("p", "eta"); e.appendChild(el("b", null, "Expected: "));
+        e.appendChild(document.createTextNode((l.eta_utc ? local(l.eta_utc) : l.eta_text) + (l.eta_basis ? " (estimate: " + l.eta_basis + ")" : "")));
+        li.appendChild(e);
+      }
+      if ((l.next || []).length) {
+        var nx = el("ul", "next"); l.next.forEach(function (t) { nx.appendChild(el("li", null, t)); }); li.appendChild(nx);
+      }
       if (l.updated_utc) li.appendChild(el("div", "when", "updated " + ago(l.updated_utc)));
       lanes.appendChild(li);
     });
+
+    var queue = document.getElementById("queue"); queue.textContent = "";
+    (s.queue || []).forEach(function (q) {
+      var li = el("li", "q"), head = el("div", "lane-head");
+      head.appendChild(el("span", "q-item", q.item));
+      if (q.state) head.appendChild(el("span", "pill s-" + q.state, q.state));
+      li.appendChild(head);
+      var meta = [q.owner, q.after ? "after: " + q.after : null, q.eta_utc ? "expected " + local(q.eta_utc) : q.eta_text].filter(Boolean).join(" · ");
+      if (meta) li.appendChild(el("div", "when", meta));
+      queue.appendChild(li);
+    });
+    if (!(s.queue || []).length) queue.appendChild(el("li", "sub", "Nothing queued."));
 
     var merges = document.getElementById("merges"); merges.textContent = "";
     (s.recent_merges || []).forEach(function (m) {
