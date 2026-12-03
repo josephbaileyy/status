@@ -1,16 +1,17 @@
 {
   "schema": "omnifold-status/2",
-  "heartbeat_utc": "2026-12-03T20:47:18Z",
+  "heartbeat_utc": "2026-12-03T23:47:14Z",
   "heartbeat_interval_min": 60,
   "source": "director session (laptop), updated by hand",
   "state": "ok",
-  "state_note": "No NERSC window open. Three local test runs going (replay fix, GPU-script fix, card-read package). Laptop schedule today: on to 21:20Z, 21:30-22:50Z, 23:10Z-02:00Z; back by 04:30Z.",
+  "state_note": "Laptop on AC until ~01:00Z (5 pm PST), awake to 02:00Z. Tonight: IBU-coverage redeploy, then the GPU repro submit, once the binding record (#1693) merges.",
   "joseph_needed": {
     "needed": true,
     "urgent": false,
     "items": [
-      "Tonight: send Ben the combined ledger (COMBINED-1-2.md, 12 rows).",
-      "Tomorrow before 9:11 am PST: renew the NERSC cert (current one ends 2026-12-04T17:11Z).",
+      "Keep the laptop plugged in until 5 pm PST (GPU submit window).",
+      "Tonight: send Ben the combined ledger (COMBINED-1-2.md).",
+      "Tomorrow before 9:11 am PST: renew the NERSC cert.",
       "Before 12/12: desktop hub, GCP credit check, save the PC data."
     ]
   },
@@ -19,14 +20,14 @@
       "name": "PG replay, B3",
       "owner": "tune-generator",
       "state": "running",
-      "line": "Round 17 (code-root rule, home-alias row, one loader-probe exemption) is fenced by cov2d. Its full test chain is running.",
-      "updated_utc": "2026-12-03T20:47:18Z",
-      "eta_text": "run 12 on 12-04",
-      "eta_basis": "the test chain ends after the laptop's gaps, likely tonight or 12-04; then PR, dry run, binding and go-ahead",
+      "line": "A two-family read of round 17 found real gaps in the read check (links, /proc aliases); fixed as round 17b, with tests. Its targeted test run follows the current one.",
+      "updated_utc": "2026-12-03T23:47:14Z",
+      "eta_text": "run 12 on 12-04 or later",
+      "eta_basis": "round 17b's ~3 h targeted run starts after the current run; then cov2d's re-check, PR, dry run and binding",
       "next": [
-        "Round-17 test chain (634 + 176 broken-code checks), running",
-        "PR, dry run, run 12 binding and go-ahead",
-        "Run 12 (one launch, needs AC)"
+        "Round-17 full test run (running)",
+        "Round-17b targeted test run",
+        "cov2d re-check, PR, run 12 binding and go-ahead"
       ]
     },
     {
@@ -44,14 +45,14 @@
       "name": "IBU coverage",
       "owner": "tier3-design",
       "state": "running",
-      "line": "GPU repro refused before submitting (the script expected queue 'regular'; NERSC records 'regular_1'). Fix (amendment 3) written; its 87-case test run is going.",
-      "updated_utc": "2026-12-03T20:47:18Z",
-      "eta_text": "GPU repro 12-04",
-      "eta_basis": "test run ends ~23:00Z with sleeps; then PR, binding, cov2d re-check and a go-ahead on AC",
+      "line": "Amendment 3 (queue-name check by role) is merged and cov2d's check passed. Binding record #1693 is in CI; then redeploy and the GPU repro submit tonight.",
+      "updated_utc": "2026-12-03T23:47:14Z",
+      "eta_text": "GPU submit tonight by 00:50Z; fetch on 12-04",
+      "eta_basis": "submit needs #1693 merged and AC; fetch waits for one test-only fix (billing-check coverage)",
       "next": [
-        "Amendment 3: full test run, PR, binding",
-        "GPU reproduction run, then fetch",
-        "Bulk on the GPU allocation if identical"
+        "Redeploy to the new commit, then GPU repro submit",
+        "Test-only fix for the billing check",
+        "Fetch and compare the GPU result with the CPU pilot"
       ]
     },
     {
@@ -85,12 +86,12 @@
       "name": "Note",
       "owner": "journal-editor, rewrite-helper",
       "state": "running",
-      "line": "Claims-audit batch 4 is in v1 and on Overleaf (#1684, #1688). Batch 5's checks are running.",
-      "updated_utc": "2026-12-03T20:47:18Z",
-      "eta_text": "batch 5 into v1 by 12-04",
-      "eta_basis": "checks running; then PR, v1 copy and sync",
+      "line": "Claims-audit batches 4 and 5 are in v1 and on Overleaf. Next: a readability pass of \u00a72 onward (two-family reads).",
+      "updated_utc": "2026-12-03T23:47:14Z",
+      "eta_text": "ongoing until Ben's read is done",
+      "eta_basis": "small batches, each read by two model families before it lands",
       "next": [
-        "Batch 5: PR, v1 copy, Overleaf sync",
+        "Readability pass, \u00a72 onward",
         "Combined ledger to Ben tonight (Joseph sends)"
       ]
     },
@@ -109,9 +110,34 @@
   ],
   "recent_merges": [
     {
+      "pr": 1692,
+      "merged_utc": "2026-12-03T22:51:53Z",
+      "title": "[binding] IBUCOV-F-BINDING-3 amendment 3: GPU sacct gate takes the routed QOS (targeted 19"
+    },
+    {
+      "pr": 1691,
+      "merged_utc": "2026-12-03T22:21:26Z",
+      "title": "[note/v1] claims-audit batch 5: byte copies from main 76e8c123 (#1690)"
+    },
+    {
+      "pr": 1690,
+      "merged_utc": "2026-12-03T21:34:41Z",
+      "title": "[note] claims-audit batch 5: the s5e criteria were set in advance (appB:100, appA:310, app"
+    },
+    {
+      "pr": 1689,
+      "merged_utc": "2026-12-03T21:14:43Z",
+      "title": "[FDBIAS] Amendment A retained-set memo (draft 2) + its two-family read: R1, all 11 truths"
+    },
+    {
       "pr": 1688,
       "merged_utc": "2026-12-03T20:16:17Z",
       "title": "[note/v1] claims-audit batch 4: byte copies from main 89d5e353 (#1684)"
+    },
+    {
+      "pr": 1687,
+      "merged_utc": "2026-12-03T21:03:49Z",
+      "title": "[decision] FDBIAS adapters (i) and (ii) bound"
     },
     {
       "pr": 1686,
@@ -132,31 +158,6 @@
       "pr": 1683,
       "merged_utc": "2026-12-03T18:39:17Z",
       "title": "[FDBIAS] package (a) v2.2 tid check: closure-1 (P1\u2013P6), receipts 96/96 cases, 79/79 mutant"
-    },
-    {
-      "pr": 1682,
-      "merged_utc": "2026-12-03T16:39:13Z",
-      "title": "[record] FDBIAS A0-L v2.2 run-2 (b5d82620 SUPERSEDED-BY run-2)"
-    },
-    {
-      "pr": 1681,
-      "merged_utc": "2026-12-03T17:11:57Z",
-      "title": "[covfix-pg] B3 run 11: binding (deploy 85e5eb9a), dry run, receipts to follow"
-    },
-    {
-      "pr": 1680,
-      "merged_utc": "2026-12-03T15:35:50Z",
-      "title": "[decision] FDBIAS A0-L package v2.2 bound"
-    },
-    {
-      "pr": 1679,
-      "merged_utc": "2026-12-03T15:09:12Z",
-      "title": "[decision] EAVAIL139 binding 1 amendment 3 bound (QOS gate)"
-    },
-    {
-      "pr": 1678,
-      "merged_utc": "2026-12-03T15:14:33Z",
-      "title": "[covfix-pg] round 16: the FLUXU remedy (no FLUXU read, read lists, a runtime read check)"
     }
   ],
   "queue": [
