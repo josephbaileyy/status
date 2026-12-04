@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/2",
- "heartbeat_utc": "2026-12-04T14:50:00Z",
+ "heartbeat_utc": "2026-12-04T14:47:27Z",
  "heartbeat_interval_min": 60,
  "source": "director session (laptop), updated by hand",
  "state": "ok",
@@ -19,13 +19,13 @@
    "name": "PG replay, B3",
    "owner": "tune-generator",
    "state": "running",
-   "line": "Run 12 (09:48Z) stopped at the file-read check, as run 11 did. The access-time sweep was clean. Two small fetches named the cause: ldd's 32-bit probe runs under its full path, which the exemption did not accept. Round 18 (exact probe identity, plus a path-free summary line in each run record) is being drafted.",
-   "updated_utc": "2026-12-04T14:50:00Z",
+   "line": "Run 12 (09:48Z) stopped at the file-read check. Its access-time sweep was clean, and two small fetches named the cause: ldd's probe runs under its full path. Round 18 is drafted and checked by the director (exact probe identity, plus a path-free summary line in each run record); its delta read by two model families is next.",
+   "updated_utc": "2026-12-04T14:47:27Z",
    "eta_text": "run 13 around 12-05",
    "eta_basis": "round 18 still needs a delta read by two model families, a targeted mutant run, cov2d's re-fence, a PR and a dry run; recent rounds took about a day",
    "next": [
-    "Round 18 draft, shas to the director",
-    "Delta read, mutant run, re-fence, PR",
+    "Two-family delta read of round 18",
+    "Targeted mutant run, cov2d re-fence, PR",
     "Run 13 binding, dry run, launch on AC"
    ]
   },
@@ -44,12 +44,12 @@
    "name": "IBU coverage",
    "owner": "tier3-design",
    "state": "running",
-   "line": "Tolerance rule rev 3: the director's code review is clean. A targeted mutant run and one codex closure check are running; the binding follows.",
-   "updated_utc": "2026-12-04T14:50:00Z",
+   "line": "Tolerance rule rev 3.1: codex's last check found one new gap (an unexpected empty entry); it is fixed, and the director's review of the fix is clean. Five new targeted mutants are running; then the PR and the binding.",
+   "updated_utc": "2026-12-04T14:47:27Z",
    "eta_text": "results ~12-08 to 12-09",
-   "eta_basis": "rule binds ~12-04/05; bulk package ~1 day; bulk = 4 GPU jobs of ~11 h plus 0.5-2 days queue",
+   "eta_basis": "rule binds ~12-04/05 after the PR merges; bulk package ~1 day; bulk = 4 GPU jobs of ~11 h plus 0.5-2 days queue",
    "next": [
-    "Rev 3: mutant run, codex closure, binding",
+    "5 targeted mutants, PR, merge, binding",
     "Bulk package commit, tests, read, binding",
     "Smoke, bulk, fetch, readout, table"
    ]
@@ -58,8 +58,8 @@
    "name": "E_avail 139.57 switch",
    "owner": "ibu-chi",
    "state": "running",
-   "line": "Binding 2: a codex check found 17 of 19 earlier fixes incomplete, plus 5 new issues; all are being fixed, with one last read round. Binding 3's design is accepted (patch then rerun, four equivalence controls). One study's replacement check is not ready after its first read. OI-210 filed (#1705).",
-   "updated_utc": "2026-12-04T14:50:00Z",
+   "line": "Binding 2: a codex check found 17 of 19 earlier fixes incomplete, plus 5 new issues; all are being fixed, with one last read round. Binding 3: the patch set grows to 17 so one period is patched against its own source instead of reusing another's, which also closes both readers' main finding on the replacement check. OI-210 filed (#1705).",
+   "updated_utc": "2026-12-04T14:47:27Z",
    "eta_text": "CP1 12-06 18:00Z (ibu-chi rates it about 50/50)",
    "eta_basis": "CP1 = patch job plus wave-1 reruns bound; waves 2-3 by 12-07 18:00Z; CP2 = wave 1 fetched by 12-08 18:00Z. If the replacement check is not clear by 12-06 06:00Z, three studies move to 12-09",
    "next": [
@@ -72,14 +72,14 @@
    "name": "FDBIAS bias term",
    "owner": "limitation-resolver",
    "state": "running",
-   "line": "Card-read round-2 fixes went in after a codex read and the director's review; the 3.5 h test run has finished and is being committed. Package v2.3's round-2 test run (~2 h) is next.",
-   "updated_utc": "2026-12-04T14:50:00Z",
+   "line": "Card-read round-2 test run is CLEAN (119/119 cases, 99/99 mutants killed, no leftover temp dirs), verified by the director. Package v2.3's round-2 test run (~2 h) is running.",
+   "updated_utc": "2026-12-04T14:47:27Z",
    "eta_text": "card read bound ~12-05",
-   "eta_basis": "test results, then a codex delta read, the director's read and cov2d's fence; v2.3 follows",
+   "eta_basis": "a codex delta read, the director's read and cov2d's fence remain; v2.3 test run ends ~16:45Z",
    "next": [
-    "Commit card-read receipts; codex delta read",
-    "v2.3 test run (~2 h)",
-    "Package v2.3 read and binding; A0-L v2.3 rerun"
+    "Codex delta read of the card-read fixes",
+    "Director read, cov2d fence, binding",
+    "v2.3 receipts, read, binding; A0-L v2.3 rerun"
    ]
   },
   {
