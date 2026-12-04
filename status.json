@@ -1,18 +1,18 @@
 {
   "schema": "omnifold-status/2",
-  "heartbeat_utc": "2026-12-04T02:47:18Z",
+  "heartbeat_utc": "2026-12-04T05:47:25Z",
   "heartbeat_interval_min": 60,
   "source": "director session (laptop), updated by hand",
   "state": "ok",
-  "state_note": "No NERSC window open. Local test runs continue (pausing while the laptop sleeps).",
+  "state_note": "No NERSC window open. A disk-full event (~05:20Z, a test leak, now fixed) voided some local test runs; they are rerunning.",
   "joseph_needed": {
     "needed": true,
     "urgent": false,
     "items": [
-      "Tonight: send Ben the combined ledger (COMBINED-1-2.md, 12 rows).",
-      "Tomorrow before 9:11 am PST: renew the NERSC cert (ends 2026-12-04T17:11Z).",
-      "Tomorrow: ~15 min plugged in when run 12 or the card read is ready (I'll say when).",
-      "Before 12/12: desktop hub, GCP credit check, save the PC data."
+      "In the morning: renew the NERSC cert (ends 9:11 am PST); run 12 needs it renewed or a launch by ~6:40 am PST.",
+      "~15 min plugged in when run 12 is ready (I'll say when).",
+      "Send Ben the combined ledger if not done yet.",
+      "Before 12/12: desktop hub, GCP credit check, save the PC data. Hold the staged macOS update (a restart stops every lane)."
     ]
   },
   "lanes": [
@@ -20,14 +20,14 @@
       "name": "PG replay, B3",
       "owner": "tune-generator",
       "state": "running",
-      "line": "Round 17 full test run passed (634/634 and 176/176 broken versions caught). Round 17b's targeted run is going.",
-      "updated_utc": "2026-12-04T02:47:18Z",
-      "eta_text": "run 12 on 12-04 or 12-05",
-      "eta_basis": "17b's ~3 h run started 02:44Z and pauses while the laptop sleeps; then cov2d's re-check, PR, dry run and binding",
+      "line": "Rounds 17 and 17b passed their full test runs and cov2d's re-check; PR #1704 is merging. Run 12's launch script is drafted.",
+      "updated_utc": "2026-12-04T05:47:25Z",
+      "eta_text": "run 12 on 12-04",
+      "eta_basis": "after #1704 merges: dry run, binding, cov2d go-ahead; needs AC and a valid cert",
       "next": [
-        "Round-17b targeted test run (running)",
-        "cov2d re-check, PR, dry run",
-        "Run 12 binding and go-ahead (needs AC)"
+        "#1704 merge",
+        "Run 12 dry run and binding",
+        "Run 12 (one launch, on AC)"
       ]
     },
     {
@@ -45,56 +45,55 @@
       "name": "IBU coverage",
       "owner": "tier3-design",
       "state": "running",
-      "line": "GPU repro ran tonight (job 62555107, backfilled) but is not bit-identical to the CPU pilot. Likely run-to-run rounding with 64 threads (hypothesis); one difference (code version) was guaranteed by design.",
-      "updated_utc": "2026-12-04T01:43:00Z",
-      "eta_text": "diagnosis on 12-04",
-      "eta_basis": "a local measurement of the difference sizes first; then either a tolerance-based criterion (two-family read) or a CPU-vs-CPU rerun",
+      "line": "GPU vs CPU differences are rounding-level (max relative 1e-13). The bit-identity rule is being replaced by a 1e-10 tolerance (rev 2 after two reads); the bulk package (with a 2-lane smoke test) is being built.",
+      "updated_utc": "2026-12-04T05:47:25Z",
+      "eta_text": "results ~12-08 to 12-09",
+      "eta_basis": "tolerance rule binds ~12-04/05; bulk package ~1-1.5 days; bulk = 4 GPU jobs of ~11 h plus 0.5-2 days of queue",
       "next": [
-        "Measure difference magnitudes locally (cov2d OK first)",
-        "Decide: tolerance criterion or CPU-vs-CPU rerun",
-        "Bulk on GPU only after that"
+        "Tolerance rule rev 2: targeted tests, delta read, binding",
+        "Bulk package with smoke test",
+        "Smoke, bulk submit, fetch, readout, comparison table"
       ]
     },
     {
       "name": "E_avail 139.57 switch",
       "owner": "ibu-chi",
       "state": "running",
-      "line": "Scope set by Joseph: core (Option R) plus four cheap checks; the rest stays at 135 MeV, labelled, on an open-item list. First local check passed exactly; wording approved; the two run bindings are being drafted.",
-      "updated_utc": "2026-12-04T02:47:18Z",
-      "eta_text": "in v1 if done by the 12/11 freeze",
-      "eta_basis": "checkpoints: downstream binding by 12-06 18:00Z and first NERSC wave back by 12-08 18:00Z, else v1 keeps 135 (about 1-in-3 odds by ibu-chi's estimate)",
+      "line": "Scope: core + cheap set; the rest is open item OI-210 (about 380-450 CPU node-h, deferred). Wording r5 approved. Binding 2 under revision after its first read.",
+      "updated_utc": "2026-12-04T05:47:25Z",
+      "eta_text": "in v1 if checkpoints hold",
+      "eta_basis": "CP1 12-06 18:00Z (downstream binding), CP2 12-08 18:00Z (first NERSC wave back); else v1 keeps 135 MeV",
       "next": [
-        "Binding 2 (regenerate 10 lateral inputs, 1-file pilot first)",
+        "Binding 2 revision and second read",
         "Downstream binding (b)",
-        "NERSC waves, then rebuild the printed numbers"
+        "NERSC waves, then rebuild printed numbers"
       ]
     },
     {
       "name": "FDBIAS bias term",
       "owner": "limitation-resolver",
       "state": "running",
-      "line": "Tune check passed; all 11 truths kept; adapters bound. Card read ran but looked one folder too high (path error, not a card verdict); fixed as v1.1.",
-      "updated_utc": "2026-12-04T01:43:00Z",
-      "eta_text": "card read 12-04 or 12-05",
-      "eta_basis": "v1.1's full test run follows the NuWro-fetch test run; then a short read, cov2d's check, go-ahead on AC",
+      "line": "Tune check passed; NuWro closure record fetched (hash matches). A third adapter makes it usable; card-read v1.1 test run restarted after the disk event.",
+      "updated_utc": "2026-12-04T05:47:25Z",
+      "eta_text": "card read 12-04/05; package v2.3 after",
+      "eta_basis": "~3 h test run, then a read, cov2d's check and a go-ahead on AC",
       "next": [
-        "NuWro closure-record fetch: test run (running)",
-        "Card read v1.1: test run, read, check, run",
-        "A0-N check package"
+        "Card-read v1.1 test run (running)",
+        "Package v2.3: third adapter, tests, two-family read",
+        "A0-L v2.3 rerun"
       ]
     },
     {
       "name": "Note",
       "owner": "journal-editor, rewrite-helper",
       "state": "running",
-      "line": "Readability pass done: \u00a72-\u00a75 merged, \u00a76 and appendices in PR #1701. Note is now 74 pages (figures pinned in place).",
-      "updated_utc": "2026-12-04T02:47:18Z",
-      "eta_text": "all readability into v1 and Overleaf by 12-04",
-      "eta_basis": "v1 checks running; then the copy PRs and one sync",
+      "line": "Readability pass is in v1 and on Overleaf (74 pp). Framing batch + literature passage: PR #1703 merging. Joseph reading tonight.",
+      "updated_utc": "2026-12-04T05:47:25Z",
+      "eta_text": "framing batch on Overleaf 12-04",
+      "eta_basis": "after #1703: v1 copy and one sync",
       "next": [
-        "v1 copy of \u00a72-\u00a75, then of \u00a76 and appendices",
-        "Overleaf sync",
-        "Combined ledger to Ben (Joseph sends)"
+        "#1703 merge, v1 copy, Overleaf sync",
+        "Joseph's read notes as the next batch"
       ]
     },
     {
@@ -111,6 +110,21 @@
     }
   ],
   "recent_merges": [
+    {
+      "pr": 1702,
+      "merged_utc": "2026-12-04T04:18:11Z",
+      "title": "[note/v1] readability pass R1-RC (Sec. 2-6, Appendices A-D): byte copies from #1695, #1699"
+    },
+    {
+      "pr": 1701,
+      "merged_utc": "2026-12-04T03:18:04Z",
+      "title": "[note] readability R5, RA, RBD, RC: Sec. 6 and Appendices A-D (completes the pass)"
+    },
+    {
+      "pr": 1700,
+      "merged_utc": "2026-12-04T03:10:33Z",
+      "title": "[receipt] EAVAIL139-V1 Option R: C-SIZE prior level PASS (max |r - r0| = 0 over R00-R15)"
+    },
     {
       "pr": 1699,
       "merged_utc": "2026-12-04T02:19:38Z",
@@ -145,26 +159,11 @@
       "pr": 1693,
       "merged_utc": "2026-12-03T23:48:28Z",
       "title": "[decision] IBUCOV-F binding 3 amendment 3 bound; M\u2034 = 523a7d18"
-    },
-    {
-      "pr": 1692,
-      "merged_utc": "2026-12-03T22:51:53Z",
-      "title": "[binding] IBUCOV-F-BINDING-3 amendment 3: GPU sacct gate takes the routed QOS (targeted 19"
-    },
-    {
-      "pr": 1691,
-      "merged_utc": "2026-12-03T22:21:26Z",
-      "title": "[note/v1] claims-audit batch 5: byte copies from main 76e8c123 (#1690)"
-    },
-    {
-      "pr": 1690,
-      "merged_utc": "2026-12-03T21:34:41Z",
-      "title": "[note] claims-audit batch 5: the s5e criteria were set in advance (appB:100, appA:310, app"
     }
   ],
   "queue": [
     {
-      "item": "E_avail 139.57 rebuild of the results still at 135 MeV (open item; table in App. D)",
+      "item": "E_avail 139.57 rebuild of the results still at 135 MeV (open item OI-210; table in App. D)",
       "state": "queued",
       "owner": "ibu-chi (pricing now)",
       "after": "the core switch",
