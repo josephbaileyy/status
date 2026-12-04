@@ -1,16 +1,15 @@
 {
   "schema": "omnifold-status/2",
-  "heartbeat_utc": "2026-12-04T05:47:25Z",
+  "heartbeat_utc": "2026-12-04T09:43:00Z",
   "heartbeat_interval_min": 60,
   "source": "director session (laptop), updated by hand",
   "state": "ok",
-  "state_note": "No NERSC window open. A disk-full event (~05:20Z, a test leak, now fixed) voided some local test runs; they are rerunning.",
+  "state_note": "All lanes paused 07:1x-09:40Z on the shared Claude usage limit and resumed at the reset. NERSC cert renewed (valid to 12-05 07:59Z). Laptop on AC.",
   "joseph_needed": {
     "needed": true,
     "urgent": false,
     "items": [
-      "In the morning: renew the NERSC cert (ends 9:11 am PST); run 12 needs it renewed or a launch by ~6:40 am PST.",
-      "~15 min plugged in when run 12 is ready (I'll say when).",
+      "~15 min plugged in when run 12 is ready (I'll say when) - laptop is on AC now.",
       "Send Ben the combined ledger if not done yet.",
       "Before 12/12: desktop hub, GCP credit check, save the PC data. Hold the staged macOS update (a restart stops every lane)."
     ]
@@ -20,13 +19,13 @@
       "name": "PG replay, B3",
       "owner": "tune-generator",
       "state": "running",
-      "line": "Rounds 17 and 17b passed their full test runs and cov2d's re-check; PR #1704 is merging. Run 12's launch script is drafted.",
-      "updated_utc": "2026-12-04T05:47:25Z",
-      "eta_text": "run 12 on 12-04",
-      "eta_basis": "after #1704 merges: dry run, binding, cov2d go-ahead; needs AC and a valid cert",
+      "line": "Rounds 17 and 17b merged (#1704). Run 12's launch script is being finalised against the merge commit.",
+      "updated_utc": "2026-12-04T09:43:00Z",
+      "eta_text": "run 12 today (12-04)",
+      "eta_basis": "binding commit, dry run, my binding and cov2d's go-ahead remain; each is short",
       "next": [
-        "#1704 merge",
-        "Run 12 dry run and binding",
+        "Run 12 binding commit and dry run",
+        "cov2d go-ahead",
         "Run 12 (one launch, on AC)"
       ]
     },
@@ -45,14 +44,14 @@
       "name": "IBU coverage",
       "owner": "tier3-design",
       "state": "running",
-      "line": "GPU vs CPU differences are rounding-level (max relative 1e-13). The bit-identity rule is being replaced by a 1e-10 tolerance (rev 2 after two reads); the bulk package (with a 2-lane smoke test) is being built.",
-      "updated_utc": "2026-12-04T05:47:25Z",
+      "line": "Tolerance rule at rev 3 after two read rounds (both confirmed the serious gaps closed); one short codex check and my review remain. Bulk package (with a 2-lane smoke test) is built, not yet committed.",
+      "updated_utc": "2026-12-04T09:43:00Z",
       "eta_text": "results ~12-08 to 12-09",
-      "eta_basis": "tolerance rule binds ~12-04/05; bulk package ~1-1.5 days; bulk = 4 GPU jobs of ~11 h plus 0.5-2 days of queue",
+      "eta_basis": "rule binds ~12-04; bulk package ~1 day; bulk = 4 GPU jobs of ~11 h plus 0.5-2 days queue",
       "next": [
-        "Tolerance rule rev 2: targeted tests, delta read, binding",
-        "Bulk package with smoke test",
-        "Smoke, bulk submit, fetch, readout, comparison table"
+        "Rev 3: tests, codex delta check, my review, binding",
+        "Bulk package commit, tests, read, binding",
+        "Smoke, bulk, fetch, readout, table"
       ]
     },
     {
@@ -111,6 +110,16 @@
   ],
   "recent_merges": [
     {
+      "pr": 1704,
+      "merged_utc": "2026-12-04T06:14:47Z",
+      "title": "[covfix-pg] rounds 17 and 17b: reads-check's code root, and the two-family read's gaps (B3"
+    },
+    {
+      "pr": 1703,
+      "merged_utc": "2026-12-04T06:13:23Z",
+      "title": "[note] R6 framing and limits, plus the Sec. 6.2 literature passage (four new citations)"
+    },
+    {
       "pr": 1702,
       "merged_utc": "2026-12-04T04:18:11Z",
       "title": "[note/v1] readability pass R1-RC (Sec. 2-6, Appendices A-D): byte copies from #1695, #1699"
@@ -149,16 +158,6 @@
       "pr": 1695,
       "merged_utc": "2026-12-04T01:17:16Z",
       "title": "[note] readability R1 + R1b, Sec. 2: four in-line clarity edits; Table 1 placed [!b]"
-    },
-    {
-      "pr": 1694,
-      "merged_utc": "2026-12-04T00:24:46Z",
-      "title": "[code] IBUCOV-F amendment 3 follow-up: restore t-billing-off kill; unknown row_ok role fai"
-    },
-    {
-      "pr": 1693,
-      "merged_utc": "2026-12-03T23:48:28Z",
-      "title": "[decision] IBUCOV-F binding 3 amendment 3 bound; M\u2034 = 523a7d18"
     }
   ],
   "queue": [
