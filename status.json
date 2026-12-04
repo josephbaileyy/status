@@ -1,17 +1,17 @@
 {
   "schema": "omnifold-status/2",
-  "heartbeat_utc": "2026-12-03T23:47:14Z",
+  "heartbeat_utc": "2026-12-04T01:43:00Z",
   "heartbeat_interval_min": 60,
   "source": "director session (laptop), updated by hand",
   "state": "ok",
-  "state_note": "Laptop on AC until ~01:00Z (5 pm PST), awake to 02:00Z. Tonight: IBU-coverage redeploy, then the GPU repro submit, once the binding record (#1693) merges.",
+  "state_note": "No NERSC window open. Laptop off ~02:00-04:30Z (6:00-8:30 pm PST); local test runs pause then.",
   "joseph_needed": {
     "needed": true,
     "urgent": false,
     "items": [
-      "Keep the laptop plugged in until 5 pm PST (GPU submit window).",
-      "Tonight: send Ben the combined ledger (COMBINED-1-2.md).",
-      "Tomorrow before 9:11 am PST: renew the NERSC cert.",
+      "Tonight: send Ben the combined ledger (COMBINED-1-2.md, 12 rows).",
+      "Tomorrow before 9:11 am PST: renew the NERSC cert (ends 2026-12-04T17:11Z).",
+      "Tomorrow: ~15 min plugged in when run 12 or the card read is ready (I'll say when).",
       "Before 12/12: desktop hub, GCP credit check, save the PC data."
     ]
   },
@@ -20,14 +20,14 @@
       "name": "PG replay, B3",
       "owner": "tune-generator",
       "state": "running",
-      "line": "A two-family read of round 17 found real gaps in the read check (links, /proc aliases); fixed as round 17b, with tests. Its targeted test run follows the current one.",
-      "updated_utc": "2026-12-03T23:47:14Z",
-      "eta_text": "run 12 on 12-04 or later",
-      "eta_basis": "round 17b's ~3 h targeted run starts after the current run; then cov2d's re-check, PR, dry run and binding",
+      "line": "Round 17 test run going. A two-family read found real gaps in the read check (links, /proc aliases); round 17b fixes them, with tests.",
+      "updated_utc": "2026-12-04T01:43:00Z",
+      "eta_text": "run 12 on 12-04 at the earliest",
+      "eta_basis": "17b's ~3 h targeted test run starts after the current one; then cov2d's re-check, PR, dry run, binding",
       "next": [
         "Round-17 full test run (running)",
         "Round-17b targeted test run",
-        "cov2d re-check, PR, run 12 binding and go-ahead"
+        "cov2d re-check, PR, run 12 binding and go-ahead (needs AC)"
       ]
     },
     {
@@ -45,14 +45,14 @@
       "name": "IBU coverage",
       "owner": "tier3-design",
       "state": "running",
-      "line": "Amendment 3 (queue-name check by role) is merged and cov2d's check passed. Binding record #1693 is in CI; then redeploy and the GPU repro submit tonight.",
-      "updated_utc": "2026-12-03T23:47:14Z",
-      "eta_text": "GPU submit tonight by 00:50Z; fetch on 12-04",
-      "eta_basis": "submit needs #1693 merged and AC; fetch waits for one test-only fix (billing-check coverage)",
+      "line": "GPU repro ran tonight (job 62555107, backfilled) but is not bit-identical to the CPU pilot. Likely run-to-run rounding with 64 threads (hypothesis); one difference (code version) was guaranteed by design.",
+      "updated_utc": "2026-12-04T01:43:00Z",
+      "eta_text": "diagnosis on 12-04",
+      "eta_basis": "a local measurement of the difference sizes first; then either a tolerance-based criterion (two-family read) or a CPU-vs-CPU rerun",
       "next": [
-        "Redeploy to the new commit, then GPU repro submit",
-        "Test-only fix for the billing check",
-        "Fetch and compare the GPU result with the CPU pilot"
+        "Measure difference magnitudes locally (cov2d OK first)",
+        "Decide: tolerance criterion or CPU-vs-CPU rerun",
+        "Bulk on GPU only after that"
       ]
     },
     {
@@ -72,13 +72,13 @@
       "name": "FDBIAS bias term",
       "owner": "limitation-resolver",
       "state": "running",
-      "line": "Remote tune check PASSED (installed GENIE tune files match the pinned release). Retained set ruled: all 11 truths (#1686). Adapters bound.",
-      "updated_utc": "2026-12-03T20:47:18Z",
-      "eta_text": "card read on 12-04",
-      "eta_basis": "its 4 h local test run is going; then a two-family read, cov2d's check and a go-ahead",
+      "line": "Tune check passed; all 11 truths kept; adapters bound. Card read ran but looked one folder too high (path error, not a card verdict); fixed as v1.1.",
+      "updated_utc": "2026-12-04T01:43:00Z",
+      "eta_text": "card read 12-04 or 12-05",
+      "eta_basis": "v1.1's full test run follows the NuWro-fetch test run; then a short read, cov2d's check, go-ahead on AC",
       "next": [
-        "Card read (installed config files vs the release)",
-        "NuWro closure record fetch (designed; tests after the card read)",
+        "NuWro closure-record fetch: test run (running)",
+        "Card read v1.1: test run, read, check, run",
         "A0-N check package"
       ]
     },
@@ -86,12 +86,13 @@
       "name": "Note",
       "owner": "journal-editor, rewrite-helper",
       "state": "running",
-      "line": "Claims-audit batches 4 and 5 are in v1 and on Overleaf. Next: a readability pass of \u00a72 onward (two-family reads).",
-      "updated_utc": "2026-12-03T23:47:14Z",
-      "eta_text": "ongoing until Ben's read is done",
-      "eta_basis": "small batches, each read by two model families before it lands",
+      "line": "Claims-audit batches 4-5 in v1 and on Overleaf. Readability pass: \u00a72 merged; \u00a73-\u00a76 and appendices A, B, D written and checking; appendix C next. The note grows to 73 pages (one figure pinned so B.5 isn't split).",
+      "updated_utc": "2026-12-04T01:43:00Z",
+      "eta_text": "readability batches into v1 on 12-04",
+      "eta_basis": "one combined round of checks, then one v1 copy and one Overleaf sync",
       "next": [
-        "Readability pass, \u00a72 onward",
+        "Appendix C batch",
+        "Combined checks, v1 copy, Overleaf sync",
         "Combined ledger to Ben tonight (Joseph sends)"
       ]
     },
@@ -109,6 +110,36 @@
     }
   ],
   "recent_merges": [
+    {
+      "pr": 1698,
+      "merged_utc": "2026-12-04T01:02:15Z",
+      "title": "[guard] cov2d condition-(b) guard rev 6: exempt 62555107:ibucovf_gpurepro"
+    },
+    {
+      "pr": 1697,
+      "merged_utc": "2026-12-04T01:16:17Z",
+      "title": "[receipt] IBUCOV-F GPU repro at M\u2033 refused rc 5 before any write (QOS regular_1), 18:56Z"
+    },
+    {
+      "pr": 1696,
+      "merged_utc": "2026-12-04T00:34:26Z",
+      "title": "[receipt] IBUCOV-F redeploy-m4 (rc 0) and GPU repro-m4 (rc 0, job 62555107) at M\u2034"
+    },
+    {
+      "pr": 1695,
+      "merged_utc": "2026-12-04T01:17:16Z",
+      "title": "[note] readability R1 + R1b, Sec. 2: four in-line clarity edits; Table 1 placed [!b]"
+    },
+    {
+      "pr": 1694,
+      "merged_utc": "2026-12-04T00:24:46Z",
+      "title": "[code] IBUCOV-F amendment 3 follow-up: restore t-billing-off kill; unknown row_ok role fai"
+    },
+    {
+      "pr": 1693,
+      "merged_utc": "2026-12-03T23:48:28Z",
+      "title": "[decision] IBUCOV-F binding 3 amendment 3 bound; M\u2034 = 523a7d18"
+    },
     {
       "pr": 1692,
       "merged_utc": "2026-12-03T22:51:53Z",
@@ -128,36 +159,6 @@
       "pr": 1689,
       "merged_utc": "2026-12-03T21:14:43Z",
       "title": "[FDBIAS] Amendment A retained-set memo (draft 2) + its two-family read: R1, all 11 truths"
-    },
-    {
-      "pr": 1688,
-      "merged_utc": "2026-12-03T20:16:17Z",
-      "title": "[note/v1] claims-audit batch 4: byte copies from main 89d5e353 (#1684)"
-    },
-    {
-      "pr": 1687,
-      "merged_utc": "2026-12-03T21:03:49Z",
-      "title": "[decision] FDBIAS adapters (i) and (ii) bound"
-    },
-    {
-      "pr": 1686,
-      "merged_utc": "2026-12-03T20:28:51Z",
-      "title": "[decision] FDBIAS retained set R1 (all 11 truths)"
-    },
-    {
-      "pr": 1685,
-      "merged_utc": "2026-12-03T19:48:15Z",
-      "title": "[FDBIAS] package (a) TuneId check run 1: VALID PASS (TuneId.h/.cxx match the R-3_00_04 pin"
-    },
-    {
-      "pr": 1684,
-      "merged_utc": "2026-12-03T19:35:59Z",
-      "title": "[note] claims-audit batch 4 (B4-1..B4-21): 26 sites in appA-D, sec2 and the primer, bound"
-    },
-    {
-      "pr": 1683,
-      "merged_utc": "2026-12-03T18:39:17Z",
-      "title": "[FDBIAS] package (a) v2.2 tid check: closure-1 (P1\u2013P6), receipts 96/96 cases, 79/79 mutant"
     }
   ],
   "queue": [
@@ -183,7 +184,7 @@
       "item": "Permission-prompt allowlist for the trip",
       "state": "running",
       "owner": "director, then Joseph approves",
-      "after": "real prompts collected by the watchdog",
+      "after": "first real prompt was a built-in safety check that can't be allowlisted; rule sent to all lanes",
       "eta_text": "before 12/12"
     },
     {
