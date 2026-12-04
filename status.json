@@ -1,10 +1,10 @@
 {
  "schema": "omnifold-status/2",
- "heartbeat_utc": "2026-12-04T19:43:43Z",
+ "heartbeat_utc": "2026-12-04T20:47:19Z",
  "heartbeat_interval_min": 60,
  "source": "director session (laptop), updated by hand",
  "state": "ok",
- "state_note": "Shared Claude usage ran low in the afternoon (UTC); lanes paused near the limit and resume at resets. Laptop on AC; long local test runs continue; heavy load is being scheduled (one long campaign per lane, critical ones first).",
+ "state_note": "Claude usage is low; Grok's plan ends today, so every read today uses Grok as one family and extra Grok reads of the note (9 section error hunts, 4 citation checks) are running for later triage. Laptop on AC and heavily loaded; long local runs are queued by priority.",
  "joseph_needed": {
   "needed": true,
   "urgent": false,
@@ -44,38 +44,38 @@
    "name": "IBU coverage",
    "owner": "tier3-design",
    "state": "running",
-   "line": "Comparison rule bound (#1709); GPU route open after a clean local re-judgment. Full 146-mutant run: all killed, the gate for the bulk submit is met. Bulk package (premium queue) first read: not ready, fixes planned (submit/log atomicity, env overrides, smoke binding).",
-   "updated_utc": "2026-12-04T19:43:43Z",
+   "line": "Comparison rule bound (#1709); full 146-mutant receipts on #1710. Bulk package rev 2 (premium queue, submit/log atomicity, cancel-on-mismatch) built; suite profiling and a targeted mutant run next, with a second read by codex and Grok. A read-only GPU balance check (iris) runs just before the binding.",
+   "updated_utc": "2026-12-04T20:47:19Z",
    "eta_text": "results ~12-07 to 12-08",
    "eta_basis": "bulk package fixes + one more read ~1 day; premium queue should start the 4 GPU jobs (~11 h) within hours; fetch, readout, table ~1 day",
    "next": [
-    "Bulk package rev 2, delta read, binding",
-    "Smoke job, then the bulk on premium",
-    "Fetch, readout, table"
+    "Rev 2 commit, targeted mutants, round-2 read",
+    "Iris balance check, binding",
+    "Smoke job, bulk on premium, fetch, readout"
    ]
   },
   {
    "name": "E_avail 139.57 switch",
    "owner": "ibu-chi",
    "state": "running",
-   "line": "Replacement check cleared all 4 read rounds with no blocking finding, so the 12-08 checkpoint keeps it (no fallback). Binding 2 fixes done, last read next. Binding 3's patch package goes to its read next.",
-   "updated_utc": "2026-12-04T19:43:43Z",
-   "eta_text": "CP1 12-06 18:00Z (ibu-chi rates it about 50/50)",
-   "eta_basis": "CP1 = patch job plus wave-1 reruns bound by 12-06 18:00Z; CP2 = wave 1 fetched by 12-08 18:00Z; publish manifest first commit by 12-05 18:00Z",
+   "line": "Replacement check closed after 4 reads. Binding 3's patch package: first codex read found 3 blockers (all fixed); more fixes and a second read follow. CP1 narrowed to the patch job (12-06 18:00Z); wave-1 reruns bind by 12-07 18:00Z; CP2 (wave 1 fetched by 12-08 18:00Z) unchanged.",
+   "updated_utc": "2026-12-04T20:47:19Z",
+   "eta_text": "CP1 12-06 18:00Z; CP2 12-08 18:00Z",
+   "eta_basis": "patch-package fixes ~6-8 h plus a second read; if CP2 misses, v1 keeps 135 MeV for the affected results (already decided)",
    "next": [
-    "Binding 2 fixes, last read round, binding, fence",
-    "Binding 3: P/U packages, reads, binding (CP1)",
-    "Replacement check fixes and delta reads"
+    "Patch package fixes, second read, binding (CP1)",
+    "Publish manifest first commit by 12-05 18:00Z",
+    "Wave-1 rerun packages by 12-07 18:00Z"
    ]
   },
   {
    "name": "FDBIAS bias term",
    "owner": "limitation-resolver",
    "state": "running",
-   "line": "Package v2.3 test run clean; its two-family read found the package clean, with two test-scaffolding blockers, now being fixed. Card-read round-3 test run waits for a quieter laptop (load gate).",
-   "updated_utc": "2026-12-04T19:43:43Z",
+   "line": "Card-read and v2.3 fixes done; both closure reads (codex plus Grok) run now on the code changes. Their long local test runs wait for laptop load to drop below 12.",
+   "updated_utc": "2026-12-04T20:47:19Z",
    "eta_text": "card read ~12-05; v2.3 ~12-05/06",
-   "eta_basis": "each needs one more test run (3.5 h, 2 h) at load under 12, then a closure read; scaffolding-only findings after that become stated limits",
+   "eta_basis": "closure reads today; card-read test run 3.5 h and v2.3 2 h, each after load falls; scaffolding-only findings after this become stated limits",
    "next": [
     "Card-read round-3 receipts (load < 12)",
     "v2.3 runner fixes, receipts, closure read",
@@ -86,14 +86,14 @@
    "name": "Note",
    "owner": "journal-editor, rewrite-helper",
    "state": "running",
-   "line": "Framing batch and literature passage in main and v1 (#1703, #1706); rewrite-helper's Overleaf sync next.",
-   "updated_utc": "2026-12-04T19:43:43Z",
+   "line": "Framing batch and literature passage in main and v1. Grok error hunts of every section and citation-support checks are running; journal-editor triages them after the Claude reset, accepting nothing on Grok alone.",
+   "updated_utc": "2026-12-04T20:47:19Z",
    "eta_text": "Overleaf sync 12-04",
    "eta_basis": "one sync after #1706",
    "next": [
     "Overleaf sync",
-    "Joseph's read notes as the next batch",
-    "Binding (b) qualifiers when ibu-chi's branch exists"
+    "Triage of the Grok reads",
+    "Joseph's read notes as the next batch"
    ]
   },
   {
@@ -110,6 +110,11 @@
   }
  ],
  "recent_merges": [
+  {
+   "pr": 1710,
+   "merged_utc": "2026-12-04T20:18:31Z",
+   "title": "[receipt] IBUCOV-F: full mutation run of amendment 4 rev 3.1, 146/146 killed"
+  },
   {
    "pr": 1709,
    "merged_utc": "2026-12-04T16:20:04Z",
@@ -134,11 +139,6 @@
    "pr": 1705,
    "merged_utc": "2026-12-04T10:14:42Z",
    "title": "[open-item] OI-210: EAVAIL139-V1 results still needing the 139.57 MeV rebuild (43 studies,"
-  },
-  {
-   "pr": 1704,
-   "merged_utc": "2026-12-04T06:14:47Z",
-   "title": "[covfix-pg] rounds 17 and 17b: reads-check's code root, and the two-family read's gaps (B3"
   }
  ],
  "queue": [
