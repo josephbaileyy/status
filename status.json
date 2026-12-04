@@ -1,225 +1,213 @@
 {
-  "schema": "omnifold-status/2",
-  "heartbeat_utc": "2026-12-04T09:43:00Z",
-  "heartbeat_interval_min": 60,
-  "source": "director session (laptop), updated by hand",
-  "state": "ok",
-  "state_note": "All lanes paused 07:1x-09:40Z on the shared Claude usage limit and resumed at the reset. NERSC cert renewed (valid to 12-05 07:59Z). Laptop on AC.",
-  "joseph_needed": {
-    "needed": true,
-    "urgent": false,
-    "items": [
-      "~15 min plugged in when run 12 is ready (I'll say when) - laptop is on AC now.",
-      "Send Ben the combined ledger if not done yet.",
-      "Before 12/12: desktop hub, GCP credit check, save the PC data. Hold the staged macOS update (a restart stops every lane)."
-    ]
-  },
-  "lanes": [
-    {
-      "name": "PG replay, B3",
-      "owner": "tune-generator",
-      "state": "running",
-      "line": "Rounds 17 and 17b merged (#1704). Run 12's launch script is being finalised against the merge commit.",
-      "updated_utc": "2026-12-04T09:43:00Z",
-      "eta_text": "run 12 today (12-04)",
-      "eta_basis": "binding commit, dry run, my binding and cov2d's go-ahead remain; each is short",
-      "next": [
-        "Run 12 binding commit and dry run",
-        "cov2d go-ahead",
-        "Run 12 (one launch, on AC)"
-      ]
-    },
-    {
-      "name": "Access-time fences",
-      "owner": "cov2d",
-      "state": "ok",
-      "line": "Fenced and acked every NERSC step today; two unexplained reads of unprotected paths were investigated and logged.",
-      "updated_utc": "2026-12-03T17:30:57Z",
-      "eta_text": "ongoing",
-      "next": [
-        "Fence and go-ahead for each NERSC step as lanes ask"
-      ]
-    },
-    {
-      "name": "IBU coverage",
-      "owner": "tier3-design",
-      "state": "running",
-      "line": "Tolerance rule at rev 3 after two read rounds (both confirmed the serious gaps closed); one short codex check and my review remain. Bulk package (with a 2-lane smoke test) is built, not yet committed.",
-      "updated_utc": "2026-12-04T09:43:00Z",
-      "eta_text": "results ~12-08 to 12-09",
-      "eta_basis": "rule binds ~12-04; bulk package ~1 day; bulk = 4 GPU jobs of ~11 h plus 0.5-2 days queue",
-      "next": [
-        "Rev 3: tests, codex delta check, my review, binding",
-        "Bulk package commit, tests, read, binding",
-        "Smoke, bulk, fetch, readout, table"
-      ]
-    },
-    {
-      "name": "E_avail 139.57 switch",
-      "owner": "ibu-chi",
-      "state": "running",
-      "line": "Scope: core + cheap set; the rest is open item OI-210 (about 380-450 CPU node-h, deferred). Wording r5 approved. Binding 2 under revision after its first read.",
-      "updated_utc": "2026-12-04T05:47:25Z",
-      "eta_text": "in v1 if checkpoints hold",
-      "eta_basis": "CP1 12-06 18:00Z (downstream binding), CP2 12-08 18:00Z (first NERSC wave back); else v1 keeps 135 MeV",
-      "next": [
-        "Binding 2 revision and second read",
-        "Downstream binding (b)",
-        "NERSC waves, then rebuild printed numbers"
-      ]
-    },
-    {
-      "name": "FDBIAS bias term",
-      "owner": "limitation-resolver",
-      "state": "running",
-      "line": "Tune check passed; NuWro closure record fetched (hash matches). A third adapter makes it usable; card-read v1.1 test run restarted after the disk event.",
-      "updated_utc": "2026-12-04T05:47:25Z",
-      "eta_text": "card read 12-04/05; package v2.3 after",
-      "eta_basis": "~3 h test run, then a read, cov2d's check and a go-ahead on AC",
-      "next": [
-        "Card-read v1.1 test run (running)",
-        "Package v2.3: third adapter, tests, two-family read",
-        "A0-L v2.3 rerun"
-      ]
-    },
-    {
-      "name": "Note",
-      "owner": "journal-editor, rewrite-helper",
-      "state": "running",
-      "line": "Readability pass is in v1 and on Overleaf (74 pp). Framing batch + literature passage: PR #1703 merging. Joseph reading tonight.",
-      "updated_utc": "2026-12-04T05:47:25Z",
-      "eta_text": "framing batch on Overleaf 12-04",
-      "eta_basis": "after #1703: v1 copy and one sync",
-      "next": [
-        "#1703 merge, v1 copy, Overleaf sync",
-        "Joseph's read notes as the next batch"
-      ]
-    },
-    {
-      "name": "Hub",
-      "owner": "director",
-      "state": "stopped",
-      "line": "VM stopped (cost). Trip host will be the family desktop (12/12-13). Usage-limit watchdog running on the laptop until 12-04 17:00Z.",
-      "updated_utc": "2026-12-03T17:30:57Z",
-      "eta_text": "before 12/12",
-      "next": [
-        "Family desktop set up as the trip host",
-        "Watchdog moved there; permission-prompt allowlist approved by Joseph"
-      ]
-    }
-  ],
-  "recent_merges": [
-    {
-      "pr": 1704,
-      "merged_utc": "2026-12-04T06:14:47Z",
-      "title": "[covfix-pg] rounds 17 and 17b: reads-check's code root, and the two-family read's gaps (B3"
-    },
-    {
-      "pr": 1703,
-      "merged_utc": "2026-12-04T06:13:23Z",
-      "title": "[note] R6 framing and limits, plus the Sec. 6.2 literature passage (four new citations)"
-    },
-    {
-      "pr": 1702,
-      "merged_utc": "2026-12-04T04:18:11Z",
-      "title": "[note/v1] readability pass R1-RC (Sec. 2-6, Appendices A-D): byte copies from #1695, #1699"
-    },
-    {
-      "pr": 1701,
-      "merged_utc": "2026-12-04T03:18:04Z",
-      "title": "[note] readability R5, RA, RBD, RC: Sec. 6 and Appendices A-D (completes the pass)"
-    },
-    {
-      "pr": 1700,
-      "merged_utc": "2026-12-04T03:10:33Z",
-      "title": "[receipt] EAVAIL139-V1 Option R: C-SIZE prior level PASS (max |r - r0| = 0 over R00-R15)"
-    },
-    {
-      "pr": 1699,
-      "merged_utc": "2026-12-04T02:19:38Z",
-      "title": "[note] readability R2-R4, Sec. 3-5: splits, paragraph breaks, in-line moves; Figs. 7, 8 an"
-    },
-    {
-      "pr": 1698,
-      "merged_utc": "2026-12-04T01:02:15Z",
-      "title": "[guard] cov2d condition-(b) guard rev 6: exempt 62555107:ibucovf_gpurepro"
-    },
-    {
-      "pr": 1697,
-      "merged_utc": "2026-12-04T01:16:17Z",
-      "title": "[receipt] IBUCOV-F GPU repro at M\u2033 refused rc 5 before any write (QOS regular_1), 18:56Z"
-    },
-    {
-      "pr": 1696,
-      "merged_utc": "2026-12-04T00:34:26Z",
-      "title": "[receipt] IBUCOV-F redeploy-m4 (rc 0) and GPU repro-m4 (rc 0, job 62555107) at M\u2034"
-    },
-    {
-      "pr": 1695,
-      "merged_utc": "2026-12-04T01:17:16Z",
-      "title": "[note] readability R1 + R1b, Sec. 2: four in-line clarity edits; Table 1 placed [!b]"
-    }
-  ],
-  "queue": [
-    {
-      "item": "E_avail 139.57 rebuild of the results still at 135 MeV (open item OI-210; table in App. D)",
-      "state": "queued",
-      "owner": "ibu-chi (pricing now)",
-      "after": "the core switch",
-      "eta_text": "v2 or the combined deposit update"
-    },
-    {
-      "item": "Run-period robustness check (pre-posting item 3)",
-      "state": "queued",
-      "owner": "not yet assigned",
-      "eta_text": "before posting"
-    },
-    {
-      "item": "IBU comparison table for the note (pre-posting item 2)",
-      "state": "waiting",
-      "owner": "tier3-design",
-      "after": "IBU coverage bulk run"
-    },
-    {
-      "item": "Numbers freeze (soft)",
-      "state": "queued",
-      "owner": "all lanes",
-      "eta_utc": "2026-12-11T08:00:00Z"
-    },
-    {
-      "item": "Permission-prompt allowlist for the trip",
-      "state": "running",
-      "owner": "director, then Joseph approves",
-      "after": "first real prompt was a built-in safety check that can't be allowlisted; rule sent to all lanes",
-      "eta_text": "before 12/12"
-    },
-    {
-      "item": "Desktop hub: Claude Code pinned, setup script, Ubuntu USB, cert hand-off",
-      "state": "queued",
-      "owner": "director and Joseph",
-      "eta_text": "before 12/12"
-    },
-    {
-      "item": "GCP credit check; save the PC data; delete GCP disks once the hub works",
-      "state": "queued",
-      "owner": "Joseph"
-    },
-    {
-      "item": "Backup: list the NERSC recovery path in a cov2d window",
-      "state": "queued",
-      "owner": "minerva-lib, cov2d"
-    },
-    {
-      "item": "Deposit update (one combined update)",
-      "state": "waiting",
-      "owner": "Joseph",
-      "after": "Ben's read, about two weeks"
-    },
-    {
-      "item": "Posting (soft: during the trip)",
-      "state": "waiting",
-      "owner": "Joseph",
-      "after": "Ben's read and the freeze"
-    }
+ "schema": "omnifold-status/2",
+ "heartbeat_utc": "2026-12-04T14:50:00Z",
+ "heartbeat_interval_min": 60,
+ "source": "director session (laptop), updated by hand",
+ "state": "ok",
+ "state_note": "All lanes paused about 11:00-14:40Z on the shared Claude usage limit and are resuming. No NERSC step was in progress. NERSC cert valid to 12-05 07:59Z. Laptop on AC.",
+ "joseph_needed": {
+  "needed": true,
+  "urgent": false,
+  "items": [
+   "Nothing urgent. Keeping the laptop on AC helps run 13 (~12-05) and the long local test runs.",
+   "Send Ben the combined ledger if not done yet.",
+   "Before 12/12: desktop hub, GCP credit check, save the PC data. Hold the staged macOS update (a restart stops every lane)."
   ]
+ },
+ "lanes": [
+  {
+   "name": "PG replay, B3",
+   "owner": "tune-generator",
+   "state": "running",
+   "line": "Run 12 (09:48Z) stopped at the file-read check, as run 11 did. The access-time sweep was clean. Two small fetches named the cause: ldd's 32-bit probe runs under its full path, which the exemption did not accept. Round 18 (exact probe identity, plus a path-free summary line in each run record) is being drafted.",
+   "updated_utc": "2026-12-04T14:50:00Z",
+   "eta_text": "run 13 around 12-05",
+   "eta_basis": "round 18 still needs a delta read by two model families, a targeted mutant run, cov2d's re-fence, a PR and a dry run; recent rounds took about a day",
+   "next": [
+    "Round 18 draft, shas to the director",
+    "Delta read, mutant run, re-fence, PR",
+    "Run 13 binding, dry run, launch on AC"
+   ]
+  },
+  {
+   "name": "Access-time fences",
+   "owner": "cov2d",
+   "state": "ok",
+   "line": "Run 12's post-run sweep came back clean: no protected path moved. It fenced and acked the run plus two fetches today.",
+   "updated_utc": "2026-12-04T14:50:00Z",
+   "eta_text": "ongoing",
+   "next": [
+    "Fence and go-ahead for each NERSC step as lanes ask"
+   ]
+  },
+  {
+   "name": "IBU coverage",
+   "owner": "tier3-design",
+   "state": "running",
+   "line": "Tolerance rule rev 3: the director's code review is clean. A targeted mutant run and one codex closure check are running; the binding follows.",
+   "updated_utc": "2026-12-04T14:50:00Z",
+   "eta_text": "results ~12-08 to 12-09",
+   "eta_basis": "rule binds ~12-04/05; bulk package ~1 day; bulk = 4 GPU jobs of ~11 h plus 0.5-2 days queue",
+   "next": [
+    "Rev 3: mutant run, codex closure, binding",
+    "Bulk package commit, tests, read, binding",
+    "Smoke, bulk, fetch, readout, table"
+   ]
+  },
+  {
+   "name": "E_avail 139.57 switch",
+   "owner": "ibu-chi",
+   "state": "running",
+   "line": "Binding 2: a codex check found 17 of 19 earlier fixes incomplete, plus 5 new issues; all are being fixed, with one last read round. Binding 3's design is accepted (patch then rerun, four equivalence controls). One study's replacement check is not ready after its first read. OI-210 filed (#1705).",
+   "updated_utc": "2026-12-04T14:50:00Z",
+   "eta_text": "CP1 12-06 18:00Z (ibu-chi rates it about 50/50)",
+   "eta_basis": "CP1 = patch job plus wave-1 reruns bound; waves 2-3 by 12-07 18:00Z; CP2 = wave 1 fetched by 12-08 18:00Z. If the replacement check is not clear by 12-06 06:00Z, three studies move to 12-09",
+   "next": [
+    "Binding 2 fixes, last read round, binding, fence",
+    "Binding 3: P/U packages, reads, binding (CP1)",
+    "Replacement check fixes and delta reads"
+   ]
+  },
+  {
+   "name": "FDBIAS bias term",
+   "owner": "limitation-resolver",
+   "state": "running",
+   "line": "Card-read round-2 fixes went in after a codex read and the director's review; the 3.5 h test run has finished and is being committed. Package v2.3's round-2 test run (~2 h) is next.",
+   "updated_utc": "2026-12-04T14:50:00Z",
+   "eta_text": "card read bound ~12-05",
+   "eta_basis": "test results, then a codex delta read, the director's read and cov2d's fence; v2.3 follows",
+   "next": [
+    "Commit card-read receipts; codex delta read",
+    "v2.3 test run (~2 h)",
+    "Package v2.3 read and binding; A0-L v2.3 rerun"
+   ]
+  },
+  {
+   "name": "Note",
+   "owner": "journal-editor, rewrite-helper",
+   "state": "running",
+   "line": "Framing batch and the literature passage are merged to main (#1703) and v1 (#1706). Rewrite-helper's Overleaf sync is next.",
+   "updated_utc": "2026-12-04T14:50:00Z",
+   "eta_text": "Overleaf sync 12-04",
+   "eta_basis": "one sync after #1706",
+   "next": [
+    "Overleaf sync",
+    "Joseph's read notes as the next batch",
+    "Binding (b) qualifiers when ibu-chi's branch exists"
+   ]
+  },
+  {
+   "name": "Hub",
+   "owner": "director",
+   "state": "stopped",
+   "line": "VM stopped (cost). The trip host will be the family desktop (12/12-13). The usage-limit watchdog runs on the laptop until 12-05 17:00Z.",
+   "updated_utc": "2026-12-04T14:50:00Z",
+   "eta_text": "before 12/12",
+   "next": [
+    "Family desktop set up as the trip host",
+    "Watchdog moved there; permission-prompt allowlist approved by Joseph"
+   ]
+  }
+ ],
+ "recent_merges": [
+  {
+   "pr": 1706,
+   "merged_utc": "2026-12-04T10:24:28Z",
+   "title": "[note/v1] R6 framing and the Sec. 6.2 literature passage: byte copies from main 7c974094 ("
+  },
+  {
+   "pr": 1705,
+   "merged_utc": "2026-12-04T10:14:42Z",
+   "title": "[open-item] OI-210: EAVAIL139-V1 results still needing the 139.57 MeV rebuild (43 studies,"
+  },
+  {
+   "pr": 1704,
+   "merged_utc": "2026-12-04T06:14:47Z",
+   "title": "[covfix-pg] rounds 17 and 17b: reads-check's code root, and the two-family read's gaps (B3"
+  },
+  {
+   "pr": 1703,
+   "merged_utc": "2026-12-04T06:13:23Z",
+   "title": "[note] R6 framing and limits, plus the Sec. 6.2 literature passage (four new citations)"
+  },
+  {
+   "pr": 1702,
+   "merged_utc": "2026-12-04T04:18:11Z",
+   "title": "[note/v1] readability pass R1-RC (Sec. 2-6, Appendices A-D): byte copies from #1695, #1699"
+  },
+  {
+   "pr": 1701,
+   "merged_utc": "2026-12-04T03:18:04Z",
+   "title": "[note] readability R5, RA, RBD, RC: Sec. 6 and Appendices A-D (completes the pass)"
+  }
+ ],
+ "queue": [
+  {
+   "item": "B3 replay run 13",
+   "state": "queued",
+   "owner": "tune-generator, cov2d",
+   "after": "round 18 reads and dry run",
+   "eta_text": "around 12-05"
+  },
+  {
+   "item": "E_avail 139.57 rebuild of the results still at 135 MeV (open item OI-210; table in App. D)",
+   "state": "queued",
+   "owner": "ibu-chi",
+   "after": "v1 freeze; filed as OI-210 (#1705)",
+   "eta_text": "v2 or the combined deposit update"
+  },
+  {
+   "item": "Run-period robustness check (pre-posting item 3)",
+   "state": "queued",
+   "owner": "not yet assigned",
+   "eta_text": "before posting"
+  },
+  {
+   "item": "IBU comparison table for the note (pre-posting item 2)",
+   "state": "waiting",
+   "owner": "tier3-design",
+   "after": "IBU coverage bulk run"
+  },
+  {
+   "item": "Numbers freeze (soft)",
+   "state": "queued",
+   "owner": "all lanes",
+   "eta_utc": "2026-12-11T08:00:00Z"
+  },
+  {
+   "item": "Permission-prompt allowlist for the trip",
+   "state": "running",
+   "owner": "director, then Joseph approves",
+   "after": "first real prompt was a built-in safety check that can't be allowlisted; rule sent to all lanes",
+   "eta_text": "before 12/12"
+  },
+  {
+   "item": "Desktop hub: Claude Code pinned, setup script, Ubuntu USB, cert hand-off",
+   "state": "queued",
+   "owner": "director and Joseph",
+   "eta_text": "before 12/12"
+  },
+  {
+   "item": "GCP credit check; save the PC data; delete GCP disks once the hub works",
+   "state": "queued",
+   "owner": "Joseph"
+  },
+  {
+   "item": "Backup: list the NERSC recovery path in a cov2d window",
+   "state": "queued",
+   "owner": "minerva-lib, cov2d"
+  },
+  {
+   "item": "Deposit update (one combined update)",
+   "state": "waiting",
+   "owner": "Joseph",
+   "after": "Ben's read, about two weeks"
+  },
+  {
+   "item": "Posting (soft: during the trip)",
+   "state": "waiting",
+   "owner": "Joseph",
+   "after": "Ben's read and the freeze"
+  }
+ ]
 }
