@@ -1,10 +1,10 @@
 {
   "schema": "omnifold-status/2",
-  "heartbeat_utc": "2026-12-04T01:43:00Z",
+  "heartbeat_utc": "2026-12-04T02:47:18Z",
   "heartbeat_interval_min": 60,
   "source": "director session (laptop), updated by hand",
   "state": "ok",
-  "state_note": "No NERSC window open. Laptop off ~02:00-04:30Z (6:00-8:30 pm PST); local test runs pause then.",
+  "state_note": "No NERSC window open. Local test runs continue (pausing while the laptop sleeps).",
   "joseph_needed": {
     "needed": true,
     "urgent": false,
@@ -20,14 +20,14 @@
       "name": "PG replay, B3",
       "owner": "tune-generator",
       "state": "running",
-      "line": "Round 17 test run going. A two-family read found real gaps in the read check (links, /proc aliases); round 17b fixes them, with tests.",
-      "updated_utc": "2026-12-04T01:43:00Z",
-      "eta_text": "run 12 on 12-04 at the earliest",
-      "eta_basis": "17b's ~3 h targeted test run starts after the current one; then cov2d's re-check, PR, dry run, binding",
+      "line": "Round 17 full test run passed (634/634 and 176/176 broken versions caught). Round 17b's targeted run is going.",
+      "updated_utc": "2026-12-04T02:47:18Z",
+      "eta_text": "run 12 on 12-04 or 12-05",
+      "eta_basis": "17b's ~3 h run started 02:44Z and pauses while the laptop sleeps; then cov2d's re-check, PR, dry run and binding",
       "next": [
-        "Round-17 full test run (running)",
-        "Round-17b targeted test run",
-        "cov2d re-check, PR, run 12 binding and go-ahead (needs AC)"
+        "Round-17b targeted test run (running)",
+        "cov2d re-check, PR, dry run",
+        "Run 12 binding and go-ahead (needs AC)"
       ]
     },
     {
@@ -58,14 +58,15 @@
     {
       "name": "E_avail 139.57 switch",
       "owner": "ibu-chi",
-      "state": "ok",
-      "line": "Run 2 completed cleanly; readout accepted (#1673). Fetch-gate fix bound (#1679).",
-      "updated_utc": "2026-12-03T17:30:57Z",
-      "eta_text": "decision before the 12/11 numbers freeze (soft)",
-      "eta_basis": "run 2 is done; the downstream steps are not yet scheduled",
+      "state": "running",
+      "line": "Scope set by Joseph: core (Option R) plus four cheap checks; the rest stays at 135 MeV, labelled, on an open-item list. First local check passed exactly; wording approved; the two run bindings are being drafted.",
+      "updated_utc": "2026-12-04T02:47:18Z",
+      "eta_text": "in v1 if done by the 12/11 freeze",
+      "eta_basis": "checkpoints: downstream binding by 12-06 18:00Z and first NERSC wave back by 12-08 18:00Z, else v1 keeps 135 (about 1-in-3 odds by ibu-chi's estimate)",
       "next": [
-        "Decide whether the 139.57 MeV switch is adopted into v1",
-        "If adopted: rerun downstream numbers and update the note"
+        "Binding 2 (regenerate 10 lateral inputs, 1-file pilot first)",
+        "Downstream binding (b)",
+        "NERSC waves, then rebuild the printed numbers"
       ]
     },
     {
@@ -86,14 +87,14 @@
       "name": "Note",
       "owner": "journal-editor, rewrite-helper",
       "state": "running",
-      "line": "Claims-audit batches 4-5 in v1 and on Overleaf. Readability pass: \u00a72 merged; \u00a73-\u00a76 and appendices A, B, D written and checking; appendix C next. The note grows to 73 pages (one figure pinned so B.5 isn't split).",
-      "updated_utc": "2026-12-04T01:43:00Z",
-      "eta_text": "readability batches into v1 on 12-04",
-      "eta_basis": "one combined round of checks, then one v1 copy and one Overleaf sync",
+      "line": "Readability pass done: \u00a72-\u00a75 merged, \u00a76 and appendices in PR #1701. Note is now 74 pages (figures pinned in place).",
+      "updated_utc": "2026-12-04T02:47:18Z",
+      "eta_text": "all readability into v1 and Overleaf by 12-04",
+      "eta_basis": "v1 checks running; then the copy PRs and one sync",
       "next": [
-        "Appendix C batch",
-        "Combined checks, v1 copy, Overleaf sync",
-        "Combined ledger to Ben tonight (Joseph sends)"
+        "v1 copy of \u00a72-\u00a75, then of \u00a76 and appendices",
+        "Overleaf sync",
+        "Combined ledger to Ben (Joseph sends)"
       ]
     },
     {
@@ -110,6 +111,11 @@
     }
   ],
   "recent_merges": [
+    {
+      "pr": 1699,
+      "merged_utc": "2026-12-04T02:19:38Z",
+      "title": "[note] readability R2-R4, Sec. 3-5: splits, paragraph breaks, in-line moves; Figs. 7, 8 an"
+    },
     {
       "pr": 1698,
       "merged_utc": "2026-12-04T01:02:15Z",
@@ -154,14 +160,16 @@
       "pr": 1690,
       "merged_utc": "2026-12-03T21:34:41Z",
       "title": "[note] claims-audit batch 5: the s5e criteria were set in advance (appB:100, appA:310, app"
-    },
-    {
-      "pr": 1689,
-      "merged_utc": "2026-12-03T21:14:43Z",
-      "title": "[FDBIAS] Amendment A retained-set memo (draft 2) + its two-family read: R1, all 11 truths"
     }
   ],
   "queue": [
+    {
+      "item": "E_avail 139.57 rebuild of the results still at 135 MeV (open item; table in App. D)",
+      "state": "queued",
+      "owner": "ibu-chi (pricing now)",
+      "after": "the core switch",
+      "eta_text": "v2 or the combined deposit update"
+    },
     {
       "item": "Run-period robustness check (pre-posting item 3)",
       "state": "queued",
