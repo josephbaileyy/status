@@ -1,10 +1,10 @@
 {
  "schema": "omnifold-status/2",
- "heartbeat_utc": "2026-12-04T20:47:19Z",
+ "heartbeat_utc": "2026-12-05T00:42:00Z",
  "heartbeat_interval_min": 60,
  "source": "director session (laptop), updated by hand",
  "state": "ok",
- "state_note": "Claude usage is low; Grok's plan ends today, so every read today uses Grok as one family and extra Grok reads of the note (9 section error hunts, 4 citation checks) are running for later triage. Laptop on AC and heavily loaded; long local runs are queued by priority.",
+ "state_note": "Lanes paused about 22:00Z-00:40Z on the shared Claude 5-hour limit and resumed at the reset. No NERSC step was open. Grok's plan ends today; reads fall back to agy (Gemini) plus codex after that.",
  "joseph_needed": {
   "needed": true,
   "urgent": false,
@@ -44,10 +44,10 @@
    "name": "IBU coverage",
    "owner": "tier3-design",
    "state": "running",
-   "line": "Comparison rule bound (#1709); full 146-mutant receipts on #1710. Bulk package rev 2 (premium queue, submit/log atomicity, cancel-on-mismatch) built; suite profiling and a targeted mutant run next, with a second read by codex and Grok. A read-only GPU balance check (iris) runs just before the binding.",
-   "updated_utc": "2026-12-04T20:47:19Z",
-   "eta_text": "results ~12-07 to 12-08",
-   "eta_basis": "bulk package fixes + one more read ~1 day; premium queue should start the 4 GPU jobs (~11 h) within hours; fetch, readout, table ~1 day",
+   "line": "Bulk package round-2 read: not ready (a failing pre-submit query could pass; login-environment settings could still change the node or GPU request). Rev 3 is being built; it then gets read round 3 of 4 and a targeted mutant run. Nothing has run on NERSC.",
+   "updated_utc": "2026-12-05T00:42:00Z",
+   "eta_text": "results ~12-08",
+   "eta_basis": "rev 3 + read ~1 day, then iris check, binding, smoke, 4 premium GPU jobs (~11 h), fetch and readout",
    "next": [
     "Rev 2 commit, targeted mutants, round-2 read",
     "Iris balance check, binding",
@@ -72,10 +72,10 @@
    "name": "FDBIAS bias term",
    "owner": "limitation-resolver",
    "state": "running",
-   "line": "Card-read and v2.3 fixes done; both closure reads (codex plus Grok) run now on the code changes. Their long local test runs wait for laptop load to drop below 12.",
-   "updated_utc": "2026-12-04T20:47:19Z",
-   "eta_text": "card read ~12-05; v2.3 ~12-05/06",
-   "eta_basis": "closure reads today; card-read test run 3.5 h and v2.3 2 h, each after load falls; scaffolding-only findings after this become stated limits",
+   "line": "Both closure reads done: package code clean in both (card read and v2.3); receipt-script integrity fixes made. Card-read round-3 test run has finished and is being committed; v2.3's test run follows.",
+   "updated_utc": "2026-12-05T00:42:00Z",
+   "eta_text": "bindings ~12-05",
+   "eta_basis": "card-read receipts check, then v2.3's 2 h test run at load under 12, then the two bindings",
    "next": [
     "Card-read round-3 receipts (load < 12)",
     "v2.3 runner fixes, receipts, closure read",
@@ -86,14 +86,14 @@
    "name": "Note",
    "owner": "journal-editor, rewrite-helper",
    "state": "running",
-   "line": "Framing batch and literature passage in main and v1. Grok error hunts of every section and citation-support checks are running; journal-editor triages them after the Claude reset, accepting nothing on Grok alone.",
-   "updated_utc": "2026-12-04T20:47:19Z",
-   "eta_text": "Overleaf sync 12-04",
-   "eta_basis": "one sync after #1706",
+   "line": "Approved: three sentence fixes from the Grok citation check (Sec. 4 low-recoil comparison scope; Sec. 3 where the Tune v1 deficit lies, now measured and bound) and one bib title; and batch R7 (Joseph's own Sec. 6 notes plus cutting 'descriptive' in the main body). PRs on main, then v1 copies and Overleaf sync.",
+   "updated_utc": "2026-12-05T00:42:00Z",
+   "eta_text": "on Overleaf ~12-05",
+   "eta_basis": "full note gates per PR, then the v1 copy and one sync each",
    "next": [
-    "Overleaf sync",
-    "Triage of the Grok reads",
-    "Joseph's read notes as the next batch"
+    "A/B/NOvA PR and v1 copy",
+    "R7 PR and v1 copy",
+    "Overleaf sync; Grok section reads triaged after the reset"
    ]
   },
   {
