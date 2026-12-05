@@ -1,16 +1,16 @@
 {
  "schema": "omnifold-status/2",
- "heartbeat_utc": "2026-12-05T15:45:55Z",
+ "heartbeat_utc": "2026-12-05T17:47:45Z",
  "heartbeat_interval_min": 60,
  "source": "director session (laptop), updated by hand",
  "state": "ok",
- "state_note": "Lanes paused about 13:05-15:40Z on the shared Claude 5-hour limit and resumed. Laptop disk down to ~17 GB free: lanes are clearing leaked test temp folders. NERSC cert valid to 12-06 06:24Z.",
+ "state_note": "Disk recovered to ~32 GB after lanes removed leaked test clones. Replay round-19 mutant run (~6.5 h) and IBUCOV-F's pre-submit gate run are on the laptop. NERSC cert valid to 12-06 06:24Z.",
  "joseph_needed": {
   "needed": true,
   "urgent": false,
   "items": [
-   "Before 12-06 06:24Z: renew the NERSC cert again for the bulk and P runs that follow.",
-   "Before an R7/R8 Overleaf sync: confirm Ben has made no new edits.",
+   "Before 12-06 06:24Z: renew the NERSC cert again.",
+   "sec_intro:25: one sentence may overstate (algorithm dependence for 2D); suggested edit sent.",
    "Before 12/12: desktop hub, GCP credit check, save the PC data. Hold the staged macOS update."
   ]
  },
@@ -19,10 +19,10 @@
    "name": "PG replay, B3",
    "owner": "tune-generator",
    "state": "running",
-   "line": "B3 run 13 PASSED (verdict GO, 25/25 replay checks, no unlisted read; cov2d's audit clean). Time check passes. Before the output-layout pin, round 19 changes the pin to the parsed class/version/checksum list (the raw bytes differed between runs 10 and 13); run 14 then fills it.",
-   "updated_utc": "2026-12-05T05:47:24Z",
-   "eta_text": "round 19 + run 14 ~12-05/06; then the synthetic-seal generation (G)",
-   "eta_basis": "round 19 code, a two-family delta read, mutants, re-fence and run 14; G needs its own binding package",
+   "line": "Run 13 passed (GO). Round 19 (pin the output-file layout by class/version/checksum) passed its reads and cov2d's re-fence; its mutant run is going (~6.5 h). Then PR, run 14 and the schema fill.",
+   "updated_utc": "2026-12-05T17:47:45Z",
+   "eta_text": "run 14 ~12-06",
+   "eta_basis": "x19 ends ~23:30Z; then PR, run 14 dry run, binding and cov2d ack",
    "next": [
     "Round 19 tests, read, mutants, re-fence",
     "Run 14 and the schema fill (director confirm)",
@@ -44,10 +44,10 @@
    "name": "IBU coverage",
    "owner": "tier3-design",
    "state": "running",
-   "line": "Bulk package rev 4.2 (test-only: two new tests and a 15-minute per-test wall so hangs count as failures) is in its final small mutant run; then the PR and binding.",
-   "updated_utc": "2026-12-05T15:45:55Z",
+   "line": "Bulk package (amendment 5, premium queue) merged-pending (#1735) with all targeted mutants killed. Next: binding with M5, redeploy and smoke, and a pre-submit gate run (51 bulk + 15 GPU mutants, ~6 h) before the 4-job bulk submit.",
+   "updated_utc": "2026-12-05T17:47:45Z",
    "eta_text": "results ~12-08",
-   "eta_basis": "rev 4.2 tests ~1 h; binding; redeploy and smoke ~1-2 h; bulk ~11 h after queue; fetch and readout ~1 day",
+   "eta_basis": "gate ~6 h; bulk ~11 h after queue; fetch, readout, table ~1 day",
    "next": [
     "Rev 2 commit, targeted mutants, round-2 read",
     "Iris balance check, binding",
@@ -58,10 +58,10 @@
    "name": "E_avail 139.57 switch",
    "owner": "ibu-chi",
    "state": "running",
-   "line": "Patch job bound (CP1 met). Wave-1 rerun binding U1 cleared its third read and cov2d's re-check; the director's closure review and binding follow its CI. P and U-A run together after IBUCOV-F's bulk.",
-   "updated_utc": "2026-12-05T15:45:55Z",
-   "eta_text": "U1 binding by 12-07 18:00Z (tight); CP2 12-08 18:00Z",
-   "eta_basis": "U1 round-1 fixes and the rebind tool need a second read; if CP2 misses, v1 keeps 135 MeV for the affected results",
+   "line": "Patch job (binding 3) and wave-1 reruns (binding U1) both bound (CP1 met; U1 ahead of its 12-07 deadline). P and U-A run together after IBUCOV-F's bulk; U-B after P's fetch.",
+   "updated_utc": "2026-12-05T17:47:45Z",
+   "eta_text": "CP2 12-08 18:00Z",
+   "eta_basis": "NERSC order: IBUCOV-F bulk, then P + U-A (~4 h + queue), fetch, then U-B",
    "next": [
     "Patch package fixes, second read, binding (CP1)",
     "Publish manifest first commit by 12-05 18:00Z",
@@ -72,10 +72,10 @@
    "name": "FDBIAS bias term",
    "owner": "limitation-resolver",
    "state": "running",
-   "line": "Quadrant comparison (#1727) and region covariance (#1729) merged. Package v2.3 PR #1731 open; binding on merge. Then the A0-L v2.3 rerun (local only).",
-   "updated_utc": "2026-12-05T15:45:55Z",
-   "eta_text": "R10/R11 in the note ~12-05/06",
-   "eta_basis": "PRs for the two result folders, then JE's batches with a short confirm read each",
+   "line": "Package v2.3 bound; A0-L v2.3 rerun done (verdict HELD, unchanged; the NuWro closure member now uses the new adapter). Joseph's two studies done; the region-covariance note text is held for a normalization-free check, since one region's ratio matches the overall data/Tune v1 ratio.",
+   "updated_utc": "2026-12-05T17:47:45Z",
+   "eta_text": "region shape check ~12-06",
+   "eta_basis": "local assembly from committed vectors plus one read round",
    "next": [
     "Card-read record PR",
     "v2.3 PR and binding",
@@ -86,10 +86,10 @@
    "name": "Note",
    "owner": "journal-editor, rewrite-helper",
    "state": "running",
-   "line": "R7 (Joseph's Sec. 6 notes) and R8 (Sec. 1.2 after Ben's marker) are on main; R7 is in v1 (#1730). R9-R11 (flux sentence, MINERvA quadrant comparison, region covariance) go as one PR.",
-   "updated_utc": "2026-12-05T15:45:55Z",
-   "eta_text": "R9-R11 on main and v1 ~12-05/06",
-   "eta_basis": "one full gate run plus one v1 gate run; Overleaf sync after Joseph's Ben check",
+   "line": "R7 and R8 are in main and v1. R9 (flux sentence) and R10 (quadrant comparison) go ahead; R11 (region covariance) is held for the shape check. R12 (Joseph's own Sec. 1.2 notes, live on Overleaf) is being ported back.",
+   "updated_utc": "2026-12-05T17:47:45Z",
+   "eta_text": "R9/R10/R12 ~12-05/06",
+   "eta_basis": "one gate run each; R11 after the shape check",
    "next": [
     "R8 v1 copy",
     "R9-R11 PR and v1 copy",
@@ -111,34 +111,34 @@
  ],
  "recent_merges": [
   {
-   "pr": 1730,
-   "merged_utc": "2026-12-05T15:42:45Z",
-   "title": "[note/v1] Batch R7: Joseph's Sec. 6 notes and fewer \"descriptive\" labels: byte copies from"
+   "pr": 1738,
+   "merged_utc": "2026-12-05T17:39:45Z",
+   "title": "[record] FDBIAS A0-L v2.3 run-3 (rc 0, HELD as in run-2)"
   },
   {
-   "pr": 1729,
-   "merged_utc": "2026-12-05T13:20:15Z",
-   "title": "REGCOV: field-standard covariance for two fine-cell unions (v1.1, reads READY)"
+   "pr": 1736,
+   "merged_utc": "2026-12-05T17:33:33Z",
+   "title": "[tests] ptmc and eavail139 reclassify tests remove their temporary directories"
   },
   {
-   "pr": 1728,
-   "merged_utc": "2026-12-05T13:02:03Z",
-   "title": "[note] Batch R8: Sec. 1.2 after Ben's marker (R8-INTRO12.patch f6ea0b98), and the BEN-FREE"
+   "pr": 1735,
+   "merged_utc": "2026-12-05T17:35:55Z",
+   "title": "IBUCOV-F binding 3 amendment 5: GPU bulk package (rev 4.2), targeted mutation 0 survivors"
   },
   {
-   "pr": 1727,
-   "merged_utc": "2026-12-05T12:45:59Z",
-   "title": "QUAD4-PUB: sixteen-cell quadrant sums vs MINERvA's published 2D (v1.1, reads READY)"
+   "pr": 1734,
+   "merged_utc": "2026-12-05T17:00:42Z",
+   "title": "[binding U1] EAVAIL139 wave-1 U binding (r4): U-A configs/connect, rerun kind, bkg rebind;"
   },
   {
-   "pr": 1726,
-   "merged_utc": "2026-12-05T12:45:17Z",
-   "title": "EAVAIL139 binding 3: section 6b addendum, three inherited P-connect residuals (docs only)"
+   "pr": 1733,
+   "merged_utc": "2026-12-05T16:28:19Z",
+   "title": "[note/v1] Batch R8: Sec. 1.2 after Ben's marker, and the BEN-FREEZE gate: byte copies from"
   },
   {
-   "pr": 1725,
-   "merged_utc": "2026-12-05T12:13:33Z",
-   "title": "[note] Batch R7: Joseph's Sec. 6 notes and fewer \"descriptive\" labels in the body (R7-SEC6"
+   "pr": 1732,
+   "merged_utc": "2026-12-05T16:35:41Z",
+   "title": "REGCOV records: correct the caveat wording (the reported covariance has no bias term)"
   }
  ],
  "queue": [
