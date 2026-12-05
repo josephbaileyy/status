@@ -100,7 +100,7 @@
    "name": "Hub",
    "owner": "director",
    "state": "stopped",
-   "line": "VM stopped (cost). Trip host will be the family desktop (12/12-13). Usage-limit watchdog runs on the laptop until 12-05 17:00Z.",
+   "line": "VM stopped (cost). Trip host will be the family desktop (12/12-13). Usage-limit watchdog runs on the laptop until 12-08 17:00Z.",
    "updated_utc": "2026-12-04T14:50:00Z",
    "eta_text": "before 12/12",
    "next": [
