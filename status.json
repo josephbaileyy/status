@@ -1,10 +1,10 @@
 {
  "schema": "omnifold-status/2",
- "heartbeat_utc": "2026-12-05T11:47:22Z",
+ "heartbeat_utc": "2026-12-05T15:45:55Z",
  "heartbeat_interval_min": 60,
  "source": "director session (laptop), updated by hand",
  "state": "ok",
- "state_note": "Laptop load back to normal; held local checks released one lane at a time. NERSC cert valid to 12-06 06:24Z. CPU allocation 86.4 node-h left; GPU 20,197.",
+ "state_note": "Lanes paused about 13:05-15:40Z on the shared Claude 5-hour limit and resumed. Laptop disk down to ~17 GB free: lanes are clearing leaked test temp folders. NERSC cert valid to 12-06 06:24Z.",
  "joseph_needed": {
   "needed": true,
   "urgent": false,
@@ -44,8 +44,8 @@
    "name": "IBU coverage",
    "owner": "tier3-design",
    "state": "running",
-   "line": "Bulk package: the final targeted mutant run caught 111 of 115 plus 4/4 GPU; two survivors are test gaps being closed (rev 4.2, test-only) and two load-timeouts are rerun alone. Then the PR, binding, redeploy, smoke and the premium bulk, first in the NERSC order.",
-   "updated_utc": "2026-12-05T11:47:22Z",
+   "line": "Bulk package rev 4.2 (test-only: two new tests and a 15-minute per-test wall so hangs count as failures) is in its final small mutant run; then the PR and binding.",
+   "updated_utc": "2026-12-05T15:45:55Z",
    "eta_text": "results ~12-08",
    "eta_basis": "rev 4.2 tests ~1 h; binding; redeploy and smoke ~1-2 h; bulk ~11 h after queue; fetch and readout ~1 day",
    "next": [
@@ -58,8 +58,8 @@
    "name": "E_avail 139.57 switch",
    "owner": "ibu-chi",
    "state": "running",
-   "line": "Patch job (binding 3) bound (#1723), CP1 met; its mutant run 83/83 and fence are done. Wave-1 rerun binding U1 in its reads; a background-file pairing gap found and being fixed with a small rebind tool. P and U-A will run concurrently after IBUCOV-F's bulk.",
-   "updated_utc": "2026-12-05T11:47:22Z",
+   "line": "Patch job bound (CP1 met). Wave-1 rerun binding U1 cleared its third read and cov2d's re-check; the director's closure review and binding follow its CI. P and U-A run together after IBUCOV-F's bulk.",
+   "updated_utc": "2026-12-05T15:45:55Z",
    "eta_text": "U1 binding by 12-07 18:00Z (tight); CP2 12-08 18:00Z",
    "eta_basis": "U1 round-1 fixes and the rebind tool need a second read; if CP2 misses, v1 keeps 135 MeV for the affected results",
    "next": [
@@ -72,8 +72,8 @@
    "name": "FDBIAS bias term",
    "owner": "limitation-resolver",
    "state": "running",
-   "line": "Joseph's two new studies are done and read: the four muon quadrants agree with MINERvA's published 2D (within the correlation rule), and a field-standard covariance for the two note regions shows the data above Tune v1 and NuWro in both. Both go to the note as R10 and R11. v2.3 PR and binding still to come.",
-   "updated_utc": "2026-12-05T11:47:22Z",
+   "line": "Quadrant comparison (#1727) and region covariance (#1729) merged. Package v2.3 PR #1731 open; binding on merge. Then the A0-L v2.3 rerun (local only).",
+   "updated_utc": "2026-12-05T15:45:55Z",
    "eta_text": "R10/R11 in the note ~12-05/06",
    "eta_basis": "PRs for the two result folders, then JE's batches with a short confirm read each",
    "next": [
@@ -86,14 +86,14 @@
    "name": "Note",
    "owner": "journal-editor, rewrite-helper",
    "state": "running",
-   "line": "R7 (Joseph's Sec. 6 notes) merging (#1725); R8 (Sec. 1.2 after Ben's marker), R9 (flux sentence), R10 (quadrants) and R11 (region covariance) follow in order.",
-   "updated_utc": "2026-12-05T11:47:22Z",
-   "eta_text": "R7-R11 on main and v1 ~12-05/06",
-   "eta_basis": "full note gates per batch, one at a time; Overleaf sync after Joseph's Ben check",
+   "line": "R7 (Joseph's Sec. 6 notes) and R8 (Sec. 1.2 after Ben's marker) are on main; R7 is in v1 (#1730). R9-R11 (flux sentence, MINERvA quadrant comparison, region covariance) go as one PR.",
+   "updated_utc": "2026-12-05T15:45:55Z",
+   "eta_text": "R9-R11 on main and v1 ~12-05/06",
+   "eta_basis": "one full gate run plus one v1 gate run; Overleaf sync after Joseph's Ben check",
    "next": [
-    "R7 v1 copy",
-    "R8, R9",
-    "R10, R11, then Overleaf sync"
+    "R8 v1 copy",
+    "R9-R11 PR and v1 copy",
+    "Overleaf sync after Joseph's Ben check"
    ]
   },
   {
@@ -111,34 +111,34 @@
  ],
  "recent_merges": [
   {
-   "pr": 1723,
-   "merged_utc": "2026-12-05T11:15:04Z",
-   "title": "[decision] EAVAIL139 binding 3 P job bound; M = 95800673; CP1 met"
+   "pr": 1730,
+   "merged_utc": "2026-12-05T15:42:45Z",
+   "title": "[note/v1] Batch R7: Joseph's Sec. 6 notes and fewer \"descriptive\" labels: byte copies from"
   },
   {
-   "pr": 1722,
-   "merged_utc": "2026-12-05T10:41:49Z",
-   "title": "[receipt] MAT constraint-file provenance (combined FHC+RHC+IMD since MAT b09e08963b), for "
+   "pr": 1729,
+   "merged_utc": "2026-12-05T13:20:15Z",
+   "title": "REGCOV: field-standard covariance for two fine-cell unions (v1.1, reads READY)"
   },
   {
-   "pr": 1721,
-   "merged_utc": "2026-12-05T09:02:34Z",
-   "title": "[receipt] flux integral vs Ref. [7]: local stage (weighting and energy range excluded; ν-e"
+   "pr": 1728,
+   "merged_utc": "2026-12-05T13:02:03Z",
+   "title": "[note] Batch R8: Sec. 1.2 after Ben's marker (R8-INTRO12.patch f6ea0b98), and the BEN-FREE"
   },
   {
-   "pr": 1720,
-   "merged_utc": "2026-12-05T08:32:44Z",
-   "title": "[decision] Ben's freeze narrowed to the text before his marker (Joseph, 12-05)"
+   "pr": 1727,
+   "merged_utc": "2026-12-05T12:45:59Z",
+   "title": "QUAD4-PUB: sixteen-cell quadrant sums vs MINERvA's published 2D (v1.1, reads READY)"
   },
   {
-   "pr": 1719,
-   "merged_utc": "2026-12-05T09:03:15Z",
-   "title": "EAVAIL139-V1 Option R binding 3: the P job and the 2f glue (CP1)"
+   "pr": 1726,
+   "merged_utc": "2026-12-05T12:45:17Z",
+   "title": "EAVAIL139 binding 3: section 6b addendum, three inherited P-connect residuals (docs only)"
   },
   {
-   "pr": 1718,
-   "merged_utc": "2026-12-05T07:22:54Z",
-   "title": "FDBIAS V3E package (b) v1.1 run 2: VALID PASS; Addendum 1's installed side ESTABLISHED"
+   "pr": 1725,
+   "merged_utc": "2026-12-05T12:13:33Z",
+   "title": "[note] Batch R7: Joseph's Sec. 6 notes and fewer \"descriptive\" labels in the body (R7-SEC6"
   }
  ],
  "queue": [
