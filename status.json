@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/2",
- "heartbeat_utc": "2026-12-05T18:00:40Z",
+ "heartbeat_utc": "2026-12-05T18:31:41Z",
  "heartbeat_interval_min": 60,
  "source": "director session (laptop), updated by hand",
  "state": "ok",
@@ -145,10 +145,10 @@
    "item": "Region shape check: (a) low-recoil and (b) high-E_avail/high-W, each as a share of the total vs Tune v1 (normalization-free)",
    "state": "running",
    "owner": "limitation-resolver",
-   "eta_text": "numbers ~18:45Z (pending read); read and wording ~19:45-21:00Z",
+   "eta_text": "shape result read (low recoil: consistent with normalization; high-E_avail/high-W: share 5.4% above Tune v1). Energy-response term being added (v1.3): numbers ~12-05 23:00Z to 12-06 01:00Z; run-period term needs a small NERSC fetch",
    "after": "decides the abstract's low-recoil/high-E_avail wording and Joseph's Ben message",
-   "eta_utc": "2026-12-05T21:00:00Z",
-   "eta_basis": "1-minute local run; reads took 45-90 min in earlier rounds"
+   "eta_utc": null,
+   "eta_basis": "v1.3 design ~21:00Z after a usage-limit reset; local, 0 node-h; the fetch needs cov2d's fence and a valid cert"
   },
   {
    "item": "GENIE CV, GENIE+MEC and Tune v1 in (a1), (a2) and nearby recoil controls (local, existing grids)",
