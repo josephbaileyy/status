@@ -1,10 +1,10 @@
 {
  "schema": "omnifold-status/2",
- "heartbeat_utc": "2026-12-05T18:31:41Z",
+ "heartbeat_utc": "2026-12-05T20:50:05Z",
  "heartbeat_interval_min": 60,
  "source": "director session (laptop), updated by hand",
  "state": "ok",
- "state_note": "Disk recovered to ~32 GB after lanes removed leaked test clones. Replay round-19 mutant run (~6.5 h) and IBUCOV-F's pre-submit gate run are on the laptop. NERSC cert valid to 12-06 06:24Z.",
+ "state_note": "Lanes paused around 19:45-20:40Z on the shared Claude limit and resumed. NERSC cert valid to 12-06 06:24Z. CPU allocation 86.4 node-h; GPU 20,197.",
  "joseph_needed": {
   "needed": true,
   "urgent": false,
@@ -43,10 +43,10 @@
    "name": "IBU coverage",
    "owner": "tier3-design",
    "state": "running",
-   "line": "Bulk package (amendment 5, premium queue) merged-pending (#1735) with all targeted mutants killed. Next: binding with M5, redeploy and smoke, and a pre-submit gate run (51 bulk + 15 GPU mutants, ~6 h) before the 4-job bulk submit.",
-   "updated_utc": "2026-12-05T17:47:45Z",
+   "line": "Bulk package (amendment 5) bound at M5 (#1746 records it). Next: the M5 redeploy and smoke on NERSC, and a pre-submit gate run (51 + 15 mutants, ~6 h); then the 4 premium bulk jobs.",
+   "updated_utc": "2026-12-05T20:50:05Z",
    "eta_text": "results ~12-08",
-   "eta_basis": "gate ~6 h; bulk ~11 h after queue; fetch, readout, table ~1 day",
+   "eta_basis": "gate ~6 h; redeploy/smoke ~1-2 h in parallel (needs a valid cert); bulk ~11 h after queue; fetch and readout ~1 day",
    "next": [
     "Rev 2 commit, targeted mutants, round-2 read",
     "Iris balance check, binding",
@@ -57,8 +57,8 @@
    "name": "E_avail 139.57 switch",
    "owner": "ibu-chi",
    "state": "running",
-   "line": "Patch job (binding 3) and wave-1 reruns (binding U1) both bound (CP1 met; U1 ahead of its 12-07 deadline). P and U-A run together after IBUCOV-F's bulk; U-B after P's fetch.",
-   "updated_utc": "2026-12-05T17:47:45Z",
+   "line": "Bindings 2, 3 (P) and U1 all bound. C-PUBLISH manifest merging (#1742), with its anchor check moving into CI. NERSC runs follow IBUCOV-F's bulk in the agreed order.",
+   "updated_utc": "2026-12-05T20:50:05Z",
    "eta_text": "CP2 12-08 18:00Z",
    "eta_basis": "NERSC order: IBUCOV-F bulk, then P + U-A (~4 h + queue), fetch, then U-B",
    "next": [
@@ -71,10 +71,10 @@
    "name": "FDBIAS bias term",
    "owner": "limitation-resolver",
    "state": "running",
-   "line": "Package v2.3 bound; A0-L v2.3 rerun done (verdict HELD, unchanged; the NuWro closure member now uses the new adapter). Joseph's two studies done; the region-covariance note text is held for a normalization-free check, since one region's ratio matches the overall data/Tune v1 ratio.",
-   "updated_utc": "2026-12-05T17:47:45Z",
-   "eta_text": "region shape check ~12-06",
-   "eta_basis": "local assembly from committed vectors plus one read round",
+   "line": "Region follow-ups: with normalization removed and the energy-response term included, no region's share differs from Tune v1's by 2 or more uncertainties (the high-E_avail, high-W region is at 1.95, close to the threshold). Paragraph R11 v4 goes to the note. Next: GENIE CV/MEC, the W = 2.2 split and the generator screen (design approved).",
+   "updated_utc": "2026-12-05T20:50:05Z",
+   "eta_text": "R11 in the note ~12-06; generator follow-ups ~12-06",
+   "eta_basis": "R11 binds now that the records are on main; follow-ups are local, then one read",
    "next": [
     "Card-read record PR",
     "v2.3 PR and binding",
@@ -85,10 +85,10 @@
    "name": "Note",
    "owner": "journal-editor, rewrite-helper",
    "state": "running",
-   "line": "R7 and R8 are in main and v1. R9 (flux sentence) and R10 (quadrant comparison) go ahead; R11 (region covariance) is held for the shape check. R12 (Joseph's own Sec. 1.2 notes, live on Overleaf) is being ported back.",
-   "updated_utc": "2026-12-05T17:47:45Z",
-   "eta_text": "R9/R10/R12 ~12-05/06",
-   "eta_basis": "one gate run each; R11 after the shape check",
+   "line": "R7-R10 and R12 (Joseph's Sec. 1.2) are on main; their combined v1 copy is next. R11 (region shares) goes in with the corrected, normalization-free result.",
+   "updated_utc": "2026-12-05T20:50:05Z",
+   "eta_text": "v1 copy and R11 ~12-06",
+   "eta_basis": "one v1 gate run; R11 one gate run",
    "next": [
     "R8 v1 copy",
     "R9-R11 PR and v1 copy",
@@ -110,42 +110,42 @@
  ],
  "recent_merges": [
   {
-   "pr": 1738,
-   "merged_utc": "2026-12-05T17:39:45Z",
-   "title": "[record] FDBIAS A0-L v2.3 run-3 (rc 0, HELD as in run-2)"
+   "pr": 1745,
+   "merged_utc": "2026-12-05T20:04:44Z",
+   "title": "[records] REGCOV v1.2/v1.3 shape contrasts: every region consistent with Tune v1's normali"
   },
   {
-   "pr": 1736,
-   "merged_utc": "2026-12-05T17:33:33Z",
-   "title": "[tests] ptmc and eavail139 reclassify tests remove their temporary directories"
+   "pr": 1744,
+   "merged_utc": "2026-12-05T19:46:42Z",
+   "title": "[note] Batch R12: Joseph's final Sec. 1.2 from Overleaf b257548e, and two wording edits (a"
   },
   {
-   "pr": 1735,
-   "merged_utc": "2026-12-05T17:35:55Z",
-   "title": "IBUCOV-F binding 3 amendment 5: GPU bulk package (rev 4.2), targeted mutation 0 survivors"
+   "pr": 1743,
+   "merged_utc": "2026-12-05T19:43:14Z",
+   "title": "[decision] EAVAIL139 binding 2 bound; M = 65b2ce6f"
   },
   {
-   "pr": 1734,
-   "merged_utc": "2026-12-05T17:00:42Z",
-   "title": "[binding U1] EAVAIL139 wave-1 U binding (r4): U-A configs/connect, rerun kind, bkg rebind;"
+   "pr": 1741,
+   "merged_utc": "2026-12-05T18:43:15Z",
+   "title": "[tools] test_registry.py: a failed fixture setup removes its temp dir at once"
   },
   {
-   "pr": 1733,
-   "merged_utc": "2026-12-05T16:28:19Z",
-   "title": "[note/v1] Batch R8: Sec. 1.2 after Ben's marker, and the BEN-FREEZE gate: byte copies from"
+   "pr": 1740,
+   "merged_utc": "2026-12-05T18:21:06Z",
+   "title": "[binding2] EAVAIL139 binding 2: read b2-r4 fixes, CPU-balance gate, M18 regen fill-check; "
   },
   {
-   "pr": 1732,
-   "merged_utc": "2026-12-05T16:35:41Z",
-   "title": "REGCOV records: correct the caveat wording (the reported covariance has no bias term)"
+   "pr": 1739,
+   "merged_utc": "2026-12-05T18:56:13Z",
+   "title": "[note] Batches R9 and R10: the flux constraint and gap (§2, §3), and the quadrant sums aga"
   }
  ],
  "queue": [
   {
    "item": "Region shape check: (a) low-recoil and (b) high-E_avail/high-W, each as a share of the total vs Tune v1 (normalization-free)",
-   "state": "running",
+   "state": "done",
    "owner": "limitation-resolver",
-   "eta_text": "shape result read (low recoil: consistent with normalization; high-E_avail/high-W: share 5.4% above Tune v1). Energy-response term being added (v1.3): numbers ~12-05 23:00Z to 12-06 01:00Z; run-period term needs a small NERSC fetch",
+   "eta_text": "done: all regions consistent with Tune v1's overall normalization once the energy-response term is included; high-E_avail/high-W at z=1.95 (close to the threshold)",
    "after": "decides the abstract's low-recoil/high-E_avail wording and Joseph's Ben message",
    "eta_utc": null,
    "eta_basis": "v1.3 design ~21:00Z after a usage-limit reset; local, 0 node-h; the fetch needs cov2d's fence and a valid cert"
@@ -168,10 +168,10 @@
   },
   {
    "item": "NERSC follow-ups only if the above justify them: tagged-MEC scale test with hybrid closure; weighted mode recount in (b)",
-   "state": "waiting",
+   "state": "dropped",
    "owner": "limitation-resolver",
    "after": "items above, and Joseph's cert",
-   "eta_text": "not scheduled"
+   "eta_text": "not needed: the extra terms can only widen the uncertainties"
   },
   {
    "item": "GiBUU high-energy supplement",
