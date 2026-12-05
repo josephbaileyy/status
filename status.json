@@ -1,10 +1,10 @@
 {
  "schema": "omnifold-status/2",
- "heartbeat_utc": "2026-12-05T02:50:49Z",
+ "heartbeat_utc": "2026-12-05T05:47:24Z",
  "heartbeat_interval_min": 60,
  "source": "director session (laptop), updated by hand",
  "state": "ok",
- "state_note": "Lanes paused about 22:00Z-00:40Z on the shared Claude 5-hour limit and resumed at the reset. No NERSC step was open. Grok's plan ends today; reads fall back to agy (Gemini) plus codex after that.",
+ "state_note": "Laptop on AC; load eased to ~9 after a spike (~50) from overlapping checks; long local runs scheduled one critical campaign at a time. Grok's plan has ended; second reader is now Gemini (agy) or Sonnet.",
  "joseph_needed": {
   "needed": true,
   "urgent": false,
@@ -19,14 +19,14 @@
    "name": "PG replay, B3",
    "owner": "tune-generator",
    "state": "running",
-   "line": "Round 18/18b merged (#1712): 726 of 726 mutants killed, cov2d's re-fence passed. Run 13's launch script is being drafted against the merge.",
-   "updated_utc": "2026-12-05T02:50:49Z",
-   "eta_text": "run 13 ~12-05",
-   "eta_basis": "driver, dry run, binding and cov2d's ack, each short; launch on AC",
+   "line": "B3 run 13 PASSED (verdict GO, 25/25 replay checks, no unlisted read; cov2d's audit clean). Time check passes. Before the output-layout pin, round 19 changes the pin to the parsed class/version/checksum list (the raw bytes differed between runs 10 and 13); run 14 then fills it.",
+   "updated_utc": "2026-12-05T05:47:24Z",
+   "eta_text": "round 19 + run 14 ~12-05/06; then the synthetic-seal generation (G)",
+   "eta_basis": "round 19 code, a two-family delta read, mutants, re-fence and run 14; G needs its own binding package",
    "next": [
-    "Run 13 driver and dry run",
-    "Binding and cov2d ack",
-    "Run 13 launch on AC"
+    "Round 19 tests, read, mutants, re-fence",
+    "Run 14 and the schema fill (director confirm)",
+    "G binding package"
    ]
   },
   {
@@ -44,10 +44,10 @@
    "name": "IBU coverage",
    "owner": "tier3-design",
    "state": "running",
-   "line": "Bulk package rev 4 (all safety fixes) pushed; final read round running under a stop rule (only wrong-result, protected-path or overspend findings can block); targeted mutant run in 5 shards until ~10-11Z.",
-   "updated_utc": "2026-12-05T02:50:49Z",
+   "line": "Bulk package rev 4 closed its last read: the four flagged items get small driver-only hardenings (rev 4.1) and the director's diff review instead of another read. Targeted mutant run in 5 shards, clean so far, until ~10-11Z.",
+   "updated_utc": "2026-12-05T05:47:24Z",
    "eta_text": "results ~12-08",
-   "eta_basis": "read and mutant results ~11Z, iris check, binding, smoke, 4 premium GPU jobs (~11 h), fetch and readout",
+   "eta_basis": "rev 4.1 review and binding ~12-05; iris check; smoke; 4 premium GPU jobs (~11 h); fetch and readout",
    "next": [
     "Rev 2 commit, targeted mutants, round-2 read",
     "Iris balance check, binding",
@@ -58,10 +58,10 @@
    "name": "E_avail 139.57 switch",
    "owner": "ibu-chi",
    "state": "running",
-   "line": "Replacement check closed after 4 reads. Binding 3's patch package: first codex read found 3 blockers (all fixed); more fixes and a second read follow. CP1 narrowed to the patch job (12-06 18:00Z); wave-1 reruns bind by 12-07 18:00Z; CP2 (wave 1 fetched by 12-08 18:00Z) unchanged.",
-   "updated_utc": "2026-12-04T20:47:19Z",
-   "eta_text": "CP1 12-06 18:00Z; CP2 12-08 18:00Z",
-   "eta_basis": "patch-package fixes ~6-8 h plus a second read; if CP2 misses, v1 keeps 135 MeV for the affected results (already decided)",
+   "line": "Publish manifest handed to journal-editor (well before 12-05 18:00Z). Patch package (binding 3) closed its last read under the stop rule; CI, director diff review, PR and binding next. Binding 2 likewise.",
+   "updated_utc": "2026-12-05T05:47:24Z",
+   "eta_text": "CP1 12-06 18:00Z",
+   "eta_basis": "binding 3 CI and review today; P job submit after cov2d's fence; CP2 (wave 1 fetched) 12-08 18:00Z",
    "next": [
     "Patch package fixes, second read, binding (CP1)",
     "Publish manifest first commit by 12-05 18:00Z",
@@ -72,13 +72,13 @@
    "name": "FDBIAS bias term",
    "owner": "limitation-resolver",
    "state": "running",
-   "line": "Card read v1.1 merged (#1713) and bound (#1714); one NERSC run approved once the binding lands, on cov2d's ack. v2.3: a test-scaffolding fix is in; its receipts rerun once laptop load falls (after IBU coverage's run).",
-   "updated_utc": "2026-12-05T02:50:49Z",
-   "eta_text": "card-read run ~12-05; v2.3 binding late 12-05",
-   "eta_basis": "v2.3 receipts (~2 h) wait for load under 12, likely ~11Z",
+   "line": "Card read v1.1 RAN on NERSC: PASS, the installed G18_02b cards match the GENIE R-3_00_04 pins in both flavours (hashes only; seal holds). v2.3 receipts are clean too; its PR and binding follow.",
+   "updated_utc": "2026-12-05T05:47:24Z",
+   "eta_text": "v2.3 binding ~12-05",
+   "eta_basis": "v2.3 PR after the card-read record PR; then the binding, then the A0-L v2.3 rerun (its own launcher, fence and GO)",
    "next": [
-    "Card-read NERSC run (on ack, AC)",
-    "v2.3 receipts r4, binding",
+    "Card-read record PR",
+    "v2.3 PR and binding",
     "A0-L v2.3 rerun"
    ]
   },
@@ -86,14 +86,14 @@
    "name": "Note",
    "owner": "journal-editor, rewrite-helper",
    "state": "running",
-   "line": "Citation-check fixes and the NOvA title are in PR #1711 (being re-merged with main to refresh its record index). R7 (Joseph's Sec. 6 notes) follows on the new main.",
-   "updated_utc": "2026-12-05T02:50:49Z",
+   "line": "Citation-check fixes merged (#1711): Sec. 4 comparison scope, Sec. 3 Tune v1 deficit location (measured and bound), NOvA title. v1 copy next, then R7 (Joseph's Sec. 6 notes).",
+   "updated_utc": "2026-12-05T05:47:24Z",
    "eta_text": "on Overleaf ~12-05",
    "eta_basis": "full note gates per PR, then the v1 copy and one sync each",
    "next": [
-    "A/B/NOvA PR and v1 copy",
-    "R7 PR and v1 copy",
-    "Overleaf sync; Grok section reads triaged after the reset"
+    "v1 copy of #1711",
+    "R7 PR, v1 copy",
+    "Overleaf sync"
    ]
   },
   {
@@ -111,6 +111,11 @@
  ],
  "recent_merges": [
   {
+   "pr": 1714,
+   "merged_utc": "2026-12-05T03:25:39Z",
+   "title": "[decision] FDBIAS V3E package (b) v1.1 bound; M = dcd52d95"
+  },
+  {
    "pr": 1713,
    "merged_utc": "2026-12-05T02:12:22Z",
    "title": "[FDBIAS V3E] package (b) v1.1: installed G18_02b card hash check — reads rounds 1–3, recei"
@@ -121,6 +126,11 @@
    "title": "[covfix-pg] round 18/18b: ldd's probe by its full path, reads-check's summary line (B3 run"
   },
   {
+   "pr": 1711,
+   "merged_utc": "2026-12-05T04:08:27Z",
+   "title": "[note] Grok citation-check follow-ups: NOvA title, Sec. 3.1 Tune v1 deficit profile, Sec. "
+  },
+  {
    "pr": 1710,
    "merged_utc": "2026-12-04T20:18:31Z",
    "title": "[receipt] IBUCOV-F: full mutation run of amendment 4 rev 3.1, 146/146 killed"
@@ -129,25 +139,15 @@
    "pr": 1709,
    "merged_utc": "2026-12-04T16:20:04Z",
    "title": "[decision] IBUCOV-F binding 3 amendment 4 bound; M⁗ = ffda3571; premium QOS for the bulk"
-  },
-  {
-   "pr": 1708,
-   "merged_utc": "2026-12-04T16:19:16Z",
-   "title": "[receipt] IBUCOV-F amendment 4: GPU repro re-judged at M⁗ (ffda3571): REPRO WITHIN TOLERAN"
-  },
-  {
-   "pr": 1707,
-   "merged_utc": "2026-12-04T15:35:00Z",
-   "title": "[code] IBUCOV-F amendment 4: GPU repro judged to a declared tolerance (rev 3.1) + fetch-re"
   }
  ],
  "queue": [
   {
-   "item": "B3 replay run 13",
+   "item": "B3 replay run 14 (schema fill)",
    "state": "queued",
    "owner": "tune-generator, cov2d",
-   "after": "round 18b mutant chain and dry run",
-   "eta_text": "around 12-05"
+   "after": "round 19",
+   "eta_text": "~12-05/06"
   },
   {
    "item": "E_avail 139.57 rebuild of the results still at 135 MeV (open item OI-210; table in App. D)",
