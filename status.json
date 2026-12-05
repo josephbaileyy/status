@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/2",
- "heartbeat_utc": "2026-12-05T17:47:45Z",
+ "heartbeat_utc": "2026-12-05T17:59:47Z",
  "heartbeat_interval_min": 60,
  "source": "director session (laptop), updated by hand",
  "state": "ok",
@@ -10,7 +10,6 @@
   "urgent": false,
   "items": [
    "Before 12-06 06:24Z: renew the NERSC cert again.",
-   "sec_intro:25: one sentence may overstate (algorithm dependence for 2D); suggested edit sent.",
    "Before 12/12: desktop hub, GCP credit check, save the PC data. Hold the staged macOS update."
   ]
  },
@@ -142,6 +141,41 @@
   }
  ],
  "queue": [
+  {
+   "item": "Region shape check: (a) low-recoil and (b) high-E_avail/high-W, each as a share of the total vs Tune v1 (normalization-free)",
+   "state": "running",
+   "owner": "limitation-resolver",
+   "eta_text": "~12-06 (ETA from LR pending)",
+   "after": "decides the abstract's low-recoil/high-E_avail wording and Joseph's Ben message"
+  },
+  {
+   "item": "GENIE CV, GENIE+MEC and Tune v1 in (a1), (a2) and nearby recoil controls (local, existing grids)",
+   "state": "queued",
+   "owner": "limitation-resolver",
+   "after": "region shape check",
+   "eta_text": "ETA from LR pending"
+  },
+  {
+   "item": "(b) split at W = 2.2 with normalized contrasts; four-generator screen on local harmonized grids (GiBUU support-limited)",
+   "state": "queued",
+   "owner": "limitation-resolver",
+   "after": "region shape check",
+   "eta_text": "ETA from LR pending"
+  },
+  {
+   "item": "NERSC follow-ups only if the above justify them: tagged-MEC scale test with hybrid closure; weighted mode recount in (b)",
+   "state": "waiting",
+   "owner": "limitation-resolver",
+   "after": "items above, and Joseph's cert",
+   "eta_text": "not scheduled"
+  },
+  {
+   "item": "GiBUU high-energy supplement",
+   "state": "not started",
+   "owner": "unassigned",
+   "after": "a pilot",
+   "eta_text": "~150 core-h at historical settings (estimate); not scheduled"
+  },
   {
    "item": "Flux-integral difference vs Ref. [7]",
    "state": "done",
