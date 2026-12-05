@@ -1,10 +1,10 @@
 {
  "schema": "omnifold-status/2",
- "heartbeat_utc": "2026-12-05T08:47:22Z",
+ "heartbeat_utc": "2026-12-05T11:47:22Z",
  "heartbeat_interval_min": 60,
  "source": "director session (laptop), updated by hand",
  "state": "ok",
- "state_note": "NERSC cert renewed by Joseph (valid to 12-06 06:24Z). CPU allocation m3246 has 86.4 node-h left (iris 12-05); every CPU job now carries a held budget and a balance gate. Laptop heavily loaded; lanes' checks held while IBU coverage's mutant run finishes.",
+ "state_note": "Laptop load back to normal; held local checks released one lane at a time. NERSC cert valid to 12-06 06:24Z. CPU allocation 86.4 node-h left; GPU 20,197.",
  "joseph_needed": {
   "needed": true,
   "urgent": false,
@@ -44,10 +44,10 @@
    "name": "IBU coverage",
    "owner": "tier3-design",
    "state": "running",
-   "line": "Bulk package rev 4.1 reviewed by the director; GPU balance checked (20,197 GPU node-h; the premium bulk holds 87.5). Final targeted mutant run ~80% done, clean. Then the PR, binding, redeploy, smoke, and the 4 premium bulk jobs, which go first in the agreed NERSC order.",
-   "updated_utc": "2026-12-05T08:47:22Z",
+   "line": "Bulk package: the final targeted mutant run caught 111 of 115 plus 4/4 GPU; two survivors are test gaps being closed (rev 4.2, test-only) and two load-timeouts are rerun alone. Then the PR, binding, redeploy, smoke and the premium bulk, first in the NERSC order.",
+   "updated_utc": "2026-12-05T11:47:22Z",
    "eta_text": "results ~12-08",
-   "eta_basis": "mutant run ends ~10-11Z; binding and redeploy/smoke 12-05; bulk ~11 h after queue; fetch and readout ~1 day",
+   "eta_basis": "rev 4.2 tests ~1 h; binding; redeploy and smoke ~1-2 h; bulk ~11 h after queue; fetch and readout ~1 day",
    "next": [
     "Rev 2 commit, targeted mutants, round-2 read",
     "Iris balance check, binding",
@@ -58,10 +58,10 @@
    "name": "E_avail 139.57 switch",
    "owner": "ibu-chi",
    "state": "running",
-   "line": "Patch job (binding 3) passed its closure review and cov2d's fence (#1719 merging). It submits after IBUCOV-F's bulk under the agreed order. Wave-1 rerun packages are being built as one job binding, due 12-07 18:00Z (tight).",
-   "updated_utc": "2026-12-05T08:47:22Z",
-   "eta_text": "CP1 12-06 18:00Z; CP2 12-08 18:00Z",
-   "eta_basis": "P bound on #1719's merge; U binding by 12-07 18:00Z is tight; if CP2 misses, v1 keeps 135 MeV for the affected results",
+   "line": "Patch job (binding 3) bound (#1723), CP1 met; its mutant run 83/83 and fence are done. Wave-1 rerun binding U1 in its reads; a background-file pairing gap found and being fixed with a small rebind tool. P and U-A will run concurrently after IBUCOV-F's bulk.",
+   "updated_utc": "2026-12-05T11:47:22Z",
+   "eta_text": "U1 binding by 12-07 18:00Z (tight); CP2 12-08 18:00Z",
+   "eta_basis": "U1 round-1 fixes and the rebind tool need a second read; if CP2 misses, v1 keeps 135 MeV for the affected results",
    "next": [
     "Patch package fixes, second read, binding (CP1)",
     "Publish manifest first commit by 12-05 18:00Z",
@@ -72,10 +72,10 @@
    "name": "FDBIAS bias term",
    "owner": "limitation-resolver",
    "state": "running",
-   "line": "Card read PASS on NERSC and its record merged (#1718). v2.3 receipts clean; its PR and binding follow. New for Joseph: a quadrant comparison with MINERvA (design approved) and a field-standard covariance for the two note regions (design approved; a 32-file fetch cleared by cov2d).",
-   "updated_utc": "2026-12-05T08:47:22Z",
-   "eta_text": "quadrant ~12-05; region covariance ~12-06",
-   "eta_basis": "both local runs wait for the laptop load gate; the region covariance also needs one read-only NERSC fetch",
+   "line": "Joseph's two new studies are done and read: the four muon quadrants agree with MINERvA's published 2D (within the correlation rule), and a field-standard covariance for the two note regions shows the data above Tune v1 and NuWro in both. Both go to the note as R10 and R11. v2.3 PR and binding still to come.",
+   "updated_utc": "2026-12-05T11:47:22Z",
+   "eta_text": "R10/R11 in the note ~12-05/06",
+   "eta_basis": "PRs for the two result folders, then JE's batches with a short confirm read each",
    "next": [
     "Card-read record PR",
     "v2.3 PR and binding",
@@ -86,14 +86,14 @@
    "name": "Note",
    "owner": "journal-editor, rewrite-helper",
    "state": "running",
-   "line": "Citation-check fixes are in main and v1 (#1711, #1717). Approved: R7 (Joseph's Sec. 6 notes), R8 (Sec. 1.2 after Ben's marker, per Joseph's narrowed freeze, #1720), and R9 (flux sentence and constraint-file fact). They run after the load hold lifts.",
-   "updated_utc": "2026-12-05T08:47:22Z",
-   "eta_text": "R7-R9 on Overleaf ~12-05/06",
-   "eta_basis": "full note gates per batch once the laptop load falls; the Overleaf sync waits for Joseph's no-new-Ben-edits check",
+   "line": "R7 (Joseph's Sec. 6 notes) merging (#1725); R8 (Sec. 1.2 after Ben's marker), R9 (flux sentence), R10 (quadrants) and R11 (region covariance) follow in order.",
+   "updated_utc": "2026-12-05T11:47:22Z",
+   "eta_text": "R7-R11 on main and v1 ~12-05/06",
+   "eta_basis": "full note gates per batch, one at a time; Overleaf sync after Joseph's Ben check",
    "next": [
-    "R7 gates, PR, v1 copy",
-    "R8 (after #1720), R9",
-    "Overleaf sync after Joseph's Ben check"
+    "R7 v1 copy",
+    "R8, R9",
+    "R10, R11, then Overleaf sync"
    ]
   },
   {
@@ -111,34 +111,34 @@
  ],
  "recent_merges": [
   {
+   "pr": 1723,
+   "merged_utc": "2026-12-05T11:15:04Z",
+   "title": "[decision] EAVAIL139 binding 3 P job bound; M = 95800673; CP1 met"
+  },
+  {
+   "pr": 1722,
+   "merged_utc": "2026-12-05T10:41:49Z",
+   "title": "[receipt] MAT constraint-file provenance (combined FHC+RHC+IMD since MAT b09e08963b), for "
+  },
+  {
+   "pr": 1721,
+   "merged_utc": "2026-12-05T09:02:34Z",
+   "title": "[receipt] flux integral vs Ref. [7]: local stage (weighting and energy range excluded; ν-e"
+  },
+  {
    "pr": 1720,
    "merged_utc": "2026-12-05T08:32:44Z",
    "title": "[decision] Ben's freeze narrowed to the text before his marker (Joseph, 12-05)"
   },
   {
+   "pr": 1719,
+   "merged_utc": "2026-12-05T09:03:15Z",
+   "title": "EAVAIL139-V1 Option R binding 3: the P job and the 2f glue (CP1)"
+  },
+  {
    "pr": 1718,
    "merged_utc": "2026-12-05T07:22:54Z",
    "title": "FDBIAS V3E package (b) v1.1 run 2: VALID PASS; Addendum 1's installed side ESTABLISHED"
-  },
-  {
-   "pr": 1717,
-   "merged_utc": "2026-12-05T06:42:38Z",
-   "title": "[note/v1] NOvA title, the Tune v1 deficit profile and the low-recoil comparison scope: byt"
-  },
-  {
-   "pr": 1716,
-   "merged_utc": "2026-12-05T07:16:37Z",
-   "title": "[covfix-pg] B3 run 13: GO on round 18, and its as-built record"
-  },
-  {
-   "pr": 1715,
-   "merged_utc": "2026-12-05T06:29:27Z",
-   "title": "[receipt] IBUCOV-F: iris balance before the amendment-5 GPU binding; GPU ledger"
-  },
-  {
-   "pr": 1714,
-   "merged_utc": "2026-12-05T03:25:39Z",
-   "title": "[decision] FDBIAS V3E package (b) v1.1 bound; M = dcd52d95"
   }
  ],
  "queue": [
