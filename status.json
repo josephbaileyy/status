@@ -1,257 +1,268 @@
 {
- "schema": "omnifold-status/2",
- "heartbeat_utc": "2026-12-05T20:50:05Z",
- "heartbeat_interval_min": 60,
- "source": "director session (laptop), updated by hand",
- "state": "ok",
- "state_note": "Lanes paused around 19:45-20:40Z on the shared Claude limit and resumed. NERSC cert valid to 12-06 06:24Z. CPU allocation 86.4 node-h; GPU 20,197.",
- "joseph_needed": {
-  "needed": true,
-  "urgent": false,
-  "items": [
-   "Before 12-06 06:24Z: renew the NERSC cert again.",
-   "Before 12/12: desktop hub, GCP credit check, save the PC data. Hold the staged macOS update."
+  "schema": "omnifold-status/2",
+  "heartbeat_utc": "2026-12-05T23:47:33Z",
+  "heartbeat_interval_min": 60,
+  "source": "director session (laptop), updated by hand",
+  "state": "ok",
+  "state_note": "Lanes paused around 19:45-20:40Z on the shared Claude limit and resumed. NERSC cert valid to 12-06 06:24Z. CPU allocation 86.4 node-h; GPU 20,197.",
+  "joseph_needed": {
+    "needed": true,
+    "urgent": false,
+    "items": [
+      "Before 12-06 06:24Z: renew the NERSC cert again.",
+      "Before 12/12: desktop hub, GCP credit check, save the PC data. Hold the staged macOS update."
+    ]
+  },
+  "lanes": [
+    {
+      "name": "PG replay, B3",
+      "owner": "tune-generator",
+      "state": "running",
+      "line": "Round 19's mutant rerun finished with every mutant caught; one tool misreading was fixed with a one-line, tested change. PR being prepared; its CI waits for a free slot (one lane's CI at a time).",
+      "updated_utc": "2026-12-05T23:47:33Z",
+      "eta_text": "run 14 ~12-06",
+      "eta_basis": "PR CI ~1-2 h once a slot frees; then run 14's dry run, binding and cov2d ack",
+      "next": [
+        "r19 CI, push, PR, merge",
+        "Run 14 driver + dry run, binding, ack",
+        "Root-schema fill"
+      ]
+    },
+    {
+      "name": "Access-time fences",
+      "owner": "cov2d",
+      "state": "ok",
+      "line": "Run 12's post-run sweep came back clean: no protected path moved. It fenced and acked the run plus two fetches today.",
+      "updated_utc": "2026-12-04T14:50:00Z",
+      "eta_text": "ongoing",
+      "next": [
+        "Fence and go-ahead for each NERSC step as lanes ask"
+      ]
+    },
+    {
+      "name": "IBU coverage",
+      "owner": "tier3-design",
+      "state": "running",
+      "line": "M5 redeploy on NERSC done cleanly (21:00-21:04Z). The smoke's local check refused: the code rejects two real 24 h rows in the job log. A small fix (rev 4.3, new code version M6) is being tested; then a redeploy and smoke at M6. The pre-submit gate resumes when disk and load allow.",
+      "updated_utc": "2026-12-05T23:47:33Z",
+      "eta_text": "results ~12-08",
+      "eta_basis": "rev 4.3 tests ~1 h, review and merge; M6 redeploy + smoke ~2 h, before the cert ends 06:24Z if it lands by ~03:00Z, else after renewal; gate ~4 h more; bulk ~11 h on GPU after submit",
+      "next": [
+        "rev 4.3 receipts, review, PR, bind M6",
+        "M6 redeploy, then smoke (each fenced)",
+        "Finish the pre-submit gate",
+        "Bulk submit, then guard rev 7"
+      ]
+    },
+    {
+      "name": "E_avail 139.57 switch",
+      "owner": "ibu-chi",
+      "state": "running",
+      "line": "C-PUBLISH manifest PR (#1742) rebuilt after R11 merged; its local CI is running. NERSC runs (P, U-A) follow IBUCOV-F's bulk in the agreed order.",
+      "updated_utc": "2026-12-05T23:47:33Z",
+      "eta_text": "CP2 12-08 18:00Z",
+      "eta_basis": "NERSC order: IBUCOV-F bulk (now after the M6 fix), then P + U-A (~4 h + queue), fetch; CP2 miss keeps 135 MeV",
+      "next": [
+        "#1742 CI, push, merge; JE re-pins",
+        "P submit, guard rev 7.1, U-A submit",
+        "U-B fill after P's fetch"
+      ]
+    },
+    {
+      "name": "FDBIAS bias term",
+      "owner": "limitation-resolver",
+      "state": "running",
+      "line": "Region checks v1.4/v1.4.1: GENIE CV, GENIE+MEC and NuWro added; same conclusion (no examined region's share differs from Tune v1's by 2 or more uncertainties). PR #1749 merging. The high-W split's first look shows structure inside W>2.2 that cancels; it can't yet be told apart from the model's assumed shape, so it stays unverified and uncited.",
+      "updated_utc": "2026-12-05T23:47:33Z",
+      "eta_text": "split check last in NERSC order",
+      "eta_basis": "needs a NERSC read of old closure outputs; no wording depends on it; v2 list if those outputs were purged",
+      "next": [
+        "#1749 merge",
+        "Split first-look PR",
+        "App. D context item to JE",
+        "NERSC closure-output fetch (last)"
+      ]
+    },
+    {
+      "name": "Note",
+      "owner": "journal-editor, rewrite-helper",
+      "state": "running",
+      "line": "R9, R10, R12 copied to v1 (#1747). R11 v4 (region shares) merged on main (#1748) after a scope fix: the claim now names the four regions it covers. R11's v1 copy is in its gates.",
+      "updated_utc": "2026-12-05T23:47:33Z",
+      "eta_text": "R11 v1 copy ~12-06 01:00Z",
+      "eta_basis": "one v1 gate run at nice 10 (~1 h at current load)",
+      "next": [
+        "R11 v1 copy PR (hand merge)",
+        "App. D batch: region context item, binding (b) re-pin after #1742",
+        "Overleaf sync by rewrite-helper"
+      ]
+    },
+    {
+      "name": "Hub",
+      "owner": "director",
+      "state": "stopped",
+      "line": "VM stopped (cost). Trip host will be the family desktop (12/12-13). Usage-limit watchdog runs on the laptop until 12-08 17:00Z.",
+      "updated_utc": "2026-12-04T14:50:00Z",
+      "eta_text": "before 12/12",
+      "next": [
+        "Family desktop set up as the trip host",
+        "Watchdog moved there; permission-prompt allowlist approved by Joseph"
+      ]
+    }
+  ],
+  "recent_merges": [
+    {
+      "pr": 1748,
+      "merged_utc": "2026-12-05T23:12:16Z",
+      "title": "[note] Batch R11 v4: Sec. 5's regional shares against Tune v1 and NuWro, normalization-free"
+    },
+    {
+      "pr": 1747,
+      "merged_utc": "2026-12-05T21:34:32Z",
+      "title": "[note/v1] Batches R9, R10 and R12: byte copies from main"
+    },
+    {
+      "pr": 1746,
+      "merged_utc": "2026-12-05T21:19:13Z",
+      "title": "[decision] IBUCOV-F amendment 5 bound; M5 = 025b0f69"
+    },
+    {
+      "pr": 1745,
+      "merged_utc": "2026-12-05T20:04:44Z",
+      "title": "[records] REGCOV v1.2/v1.3 shape contrasts: every region consistent with Tune v1's normali"
+    },
+    {
+      "pr": 1744,
+      "merged_utc": "2026-12-05T19:46:42Z",
+      "title": "[note] Batch R12: Joseph's final Sec. 1.2 from Overleaf b257548e, and two wording edits (a"
+    },
+    {
+      "pr": 1743,
+      "merged_utc": "2026-12-05T19:43:14Z",
+      "title": "[decision] EAVAIL139 binding 2 bound; M = 65b2ce6f"
+    },
+    {
+      "pr": 1741,
+      "merged_utc": "2026-12-05T18:43:15Z",
+      "title": "[tools] test_registry.py: a failed fixture setup removes its temp dir at once"
+    },
+    {
+      "pr": 1740,
+      "merged_utc": "2026-12-05T18:21:06Z",
+      "title": "[binding2] EAVAIL139 binding 2: read b2-r4 fixes, CPU-balance gate, M18 regen fill-check; "
+    }
+  ],
+  "queue": [
+    {
+      "item": "Region shape check: (a) low-recoil and (b) high-E_avail/high-W, each as a share of the total vs Tune v1 (normalization-free)",
+      "state": "done",
+      "owner": "limitation-resolver",
+      "eta_text": "done: all regions consistent with Tune v1's overall normalization once the energy-response term is included; high-E_avail/high-W at z=1.95 (close to the threshold)",
+      "after": "decides the abstract's low-recoil/high-E_avail wording",
+      "eta_utc": null,
+      "eta_basis": "v1.3 design ~21:00Z after a usage-limit reset; local, 0 node-h; the fetch needs cov2d's fence and a valid cert"
+    },
+    {
+      "item": "GENIE CV, GENIE+MEC and Tune v1 in (a1), (a2) and nearby recoil controls (local, existing grids)",
+      "state": "done",
+      "owner": "limitation-resolver",
+      "after": "region shape check",
+      "eta_text": "done 12-05: v1.4/v1.4.1 (all four generators; conclusion unchanged)"
+    },
+    {
+      "item": "(b) split at W = 2.2 with normalized contrasts; four-generator screen on local harmonized grids",
+      "state": "running",
+      "owner": "limitation-resolver",
+      "after": "region shape check",
+      "eta_text": "first look done; decisive check last in NERSC order",
+      "eta_basis": "needs a NERSC read of existing closure outputs (no compute); goes to the v2 list if purged"
+    },
+    {
+      "item": "NERSC follow-ups only if the above justify them: tagged-MEC scale test with hybrid closure; weighted mode recount in (b)",
+      "state": "dropped",
+      "owner": "limitation-resolver",
+      "after": "items above, and Joseph's cert",
+      "eta_text": "not needed: the extra terms can only widen the uncertainties"
+    },
+    {
+      "item": "GiBUU high-energy supplement",
+      "state": "not started",
+      "owner": "unassigned",
+      "after": "a pilot",
+      "eta_text": "~150 core-h at historical settings (estimate); not scheduled"
+    },
+    {
+      "item": "Flux-integral difference vs Ref. [7]",
+      "state": "done",
+      "owner": "minerva-lib",
+      "eta_text": "about 0.4 of 1.2 points from the constraint version; the rest not reproducible from public inputs (0.31 sigma)"
+    },
+    {
+      "item": "B3 replay run 14 (schema fill)",
+      "state": "queued",
+      "owner": "tune-generator, cov2d",
+      "after": "round 19",
+      "eta_text": "~12-05/06"
+    },
+    {
+      "item": "E_avail 139.57 rebuild of the results still at 135 MeV (open item OI-210; table in App. D)",
+      "state": "queued",
+      "owner": "ibu-chi",
+      "after": "v1 freeze; filed as OI-210 (#1705)",
+      "eta_text": "v2 or the combined deposit update"
+    },
+    {
+      "item": "Run-period robustness check (pre-posting item 3)",
+      "state": "queued",
+      "owner": "not yet assigned",
+      "eta_text": "before posting"
+    },
+    {
+      "item": "IBU comparison table for the note (pre-posting item 2)",
+      "state": "waiting",
+      "owner": "tier3-design",
+      "after": "IBU coverage bulk run"
+    },
+    {
+      "item": "Numbers freeze (soft)",
+      "state": "queued",
+      "owner": "all lanes",
+      "eta_utc": "2026-12-11T08:00:00Z"
+    },
+    {
+      "item": "Permission-prompt allowlist for the trip",
+      "state": "running",
+      "owner": "director, then Joseph approves",
+      "after": "first real prompt was a built-in safety check that can't be allowlisted; rule sent to all lanes",
+      "eta_text": "before 12/12"
+    },
+    {
+      "item": "Desktop hub: Claude Code pinned, setup script, Ubuntu USB, cert hand-off",
+      "state": "queued",
+      "owner": "director and Joseph",
+      "eta_text": "before 12/12"
+    },
+    {
+      "item": "GCP credit check; save the PC data; delete GCP disks once the hub works",
+      "state": "queued",
+      "owner": "Joseph"
+    },
+    {
+      "item": "Backup: list the NERSC recovery path in a cov2d window",
+      "state": "queued",
+      "owner": "minerva-lib, cov2d"
+    },
+    {
+      "item": "Deposit update (one combined update)",
+      "state": "waiting",
+      "owner": "Joseph",
+      "after": "Ben's read, about two weeks"
+    },
+    {
+      "item": "Posting (soft: during the trip)",
+      "state": "waiting",
+      "owner": "Joseph",
+      "after": "Ben's read and the freeze"
+    }
   ]
- },
- "lanes": [
-  {
-   "name": "PG replay, B3",
-   "owner": "tune-generator",
-   "state": "running",
-   "line": "Run 13 passed (GO). Round 19 (pin the output-file layout by class/version/checksum) passed its reads and cov2d's re-fence; its mutant run is going (~6.5 h). Then PR, run 14 and the schema fill.",
-   "updated_utc": "2026-12-05T17:47:45Z",
-   "eta_text": "run 14 ~12-06",
-   "eta_basis": "x19 ends ~23:30Z; then PR, run 14 dry run, binding and cov2d ack",
-   "next": [
-    "Round 19 tests, read, mutants, re-fence",
-    "Run 14 and the schema fill (director confirm)",
-    "G binding package"
-   ]
-  },
-  {
-   "name": "Access-time fences",
-   "owner": "cov2d",
-   "state": "ok",
-   "line": "Run 12's post-run sweep came back clean: no protected path moved. It fenced and acked the run plus two fetches today.",
-   "updated_utc": "2026-12-04T14:50:00Z",
-   "eta_text": "ongoing",
-   "next": [
-    "Fence and go-ahead for each NERSC step as lanes ask"
-   ]
-  },
-  {
-   "name": "IBU coverage",
-   "owner": "tier3-design",
-   "state": "running",
-   "line": "Bulk package (amendment 5) bound at M5 (#1746 records it). Next: the M5 redeploy and smoke on NERSC, and a pre-submit gate run (51 + 15 mutants, ~6 h); then the 4 premium bulk jobs.",
-   "updated_utc": "2026-12-05T20:50:05Z",
-   "eta_text": "results ~12-08",
-   "eta_basis": "gate ~6 h; redeploy/smoke ~1-2 h in parallel (needs a valid cert); bulk ~11 h after queue; fetch and readout ~1 day",
-   "next": [
-    "Rev 2 commit, targeted mutants, round-2 read",
-    "Iris balance check, binding",
-    "Smoke job, bulk on premium, fetch, readout"
-   ]
-  },
-  {
-   "name": "E_avail 139.57 switch",
-   "owner": "ibu-chi",
-   "state": "running",
-   "line": "Bindings 2, 3 (P) and U1 all bound. C-PUBLISH manifest merging (#1742), with its anchor check moving into CI. NERSC runs follow IBUCOV-F's bulk in the agreed order.",
-   "updated_utc": "2026-12-05T20:50:05Z",
-   "eta_text": "CP2 12-08 18:00Z",
-   "eta_basis": "NERSC order: IBUCOV-F bulk, then P + U-A (~4 h + queue), fetch, then U-B",
-   "next": [
-    "Patch package fixes, second read, binding (CP1)",
-    "Publish manifest first commit by 12-05 18:00Z",
-    "Wave-1 rerun packages by 12-07 18:00Z"
-   ]
-  },
-  {
-   "name": "FDBIAS bias term",
-   "owner": "limitation-resolver",
-   "state": "running",
-   "line": "Region follow-ups: with normalization removed and the energy-response term included, no region's share differs from Tune v1's by 2 or more uncertainties (the high-E_avail, high-W region is at 1.95, close to the threshold). Paragraph R11 v4 goes to the note. Next: GENIE CV/MEC, the W = 2.2 split and the generator screen (design approved).",
-   "updated_utc": "2026-12-05T20:50:05Z",
-   "eta_text": "R11 in the note ~12-06; generator follow-ups ~12-06",
-   "eta_basis": "R11 binds now that the records are on main; follow-ups are local, then one read",
-   "next": [
-    "Card-read record PR",
-    "v2.3 PR and binding",
-    "A0-L v2.3 rerun"
-   ]
-  },
-  {
-   "name": "Note",
-   "owner": "journal-editor, rewrite-helper",
-   "state": "running",
-   "line": "R7-R10 and R12 (Joseph's Sec. 1.2) are on main; their combined v1 copy is next. R11 (region shares) goes in with the corrected, normalization-free result.",
-   "updated_utc": "2026-12-05T20:50:05Z",
-   "eta_text": "v1 copy and R11 ~12-06",
-   "eta_basis": "one v1 gate run; R11 one gate run",
-   "next": [
-    "R8 v1 copy",
-    "R9-R11 PR and v1 copy",
-    "Overleaf sync after Joseph's Ben check"
-   ]
-  },
-  {
-   "name": "Hub",
-   "owner": "director",
-   "state": "stopped",
-   "line": "VM stopped (cost). Trip host will be the family desktop (12/12-13). Usage-limit watchdog runs on the laptop until 12-08 17:00Z.",
-   "updated_utc": "2026-12-04T14:50:00Z",
-   "eta_text": "before 12/12",
-   "next": [
-    "Family desktop set up as the trip host",
-    "Watchdog moved there; permission-prompt allowlist approved by Joseph"
-   ]
-  }
- ],
- "recent_merges": [
-  {
-   "pr": 1745,
-   "merged_utc": "2026-12-05T20:04:44Z",
-   "title": "[records] REGCOV v1.2/v1.3 shape contrasts: every region consistent with Tune v1's normali"
-  },
-  {
-   "pr": 1744,
-   "merged_utc": "2026-12-05T19:46:42Z",
-   "title": "[note] Batch R12: Joseph's final Sec. 1.2 from Overleaf b257548e, and two wording edits (a"
-  },
-  {
-   "pr": 1743,
-   "merged_utc": "2026-12-05T19:43:14Z",
-   "title": "[decision] EAVAIL139 binding 2 bound; M = 65b2ce6f"
-  },
-  {
-   "pr": 1741,
-   "merged_utc": "2026-12-05T18:43:15Z",
-   "title": "[tools] test_registry.py: a failed fixture setup removes its temp dir at once"
-  },
-  {
-   "pr": 1740,
-   "merged_utc": "2026-12-05T18:21:06Z",
-   "title": "[binding2] EAVAIL139 binding 2: read b2-r4 fixes, CPU-balance gate, M18 regen fill-check; "
-  },
-  {
-   "pr": 1739,
-   "merged_utc": "2026-12-05T18:56:13Z",
-   "title": "[note] Batches R9 and R10: the flux constraint and gap (§2, §3), and the quadrant sums aga"
-  }
- ],
- "queue": [
-  {
-   "item": "Region shape check: (a) low-recoil and (b) high-E_avail/high-W, each as a share of the total vs Tune v1 (normalization-free)",
-   "state": "done",
-   "owner": "limitation-resolver",
-   "eta_text": "done: all regions consistent with Tune v1's overall normalization once the energy-response term is included; high-E_avail/high-W at z=1.95 (close to the threshold)",
-   "after": "decides the abstract's low-recoil/high-E_avail wording and Joseph's Ben message",
-   "eta_utc": null,
-   "eta_basis": "v1.3 design ~21:00Z after a usage-limit reset; local, 0 node-h; the fetch needs cov2d's fence and a valid cert"
-  },
-  {
-   "item": "GENIE CV, GENIE+MEC and Tune v1 in (a1), (a2) and nearby recoil controls (local, existing grids)",
-   "state": "queued",
-   "owner": "limitation-resolver",
-   "after": "region shape check",
-   "eta_text": "~12-05 23:00Z to 12-06 02:00Z",
-   "eta_basis": "design note ~20:00-21:30Z; depends on the local grids having the right edges and definitions (else a price, not a build)"
-  },
-  {
-   "item": "(b) split at W = 2.2 with normalized contrasts; four-generator screen on local harmonized grids (GiBUU support-limited)",
-   "state": "queued",
-   "owner": "limitation-resolver",
-   "after": "region shape check",
-   "eta_text": "~12-06 00:00-04:00Z",
-   "eta_basis": "shares the design and read with the item above; GiBUU support-limited; mode decomposition priced only"
-  },
-  {
-   "item": "NERSC follow-ups only if the above justify them: tagged-MEC scale test with hybrid closure; weighted mode recount in (b)",
-   "state": "dropped",
-   "owner": "limitation-resolver",
-   "after": "items above, and Joseph's cert",
-   "eta_text": "not needed: the extra terms can only widen the uncertainties"
-  },
-  {
-   "item": "GiBUU high-energy supplement",
-   "state": "not started",
-   "owner": "unassigned",
-   "after": "a pilot",
-   "eta_text": "~150 core-h at historical settings (estimate); not scheduled"
-  },
-  {
-   "item": "Flux-integral difference vs Ref. [7]",
-   "state": "done",
-   "owner": "minerva-lib",
-   "eta_text": "about 0.4 of 1.2 points from the constraint version; the rest not reproducible from public inputs (0.31 sigma)"
-  },
-  {
-   "item": "B3 replay run 14 (schema fill)",
-   "state": "queued",
-   "owner": "tune-generator, cov2d",
-   "after": "round 19",
-   "eta_text": "~12-05/06"
-  },
-  {
-   "item": "E_avail 139.57 rebuild of the results still at 135 MeV (open item OI-210; table in App. D)",
-   "state": "queued",
-   "owner": "ibu-chi",
-   "after": "v1 freeze; filed as OI-210 (#1705)",
-   "eta_text": "v2 or the combined deposit update"
-  },
-  {
-   "item": "Run-period robustness check (pre-posting item 3)",
-   "state": "queued",
-   "owner": "not yet assigned",
-   "eta_text": "before posting"
-  },
-  {
-   "item": "IBU comparison table for the note (pre-posting item 2)",
-   "state": "waiting",
-   "owner": "tier3-design",
-   "after": "IBU coverage bulk run"
-  },
-  {
-   "item": "Numbers freeze (soft)",
-   "state": "queued",
-   "owner": "all lanes",
-   "eta_utc": "2026-12-11T08:00:00Z"
-  },
-  {
-   "item": "Permission-prompt allowlist for the trip",
-   "state": "running",
-   "owner": "director, then Joseph approves",
-   "after": "first real prompt was a built-in safety check that can't be allowlisted; rule sent to all lanes",
-   "eta_text": "before 12/12"
-  },
-  {
-   "item": "Desktop hub: Claude Code pinned, setup script, Ubuntu USB, cert hand-off",
-   "state": "queued",
-   "owner": "director and Joseph",
-   "eta_text": "before 12/12"
-  },
-  {
-   "item": "GCP credit check; save the PC data; delete GCP disks once the hub works",
-   "state": "queued",
-   "owner": "Joseph"
-  },
-  {
-   "item": "Backup: list the NERSC recovery path in a cov2d window",
-   "state": "queued",
-   "owner": "minerva-lib, cov2d"
-  },
-  {
-   "item": "Deposit update (one combined update)",
-   "state": "waiting",
-   "owner": "Joseph",
-   "after": "Ben's read, about two weeks"
-  },
-  {
-   "item": "Posting (soft: during the trip)",
-   "state": "waiting",
-   "owner": "Joseph",
-   "after": "Ben's read and the freeze"
-  }
- ]
 }
