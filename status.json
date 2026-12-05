@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/2",
- "heartbeat_utc": "2026-12-05T17:59:47Z",
+ "heartbeat_utc": "2026-12-05T18:00:40Z",
  "heartbeat_interval_min": 60,
  "source": "director session (laptop), updated by hand",
  "state": "ok",
@@ -145,22 +145,26 @@
    "item": "Region shape check: (a) low-recoil and (b) high-E_avail/high-W, each as a share of the total vs Tune v1 (normalization-free)",
    "state": "running",
    "owner": "limitation-resolver",
-   "eta_text": "~12-06 (ETA from LR pending)",
-   "after": "decides the abstract's low-recoil/high-E_avail wording and Joseph's Ben message"
+   "eta_text": "numbers ~18:45Z (pending read); read and wording ~19:45-21:00Z",
+   "after": "decides the abstract's low-recoil/high-E_avail wording and Joseph's Ben message",
+   "eta_utc": "2026-12-05T21:00:00Z",
+   "eta_basis": "1-minute local run; reads took 45-90 min in earlier rounds"
   },
   {
    "item": "GENIE CV, GENIE+MEC and Tune v1 in (a1), (a2) and nearby recoil controls (local, existing grids)",
    "state": "queued",
    "owner": "limitation-resolver",
    "after": "region shape check",
-   "eta_text": "ETA from LR pending"
+   "eta_text": "~12-05 23:00Z to 12-06 02:00Z",
+   "eta_basis": "design note ~20:00-21:30Z; depends on the local grids having the right edges and definitions (else a price, not a build)"
   },
   {
    "item": "(b) split at W = 2.2 with normalized contrasts; four-generator screen on local harmonized grids (GiBUU support-limited)",
    "state": "queued",
    "owner": "limitation-resolver",
    "after": "region shape check",
-   "eta_text": "ETA from LR pending"
+   "eta_text": "~12-06 00:00-04:00Z",
+   "eta_basis": "shares the design and read with the item above; GiBUU support-limited; mode decomposition priced only"
   },
   {
    "item": "NERSC follow-ups only if the above justify them: tagged-MEC scale test with hybrid closure; weighted mode recount in (b)",
