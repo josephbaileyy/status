@@ -1,6 +1,6 @@
 {
   "schema": "omnifold-status/2",
-  "heartbeat_utc": "2026-12-06T17:47:38Z",
+  "heartbeat_utc": "2026-12-06T20:47:51Z",
   "heartbeat_interval_min": 60,
   "source": "director session (laptop), updated by hand",
   "state": "ok",
@@ -10,8 +10,8 @@
     "urgent": true,
     "items": [
       "Before 12-07 00:43Z: renew the NERSC cert (before ~22:00Z lets the IBU coverage results be fetched tonight).",
-      "By ~12-09: may we ask NERSC for ~250 GB more HPSS tape quota to back up two large protected datasets (bank sweep 71.6 GB, purgeable from 12-20; universes file 171 GB, from 01-08)? If not, OK to copy at least the bank sweep to CFS m3246?",
-      "Soon: one backup config change for the move to CFS (details to follow).",
+      "Three note decisions on the Overleaf Sec. 1.2 rewrite (fix the one brace? adopt the draft as written? who does the restructure?).",
+      "By ~12-09: back up two large protected datasets: more HPSS tape quota (~250 GB, your NERSC request) or a CFS m3246 copy (~243 GB; CFS has ~9.5 TB free, but it exceeds your personal 3 TB rule)?",
       "Before 12/12: desktop hub, GCP credit plan (>= $98), save the PC data."
     ]
   },
@@ -32,15 +32,15 @@
       "name": "Access-time fences",
       "owner": "cov2d",
       "state": "running",
-      "line": "Protected-data purge audit done: 4 urgent protected items now on tape; ~5-6 GB more fits and is approved; the two big ones (71.6 GB bank sweep from 12-20; 171 GB universes file from 01-08) need more tape quota or a CFS copy (Joseph). Guard rev 9 installs after the GPU jobs.",
-      "updated_utc": "2026-12-06T17:47:38Z",
-      "eta_text": "protected backups by 12-10",
+      "line": "Protected-data backups: everything purge-eligible before 01-15 is on tape except the two large datasets (decision with Joseph) and the accepted-at-risk regenerable set; 3.3 GB more goes tomorrow. CFS m3246 has ~9.5 TB free. Guard rev 9 installs after the GPU jobs end.",
+      "updated_utc": "2026-12-06T20:47:51Z",
+      "eta_text": "tonight: IBU coverage fetch, then rev 9",
       "next": [
-        "Small protected set to tape",
-        "Large set (quota/CFS decision)",
-        "Rev 9 install ~23:15Z"
+        "IBU coverage fetch window",
+        "Rev 9 install",
+        "Last 3.3 GB to tape (12-07)"
       ],
-      "eta_basis": "small set now; large set waits on Joseph's quota decision"
+      "eta_basis": "GPU jobs end by ~23:00Z; cert ends 00:43Z"
     },
     {
       "name": "IBU coverage",
@@ -73,13 +73,13 @@
       "name": "FDBIAS bias term",
       "owner": "limitation-resolver",
       "state": "running",
-      "line": "A0-N legacy PASS bound (#1777). Toy driver A1 passes its tests; first reads found 8 fixable gaps (being fixed). A coverage check (are any reweightings zero on events that matter? NuWro's fine variation may fail) is built and merging; ~0.25 node-h on NERSC.",
-      "updated_utc": "2026-12-06T17:47:38Z",
-      "eta_text": "coverage check tonight or tomorrow",
-      "eta_basis": "must finish before ~22:30Z or wait until after the IBU coverage fetch",
+      "line": "A0-N legacy PASS bound. Toy driver A1 v2: all tests and deliberately broken versions pass; closure reads running. The coverage check is merging and runs tomorrow.",
+      "updated_utc": "2026-12-06T20:47:51Z",
+      "eta_text": "coverage check 12-07",
+      "eta_basis": "lane usage limit tonight; nothing depends on it tonight",
       "next": [
-        "Coverage check run",
-        "A1 v2 + closure reads",
+        "Coverage check (NERSC, 12-07)",
+        "A1 closure reads",
         "Release (v2)"
       ]
     },
@@ -87,14 +87,14 @@
       "name": "Note",
       "owner": "journal-editor, rewrite-helper",
       "state": "running",
-      "line": "One sentence added to Sec. 4 (#1778, merging): our analysis and the Ascencio et al. measurement use different definitions of true E_avail. The v1 copy and Overleaf sync follow. A broken shared bibliography-tool cache on the laptop has a documented workaround.",
-      "updated_utc": "2026-12-06T17:47:38Z",
-      "eta_text": "v1 copy after #1778",
-      "eta_basis": "hand-merged byte copy",
+      "line": "Sec. 4 definition sentence is on main and v1. A co-author rewrote Sec. 1.2 on Overleaf (draft with placeholders and a restructuring request; the Overleaf build currently has one unmatched brace). All syncs are held; a port plan is being drafted; three decisions are with Joseph.",
+      "updated_utc": "2026-12-06T20:47:51Z",
+      "eta_text": "held for Joseph",
+      "eta_basis": "port plan ready soon; nothing prints until Joseph confirms",
       "next": [
-        "#1778 merge",
-        "v1 copy",
-        "Overleaf sync"
+        "Port plan for the Overleaf Sec. 1.2 rewrite",
+        "Joseph's 3 decisions",
+        "Resume syncs"
       ]
     },
     {
