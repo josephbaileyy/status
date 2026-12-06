@@ -1,6 +1,6 @@
 {
   "schema": "omnifold-status/2",
-  "heartbeat_utc": "2026-12-05T23:47:33Z",
+  "heartbeat_utc": "2026-12-06T02:47:35Z",
   "heartbeat_interval_min": 60,
   "source": "director session (laptop), updated by hand",
   "state": "ok",
@@ -9,8 +9,9 @@
     "needed": true,
     "urgent": false,
     "items": [
-      "Before 12-06 06:24Z: renew the NERSC cert again.",
-      "Before 12/12: desktop hub, GCP credit check, save the PC data. Hold the staged macOS update."
+      "Before 12-07 00:43Z: renew the NERSC cert.",
+      "Optional: stop colima if unused (it holds 2 old worktrees and a temp clone).",
+      "Before 12/12: desktop hub, GCP credit plan (>= $98), save the PC data."
     ]
   },
   "lanes": [
@@ -18,82 +19,81 @@
       "name": "PG replay, B3",
       "owner": "tune-generator",
       "state": "running",
-      "line": "Round 19's mutant rerun finished with every mutant caught; one tool misreading was fixed with a one-line, tested change. PR being prepared; its CI waits for a free slot (one lane's CI at a time).",
-      "updated_utc": "2026-12-05T23:47:33Z",
-      "eta_text": "run 14 ~12-06",
-      "eta_basis": "PR CI ~1-2 h once a slot frees; then run 14's dry run, binding and cov2d ack",
+      "line": "Run 14 passed (GO, 25/25 checks; output bytes identical to run 13). The schema file is filled from run 14's output; its PR's tests are running.",
+      "updated_utc": "2026-12-06T02:47:35Z",
+      "eta_text": "PR ~12-06 05:00Z",
+      "eta_basis": "pg suites + 51-step CI at nice 10 (~1.5-2 h at current load); then the G plan",
       "next": [
-        "r19 CI, push, PR, merge",
-        "Run 14 driver + dry run, binding, ack",
-        "Root-schema fill"
+        "r14 PR merge",
+        "G plan (CPU-only, CPU gate)"
       ]
     },
     {
       "name": "Access-time fences",
       "owner": "cov2d",
-      "state": "ok",
-      "line": "Run 12's post-run sweep came back clean: no protected path moved. It fenced and acked the run plus two fetches today.",
-      "updated_utc": "2026-12-04T14:50:00Z",
+      "state": "running",
+      "line": "Guard rev 7 live (exempts the IBU coverage trial job). Fenced and acked the M6 redeploy, B3 run 14, the trial job and the E_avail P submit tonight.",
+      "updated_utc": "2026-12-06T02:47:35Z",
       "eta_text": "ongoing",
       "next": [
-        "Fence and go-ahead for each NERSC step as lanes ask"
-      ]
+        "Guard rev 7.1 (P exempt) -> results fetch + U-A",
+        "Rev 7.2 after U-A"
+      ],
+      "eta_basis": "one window at a time; next guard rev 7.1 after P's submit"
     },
     {
       "name": "IBU coverage",
       "owner": "tier3-design",
       "state": "running",
-      "line": "M5 redeploy on NERSC done cleanly (21:00-21:04Z). The smoke's local check refused: the code rejects two real 24 h rows in the job log. A small fix (rev 4.3, new code version M6) is being tested; then a redeploy and smoke at M6. The pre-submit gate resumes when disk and load allow.",
-      "updated_utc": "2026-12-05T23:47:33Z",
-      "eta_text": "results ~12-08",
-      "eta_basis": "rev 4.3 tests ~1 h, review and merge; M6 redeploy + smoke ~2 h, before the cert ends 06:24Z if it lands by ~03:00Z, else after renewal; gate ~4 h more; bulk ~11 h on GPU after submit",
+      "line": "Fixed code (M6) redeployed; the GPU trial job ran and completed early on backfill. Next: fetch its results, finish the last 30 pre-submit test cases (on Delta or the laptop), then submit the 4 GPU bulk jobs (regular queue; premium was refused).",
+      "updated_utc": "2026-12-06T02:47:35Z",
+      "eta_text": "results ~12-09 to 12-11",
+      "eta_basis": "fetch tonight; gate ~3-4 h; bulk = 4 x ~11 h on regular GPU QOS plus an unknown queue wait (the trial's measured wait will be the guide)",
       "next": [
-        "rev 4.3 receipts, review, PR, bind M6",
-        "M6 redeploy, then smoke (each fenced)",
+        "Fetch the trial job's results (after P, under rev 7.1)",
         "Finish the pre-submit gate",
-        "Bulk submit, then guard rev 7"
+        "Bulk submit; guard rev 8"
       ]
     },
     {
       "name": "E_avail 139.57 switch",
       "owner": "ibu-chi",
       "state": "running",
-      "line": "C-PUBLISH manifest PR (#1742) rebuilt after R11 merged; its local CI is running. NERSC runs (P, U-A) follow IBUCOV-F's bulk in the agreed order.",
-      "updated_utc": "2026-12-05T23:47:33Z",
+      "line": "P (the patch job, 4 CPU node-h) is acked and submitting on NERSC now; U-A follows under guard rev 7.1. The note's E_avail wording waits for the rebuilt numbers.",
+      "updated_utc": "2026-12-06T02:47:35Z",
       "eta_text": "CP2 12-08 18:00Z",
-      "eta_basis": "NERSC order: IBUCOV-F bulk (now after the M6 fix), then P + U-A (~4 h + queue), fetch; CP2 miss keeps 135 MeV",
+      "eta_basis": "P ~4 h + queue; U-A after; fetches; if CP2 misses, v1 keeps 135 MeV for affected results",
       "next": [
-        "#1742 CI, push, merge; JE re-pins",
-        "P submit, guard rev 7.1, U-A submit",
-        "U-B fill after P's fetch"
+        "P submit and fetch",
+        "U-A submit (rev 7.1)",
+        "U-B fill after P's fetch",
+        "#1755 record-checks follow-up merging"
       ]
     },
     {
       "name": "FDBIAS bias term",
       "owner": "limitation-resolver",
       "state": "running",
-      "line": "Region checks v1.4/v1.4.1: GENIE CV, GENIE+MEC and NuWro added; same conclusion (no examined region's share differs from Tune v1's by 2 or more uncertainties). PR #1749 merging. The high-W split's first look shows structure inside W>2.2 that cancels; it can't yet be told apart from the model's assumed shape, so it stays unverified and uncited.",
-      "updated_utc": "2026-12-05T23:47:33Z",
+      "line": "Region checks v1.4/v1.4.1 merged (#1749). The high-W split's quick look shows structure inside W>2.2 that cancels; unverified and uncited until a NERSC read of old closure outputs (last in order).",
+      "updated_utc": "2026-12-06T02:47:35Z",
       "eta_text": "split check last in NERSC order",
-      "eta_basis": "needs a NERSC read of old closure outputs; no wording depends on it; v2 list if those outputs were purged",
+      "eta_basis": "no wording depends on it; v2 list if the outputs were purged",
       "next": [
-        "#1749 merge",
         "Split first-look PR",
-        "App. D context item to JE",
-        "NERSC closure-output fetch (last)"
+        "App. D context item to JE (with the rebuilds)"
       ]
     },
     {
       "name": "Note",
       "owner": "journal-editor, rewrite-helper",
       "state": "running",
-      "line": "R9, R10, R12 copied to v1 (#1747). R11 v4 (region shares) merged on main (#1748) after a scope fix: the claim now names the four regions it covers. R11's v1 copy is in its gates.",
-      "updated_utc": "2026-12-05T23:47:33Z",
-      "eta_text": "R11 v1 copy ~12-06 01:00Z",
-      "eta_basis": "one v1 gate run at nice 10 (~1 h at current load)",
+      "line": "R11 v4 (region shares, scoped to four regions) on main and v1. An E_avail anchor guard is in the note checks (#1754). The E_avail definition wording waits for the rebuilt numbers.",
+      "updated_utc": "2026-12-06T02:47:35Z",
+      "eta_text": "binding (b) with the rebuilds ~12-08/09",
+      "eta_basis": "follows E_avail order 5; a CP2-miss wording variant comes first if needed",
       "next": [
-        "R11 v1 copy PR (hand merge)",
-        "App. D batch: region context item, binding (b) re-pin after #1742",
+        "Binding (b) with the rebuilds",
+        "App. D region context item",
         "Overleaf sync by rewrite-helper"
       ]
     },
@@ -101,58 +101,63 @@
       "name": "Hub",
       "owner": "director",
       "state": "stopped",
-      "line": "VM stopped (cost). Trip host will be the family desktop (12/12-13). Usage-limit watchdog runs on the laptop until 12-08 17:00Z.",
-      "updated_utc": "2026-12-04T14:50:00Z",
-      "eta_text": "before 12/12",
+      "line": "Laptop is the bottleneck (load up to 70, disk to 21 GB). Fixed: Spotlight exclusions, update paused, 13 merged worktrees removed (39 GB free). Delta now usable unattended: env set up, charge test run, test campaigns next. Hosting consult saved in autonomy/.",
+      "updated_utc": "2026-12-06T02:47:35Z",
+      "eta_text": "Delta campaigns from 12-06; hub before 12/12",
       "next": [
-        "Family desktop set up as the trip host",
-        "Watchdog moved there; permission-prompt allowlist approved by Joseph"
-      ]
+        "Delta pilot, then the 30 gate test cases",
+        "Self-hosted GitHub runner on the desktop",
+        "Family desktop as trip hub"
+      ],
+      "eta_basis": "Delta pilot after the charge check (~2 h); desktop hub setup before the trip"
     }
   ],
   "recent_merges": [
     {
+      "pr": 1754,
+      "merged_utc": "2026-12-06T02:21:42Z",
+      "title": "[checks] C-PUBLISH guard in check_sec4: pin the E_avail manifest, every anchor once"
+    },
+    {
+      "pr": 1753,
+      "merged_utc": "2026-12-06T01:59:09Z",
+      "title": "[decision] IBUCOV-F amendment 5 rev 4.3 bound; M6 = 6eff18d0"
+    },
+    {
+      "pr": 1752,
+      "merged_utc": "2026-12-06T01:11:11Z",
+      "title": "[code] IBUCOV-F rev 4.3: the logged-row limit cap accepts the real log"
+    },
+    {
+      "pr": 1751,
+      "merged_utc": "2026-12-06T01:09:51Z",
+      "title": "COVFIX PG round 19: a gst's schema is its parsed StreamerInfo list"
+    },
+    {
+      "pr": 1749,
+      "merged_utc": "2026-12-06T01:26:08Z",
+      "title": "REGCOV v1.4/v1.4.1: generator comparisons in the regions"
+    },
+    {
+      "pr": 1750,
+      "merged_utc": "2026-12-05T23:59:00Z",
+      "title": "[note/v1] Batch R11 v4: regional shares, scoped to four regions"
+    },
+    {
       "pr": 1748,
       "merged_utc": "2026-12-05T23:12:16Z",
-      "title": "[note] Batch R11 v4: Sec. 5's regional shares against Tune v1 and NuWro, normalization-free"
-    },
-    {
-      "pr": 1747,
-      "merged_utc": "2026-12-05T21:34:32Z",
-      "title": "[note/v1] Batches R9, R10 and R12: byte copies from main"
-    },
-    {
-      "pr": 1746,
-      "merged_utc": "2026-12-05T21:19:13Z",
-      "title": "[decision] IBUCOV-F amendment 5 bound; M5 = 025b0f69"
-    },
-    {
-      "pr": 1745,
-      "merged_utc": "2026-12-05T20:04:44Z",
-      "title": "[records] REGCOV v1.2/v1.3 shape contrasts: every region consistent with Tune v1's normali"
-    },
-    {
-      "pr": 1744,
-      "merged_utc": "2026-12-05T19:46:42Z",
-      "title": "[note] Batch R12: Joseph's final Sec. 1.2 from Overleaf b257548e, and two wording edits (a"
-    },
-    {
-      "pr": 1743,
-      "merged_utc": "2026-12-05T19:43:14Z",
-      "title": "[decision] EAVAIL139 binding 2 bound; M = 65b2ce6f"
-    },
-    {
-      "pr": 1741,
-      "merged_utc": "2026-12-05T18:43:15Z",
-      "title": "[tools] test_registry.py: a failed fixture setup removes its temp dir at once"
-    },
-    {
-      "pr": 1740,
-      "merged_utc": "2026-12-05T18:21:06Z",
-      "title": "[binding2] EAVAIL139 binding 2: read b2-r4 fixes, CPU-balance gate, M18 regen fill-check; "
+      "title": "[note] Batch R11 v4: Sec. 5's regional shares"
     }
   ],
   "queue": [
+    {
+      "item": "Delta test-campaign runner (charge check, pilot, then the IBU coverage gate's 30 cases); 150 CPU-h weekly cap",
+      "state": "running",
+      "owner": "minerva-lib",
+      "after": "charge check (~2 h)",
+      "eta_text": "pilot ~12-06 05:00Z",
+      "eta_basis": "balance re-reads until ~04:00Z; pilot ~1.5 h"
+    },
     {
       "item": "Region shape check: (a) low-recoil and (b) high-E_avail/high-W, each as a share of the total vs Tune v1 (normalization-free)",
       "state": "done",
@@ -185,7 +190,7 @@
       "eta_text": "not needed: the extra terms can only widen the uncertainties"
     },
     {
-      "item": "GiBUU high-energy supplement",
+      "item": "High-energy generator supplement",
       "state": "not started",
       "owner": "unassigned",
       "after": "a pilot",
@@ -199,10 +204,10 @@
     },
     {
       "item": "B3 replay run 14 (schema fill)",
-      "state": "queued",
+      "state": "done",
       "owner": "tune-generator, cov2d",
       "after": "round 19",
-      "eta_text": "~12-05/06"
+      "eta_text": "done 12-06 01:55Z: GO"
     },
     {
       "item": "E_avail 139.57 rebuild of the results still at 135 MeV (open item OI-210; table in App. D)",
