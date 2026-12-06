@@ -1,17 +1,17 @@
 {
   "schema": "omnifold-status/2",
-  "heartbeat_utc": "2026-12-06T11:47:25Z",
+  "heartbeat_utc": "2026-12-06T16:43:10Z",
   "heartbeat_interval_min": 60,
   "source": "director session (laptop), updated by hand",
   "state": "ok",
   "state_note": "Lanes paused around 19:45-20:40Z on the shared Claude limit and resumed. NERSC cert valid to 12-06 06:24Z. CPU allocation 86.4 node-h; GPU 20,197.",
   "joseph_needed": {
     "needed": true,
-    "urgent": false,
+    "urgent": true,
     "items": [
-      "Before 12-07 00:43Z: renew the NERSC cert (and daily after; the IBU coverage fetch ~12-09 needs a valid one).",
+      "Before 12-07 00:43Z: renew the NERSC cert (renewing before ~22:00Z lets the IBU coverage results be fetched tonight).",
+      "Decide: request more NERSC HPSS tape quota (~250 GB) for the protected-data backups? (HPSS is 464/512 GiB.) Or tell me the m3246 CFS quota if you know it.",
       "Soon: one backup config change for the move to CFS (details to follow).",
-      "Optional: stop colima if unused.",
       "Before 12/12: desktop hub, GCP credit plan (>= $98), save the PC data."
     ]
   },
@@ -32,26 +32,28 @@
       "name": "Access-time fences",
       "owner": "cov2d",
       "state": "running",
-      "line": "Guard rev 8b live (exempts the 4 IBU coverage GPU jobs while they wait/run). Access-time rule narrowed to protected files only. Today's NERSC queue cleared.",
-      "updated_utc": "2026-12-06T11:47:25Z",
-      "eta_text": "ongoing",
+      "line": "Guard rev 9 (closed world: any unlisted job of ours blocks windows) approved; installs after the GPU jobs end. Protected-data purge audit: ~170 GB of protected files become purge-eligible 12-20 to 01-05; HPSS is 464/512 GiB, so the backlog does not fit. Planning HPSS + CFS copies + regeneration.",
+      "updated_utc": "2026-12-06T16:43:10Z",
+      "eta_text": "protected backups by 12-10",
       "next": [
-        "A0-N job window",
-        "Generator-file purge check window"
+        "Coverage table",
+        "Small protected files to tape",
+        "Plan for the large sets (HPSS/CFS)",
+        "Rev 9 install"
       ],
-      "eta_basis": "windows on request"
+      "eta_basis": "coverage table tonight; small files first; large sets streamed; quota-limited"
     },
     {
       "name": "IBU coverage",
       "owner": "tier3-design",
       "state": "running",
-      "line": "The 4 GPU bulk jobs are submitted on NERSC (gpu_regular, ~11 h each; 44 of the 100 GPU node-h cap). Waiting in the queue.",
-      "updated_utc": "2026-12-06T11:47:25Z",
-      "eta_text": "results ~12-09 to 12-10",
-      "eta_basis": "scheduler estimate: start ~12-08 20:30Z, end ~12-09 07:30Z (an upper-bound-style estimate; backfill could start them sooner); then the fetch (needs a valid cert) and readout",
+      "line": "The 4 GPU bulk jobs started early (~11:58Z) and are RUNNING; each has an ~11 h limit, so they end by ~23:00Z. The results-collection launcher is approved and pushed.",
+      "updated_utc": "2026-12-06T16:43:10Z",
+      "eta_text": "results ~12-07 if the fetch fits before the cert expires",
+      "eta_basis": "jobs end by ~23:00Z; the fetch needs ~1.5 h of cert, so it must start by ~23:10Z or wait for Joseph's renewal",
       "next": [
-        "Jobs run",
-        "Fetch-bulk (launcher to director first)",
+        "Jobs finish",
+        "Fetch-bulk (cov2d fence + ack)",
         "Readout"
       ]
     },
@@ -59,13 +61,13 @@
       "name": "E_avail 139.57 switch",
       "owner": "ibu-chi",
       "state": "running",
-      "line": "U-A succeeded (all 8 parts). v1 stays at 135 MeV throughout (#1766). The size check on U-A's central values failed narrowly in one of 16 cells, so v1 also keeps the existing first-order definition-check sentence; no note wording changes. The full switch, P's fix (marker-column cause found) and the generator grids are for v2.",
-      "updated_utc": "2026-12-06T11:47:25Z",
-      "eta_text": "v1 E_avail closed; v2 later",
-      "eta_basis": "remaining v1 step is the manifest re-pin PR (#1771); v2 work queued",
+      "line": "v1 E_avail closed at 135 MeV: manifest and open item updated (#1771). Generator raw inputs (~7.5 GB, no tape copy, purge-exposed ~12-17) are being archived to tape; two safe stops so far (tool missing on one node, links), a probe is checking the tape tool.",
+      "updated_utc": "2026-12-06T16:43:10Z",
+      "eta_text": "generator archive before ~12-10",
+      "eta_basis": "htar availability probe, then archive (login, xfer job, or streamed tar)",
       "next": [
-        "#1771 merge (manifest + open item)",
-        "Generator-file purge check (stat only)",
+        "htar probe",
+        "Generator raw archive",
         "P fix rev (v2)"
       ]
     },
@@ -73,14 +75,14 @@
       "name": "FDBIAS bias term",
       "owner": "limitation-resolver",
       "state": "running",
-      "line": "A0-N redesign passed its review: each run is rebuilt from its own seed and must match to 1e-9. The NERSC job package (1 node, debug, <=0.5 node-h) is merging (#1773); its launcher comes next.",
-      "updated_utc": "2026-12-06T11:47:25Z",
-      "eta_text": "A0-N NERSC run by ~12-24",
-      "eta_basis": "launcher review + fence; inputs purge-exposed from ~01-04 (the job refuses within 7 days)",
+      "line": "A0-N feasibility PASSED: all 201 runs of all 11 model variations reproduced exactly from their own seeds (zero residual). Records merged (#1776). Now building the toy-run driver (A1) locally; the 139.57-MeV-dependent steps are v2.",
+      "updated_utc": "2026-12-06T16:43:10Z",
+      "eta_text": "A1 local build ongoing",
+      "eta_basis": "0 node-h; release waits for 139.57 products (v2); post-release compute ~300 node-h, mostly GPU",
       "next": [
-        "#1773 merge",
-        "Job launcher, fence, run",
-        "Bias-to-uncertainty (v2)"
+        "A1 driver + tests + read",
+        "C-REPLAY design (low priority)",
+        "Release (v2)"
       ]
     },
     {
@@ -113,42 +115,50 @@
   ],
   "recent_merges": [
     {
+      "pr": 1776,
+      "merged_utc": "2026-12-06T13:36:21Z",
+      "title": "[receipts] FDBIAS A0-N job run 1: all runs pass"
+    },
+    {
+      "pr": 1771,
+      "merged_utc": "2026-12-06T13:56:48Z",
+      "title": "[c-publish] EAVAIL139-V1: all-135 manifest and open item"
+    },
+    {
+      "pr": 1775,
+      "merged_utc": "2026-12-06T12:45:05Z",
+      "title": "[receipt] IBUCOV-F GPU fetch-bulk launcher"
+    },
+    {
+      "pr": 1774,
+      "merged_utc": "2026-12-06T12:21:32Z",
+      "title": "[guard] cov2d guard rev 8b"
+    },
+    {
+      "pr": 1773,
+      "merged_utc": "2026-12-06T12:08:14Z",
+      "title": "[fdbias] A0-N paired recompute + job package"
+    },
+    {
       "pr": 1770,
       "merged_utc": "2026-12-06T10:23:14Z",
-      "title": "[receipt] binding 3: the cv read (marker rows located)"
+      "title": "[receipt] binding 3: the cv read"
     },
     {
       "pr": 1769,
       "merged_utc": "2026-12-06T10:14:26Z",
-      "title": "[receipt] binding U1: U-A fetch (all 8 lanes ok)"
-    },
-    {
-      "pr": 1768,
-      "merged_utc": "2026-12-06T09:31:22Z",
-      "title": "[receipt] IBUCOV-F connects 12-06: redeploy, trial job, fetch, bulk submit"
-    },
-    {
-      "pr": 1767,
-      "merged_utc": "2026-12-06T09:22:37Z",
-      "title": "[ibucov-f] rev 4.4 tests; pre-submit gate complete"
-    },
-    {
-      "pr": 1766,
-      "merged_utc": "2026-12-06T07:31:21Z",
-      "title": "[decision] EAVAIL139-V1 keeps 135 MeV in v1"
-    },
-    {
-      "pr": 1765,
-      "merged_utc": "2026-12-06T07:03:57Z",
-      "title": "FDBIAS readset tests: remove their temp dirs"
-    },
-    {
-      "pr": 1764,
-      "merged_utc": "2026-12-06T06:22:33Z",
-      "title": "[guard] cov2d guard revs 7.1 and 8a"
+      "title": "[receipt] binding U1: U-A fetch"
     }
   ],
   "queue": [
+    {
+      "item": "Protected-data purge backups (~170 GB; HPSS nearly full)",
+      "state": "running",
+      "owner": "cov2d",
+      "after": "coverage table tonight",
+      "eta_text": "by 12-10",
+      "eta_basis": "earliest purge window 12-20; HPSS quota 48 GiB free; may need CFS copies or a quota increase (Joseph)"
+    },
     {
       "item": "Delta test campaigns: pilot + 30-case array done (per-core charge measured; 20.5 of 150 CPU-h this week)",
       "state": "done",
