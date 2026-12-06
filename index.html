@@ -57,6 +57,33 @@ ul { list-style: none; margin: 0; padding: 0; }
 .merge { padding: 6px 0; border-top: 1px solid var(--line); font-size: .92rem; overflow-wrap: anywhere; }
 .merge:first-child { border-top: 0; }
 a { color: var(--info); }
+/* who-runs-where figure, drawn from status.json "sessions" */
+.fig { padding: 14px; }
+.fig-root { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.node { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; min-width: 0; overflow-wrap: anywhere; }
+.node-root { font-weight: 700; padding: 6px 16px; border: 2px solid var(--ink); }
+.stem { width: 2px; height: 14px; background: var(--muted); }
+.dirs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; border-top: 2px solid var(--muted); padding-top: 10px; max-width: 100%; }
+.dirs .node { text-align: left; border-width: 2px; }
+.hosts { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 14px; }
+.host { border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+.host-name { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 700; margin: 0 0 6px; }
+.grp { margin-top: 8px; }
+.grp-head { font-size: .8rem; color: var(--muted); margin: 0 0 4px; }
+.grp-head b { color: var(--ink); }
+.grp-list { border-left: 2px solid var(--muted); margin-left: 6px; padding-left: 10px; display: grid; gap: 6px; }
+.grp-list > li { position: relative; }
+.grp-list > li::before { content: ""; position: absolute; left: -10px; top: 1.05em; width: 8px; border-top: 2px solid var(--muted); }
+.sn { font-weight: 600; display: block; overflow-wrap: normal; word-break: keep-all; }
+.tags { display: flex; flex-wrap: wrap; gap: 2px 0; align-items: center; }
+.sm { color: var(--muted); font-size: .8rem; }
+.role { font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; margin: 0 4px 0 0; }
+.st { font-size: .75rem; font-weight: 600; white-space: nowrap; }
+.st-running { color: var(--info); } .st-closed { color: var(--muted); } .st-planned { color: var(--warn); }
+.node.is-planned { border-style: dashed; }
+.node.is-closed { opacity: .72; }
+.host-empty { color: var(--muted); font-size: .85rem; margin: 8px 0 0; }
+.fig-key { margin: 12px 0 0; color: var(--muted); font-size: .8rem; }
 footer { margin-top: 32px; color: var(--muted); font-size: .8rem; }
 </style>
 </head>
@@ -75,6 +102,9 @@ footer { margin-top: 32px; color: var(--muted); font-size: .8rem; }
 
   <h2>Needs Joseph</h2>
   <div class="card need" id="need"><span class="sub">Loading…</span></div>
+
+  <h2 id="sessions-h" hidden>Who runs where</h2>
+  <div class="card fig" id="sessions" hidden></div>
 
   <h2>Lanes</h2>
   <div class="card"><ul id="lanes"></ul></div>
@@ -106,6 +136,76 @@ footer { margin-top: 32px; color: var(--muted); font-size: .8rem; }
     var d = new Date(iso); if (isNaN(d)) return iso;
     return d.toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
   }
+  var HOSTS = { laptop: "Laptop", "hub-vm": "Hub VM", cloud: "Cloud" };
+  var MARK = { running: "● running", closed: "○ closed", planned: "◌ planned" };
+  function str(v) { return v == null ? "" : String(v); }
+  function sessionNode(x, showHost) {
+    var st = str(x.state);
+    var n = el("div", "node" + (st ? " is-" + st : ""));
+    n.appendChild(el("span", "sn", str(x.name)));
+    var tags = el("div", "tags");
+    if (x.role) tags.appendChild(el("span", "role", str(x.role)));
+    if (st) tags.appendChild(el("span", "st st-" + st, MARK[st] || st));
+    if (tags.childNodes.length) n.appendChild(tags);
+    if (x.area) n.appendChild(el("div", "sm", str(x.area)));
+    var meta = [showHost && x.host ? "on " + (HOSTS[x.host] || str(x.host)) : null, x.model, x.account].filter(Boolean).map(str).join(" · ");
+    if (meta) n.appendChild(el("div", "sm", meta));
+    return n;
+  }
+  function renderSessions(list) {
+    var box = document.getElementById("sessions"), head = document.getElementById("sessions-h");
+    box.textContent = "";
+    var ss = Array.isArray(list) ? list.filter(function (x) { return x && typeof x === "object" && x.name; }) : [];
+    box.hidden = head.hidden = !ss.length;
+    if (!ss.length) return;
+    var names = {}; ss.forEach(function (x) { names[x.name] = x; });
+    var roots = [], dirs = [];
+    ss.forEach(function (x) {
+      var c = x.controlled_by;
+      if (x.role === "director" || !c || !names[c]) {
+        dirs.push(x);
+        var r = c && !names[c] ? str(c) : "";
+        if (r && roots.indexOf(r) < 0) roots.push(r);
+      }
+    });
+    var top = el("div", "fig-root");
+    if (roots.length) {
+      top.appendChild(el("div", "node node-root", roots.join(", ")));
+      top.appendChild(el("div", "stem"));
+    }
+    var dl = el("div", "dirs");
+    dirs.forEach(function (d) {
+      var n = sessionNode(d, true), kids = ss.filter(function (x) { return x.controlled_by === d.name; }).length;
+      if (kids) n.appendChild(el("div", "sm", "controls " + kids + " session" + (kids === 1 ? "" : "s")));
+      dl.appendChild(n);
+    });
+    top.appendChild(dl); box.appendChild(top);
+
+    var order = ["laptop", "hub-vm", "cloud"];
+    ss.forEach(function (x) { var h = str(x.host) || "unknown"; if (order.indexOf(h) < 0) order.push(h); });
+    var grid = el("div", "hosts"), empty = [];
+    order.forEach(function (h) {
+      var here = ss.filter(function (x) { return (str(x.host) || "unknown") === h; });
+      if (!here.length) { empty.push(HOSTS[h] || h); return; }
+      var col = el("section", "host"); col.appendChild(el("h3", "host-name", HOSTS[h] || h));
+      var ctrls = [];
+      here.forEach(function (x) { var c = str(x.controlled_by) || "(none)"; if (ctrls.indexOf(c) < 0) ctrls.push(c); });
+      ctrls.forEach(function (c) {
+        var g = el("div", "grp"), gh = el("p", "grp-head");
+        gh.appendChild(document.createTextNode("controlled by "));
+        gh.appendChild(el("b", null, c));
+        g.appendChild(gh);
+        var ul = el("ul", "grp-list");
+        here.filter(function (x) { return (str(x.controlled_by) || "(none)") === c; })
+          .forEach(function (x) { var li = el("li"); li.appendChild(sessionNode(x, false)); ul.appendChild(li); });
+        g.appendChild(ul); col.appendChild(g);
+      });
+      grid.appendChild(col);
+    });
+    box.appendChild(grid);
+    if (empty.length) box.appendChild(el("p", "host-empty", "No sessions on: " + empty.join(", ") + "."));
+    box.appendChild(el("p", "fig-key", "Top: who directs whom. Boxes: where each session runs, grouped by the session that controls it. ● running · ○ closed · ◌ planned (dashed outline)."));
+  }
   function render(s) {
     var interval = (s.heartbeat_interval_min || 60) * 60000;
     var age = Date.now() - Date.parse(s.heartbeat_utc);
@@ -127,6 +227,8 @@ footer { margin-top: 32px; color: var(--muted); font-size: .8rem; }
       need.className = "card need no";
       need.appendChild(el("div", "big", "Nothing needs you"));
     }
+
+    try { renderSessions(s.sessions); } catch (e) { document.getElementById("sessions").hidden = document.getElementById("sessions-h").hidden = true; }
 
     var lanes = document.getElementById("lanes"); lanes.textContent = "";
     (s.lanes || []).forEach(function (l) {

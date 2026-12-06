@@ -15,6 +15,92 @@
       "Before 12/12: desktop hub, GCP credit plan (>= $98), save the PC data."
     ]
   },
+  "sessions": [
+    {
+      "name": "director",
+      "role": "director",
+      "area": "compute, NERSC, main merges",
+      "host": "laptop",
+      "account": "claude-bailey",
+      "model": "Fable 5.2",
+      "controlled_by": "Joseph",
+      "state": "running"
+    },
+    {
+      "name": "director-note",
+      "role": "director",
+      "area": "note and paper",
+      "host": "hub-vm",
+      "account": "claude-bailey",
+      "model": "Fable 5.2",
+      "controlled_by": "Joseph",
+      "state": "planned"
+    },
+    {
+      "name": "cov2d",
+      "role": "lane",
+      "host": "laptop",
+      "controlled_by": "director",
+      "state": "closed"
+    },
+    {
+      "name": "tier3-design",
+      "role": "lane",
+      "host": "laptop",
+      "controlled_by": "director",
+      "state": "closed"
+    },
+    {
+      "name": "tune-generator",
+      "role": "lane",
+      "host": "laptop",
+      "controlled_by": "director",
+      "state": "closed"
+    },
+    {
+      "name": "limitation-resolver",
+      "role": "lane",
+      "host": "laptop",
+      "controlled_by": "director",
+      "state": "closed"
+    },
+    {
+      "name": "ibu-chi",
+      "role": "lane",
+      "host": "laptop",
+      "controlled_by": "director",
+      "state": "closed"
+    },
+    {
+      "name": "minerva-lib",
+      "role": "lane",
+      "host": "laptop",
+      "controlled_by": "director",
+      "state": "closed"
+    },
+    {
+      "name": "journal-editor",
+      "role": "lane",
+      "host": "hub-vm",
+      "controlled_by": "director",
+      "state": "planned"
+    },
+    {
+      "name": "rewrite-helper",
+      "role": "lane",
+      "host": "hub-vm",
+      "controlled_by": "director",
+      "state": "planned"
+    },
+    {
+      "name": "infra",
+      "role": "lane",
+      "host": "hub-vm",
+      "account": "claude-bailey",
+      "controlled_by": "director",
+      "state": "running"
+    }
+  ],
   "lanes": [
     {
       "name": "PG replay, B3",
