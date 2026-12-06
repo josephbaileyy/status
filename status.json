@@ -1,18 +1,17 @@
 {
   "schema": "omnifold-status/2",
-  "heartbeat_utc": "2026-12-06T20:47:51Z",
+  "heartbeat_utc": "2026-12-06T23:41:08Z",
   "heartbeat_interval_min": 60,
   "source": "director session (laptop), updated by hand",
   "state": "ok",
-  "state_note": "Lanes paused around 19:45-20:40Z on the shared Claude limit and resumed. NERSC cert valid to 12-06 06:24Z. CPU allocation 86.4 node-h; GPU 20,197.",
+  "state_note": "Laptop restarted and updated to macOS 27 at ~23:35Z; lanes are reopening. NERSC cert valid to 12-07 22:30Z. The hub VM is running (8 cores, 32 GB) and the first sessions are moving to it.",
   "joseph_needed": {
     "needed": true,
-    "urgent": true,
+    "urgent": false,
     "items": [
-      "Before 12-07 00:43Z: renew the NERSC cert (before ~22:00Z lets the IBU coverage results be fetched tonight).",
       "Three note decisions on the Overleaf Sec. 1.2 rewrite (fix the one brace? adopt the draft as written? who does the restructure?).",
       "By ~12-09: back up two large protected datasets: more HPSS tape quota (~250 GB, your NERSC request) or a CFS m3246 copy (~243 GB; CFS has ~9.5 TB free, but it exceeds your personal 3 TB rule)?",
-      "Before 12/12: desktop hub, GCP credit plan (>= $98), save the PC data."
+      "Before 12/12: desktop hub plan, and save the PC data."
     ]
   },
   "sessions": [
@@ -21,7 +20,7 @@
       "role": "director",
       "area": "compute, NERSC, main merges",
       "host": "laptop",
-      "account": "claude-bailey",
+      "account": "Max",
       "model": "Fable 5.2",
       "controlled_by": "Joseph",
       "state": "running"
@@ -31,7 +30,7 @@
       "role": "director",
       "area": "note and paper",
       "host": "hub-vm",
-      "account": "claude-bailey",
+      "account": "Max",
       "model": "Fable 5.2",
       "controlled_by": "Joseph",
       "state": "planned"
@@ -41,14 +40,18 @@
       "role": "lane",
       "host": "laptop",
       "controlled_by": "director",
-      "state": "closed"
+      "state": "running",
+      "account": "school",
+      "model": "Opus 5.5"
     },
     {
       "name": "tier3-design",
       "role": "lane",
       "host": "laptop",
       "controlled_by": "director",
-      "state": "closed"
+      "state": "running",
+      "account": "school",
+      "model": "Opus 5.5"
     },
     {
       "name": "tune-generator",
@@ -69,7 +72,9 @@
       "role": "lane",
       "host": "laptop",
       "controlled_by": "director",
-      "state": "closed"
+      "state": "running",
+      "account": "school",
+      "model": "Opus 5.5"
     },
     {
       "name": "minerva-lib",
@@ -96,9 +101,10 @@
       "name": "infra",
       "role": "lane",
       "host": "hub-vm",
-      "account": "claude-bailey",
+      "account": "Max",
       "controlled_by": "director",
-      "state": "running"
+      "state": "running",
+      "model": "Opus 5.5"
     }
   ],
   "lanes": [
@@ -132,8 +138,8 @@
       "name": "IBU coverage",
       "owner": "tier3-design",
       "state": "running",
-      "line": "The 4 GPU bulk jobs started early (~11:58Z) and are RUNNING; each has an ~11 h limit, so they end by ~23:00Z. The results-collection launcher is approved and pushed.",
-      "updated_utc": "2026-12-06T16:43:10Z",
+      "line": "The 4 GPU bulk jobs were due to finish by ~23:00Z. Collecting the results follows tonight, now that the laptop is back and the cert is renewed.",
+      "updated_utc": "2026-12-06T23:41:08Z",
       "eta_text": "results ~12-07 if the fetch fits before the cert expires",
       "eta_basis": "jobs end by ~23:00Z; the fetch needs ~1.5 h of cert, so it must start by ~23:10Z or wait for Joseph's renewal",
       "next": [
@@ -186,9 +192,9 @@
     {
       "name": "Hub",
       "owner": "director",
-      "state": "stopped",
-      "line": "Delta in use: env built, charge measured (per core; memory counts too, so tasks request 1.9 GB), pilot passed, 30-case array running. Laptop: 47 GB free. NERSC home 96.6% full: backup's copy is the cause; a quota gate is live and a move to CFS is planned.",
-      "updated_utc": "2026-12-06T05:47:32Z",
+      "state": "running",
+      "line": "Hub VM running since 22:48Z (8 cores, 32 GB): repo clone, Python 3.12 and TeX Live 2024 installed. A laptop-to-VM message test passed both ways. The first VM lane (infra) built the 'who runs where' figure on this page. Laptop: 79 GB free after the restart.",
+      "updated_utc": "2026-12-06T23:41:08Z",
       "eta_text": "hub before 12/12",
       "next": [
         "Backup copy to CFS (needs one config change from Joseph)",
