@@ -1,6 +1,6 @@
 {
   "schema": "omnifold-status/2",
-  "heartbeat_utc": "2026-12-06T02:47:35Z",
+  "heartbeat_utc": "2026-12-06T05:47:32Z",
   "heartbeat_interval_min": 60,
   "source": "director session (laptop), updated by hand",
   "state": "ok",
@@ -10,7 +10,8 @@
     "urgent": false,
     "items": [
       "Before 12-07 00:43Z: renew the NERSC cert.",
-      "Optional: stop colima if unused (it holds 2 old worktrees and a temp clone).",
+      "Soon: one backup config change for the move to CFS (details to follow).",
+      "Optional: stop colima if unused.",
       "Before 12/12: desktop hub, GCP credit plan (>= $98), save the PC data."
     ]
   },
@@ -18,69 +19,70 @@
     {
       "name": "PG replay, B3",
       "owner": "tune-generator",
-      "state": "running",
-      "line": "Run 14 passed (GO, 25/25 checks; output bytes identical to run 13). The schema file is filled from run 14's output; its PR's tests are running.",
-      "updated_utc": "2026-12-06T02:47:35Z",
-      "eta_text": "PR ~12-06 05:00Z",
-      "eta_basis": "pg suites + 51-step CI at nice 10 (~1.5-2 h at current load); then the G plan",
+      "state": "ok",
+      "line": "Run 14 passed and its schema fill merged (#1759). Idle until next session's G plan.",
+      "updated_utc": "2026-12-06T05:47:32Z",
+      "eta_text": "G plan next session",
+      "eta_basis": "plan first; CPU bound 2.0 node-h with the balance gate",
       "next": [
-        "r14 PR merge",
-        "G plan (CPU-only, CPU gate)"
+        "G plan"
       ]
     },
     {
       "name": "Access-time fences",
       "owner": "cov2d",
       "state": "running",
-      "line": "Guard rev 7 live (exempts the IBU coverage trial job). Fenced and acked the M6 redeploy, B3 run 14, the trial job and the E_avail P submit tonight.",
-      "updated_utc": "2026-12-06T02:47:35Z",
+      "line": "Guard rev 8a live (exempts U-A while it runs). Tonight: fenced the M6 redeploy, trial job and its fetch, B3 run 14, P and its fetch, U-A, a NERSC home scan and an input existence probe.",
+      "updated_utc": "2026-12-06T05:47:32Z",
       "eta_text": "ongoing",
       "next": [
-        "Guard rev 7.1 (P exempt) -> results fetch + U-A",
-        "Rev 7.2 after U-A"
+        "Data check after U-A ends",
+        "U-A fetch",
+        "IBUCOV-F bulk + rev 8b"
       ],
-      "eta_basis": "one window at a time; next guard rev 7.1 after P's submit"
+      "eta_basis": "one window at a time"
     },
     {
       "name": "IBU coverage",
       "owner": "tier3-design",
       "state": "running",
-      "line": "Fixed code (M6) redeployed; the GPU trial job ran and completed early on backfill. Next: fetch its results, finish the last 30 pre-submit test cases (on Delta or the laptop), then submit the 4 GPU bulk jobs (regular queue; premium was refused).",
-      "updated_utc": "2026-12-06T02:47:35Z",
-      "eta_text": "results ~12-09 to 12-11",
-      "eta_basis": "fetch tonight; gate ~3-4 h; bulk = 4 x ~11 h on regular GPU QOS plus an unknown queue wait (the trial's measured wait will be the guide)",
+      "line": "Trial job PASSED (7 min on 4 GPUs; ran early on backfill). The last 30 pre-submit test cases are running on Delta now (15 tasks; the Delta pilot reproduced the laptop's results). Then the 4 GPU bulk jobs (regular queue).",
+      "updated_utc": "2026-12-06T05:47:32Z",
+      "eta_text": "results ~12-08 to 12-10",
+      "eta_basis": "Delta array ~1 h; bulk = 4 x ~11 h on regular GPU QOS plus an unknown queue wait (the trial waited ~16 min, a lower bound for 11 h jobs)",
       "next": [
-        "Fetch the trial job's results (after P, under rev 7.1)",
-        "Finish the pre-submit gate",
-        "Bulk submit; guard rev 8"
+        "Delta gate results",
+        "Bulk launcher, fence, submit",
+        "Guard rev 8b"
       ]
     },
     {
       "name": "E_avail 139.57 switch",
       "owner": "ibu-chi",
       "state": "running",
-      "line": "P (the patch job, 4 CPU node-h) is acked and submitting on NERSC now; U-A follows under guard rev 7.1. The note's E_avail wording waits for the rebuilt numbers.",
-      "updated_utc": "2026-12-06T02:47:35Z",
-      "eta_text": "CP2 12-08 18:00Z",
-      "eta_basis": "P ~4 h + queue; U-A after; fetches; if CP2 misses, v1 keeps 135 MeV for affected results",
+      "line": "P FAILED safely (its checks stopped it in 9 min: a tool's output format, a 3D input missing a variable, and a wrong marker-row premise). U-A is RUNNING (started early on backfill). P is being fixed as a new revision.",
+      "updated_utc": "2026-12-06T05:47:32Z",
+      "eta_text": "CP2 12-08 18:00Z: U-A items on track; P-dependent items keep 135 MeV",
+      "eta_basis": "U-A ends by ~07:30Z then fetch; P needs a fix, review, rebinding and a new queue wait; 12-04 rule: a miss keeps 135 MeV",
       "next": [
-        "P submit and fetch",
-        "U-A submit (rev 7.1)",
-        "U-B fill after P's fetch",
-        "#1755 record-checks follow-up merging"
+        "U-A fetch",
+        "Data check (marker column)",
+        "Fixed P revision",
+        "3D/4D results stay 135 MeV (open item)"
       ]
     },
     {
       "name": "FDBIAS bias term",
       "owner": "limitation-resolver",
       "state": "running",
-      "line": "Region checks v1.4/v1.4.1 merged (#1749). The high-W split's quick look shows structure inside W>2.2 that cancels; unverified and uncited until a NERSC read of old closure outputs (last in order).",
-      "updated_utc": "2026-12-06T02:47:35Z",
-      "eta_text": "split check last in NERSC order",
-      "eta_basis": "no wording depends on it; v2 list if the outputs were purged",
+      "line": "The A0-L run was already done; its 'held' verdict is a fixed label (recorded, #1761). Open item: A0-N feasibility. All 206 of its NERSC inputs are present (existence probe), and a tape copy covers every one.",
+      "updated_utc": "2026-12-06T05:47:32Z",
+      "eta_text": "A0-N read by ~12-24",
+      "eta_basis": "oldest inputs purge-exposed from ~01-04; release waits for the 139.57 MeV products (v2)",
       "next": [
-        "Split first-look PR",
-        "App. D context item to JE (with the rebuilds)"
+        "A0-N reader (local)",
+        "A0-N NERSC read",
+        "Split check (later)"
       ]
     },
     {
@@ -101,52 +103,57 @@
       "name": "Hub",
       "owner": "director",
       "state": "stopped",
-      "line": "Laptop is the bottleneck (load up to 70, disk to 21 GB). Fixed: Spotlight exclusions, update paused, 13 merged worktrees removed (39 GB free). Delta now usable unattended: env set up, charge test run, test campaigns next. Hosting consult saved in autonomy/.",
-      "updated_utc": "2026-12-06T02:47:35Z",
-      "eta_text": "Delta campaigns from 12-06; hub before 12/12",
+      "line": "Delta in use: env built, charge measured (per core; memory counts too, so tasks request 1.9 GB), pilot passed, 30-case array running. Laptop: 47 GB free. NERSC home 96.6% full: backup's copy is the cause; a quota gate is live and a move to CFS is planned.",
+      "updated_utc": "2026-12-06T05:47:32Z",
+      "eta_text": "hub before 12/12",
       "next": [
-        "Delta pilot, then the 30 gate test cases",
+        "Backup copy to CFS (needs one config change from Joseph)",
         "Self-hosted GitHub runner on the desktop",
         "Family desktop as trip hub"
       ],
-      "eta_basis": "Delta pilot after the charge check (~2 h); desktop hub setup before the trip"
+      "eta_basis": "desktop setup before the trip"
     }
   ],
   "recent_merges": [
     {
-      "pr": 1754,
-      "merged_utc": "2026-12-06T02:21:42Z",
-      "title": "[checks] C-PUBLISH guard in check_sec4: pin the E_avail manifest, every anchor once"
+      "pr": 1763,
+      "merged_utc": "2026-12-06T05:23:28Z",
+      "title": "[binding3] P diagnosis: the cv read script and fence note"
     },
     {
-      "pr": 1753,
-      "merged_utc": "2026-12-06T01:59:09Z",
-      "title": "[decision] IBUCOV-F amendment 5 rev 4.3 bound; M6 = 6eff18d0"
+      "pr": 1762,
+      "merged_utc": "2026-12-06T05:05:40Z",
+      "title": "[receipt] EAVAIL139 U-A submit"
     },
     {
-      "pr": 1752,
-      "merged_utc": "2026-12-06T01:11:11Z",
-      "title": "[code] IBUCOV-F rev 4.3: the logged-row limit cap accepts the real log"
+      "pr": 1756,
+      "merged_utc": "2026-12-06T05:01:18Z",
+      "title": "[receipt] EAVAIL139 P submit and fetch"
     },
     {
-      "pr": 1751,
-      "merged_utc": "2026-12-06T01:09:51Z",
-      "title": "COVFIX PG round 19: a gst's schema is its parsed StreamerInfo list"
+      "pr": 1761,
+      "merged_utc": "2026-12-06T04:41:37Z",
+      "title": "FDBIAS record: A0-L label; open item A0-N"
     },
     {
-      "pr": 1749,
-      "merged_utc": "2026-12-06T01:26:08Z",
-      "title": "REGCOV v1.4/v1.4.1: generator comparisons in the regions"
+      "pr": 1758,
+      "merged_utc": "2026-12-06T03:58:11Z",
+      "title": "[guard] cov2d guard rev 7"
     },
     {
-      "pr": 1750,
-      "merged_utc": "2026-12-05T23:59:00Z",
-      "title": "[note/v1] Batch R11 v4: regional shares, scoped to four regions"
+      "pr": 1759,
+      "merged_utc": "2026-12-06T03:52:24Z",
+      "title": "COVFIX PG B3 run 14 GO and schema fill"
     },
     {
-      "pr": 1748,
-      "merged_utc": "2026-12-05T23:12:16Z",
-      "title": "[note] Batch R11 v4: Sec. 5's regional shares"
+      "pr": 1757,
+      "merged_utc": "2026-12-06T03:51:46Z",
+      "title": "REGCOV split first look"
+    },
+    {
+      "pr": 1755,
+      "merged_utc": "2026-12-06T03:05:30Z",
+      "title": "[ci] record-checks: C-PUBLISH manifest steps"
     }
   ],
   "queue": [
@@ -154,9 +161,17 @@
       "item": "Delta test-campaign runner (charge check, pilot, then the IBU coverage gate's 30 cases); 150 CPU-h weekly cap",
       "state": "running",
       "owner": "minerva-lib",
-      "after": "charge check (~2 h)",
-      "eta_text": "pilot ~12-06 05:00Z",
-      "eta_basis": "balance re-reads until ~04:00Z; pilot ~1.5 h"
+      "after": "pilot passed",
+      "eta_text": "array ~06:30Z",
+      "eta_basis": "15 tasks x ~1 h in parallel"
+    },
+    {
+      "item": "NERSC home 96.6% full: backup quota gate (live); move the backup copy to CFS m3246",
+      "state": "running",
+      "owner": "minerva-lib, cov2d",
+      "after": "CFS quota read + DTN route design",
+      "eta_text": "before the 12-07 backup",
+      "eta_basis": "tomorrow's NERSC copy refuses safely until then"
     },
     {
       "item": "Region shape check: (a) low-recoil and (b) high-E_avail/high-W, each as a share of the total vs Tune v1 (normalization-free)",
