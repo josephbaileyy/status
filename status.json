@@ -1,15 +1,15 @@
 {
   "schema": "omnifold-status/2",
-  "heartbeat_utc": "2026-12-06T23:41:08Z",
+  "heartbeat_utc": "2026-12-06T23:59:43Z",
   "heartbeat_interval_min": 60,
   "source": "director session (laptop), updated by hand",
   "state": "ok",
-  "state_note": "Laptop restarted and updated to macOS 27 at ~23:35Z; lanes are reopening. NERSC cert valid to 12-07 22:30Z. The hub VM is running (8 cores, 32 GB) and the first sessions are moving to it.",
+  "state_note": "Laptop back on macOS 27; cov2d, tier3-design and ibu-chi reopened. The IBU coverage results download started 23:56Z. Hub VM running (8 cores, 32 GB): journal-editor moved there; the note director starts there next. NERSC cert valid to 12-07 22:30Z.",
   "joseph_needed": {
     "needed": true,
     "urgent": false,
     "items": [
-      "Three note decisions on the Overleaf Sec. 1.2 rewrite (fix the one brace? adopt the draft as written? who does the restructure?).",
+      "Keep the laptop on AC with the lid open until the IBU results download ends (~01:30Z).",
       "By ~12-09: back up two large protected datasets: more HPSS tape quota (~250 GB, your NERSC request) or a CFS m3246 copy (~243 GB; CFS has ~9.5 TB free, but it exceeds your personal 3 TB rule)?",
       "Before 12/12: desktop hub plan, and save the PC data."
     ]
@@ -33,7 +33,7 @@
       "account": "Max",
       "model": "Fable 5.2",
       "controlled_by": "Joseph",
-      "state": "planned"
+      "state": "running"
     },
     {
       "name": "cov2d",
@@ -87,14 +87,16 @@
       "name": "journal-editor",
       "role": "lane",
       "host": "hub-vm",
-      "controlled_by": "director",
-      "state": "planned"
+      "controlled_by": "director-note",
+      "state": "running",
+      "account": "Max",
+      "model": "Opus 5.5"
     },
     {
       "name": "rewrite-helper",
       "role": "lane",
       "host": "hub-vm",
-      "controlled_by": "director",
+      "controlled_by": "director-note",
       "state": "planned"
     },
     {
@@ -103,8 +105,17 @@
       "host": "hub-vm",
       "account": "Max",
       "controlled_by": "director",
-      "state": "running",
+      "state": "closed",
       "model": "Opus 5.5"
+    },
+    {
+      "name": "desk",
+      "role": "desk",
+      "area": "Joseph's front door",
+      "host": "laptop",
+      "account": "personal",
+      "controlled_by": "Joseph",
+      "state": "planned"
     }
   ],
   "lanes": [
@@ -138,8 +149,8 @@
       "name": "IBU coverage",
       "owner": "tier3-design",
       "state": "running",
-      "line": "The 4 GPU bulk jobs were due to finish by ~23:00Z. Collecting the results follows tonight, now that the laptop is back and the cert is renewed.",
-      "updated_utc": "2026-12-06T23:41:08Z",
+      "line": "All 4 GPU bulk jobs completed. The results download started at 23:56Z and runs for up to about 1.5 h.",
+      "updated_utc": "2026-12-06T23:59:43Z",
       "eta_text": "results ~12-07 if the fetch fits before the cert expires",
       "eta_basis": "jobs end by ~23:00Z; the fetch needs ~1.5 h of cert, so it must start by ~23:10Z or wait for Joseph's renewal",
       "next": [
@@ -179,8 +190,8 @@
       "name": "Note",
       "owner": "journal-editor, rewrite-helper",
       "state": "running",
-      "line": "Sec. 4 definition sentence is on main and v1. A co-author rewrote Sec. 1.2 on Overleaf (draft with placeholders and a restructuring request; the Overleaf build currently has one unmatched brace). All syncs are held; a port plan is being drafted; three decisions are with Joseph.",
-      "updated_utc": "2026-12-06T20:47:51Z",
+      "line": "Joseph decided: apply the one-line build fix to the co-author's Sec. 1 note, and do the co-author's restructure (with the appendix cuts) in v1. A first restructured draft exists; journal-editor now runs on the hub VM and is checking that the VM builds the note identically.",
+      "updated_utc": "2026-12-06T23:59:43Z",
       "eta_text": "held for Joseph",
       "eta_basis": "port plan ready soon; nothing prints until Joseph confirms",
       "next": [
