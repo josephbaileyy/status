@@ -1,6 +1,6 @@
 {
   "schema": "omnifold-status/2",
-  "heartbeat_utc": "2026-12-06T16:43:10Z",
+  "heartbeat_utc": "2026-12-06T17:47:38Z",
   "heartbeat_interval_min": 60,
   "source": "director session (laptop), updated by hand",
   "state": "ok",
@@ -9,8 +9,8 @@
     "needed": true,
     "urgent": true,
     "items": [
-      "Before 12-07 00:43Z: renew the NERSC cert (renewing before ~22:00Z lets the IBU coverage results be fetched tonight).",
-      "Decide: request more NERSC HPSS tape quota (~250 GB) for the protected-data backups? (HPSS is 464/512 GiB.) Or tell me the m3246 CFS quota if you know it.",
+      "Before 12-07 00:43Z: renew the NERSC cert (before ~22:00Z lets the IBU coverage results be fetched tonight).",
+      "By ~12-09: may we ask NERSC for ~250 GB more HPSS tape quota to back up two large protected datasets (bank sweep 71.6 GB, purgeable from 12-20; universes file 171 GB, from 01-08)? If not, OK to copy at least the bank sweep to CFS m3246?",
       "Soon: one backup config change for the move to CFS (details to follow).",
       "Before 12/12: desktop hub, GCP credit plan (>= $98), save the PC data."
     ]
@@ -32,16 +32,15 @@
       "name": "Access-time fences",
       "owner": "cov2d",
       "state": "running",
-      "line": "Guard rev 9 (closed world: any unlisted job of ours blocks windows) approved; installs after the GPU jobs end. Protected-data purge audit: ~170 GB of protected files become purge-eligible 12-20 to 01-05; HPSS is 464/512 GiB, so the backlog does not fit. Planning HPSS + CFS copies + regeneration.",
-      "updated_utc": "2026-12-06T16:43:10Z",
+      "line": "Protected-data purge audit done: 4 urgent protected items now on tape; ~5-6 GB more fits and is approved; the two big ones (71.6 GB bank sweep from 12-20; 171 GB universes file from 01-08) need more tape quota or a CFS copy (Joseph). Guard rev 9 installs after the GPU jobs.",
+      "updated_utc": "2026-12-06T17:47:38Z",
       "eta_text": "protected backups by 12-10",
       "next": [
-        "Coverage table",
-        "Small protected files to tape",
-        "Plan for the large sets (HPSS/CFS)",
-        "Rev 9 install"
+        "Small protected set to tape",
+        "Large set (quota/CFS decision)",
+        "Rev 9 install ~23:15Z"
       ],
-      "eta_basis": "coverage table tonight; small files first; large sets streamed; quota-limited"
+      "eta_basis": "small set now; large set waits on Joseph's quota decision"
     },
     {
       "name": "IBU coverage",
@@ -61,13 +60,12 @@
       "name": "E_avail 139.57 switch",
       "owner": "ibu-chi",
       "state": "running",
-      "line": "v1 E_avail closed at 135 MeV: manifest and open item updated (#1771). Generator raw inputs (~7.5 GB, no tape copy, purge-exposed ~12-17) are being archived to tape; two safe stops so far (tool missing on one node, links), a probe is checking the tape tool.",
-      "updated_utc": "2026-12-06T16:43:10Z",
-      "eta_text": "generator archive before ~12-10",
-      "eta_basis": "htar availability probe, then archive (login, xfer job, or streamed tar)",
+      "line": "v1 closed at 135 MeV. The generator raw inputs (7.5 GB) are now on tape and verified. The one-cell size-check gap is recorded for v2 (rounding noise is the wrong comparator; a paired 135/139.57 test is the v2 plan).",
+      "updated_utc": "2026-12-06T17:47:38Z",
+      "eta_text": "v2 work queued",
+      "eta_basis": "P fix, U-B and the generator grids wait for v2",
       "next": [
-        "htar probe",
-        "Generator raw archive",
+        "Order-3 + R08 PRs",
         "P fix rev (v2)"
       ]
     },
@@ -75,13 +73,13 @@
       "name": "FDBIAS bias term",
       "owner": "limitation-resolver",
       "state": "running",
-      "line": "A0-N feasibility PASSED: all 201 runs of all 11 model variations reproduced exactly from their own seeds (zero residual). Records merged (#1776). Now building the toy-run driver (A1) locally; the 139.57-MeV-dependent steps are v2.",
-      "updated_utc": "2026-12-06T16:43:10Z",
-      "eta_text": "A1 local build ongoing",
-      "eta_basis": "0 node-h; release waits for 139.57 products (v2); post-release compute ~300 node-h, mostly GPU",
+      "line": "A0-N legacy PASS bound (#1777). Toy driver A1 passes its tests; first reads found 8 fixable gaps (being fixed). A coverage check (are any reweightings zero on events that matter? NuWro's fine variation may fail) is built and merging; ~0.25 node-h on NERSC.",
+      "updated_utc": "2026-12-06T17:47:38Z",
+      "eta_text": "coverage check tonight or tomorrow",
+      "eta_basis": "must finish before ~22:30Z or wait until after the IBU coverage fetch",
       "next": [
-        "A1 driver + tests + read",
-        "C-REPLAY design (low priority)",
+        "Coverage check run",
+        "A1 v2 + closure reads",
         "Release (v2)"
       ]
     },
@@ -89,12 +87,13 @@
       "name": "Note",
       "owner": "journal-editor, rewrite-helper",
       "state": "running",
-      "line": "No E_avail wording change for v1: the note already says 135 MeV everywhere and promises no switch. Region shares (R11) on main and v1.",
-      "updated_utc": "2026-12-06T11:47:25Z",
-      "eta_text": "ongoing",
-      "eta_basis": "",
+      "line": "One sentence added to Sec. 4 (#1778, merging): our analysis and the Ascencio et al. measurement use different definitions of true E_avail. The v1 copy and Overleaf sync follow. A broken shared bibliography-tool cache on the laptop has a documented workaround.",
+      "updated_utc": "2026-12-06T17:47:38Z",
+      "eta_text": "v1 copy after #1778",
+      "eta_basis": "hand-merged byte copy",
       "next": [
-        "App. D region context item",
+        "#1778 merge",
+        "v1 copy",
         "Overleaf sync"
       ]
     },
