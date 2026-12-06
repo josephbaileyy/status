@@ -1,6 +1,6 @@
 {
   "schema": "omnifold-status/2",
-  "heartbeat_utc": "2026-12-06T05:47:32Z",
+  "heartbeat_utc": "2026-12-06T08:47:30Z",
   "heartbeat_interval_min": 60,
   "source": "director session (laptop), updated by hand",
   "state": "ok",
@@ -46,57 +46,57 @@
       "name": "IBU coverage",
       "owner": "tier3-design",
       "state": "running",
-      "line": "Trial job PASSED (7 min on 4 GPUs; ran early on backfill). The last 30 pre-submit test cases are running on Delta now (15 tasks; the Delta pilot reproduced the laptop's results). Then the 4 GPU bulk jobs (regular queue).",
-      "updated_utc": "2026-12-06T05:47:32Z",
+      "line": "Pre-submit test run complete (all deliberately broken versions caught, after 3 test gaps were fixed with tests only). The launcher for the 4 GPU bulk jobs is approved; submit after cov2d's fence.",
+      "updated_utc": "2026-12-06T08:47:30Z",
       "eta_text": "results ~12-08 to 12-10",
-      "eta_basis": "Delta array ~1 h; bulk = 4 x ~11 h on regular GPU QOS plus an unknown queue wait (the trial waited ~16 min, a lower bound for 11 h jobs)",
+      "eta_basis": "4 x ~11 h on regular GPU QOS plus a queue wait; the scheduler's per-job estimates come with the submit",
       "next": [
-        "Delta gate results",
-        "Bulk launcher, fence, submit",
-        "Guard rev 8b"
+        "Bulk submit (4 jobs)",
+        "Guard rev 8b",
+        "Fetch, then readout"
       ]
     },
     {
       "name": "E_avail 139.57 switch",
       "owner": "ibu-chi",
       "state": "running",
-      "line": "P FAILED safely (its checks stopped it in 9 min: a tool's output format, a 3D input missing a variable, and a wrong marker-row premise). U-A is RUNNING (started early on backfill). P is being fixed as a new revision.",
-      "updated_utc": "2026-12-06T05:47:32Z",
-      "eta_text": "CP2 12-08 18:00Z: U-A items on track; P-dependent items keep 135 MeV",
-      "eta_basis": "U-A ends by ~07:30Z then fetch; P needs a fix, review, rebinding and a new queue wait; 12-04 rule: a miss keeps 135 MeV",
+      "line": "Decision (#1766): the note's v1 keeps 135 MeV throughout; the full 139.57 switch goes to v2 (P failed safely; switching only central values would mix the covariance). U-A is running; its result supplies one labelled definition-check number. P is being fixed for v2.",
+      "updated_utc": "2026-12-06T08:47:30Z",
+      "eta_text": "v1 at 135 MeV; v2 switch later",
+      "eta_basis": "U-A ends ~07:30Z-ish, then fetch; fixed P, U-B and order 3 for v2",
       "next": [
         "U-A fetch",
         "Data check (marker column)",
-        "Fixed P revision",
-        "3D/4D results stay 135 MeV (open item)"
+        "Fixed P revision (v2)",
+        "Order 3 scoping note by 12-07 06Z"
       ]
     },
     {
       "name": "FDBIAS bias term",
       "owner": "limitation-resolver",
       "state": "running",
-      "line": "The A0-L run was already done; its 'held' verdict is a fixed label (recorded, #1761). Open item: A0-N feasibility. All 206 of its NERSC inputs are present (existence probe), and a tape copy covers every one.",
-      "updated_utc": "2026-12-06T05:47:32Z",
-      "eta_text": "A0-N read by ~12-24",
-      "eta_basis": "oldest inputs purge-exposed from ~01-04; release waits for the 139.57 MeV products (v2)",
+      "line": "A0-N feasibility part 1 showed each run's true distribution is a seed-chosen half of the simulation, so the old 'all runs agree' rule was wrong. Redesigned: each run is rebuilt exactly from its own seed and checked to 1e-9. Section text and code passed review; a 1-node NERSC job (<=0.5 node-h) is being built.",
+      "updated_utc": "2026-12-06T08:47:30Z",
+      "eta_text": "A0-N NERSC run by ~12-24",
+      "eta_basis": "job build + fence; oldest inputs purge-exposed ~01-04; release waits for 139.57 products (v2)",
       "next": [
-        "A0-N reader (local)",
-        "A0-N NERSC read",
-        "Split check (later)"
+        "A0-N job PR + merge",
+        "Job connect, fence, run",
+        "Bias-to-uncertainty release (v2)"
       ]
     },
     {
       "name": "Note",
       "owner": "journal-editor, rewrite-helper",
       "state": "running",
-      "line": "R11 v4 (region shares, scoped to four regions) on main and v1. An E_avail anchor guard is in the note checks (#1754). The E_avail definition wording waits for the rebuilt numbers.",
-      "updated_utc": "2026-12-06T02:47:35Z",
-      "eta_text": "binding (b) with the rebuilds ~12-08/09",
-      "eta_basis": "follows E_avail order 5; a CP2-miss wording variant comes first if needed",
+      "line": "v1 keeps 135 MeV for E_avail (decision #1766); a definition-check sentence may use U-A's 139.57 result if its gates pass. R11 region shares are on main and v1.",
+      "updated_utc": "2026-12-06T08:47:30Z",
+      "eta_text": "definition-check batch after U-A lands",
+      "eta_basis": "needs U-A's fetch, the size check passing, and the manifest rebuild",
       "next": [
-        "Binding (b) with the rebuilds",
+        "Definition-check batch",
         "App. D region context item",
-        "Overleaf sync by rewrite-helper"
+        "Overleaf sync"
       ]
     },
     {
@@ -116,9 +116,24 @@
   ],
   "recent_merges": [
     {
+      "pr": 1766,
+      "merged_utc": "2026-12-06T07:31:21Z",
+      "title": "[decision] EAVAIL139-V1 keeps 135 MeV in v1; one definition-check number from U-A"
+    },
+    {
+      "pr": 1765,
+      "merged_utc": "2026-12-06T07:03:57Z",
+      "title": "FDBIAS readset tests: remove their temp dirs"
+    },
+    {
+      "pr": 1764,
+      "merged_utc": "2026-12-06T06:22:33Z",
+      "title": "[guard] cov2d guard revs 7.1 and 8a"
+    },
+    {
       "pr": 1763,
       "merged_utc": "2026-12-06T05:23:28Z",
-      "title": "[binding3] P diagnosis: the cv read script and fence note"
+      "title": "[binding3] P diagnosis: the cv read script"
     },
     {
       "pr": 1762,
@@ -126,44 +141,22 @@
       "title": "[receipt] EAVAIL139 U-A submit"
     },
     {
-      "pr": 1756,
-      "merged_utc": "2026-12-06T05:01:18Z",
-      "title": "[receipt] EAVAIL139 P submit and fetch"
-    },
-    {
       "pr": 1761,
       "merged_utc": "2026-12-06T04:41:37Z",
       "title": "FDBIAS record: A0-L label; open item A0-N"
     },
     {
-      "pr": 1758,
-      "merged_utc": "2026-12-06T03:58:11Z",
-      "title": "[guard] cov2d guard rev 7"
-    },
-    {
       "pr": 1759,
       "merged_utc": "2026-12-06T03:52:24Z",
       "title": "COVFIX PG B3 run 14 GO and schema fill"
-    },
-    {
-      "pr": 1757,
-      "merged_utc": "2026-12-06T03:51:46Z",
-      "title": "REGCOV split first look"
-    },
-    {
-      "pr": 1755,
-      "merged_utc": "2026-12-06T03:05:30Z",
-      "title": "[ci] record-checks: C-PUBLISH manifest steps"
     }
   ],
   "queue": [
     {
-      "item": "Delta test-campaign runner (charge check, pilot, then the IBU coverage gate's 30 cases); 150 CPU-h weekly cap",
-      "state": "running",
+      "item": "Delta test campaigns: pilot + 30-case array done (per-core charge measured; 20.5 of 150 CPU-h this week)",
+      "state": "done",
       "owner": "minerva-lib",
-      "after": "pilot passed",
-      "eta_text": "array ~06:30Z",
-      "eta_basis": "15 tasks x ~1 h in parallel"
+      "eta_text": "done 12-06 ~06:40Z"
     },
     {
       "item": "NERSC home 96.6% full: backup quota gate (live); move the backup copy to CFS m3246",
