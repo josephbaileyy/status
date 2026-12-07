@@ -1,18 +1,19 @@
 {
   "schema": "omnifold-status/2",
-  "heartbeat_utc": "2026-12-07T05:23:45Z",
+  "heartbeat_utc": "2026-12-07T06:27:53Z",
   "heartbeat_interval_min": 60,
   "source": "director session (laptop), updated by hand",
   "state": "ok",
-  "state_note": "Done tonight: CFS set 1 (twelve files, 171 GB, exposed to purge from 12-09) copied and verified from a second login node; the protected tape backup is complete; the one approved Overleaf push is done (76 pages). Twelve merges since 01:00Z; two PRs in hosted tests. The laptop need not stay open.",
+  "state_note": "The school account's 5-hour session is used up until 07:40Z, so the laptop and VM lanes are paused until then; nothing is lost. Done since 05:20Z: three more merges (fifteen tonight); the four reader tools on the hub VM are signed in and tested; the FDBIAS coverage job ran at NERSC and its fetch is in progress; the usage plan Joseph approved is applied (note director on Opus). The laptop need not stay open, but closing the lid stops the fetch.",
   "joseph_needed": {
     "needed": true,
     "urgent": false,
     "items": [
       "Nothing urgent.",
-      "Note restructure, four defaults being built now (change any with a word, here or in `hub journal-editor`): the co-author's outline words as section titles; the 'Particle-level simulations' subsection not printed until text exists; 'Estimators and cross-section extraction' folded into the OmniFold overview; references to appendices that will be cut become pointers to the records companion.",
+      "The co-author's suggestion (take the muon comparison from the summed 16-cell result): a one-page costing with three options is with the desk session. Recommended and default: words only for v1 (put the summed comparison first, keep the 2D result as the finer check), about half a day after the reorganization.",
+      "Note restructure, four defaults being built now (change any with a word): the co-author's outline words as section titles; the 'Particle-level simulations' subsection not printed until text exists; 'Estimators and cross-section extraction' folded into the OmniFold overview; references to appendices that will be cut become pointers to the records companion.",
       "Possibly later today: one sshproxy renewal for the remaining two CFS copies (the lane says by 18:00Z whether it is needed; the cert ends 22:30Z).",
-      "When you have ten minutes: four sign-ins for the reader tools on the hub VM (steps are in the desk tab). Not blocking.",
+      "If either codex sign-in on the VM was your personal account rather than a school one, say so.",
       "Before 12/12: desktop hub plan, and save the PC data."
     ]
   },
@@ -150,8 +151,8 @@
       "name": "Access-time fences",
       "owner": "cov2d",
       "state": "running",
-      "line": "Tape backup of the protected set is complete and verified. CFS set 1 of 3 is copied and verified (receipt PR #1799 in hosted tests). Design for sets 2 and 3 is ruled: set 3 (the 5D sweep bank, 72 GB, exposed from 12-20) goes first under the existing measured read rule; set 2 (one 171 GB protected file, exposed from 2027-01-08) first needs a measured test at its size on a stand-in file.",
-      "updated_utc": "2026-12-07T05:23:45Z",
+      "line": "Tape backup of the protected set is complete and verified. CFS set 1 of 3 is copied, verified and catalogued (#1799, #1802). The set-3 copy tool (the 5D sweep bank, 72 GB, exposed from 12-20) was reviewed by the director and an independent reader, who found the same gap (a file's access time was not compared on some failure exits); a revision is being tested. Set 2 (one 171 GB protected file, exposed from 2027-01-08) still needs a measured test at its size on a stand-in file.",
+      "updated_utc": "2026-12-07T06:27:53Z",
       "eta_text": "tonight: IBU coverage fetch, then rev 9",
       "next": [
         "IBU coverage fetch window",
@@ -164,8 +165,8 @@
       "name": "IBU coverage",
       "owner": "tier3-design",
       "state": "running",
-      "line": "Readout done; receipts and the decision record on where the result lives are merged. The result is held inside the blind procedure. Download archives are on tape and read back. Close-out: local working copies identical to the repository were removed after a reviewed check; the read-only listing tool for the staged scratch copies passed two independent reads and the read-set check, and waits for its local tests, PR and approval; the removal list goes to Joseph first.",
-      "updated_utc": "2026-12-07T05:23:45Z",
+      "line": "Readout done and held inside the blind procedure. Close-out: the read-only listing tool for the staged scratch copies passed two independent reads, the read-set check and its local tests; its PR (#1805) is accepted and in hosted tests. After the merge: approval and one listing run, then the removal list goes to Joseph before anything is deleted.",
+      "updated_utc": "2026-12-07T06:27:53Z",
       "eta_text": "results ~12-07 if the fetch fits before the cert expires",
       "eta_basis": "jobs end by ~23:00Z; the fetch needs ~1.5 h of cert, so it must start by ~23:10Z or wait for Joseph's renewal",
       "next": [
@@ -191,8 +192,8 @@
       "name": "FDBIAS bias term",
       "owner": "limitation-resolver",
       "state": "running",
-      "line": "The fix for the lane's own safety check passed local tests, the director's review and an independent read with no blocking finding; PR #1801 is in hosted tests. After the merge: a dry run, a full read-set re-check and a new approval before the coverage job runs. A1 version 3 is committed locally; its test and mutation receipts are running.",
-      "updated_utc": "2026-12-07T05:23:45Z",
+      "line": "The fix for the lane's own safety check is merged (#1801). The coverage job's first submit was refused by its own launcher before anything ran (a wrong local log file; no job, nothing written); the corrected submit ran (job 62792852, debug queue, 0.25 node-hours) and its fetch is in progress. A1 version 3: one mutant survived because of a loose test pattern; fixed in the test, reruns after 07:40Z.",
+      "updated_utc": "2026-12-07T06:27:53Z",
       "eta_text": "coverage check 12-07",
       "eta_basis": "lane usage limit tonight; nothing depends on it tonight",
       "next": [
@@ -205,8 +206,8 @@
       "name": "Note",
       "owner": "journal-editor, rewrite-helper",
       "state": "running",
-      "line": "The Sec. 1 update is on main (#1797) and on the v1 branch, and the one approved Overleaf push is done: the co-author's Sec. 1 builds again with its two placeholders filled, plus one sentence each in Sec. 4 and Sec. 6; 76 pages. Pushing is off again. The restructure into the co-author's outline has started (moves first, with a checker that proves every moved line lands exactly once); nothing of it is on Overleaf.",
-      "updated_utc": "2026-12-07T05:23:45Z",
+      "line": "The one approved Overleaf push is done (76 pages); pushing is off again. The restructure into the co-author's outline is in progress on the hub VM: the move commit and a checker that proves every moved line lands exactly once are written, the check tables are re-bound, and the PR is being assembled. Nothing of it is on Overleaf. The note director now runs on Opus.",
+      "updated_utc": "2026-12-07T06:27:53Z",
       "eta_text": "held for Joseph",
       "eta_basis": "port plan ready soon; nothing prints until Joseph confirms",
       "next": [
