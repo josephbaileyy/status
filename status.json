@@ -1,6 +1,6 @@
 {
   "schema": "omnifold-status/2",
-  "heartbeat_utc": "2026-12-07T17:09:49Z",
+  "heartbeat_utc": "2026-12-07T17:13:11Z",
   "heartbeat_interval_min": 60,
   "source": "director session (laptop), updated by hand",
   "state": "ok",
@@ -9,7 +9,7 @@
     "needed": true,
     "urgent": false,
     "items": [
-      "The co-author's suggestion (take the muon comparison from the summed 16-cell result): a one-page costing with three options is with the desk session. Recommended and default: words only for v1 (put the summed comparison first, keep the 2D result as the finer check), about half a day after the reorganization.",
+      "Note round before the message to the co-author: your input on the shorter conclusions, in the director-note session (a packet is ready there from 18:00Z). If it is in by about 20:30Z, everything rides one version, ready for your word for ONE Overleaf push at about 01:30Z. Defaults if you say nothing: one push (the rest waits for the conclusions); no trimming of Sec. 3 beyond removing the two summary tables.",
       "Before 12/12: desktop hub plan, and save the PC data."
     ]
   },
@@ -212,8 +212,8 @@
       "name": "Note",
       "owner": "journal-editor, rewrite-helper",
       "state": "running",
-      "line": "Restructure live on Overleaf since 16:16Z (one commit; the hold is back on). Follow-ups wait for a new word: the sentence about the fine-grid release, and any softening of how the limits read.",
-      "updated_utc": "2026-12-07T16:17:08Z",
+      "line": "Restructure live on Overleaf since 16:16Z (hold back on). New round under way: bibliography titles, a generator subsection, the two summary tables removed, and the muon comparison in words only (Sec. 5.1 says it is a separate muon-only unfolding and brings the summed comparison forward as the first check; this closes the co-author's-suggestion costing). Conclusions wait for Joseph's input. Nothing is pushed without his word.",
+      "updated_utc": "2026-12-07T17:13:11Z",
       "eta_text": "held for Joseph",
       "eta_basis": "port plan ready soon; nothing prints until Joseph confirms",
       "next": [
