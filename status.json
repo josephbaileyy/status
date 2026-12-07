@@ -1,16 +1,15 @@
 {
   "schema": "omnifold-status/2",
-  "heartbeat_utc": "2026-12-07T16:17:08Z",
+  "heartbeat_utc": "2026-12-07T16:24:11Z",
   "heartbeat_interval_min": 60,
   "source": "director session (laptop), updated by hand",
   "state": "ok",
-  "state_note": "The restructured note is LIVE on Overleaf since 16:16Z (one commit, fast-forward; 43 pages; all 88 phrase checks passed just before the push). The push hold is back on. Joseph also said yes to phase 1 of the scratch cleanup; it is NOT started: its package goes through a PR, a read-set check and the director's GO first. The release manifest for the fine-grid files is on main (#1817); the FDBIAS A1 design PR (#1818) is in the merge queue.",
+  "state_note": "The restructured note is LIVE on Overleaf since 16:16Z (one commit; the push hold is back on). Joseph said yes to phase 1 of the scratch cleanup; it is NOT started: its package is in local checks, then a PR, a read-set check and the director's GO. The NERSC certificate was renewed and now runs to 16:18Z tomorrow. In the merge queue: the FDBIAS A1 design PR (#1818), on hosted tests. Lanes take the one local test slot in turn.",
   "joseph_needed": {
     "needed": true,
     "urgent": false,
     "items": [
       "The co-author's suggestion (take the muon comparison from the summed 16-cell result): a one-page costing with three options is with the desk session. Recommended and default: words only for v1 (put the summed comparison first, keep the 2D result as the finer check), about half a day after the reorganization.",
-      "Possibly later today: one sshproxy renewal for the remaining two CFS copies (the lane says by 18:00Z whether it is needed; the cert ends 22:30Z).",
       "Before 12/12: desktop hub plan, and save the PC data."
     ]
   },
