@@ -1,10 +1,10 @@
 {
   "schema": "omnifold-status/2",
-  "heartbeat_utc": "2026-12-07T17:44:08Z",
+  "heartbeat_utc": "2026-12-07T18:24:07Z",
   "heartbeat_interval_min": 60,
   "source": "director session (laptop), updated by hand",
   "state": "ok",
-  "state_note": "The restructured note is live on Overleaf since 16:16Z (hold back on). A second note round is under way before Joseph writes to the co-author: bibliography titles (done on a branch), the Sec. 5.1 opening (done on a branch), a generator subsection and two table removals (due about 20:00Z), and the conclusions, which wait for Joseph's input in the director-note session (packet ready). Scratch cleanup phase 1 is DONE (17:38-17:41Z): all 43,951 listed paths removed, about 543 GB freed; the 43 kept files (about 172 GB) are still there; its record is in the merge queue. The tool for the 171 GB copy to the project disk is reviewed; it is in the merge queue on hosted tests. The FDBIAS coverage-run records PR is reviewed and waits for one second read.",
+  "state_note": "The restructured note is live on Overleaf since 16:16Z (hold back on). A second note round is under way before Joseph writes to the co-author: bibliography titles and the Sec. 5.1 opening are done on a branch; a generator subsection and two table removals are due about 20:00Z; the conclusions wait for Joseph's input in the director-note session (packet ready). Scratch cleanup phase 1 is DONE (17:41Z): 43,951 paths removed, about 543 GB freed; 43 kept files remain. The 171 GB copy of the 2D merge to the project disk STARTED at about 18:23Z on the director's GO (one connection, then a second one that re-reads the copy). The FDBIAS coverage-run records PR waits for one second read.",
   "joseph_needed": {
     "needed": true,
     "urgent": false,
@@ -34,7 +34,7 @@
       "model": "Opus 5.5",
       "controlled_by": "Joseph",
       "state": "running",
-      "effort": "medium on its last turn; high requested 17:09Z, not yet confirmed"
+      "effort": "high"
     },
     {
       "name": "cov2d",
@@ -157,8 +157,8 @@
       "name": "Access-time fences",
       "owner": "cov2d",
       "state": "running",
-      "line": "Set 3 copied and verified. The set-2 copy tool is reviewed and in the merge queue; it reads a staged copy, not the protected original. It runs only on the director's GO, in its own window.",
-      "updated_utc": "2026-12-07T17:24:52Z",
+      "line": "Set 3 copied and verified. Set 2 (171 GB, read from a staged copy, never the protected original) is copying now on the director's GO; a second launch then re-reads the copy from disk.",
+      "updated_utc": "2026-12-07T18:24:07Z",
       "eta_text": "tonight: IBU coverage fetch, then rev 9",
       "next": [
         "IBU coverage fetch window",
@@ -239,6 +239,21 @@
   ],
   "recent_merges": [
     {
+      "merged_utc": "2026-12-07T18:23:24Z",
+      "pr": 1821,
+      "title": "[note checks] publish manifest follows the restructured file names; records driver listed"
+    },
+    {
+      "merged_utc": "2026-12-07T18:20:00Z",
+      "pr": 1822,
+      "title": "[scratch cleanup] phase 1 record: 43,951 paths removed, about 543 GB freed"
+    },
+    {
+      "merged_utc": "2026-12-07T18:18:46Z",
+      "pr": 1819,
+      "title": "[access-time fences] tool for the 171 GB copy to the project disk, read from a staged copy (tests, mutants, second read)"
+    },
+    {
       "merged_utc": "2026-12-07T17:33:08Z",
       "pr": 1820,
       "title": "[scratch cleanup] phase 1 removal package: literal-path list, kept list, remover and tests (nothing removed yet)"
@@ -282,21 +297,6 @@
       "merged_utc": "2026-12-07T10:33:01Z",
       "pr": 1810,
       "title": "[note] restructure step 1: the note body moved into the new outline (verbatim moves)"
-    },
-    {
-      "merged_utc": "2026-12-07T09:58:34Z",
-      "pr": 1809,
-      "title": "[decision] FDBIAS A0 ratio coverage fails for A7_nuwro: the failure stands; a general amendment to (b1) before production"
-    },
-    {
-      "merged_utc": "2026-12-07T09:31:19Z",
-      "pr": 1803,
-      "title": "[cov2d] set-3 CFS copy tool (bank_sweep_5d_bkgaware, protected path 11), for reading"
-    },
-    {
-      "merged_utc": "2026-12-07T09:23:44Z",
-      "pr": 1808,
-      "title": "[decision] Joseph 2026-12-07: fine-grid per-replica set joins the deposit update; fine-binned projection is version 2"
     }
   ],
   "queue": [
