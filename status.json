@@ -1,15 +1,16 @@
 {
   "schema": "omnifold-status/2",
-  "heartbeat_utc": "2026-12-06T23:59:43Z",
+  "heartbeat_utc": "2026-12-07T00:24:14Z",
   "heartbeat_interval_min": 60,
   "source": "director session (laptop), updated by hand",
   "state": "ok",
-  "state_note": "Laptop back on macOS 27; cov2d, tier3-design and ibu-chi reopened. The IBU coverage results download started 23:56Z. Hub VM running (8 cores, 32 GB): journal-editor moved there; the note director starts there next. NERSC cert valid to 12-07 22:30Z.",
+  "state_note": "IBU coverage results downloaded at 23:57Z and committed unread; the access-time guard update is installed. Two directors now: compute/NERSC on the laptop, note and paper on the hub VM (with journal-editor and rewrite-helper). NERSC cert valid to 12-07 22:30Z.",
   "joseph_needed": {
     "needed": true,
     "urgent": false,
     "items": [
-      "Keep the laptop on AC with the lid open until the IBU results download ends (~01:30Z).",
+      "desk tab on the laptop: answer its one-time 'trust this folder' question to start it.",
+      "Note restructure (none blocks; defaults in force): send the co-author the five facts for his summary placeholders? one Overleaf push after Sec. 1 lands? who drafts the new Sec. 2.1?",
       "By ~12-09: back up two large protected datasets: more HPSS tape quota (~250 GB, your NERSC request) or a CFS m3246 copy (~243 GB; CFS has ~9.5 TB free, but it exceeds your personal 3 TB rule)?",
       "Before 12/12: desktop hub plan, and save the PC data."
     ]
@@ -97,7 +98,9 @@
       "role": "lane",
       "host": "hub-vm",
       "controlled_by": "director-note",
-      "state": "planned"
+      "state": "running",
+      "account": "school",
+      "model": "Opus 5.5"
     },
     {
       "name": "infra",
@@ -135,8 +138,8 @@
       "name": "Access-time fences",
       "owner": "cov2d",
       "state": "running",
-      "line": "Protected-data backups: everything purge-eligible before 01-15 is on tape except the two large datasets (decision with Joseph) and the accepted-at-risk regenerable set; 3.3 GB more goes tomorrow. CFS m3246 has ~9.5 TB free. Guard rev 9 installs after the GPU jobs end.",
-      "updated_utc": "2026-12-06T20:47:51Z",
+      "line": "Guard update installed 00:04Z: any unfinished job of ours that is not on an exact approved list now blocks every new NERSC connection (PR #1784 queued). The raw download archives go to tape on 12-07 with the last protected backup batch.",
+      "updated_utc": "2026-12-07T00:24:14Z",
       "eta_text": "tonight: IBU coverage fetch, then rev 9",
       "next": [
         "IBU coverage fetch window",
@@ -149,8 +152,8 @@
       "name": "IBU coverage",
       "owner": "tier3-design",
       "state": "running",
-      "line": "All 4 GPU bulk jobs completed. The results download started at 23:56Z and runs for up to about 1.5 h.",
-      "updated_utc": "2026-12-06T23:59:43Z",
+      "line": "All 4 GPU bulk jobs completed. The results were downloaded at 23:57Z in one connection and committed without being read; the receipts PR (#1785) is queued to merge. Reading them follows under the agreed blind procedure.",
+      "updated_utc": "2026-12-07T00:24:14Z",
       "eta_text": "results ~12-07 if the fetch fits before the cert expires",
       "eta_basis": "jobs end by ~23:00Z; the fetch needs ~1.5 h of cert, so it must start by ~23:10Z or wait for Joseph's renewal",
       "next": [
@@ -164,7 +167,7 @@
       "owner": "ibu-chi",
       "state": "running",
       "line": "v1 closed at 135 MeV. The generator raw inputs (7.5 GB) are now on tape and verified. The one-cell size-check gap is recorded for v2 (rounding noise is the wrong comparator; a paired 135/139.57 test is the v2 plan).",
-      "updated_utc": "2026-12-06T17:47:38Z",
+      "updated_utc": "2026-12-07T00:24:14Z",
       "eta_text": "v2 work queued",
       "eta_basis": "P fix, U-B and the generator grids wait for v2",
       "next": [
@@ -190,8 +193,8 @@
       "name": "Note",
       "owner": "journal-editor, rewrite-helper",
       "state": "running",
-      "line": "Joseph decided: apply the one-line build fix to the co-author's Sec. 1 note, and do the co-author's restructure (with the appendix cuts) in v1. A first restructured draft exists; journal-editor now runs on the hub VM and is checking that the VM builds the note identically.",
-      "updated_utc": "2026-12-06T23:59:43Z",
+      "line": "Plan accepted for the co-author's restructure in v1 (about 4-5 working days): a small test fix, Sec. 1 with the one-line build fix, the moves into the new outline (each moved line proven identical), then the two appendix cuts. The hub VM builds the note identically to the laptop (text and page images match).",
+      "updated_utc": "2026-12-07T00:24:14Z",
       "eta_text": "held for Joseph",
       "eta_basis": "port plan ready soon; nothing prints until Joseph confirms",
       "next": [
@@ -216,6 +219,16 @@
     }
   ],
   "recent_merges": [
+    {
+      "pr": 1760,
+      "merged_utc": "2026-12-07T00:22:02Z",
+      "title": "[binding-u1] amendment: U-A's connect may exempt binding 3's P pair (ruling (b))"
+    },
+    {
+      "pr": 1772,
+      "merged_utc": "2026-12-06T22:54:33Z",
+      "title": "[code+receipt] EAVAIL139 C-SIZE unfolded checker and its O5 run (BREACH, R08 only)"
+    },
     {
       "pr": 1776,
       "merged_utc": "2026-12-06T13:36:21Z",
@@ -245,11 +258,6 @@
       "pr": 1770,
       "merged_utc": "2026-12-06T10:23:14Z",
       "title": "[receipt] binding 3: the cv read"
-    },
-    {
-      "pr": 1769,
-      "merged_utc": "2026-12-06T10:14:26Z",
-      "title": "[receipt] binding U1: U-A fetch"
     }
   ],
   "queue": [
