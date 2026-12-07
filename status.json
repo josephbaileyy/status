@@ -1,15 +1,15 @@
 {
   "schema": "omnifold-status/2",
-  "heartbeat_utc": "2026-12-07T12:23:47Z",
+  "heartbeat_utc": "2026-12-07T13:07:12Z",
   "heartbeat_interval_min": 60,
   "source": "director session (laptop), updated by hand",
   "state": "ok",
-  "state_note": "The note restructure is on main: step 1 (moves) merged 10:33Z and step 2 (cuts, reference rewrites, seams) merged 12:17Z, both reviewed by the director, about two hours ahead of plan. The copy to note/v1 is open as a PR (#1812) and in its checks; then the sync is built, and the director reports 'ready' for Joseph's word for ONE Overleaf push. Nothing is pushed before his word. A fresh-reader report on how the note's limits read (advisory) is with Joseph. The laptop lanes resume at 12:40Z when the school account's window resets: the set-3 copy to CFS, the scratch listing, the FDBIAS amendment. Twenty-three merges since yesterday evening.",
+  "state_note": "READY FOR JOSEPH: the restructured note is merged on note/v1, checked, and built for Overleaf (43 pages, 88 of 88 phrase checks, no undefined reference) at 13:06Z. Nothing has been pushed; ONE Overleaf push waits for his word. Also today: the set-3 copy to CFS finished in one connect, all 701 files verified and no access time moved; the FDBIAS amendment had its last independent read (no blocker) and is being finalized for the director's binding read. Twenty-three merges since yesterday evening.",
   "joseph_needed": {
     "needed": true,
     "urgent": false,
     "items": [
-      "About 14:30Z: your word for ONE Overleaf push of the restructured note, when the director reports it ready. A fresh-reader report on how the limits read comes with it, for you to decide what to soften.",
+      "NOW: your word for ONE Overleaf push of the restructured note (ready since 13:06Z; desk has the details and the fresh-reader report on how the limits read).",
       "Nothing urgent.",
       "The co-author's suggestion (take the muon comparison from the summed 16-cell result): a one-page costing with three options is with the desk session. Recommended and default: words only for v1 (put the summed comparison first, keep the 2D result as the finer check), about half a day after the reorganization.",
       "Note restructure, four defaults being built now (change any with a word): the co-author's outline words as section titles; the 'Particle-level simulations' subsection not printed until text exists; 'Estimators and cross-section extraction' folded into the OmniFold overview; references to appendices that will be cut become pointers to the records companion.",
@@ -152,8 +152,8 @@
       "name": "Access-time fences",
       "owner": "cov2d",
       "state": "running",
-      "line": "Set-3 copy tool revision 2 merged (#1803) after a second independent read found no blocker. Approval issued for the copy, to run after 12:40Z, with a listing check on every run's output.",
-      "updated_utc": "2026-12-07T10:24:00Z",
+      "line": "Set 3 copied to CFS in one connect (701 files, 71.6 GB), every copy verified, no access time moved, the listing check clean; receipts in the merge queue (#1813). Sets 1 and 3 done; set 2 pending. Nothing deleted on scratch.",
+      "updated_utc": "2026-12-07T13:07:12Z",
       "eta_text": "tonight: IBU coverage fetch, then rev 9",
       "next": [
         "IBU coverage fetch window",
@@ -207,8 +207,8 @@
       "name": "Note",
       "owner": "journal-editor, rewrite-helper",
       "state": "running",
-      "line": "Restructure merged on main in two PRs (#1810 moves, #1811 cuts, reference rewrites and seams); two independent reads done, their blockers fixed. Now: the copy to note/v1 (#1812) in its checks, then the sync build, then 'ready' for Joseph's Overleaf word.",
-      "updated_utc": "2026-12-07T12:23:47Z",
+      "line": "Restructure merged on main (#1810, #1811) and on note/v1; the Overleaf sync is built and NOT pushed: 43 pages, 88 of 88 phrase checks. Waiting for Joseph's word for one push.",
+      "updated_utc": "2026-12-07T13:07:12Z",
       "eta_text": "held for Joseph",
       "eta_basis": "port plan ready soon; nothing prints until Joseph confirms",
       "next": [
