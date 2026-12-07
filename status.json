@@ -1,15 +1,15 @@
 {
   "schema": "omnifold-status/2",
-  "heartbeat_utc": "2026-12-07T08:23:44Z",
+  "heartbeat_utc": "2026-12-07T09:24:23Z",
   "heartbeat_interval_min": 60,
   "source": "director session (laptop), updated by hand",
   "state": "ok",
-  "state_note": "The lanes are running again. The FDBIAS coverage job's result is in: ten of eleven truth samples pass the ratio check and one NuWro sample fails it on 4 of 32.8 million rows. The director ruled that the failure stands as measured and that nothing downstream assumes eleven samples; the lane is drafting a general rule for this case, to be fixed before the production measurement. This is version-2 work and does not change the v1 note. Joseph's questions on a fine-binned projection of the five-observable result were answered from the records; his choice among the options is open. Seventeen merges tonight; three PRs open (one in the merge queue).",
+  "state_note": "Priority today, at Joseph's request: the note restructure merged on note/v1, checked, and ready for his Overleaf word at about 14:30Z (15:30 to 16:00Z if an independent reader finds a blocker). It is built as two PRs with the mechanical and wording halves in parallel; nothing is pushed to Overleaf without his word. The school account's 5-hour window was at 56% at 09:23Z (resets 12:40Z), so the three laptop lanes are quiet until then to leave it for the note lanes. Earlier today: the FDBIAS coverage job found one of eleven truth samples failing its ratio check; the director ruled the failure stands and a general rule is being drafted (version-2 work). Joseph's decision to add the per-replica fine-grid files to the deposit update is recorded (#1808, merging).",
   "joseph_needed": {
     "needed": true,
     "urgent": false,
     "items": [
-      "Choose what to do about a fine-binned projection of the five-observable result. The director's default if you say nothing: v1 text unchanged plus one sentence; prepare the per-replica fine-grid files for the deposit update; the fine-binned closure test as the first version-2 study.",
+      "About 14:30Z: your word for ONE Overleaf push of the restructured note, when the director reports it ready. A fresh-reader report on how the limits read comes with it, for you to decide what to soften.",
       "Nothing urgent.",
       "The co-author's suggestion (take the muon comparison from the summed 16-cell result): a one-page costing with three options is with the desk session. Recommended and default: words only for v1 (put the summed comparison first, keep the 2D result as the finer check), about half a day after the reorganization.",
       "Note restructure, four defaults being built now (change any with a word): the co-author's outline words as section titles; the 'Particle-level simulations' subsection not printed until text exists; 'Estimators and cross-section extraction' folded into the OmniFold overview; references to appendices that will be cut become pointers to the records companion.",
@@ -193,8 +193,8 @@
       "name": "FDBIAS bias term",
       "owner": "limitation-resolver",
       "state": "running",
-      "line": "The coverage job ran and was fetched (job 62792852): ten of eleven truth samples pass; one NuWro sample has 4 of 32.8 million required rows with a ratio of zero, which the bound rule counts as a failure. Ruled: the failure stands, nothing is repaired, production does not start. The lane's memo on what the bound texts require is read by a second model family and in the merge queue (#1807); a general amendment is being drafted. A1 version 3 reruns are waiting for the local test slot.",
-      "updated_utc": "2026-12-07T08:23:44Z",
+      "line": "Coverage result: ten of eleven truth samples pass; one NuWro sample fails on 4 of 32.8 million rows. Ruled: the failure stands; production waits. The lane's memo on the bound texts is merged (#1807); a general amendment is in draft. Quiet until 12:40Z (shared account window).",
+      "updated_utc": "2026-12-07T09:24:23Z",
       "eta_text": "coverage check 12-07",
       "eta_basis": "lane usage limit tonight; nothing depends on it tonight",
       "next": [
@@ -234,6 +234,16 @@
   ],
   "recent_merges": [
     {
+      "merged_utc": "2026-12-07T09:23:44Z",
+      "pr": 1808,
+      "title": "[decision] Joseph 2026-12-07: fine-grid per-replica set joins the deposit update; fine-binned projection is version 2"
+    },
+    {
+      "merged_utc": "2026-12-07T09:22:57Z",
+      "pr": 1807,
+      "title": "[memo] FDBIAS A0: A7_nuwro fails ratio coverage — bound texts, 5,853 vs 4, options (records only)"
+    },
+    {
       "merged_utc": "2026-12-07T06:48:28Z",
       "pr": 1805,
       "title": "IBUCOV-F close-out step 2: the ibucov-f-run2 listing package (not run) + the M4 launchers"
@@ -272,16 +282,6 @@
       "pr": 1791,
       "merged_utc": "2026-12-07T04:31:27Z",
       "title": "[purge-audit] cov2d CFS copy set 1: the twelve 2D per-playlist universe event loops"
-    },
-    {
-      "pr": 1796,
-      "merged_utc": "2026-12-07T04:27:56Z",
-      "title": "[decision] IBUCOV-F readout record accepted; its folder, its readers, and the note hold"
-    },
-    {
-      "pr": 1797,
-      "merged_utc": "2026-12-07T04:27:10Z",
-      "title": "Sec. 1 port from Ben's restructure (v1): fix B, line-17 fill, 2D sentence in Sec. 6 (#1)"
     }
   ],
   "queue": [
