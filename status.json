@@ -1,17 +1,18 @@
 {
   "schema": "omnifold-status/2",
-  "heartbeat_utc": "2026-12-07T02:23:50Z",
+  "heartbeat_utc": "2026-12-07T03:24:22Z",
   "heartbeat_interval_min": 60,
   "source": "director session (laptop), updated by hand",
   "state": "ok",
-  "state_note": "The last protected backup batch is on tape and verified (01:45Z). The IBU coverage readout finished and its receipt is merged; its result stays inside the blind procedure. Merge queue: #1793 then #1794 are in hosted checks. NERSC cert valid to 12-07 22:30Z.",
+  "state_note": "Tonight: the first CFS copy (twelve files, 171 GB, exposed to purge from 12-09) is planned to start once its last checks clear; it runs over one ssh session from the laptop. Seven merges since 01:00Z. NERSC cert valid to 12-07 22:30Z.",
   "joseph_needed": {
     "needed": true,
     "urgent": false,
     "items": [
+      "Tonight: please keep the laptop open and on power for the next few hours (CFS copy over ssh). If the lid closes nothing is lost; it resumes in the morning.",
+      "Overleaf: the one approved push carries the filled Sec. 1 sentences plus three small reviewed changes (build fix, one Sec. 6 sentence, one Sec. 4 sentence). Default: proceed; say so to hold any.",
       "When you have ten minutes: four sign-ins for the reader tools on the hub VM (steps are in the desk tab). Not blocking.",
-      "Note restructure: journal-editor is ready for you (`hub journal-editor`) with one list of choices: 13 heading lines, the new Sec. 2.1 text, how references to the cut appendices read.",
-      "Possibly today: an sshproxy renewal if the first CFS copy cannot start before the cert runs out (cov2d says by 18:00Z).",
+      "Note restructure: journal-editor is ready for you (`hub journal-editor`).",
       "Before 12/12: desktop hub plan, and save the PC data."
     ]
   },
@@ -149,8 +150,8 @@
       "name": "Access-time fences",
       "owner": "cov2d",
       "state": "running",
-      "line": "The last protected backup batch (537 files, 3.26 GB) ran at 01:44Z: on tape, read back equal, every source access time unchanged; receipt #1793 is in the merge queue. Next: the guard record (#1784) and the tape copy of the raw download archives (#1789) are revised and come back after the queue clears. CFS backup of three large datasets (about 414 GB) is decided (#1794); the first copy tool (#1791) is revised after two independent reads and is re-read before its GO.",
-      "updated_utc": "2026-12-07T02:23:50Z",
+      "line": "Protected-set backup to tape is complete and verified; its receipts and the guard record are merged (#1793, #1784). CFS backup of three large datasets is decided (#1794). The first copy tool (#1791) passed the director's read after three revisions and is in its last independent read and tests; the copy is planned for tonight, with a second verification pass. The tape copy of the raw download archives (#1789) passed both reads and waits on tests.",
+      "updated_utc": "2026-12-07T03:24:22Z",
       "eta_text": "tonight: IBU coverage fetch, then rev 9",
       "next": [
         "IBU coverage fetch window",
@@ -163,8 +164,8 @@
       "name": "IBU coverage",
       "owner": "tier3-design",
       "state": "running",
-      "line": "The bound readout ran locally (01:16Z to 01:24Z, exit code 0, all controls pass) and its receipt is merged (#1792). The result is held inside the blind procedure: it is not shown here, in the note, or to other lanes. Open: tape copy of the download archives, then a reviewed removal of the staged copies on scratch (a list goes to Joseph first).",
-      "updated_utc": "2026-12-07T02:23:50Z",
+      "line": "Readout done and its receipt merged (#1792); the decision record on where the result lives and who may read it is PR #1796. The result is held inside the blind procedure. Open: tape copy of the download archives, then a reviewed removal of staged copies on scratch (a list goes to Joseph first).",
+      "updated_utc": "2026-12-07T03:24:22Z",
       "eta_text": "results ~12-07 if the fetch fits before the cert expires",
       "eta_basis": "jobs end by ~23:00Z; the fetch needs ~1.5 h of cert, so it must start by ~23:10Z or wait for Joseph's renewal",
       "next": [
@@ -190,8 +191,8 @@
       "name": "FDBIAS bias term",
       "owner": "limitation-resolver",
       "state": "running",
-      "line": "A0 coverage job did not run: the lane's own safety check stopped it before any NERSC contact (a previous run's receipt blocked the rerun). A reviewed fix is being built; it needs a new approval before running. A1: both independent reads are in; version 3 follows.",
-      "updated_utc": "2026-12-07T01:24:01Z",
+      "line": "The fix for the lane's own safety check is built and tested (all its mutants killed) and is in local tests before its PR; it then needs an independent read, a review and a new approval before the coverage job runs. A1: mutation score corrected to 63 of 66 under a stricter rule; version 3 fixes the three weak tests.",
+      "updated_utc": "2026-12-07T03:24:22Z",
       "eta_text": "coverage check 12-07",
       "eta_basis": "lane usage limit tonight; nothing depends on it tonight",
       "next": [
@@ -204,8 +205,8 @@
       "name": "Note",
       "owner": "journal-editor, rewrite-helper",
       "state": "running",
-      "line": "Test fix merged to the v1 branch after a full gate run (75 pages, clean tree). Sec. 1 update with the two filled summary sentences is committed and in its gates; the fill passed an independent read with no defects. One Overleaf push of that Sec. 1 update is allowed once merged and checked; the moves and appendix cuts are not pushed yet.",
-      "updated_utc": "2026-12-07T02:23:50Z",
+      "line": "The decision record for the restructure and the Sec. 1 fill is merged (#1786). Test fix merged to the v1 branch after a full gate run. The Sec. 1 update with the two filled summary sentences passed its gates (76 pages) and an independent read; it is being refreshed against main for the merge queue. One Overleaf push follows once it is merged and checked; the moves and appendix cuts are not pushed.",
+      "updated_utc": "2026-12-07T03:24:22Z",
       "eta_text": "held for Joseph",
       "eta_basis": "port plan ready soon; nothing prints until Joseph confirms",
       "next": [
@@ -231,6 +232,26 @@
   ],
   "recent_merges": [
     {
+      "pr": 1784,
+      "merged_utc": "2026-12-07T03:14:36Z",
+      "title": "[guard] cov2d condition-(b) guard rev 9: the closed world"
+    },
+    {
+      "pr": 1786,
+      "merged_utc": "2026-12-07T03:07:47Z",
+      "title": "[decision] Joseph: fix B approved; Ben's restructure with the appendix cuts is v1"
+    },
+    {
+      "pr": 1794,
+      "merged_utc": "2026-12-07T02:33:59Z",
+      "title": "[decision] CFS copy of three at-risk sets; Joseph's hub VM, second director and reader-account answers"
+    },
+    {
+      "pr": 1793,
+      "merged_utc": "2026-12-07T02:24:07Z",
+      "title": "[receipt] B″ protected stream to HPSS: OUT (rc 0, 537/537 verified, atimes unchanged)"
+    },
+    {
       "pr": 1792,
       "merged_utc": "2026-12-07T02:10:06Z",
       "title": "[receipt] IBUCOV-F readout OUT readout-bulk-20261207T011607Z (rc 0, status OK)"
@@ -249,26 +270,6 @@
       "pr": 1787,
       "merged_utc": "2026-12-07T00:55:40Z",
       "title": "[decision] EAVAIL139 binding U1: amendment note binding the exempt-P connect (#1760)"
-    },
-    {
-      "pr": 1785,
-      "merged_utc": "2026-12-07T00:45:44Z",
-      "title": "[receipt] IBUCOV-F GPU fetch-bulk OUT fetch-bulk-20261206T235621Z"
-    },
-    {
-      "pr": 1760,
-      "merged_utc": "2026-12-07T00:22:02Z",
-      "title": "[binding-u1] amendment: U-A's connect may exempt binding 3's P pair (ruling (b))"
-    },
-    {
-      "pr": 1772,
-      "merged_utc": "2026-12-06T22:54:33Z",
-      "title": "[code+receipt] EAVAIL139 C-SIZE unfolded checker and its O5 run (BREACH, R08 only)"
-    },
-    {
-      "pr": 1776,
-      "merged_utc": "2026-12-06T13:36:21Z",
-      "title": "[receipts] FDBIAS A0-N job run 1: all runs pass"
     }
   ],
   "queue": [
