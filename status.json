@@ -1,437 +1,342 @@
 {
-  "schema": "omnifold-status/2",
-  "heartbeat_utc": "2026-12-07T20:24:51Z",
-  "heartbeat_interval_min": 60,
-  "source": "director session (laptop), updated by hand",
-  "state": "ok",
-  "state_note": "The restructured note is live on Overleaf since 16:16Z (hold back on). A second note round is under way before Joseph writes to the co-author: bibliography titles and the Sec. 5.1 opening are done on a branch; a generator subsection and two table removals are due about 20:00Z; the conclusions wait for Joseph's input in the director-note session (packet ready). Scratch cleanup phase 1 is DONE (17:41Z): 43,951 paths removed, about 543 GB freed; 43 kept files remain. The 171 GB copy of the 2D merge is on the project disk and VERIFIED (copied 18:22-18:28Z, re-read from another node 18:31-18:33Z; the protected original was never opened). All three at-risk sets are now on the project disk. Its records are on main (#1824). The FDBIAS coverage-run records are on main (#1806). A closure and coverage test of the five-observable result at fine muon binning is being declared as the first version-2 study (paper only so far; nothing run).",
-  "joseph_needed": {
-    "needed": true,
-    "urgent": false,
-    "items": [
-      "Note round before the message to the co-author: your input on the shorter conclusions, in the director-note session (a packet is ready there from 18:00Z). If it is in by about 20:30Z, everything rides one version, ready for your word for ONE Overleaf push at about 01:30Z. Defaults if you say nothing: one push (the rest waits for the conclusions); no trimming of Sec. 3 beyond removing the two summary tables.",
-      "Before 12/12: desktop hub plan, and save the PC data."
-    ]
-  },
-  "sessions": [
-    {
-      "name": "director",
-      "role": "director",
-      "area": "compute, NERSC, main merges",
-      "host": "laptop",
-      "account": "Max",
-      "model": "Fable 5.2",
-      "controlled_by": "Joseph",
-      "state": "running",
-      "effort": "high"
-    },
-    {
-      "name": "director-note",
-      "role": "director",
-      "area": "note and paper",
-      "host": "hub-vm",
-      "account": "Max",
-      "model": "Opus 5.5",
-      "controlled_by": "Joseph",
-      "state": "running",
-      "effort": "high"
-    },
-    {
-      "name": "cov2d",
-      "role": "lane",
-      "host": "laptop",
-      "controlled_by": "director",
-      "state": "running",
-      "account": "school",
-      "model": "Opus 5.5",
-      "effort": "high"
-    },
-    {
-      "name": "tier3-design",
-      "role": "lane",
-      "host": "laptop",
-      "controlled_by": "director",
-      "state": "running",
-      "account": "school",
-      "model": "Opus 5.5",
-      "effort": "high"
-    },
-    {
-      "name": "tune-generator",
-      "role": "lane",
-      "host": "laptop",
-      "controlled_by": "director",
-      "state": "closed"
-    },
-    {
-      "name": "limitation-resolver",
-      "role": "lane",
-      "host": "laptop",
-      "controlled_by": "director",
-      "state": "running",
-      "account": "school",
-      "model": "Opus 5.5",
-      "effort": "high"
-    },
-    {
-      "name": "ibu-chi",
-      "role": "lane",
-      "host": "laptop",
-      "controlled_by": "director",
-      "state": "running",
-      "account": "school",
-      "model": "Opus 5.5",
-      "effort": "high"
-    },
-    {
-      "name": "minerva-lib",
-      "role": "lane",
-      "host": "laptop",
-      "controlled_by": "director",
-      "state": "closed"
-    },
-    {
-      "name": "journal-editor",
-      "role": "lane",
-      "host": "hub-vm",
-      "controlled_by": "director-note",
-      "state": "running",
-      "account": "school",
-      "model": "Opus 5.5",
-      "effort": "high"
-    },
-    {
-      "name": "rewrite-helper",
-      "role": "lane",
-      "host": "hub-vm",
-      "controlled_by": "director-note",
-      "state": "running",
-      "account": "school",
-      "model": "Opus 5.5",
-      "effort": "high"
-    },
-    {
-      "name": "infra",
-      "role": "lane",
-      "host": "hub-vm",
-      "account": "Max",
-      "controlled_by": "director",
-      "state": "closed",
-      "model": "Opus 5.5"
-    },
-    {
-      "name": "desk",
-      "role": "desk",
-      "area": "Joseph's front door",
-      "host": "laptop",
-      "account": "personal",
-      "controlled_by": "Joseph",
-      "state": "running",
-      "model": "Opus 5.5",
-      "effort": "high"
-    },
-    {
-      "name": "infra-readers",
-      "role": "lane",
-      "host": "hub-vm",
-      "account": "school",
-      "model": "Opus 5.5",
-      "controlled_by": "director",
-      "state": "running"
-    }
-  ],
-  "lanes": [
-    {
-      "name": "PG replay, B3",
-      "owner": "tune-generator",
-      "state": "ok",
-      "line": "Run 14 passed and its schema fill merged (#1759). Idle until next session's G plan.",
-      "updated_utc": "2026-12-06T05:47:32Z",
-      "eta_text": "G plan next session",
-      "eta_basis": "plan first; CPU bound 2.0 node-h with the balance gate",
-      "next": [
-        "G plan"
-      ]
-    },
-    {
-      "name": "Access-time fences",
-      "owner": "cov2d",
-      "state": "running",
-      "line": "All three at-risk sets are copied to the project disk and verified by re-read (171.1 GB, 171.1 GB, 71.6 GB). Set 2 was read from a staged copy; the protected original was never opened and no access time moved. Next: a small tape job for five files, with its own package and GO. A package for a small tape copy of five held files is open as a PR (#1825), not run.",
-      "updated_utc": "2026-12-07T20:24:51Z",
-      "eta_text": "tonight: IBU coverage fetch, then rev 9",
-      "next": [
-        "IBU coverage fetch window",
-        "Rev 9 install",
-        "Last 3.3 GB to tape (12-07)"
-      ],
-      "eta_basis": "GPU jobs end by ~23:00Z; cert ends 00:43Z"
-    },
-    {
-      "name": "IBU coverage",
-      "owner": "tier3-design",
-      "state": "running",
-      "line": "Scratch cleanup phase 1 done 17:41Z: 43,951 paths removed, about 543 GB freed, nothing missing, no check stopped. Kept: 43 files (about 172 GB) until their copies are verified. Later phases need their own decision.",
-      "updated_utc": "2026-12-07T17:44:08Z",
-      "eta_text": "results ~12-07 if the fetch fits before the cert expires",
-      "eta_basis": "jobs end by ~23:00Z; the fetch needs ~1.5 h of cert, so it must start by ~23:10Z or wait for Joseph's renewal",
-      "next": [
-        "Jobs finish",
-        "Fetch-bulk (cov2d fence + ack)",
-        "Readout"
-      ]
-    },
-    {
-      "name": "E_avail 139.57 switch",
-      "owner": "ibu-chi",
-      "state": "running",
-      "line": "v1 closed at 135 MeV. The generator raw inputs (7.5 GB) are now on tape and verified. The one-cell size-check gap is recorded for v2 (rounding noise is the wrong comparator; a paired 135/139.57 test is the v2 plan).",
-      "updated_utc": "2026-12-07T00:24:14Z",
-      "eta_text": "v2 work queued",
-      "eta_basis": "P fix, U-B and the generator grids wait for v2",
-      "next": [
-        "Order-3 + R08 PRs",
-        "P fix rev (v2)"
-      ]
-    },
-    {
-      "name": "FDBIAS bias term",
-      "owner": "limitation-resolver",
-      "state": "running",
-      "line": "The A1 toy-ledger design (#1818) and the coverage-run records with the hardened read-set check (#1806) are on main. Production coverage run: not started; it needs its own package and GO.",
-      "updated_utc": "2026-12-07T20:24:51Z",
-      "eta_text": "coverage check 12-07",
-      "eta_basis": "lane usage limit tonight; nothing depends on it tonight",
-      "next": [
-        "Coverage check (NERSC, 12-07)",
-        "A1 closure reads",
-        "Release (v2)"
-      ]
-    },
-    {
-      "name": "Note",
-      "owner": "journal-editor, rewrite-helper",
-      "state": "running",
-      "line": "Restructure live on Overleaf since 16:16Z (hold back on). New round under way: bibliography titles, a generator subsection, the two summary tables removed, and the muon comparison in words only (Sec. 5.1 says it is a separate muon-only unfolding and brings the summed comparison forward as the first check; this closes the co-author's-suggestion costing). Conclusions wait for Joseph's input. Nothing is pushed without his word.",
-      "updated_utc": "2026-12-07T17:13:11Z",
-      "eta_text": "held for Joseph",
-      "eta_basis": "port plan ready soon; nothing prints until Joseph confirms",
-      "next": [
-        "Port plan for the Overleaf Sec. 1.2 rewrite",
-        "Joseph's 3 decisions",
-        "Resume syncs"
-      ]
-    },
-    {
-      "name": "Hub",
-      "owner": "director",
-      "state": "running",
-      "line": "Hub VM running: note director, journal-editor, rewrite-helper, and a tools session that installed the second-reader tools (not signed in yet). Second reads for VM lanes still run on the laptop.",
-      "updated_utc": "2026-12-07T01:24:01Z",
-      "eta_text": "hub before 12/12",
-      "next": [
-        "Backup copy to CFS (needs one config change from Joseph)",
-        "Self-hosted GitHub runner on the desktop",
-        "Family desktop as trip hub"
-      ],
-      "eta_basis": "desktop setup before the trip"
-    }
-  ],
-  "recent_merges": [
-    {
-      "merged_utc": "2026-12-07T20:24:04Z",
-      "pr": 1806,
-      "title": "[FDBIAS] records of the coverage rehearsal run and a hardened read-set check for its next run"
-    },
-    {
-      "merged_utc": "2026-12-07T19:04:55Z",
-      "pr": 1824,
-      "title": "[access-time fences] records of the 171 GB copy to the project disk (copied and verified) and of the scratch-cleanup read-set check"
-    },
-    {
-      "merged_utc": "2026-12-07T18:23:24Z",
-      "pr": 1821,
-      "title": "[note checks] publish manifest follows the restructured file names; records driver listed"
-    },
-    {
-      "merged_utc": "2026-12-07T18:20:00Z",
-      "pr": 1822,
-      "title": "[scratch cleanup] phase 1 record: 43,951 paths removed, about 543 GB freed"
-    },
-    {
-      "merged_utc": "2026-12-07T18:18:46Z",
-      "pr": 1819,
-      "title": "[access-time fences] tool for the 171 GB copy to the project disk, read from a staged copy (tests, mutants, second read)"
-    },
-    {
-      "merged_utc": "2026-12-07T17:33:08Z",
-      "pr": 1820,
-      "title": "[scratch cleanup] phase 1 removal package: literal-path list, kept list, remover and tests (nothing removed yet)"
-    },
-    {
-      "merged_utc": "2026-12-07T16:26:55Z",
-      "pr": 1818,
-      "title": "[fdbias] A1 v3: the toy-ledger design for the bias term (design and tests only; nothing run)"
-    },
-    {
-      "merged_utc": "2026-12-07T15:55:15Z",
-      "pr": 1817,
-      "title": "[release] manifest and usage README for the fine-grid per-replica files (10,578 files, 2.1 GB; nothing uploaded)"
-    },
-    {
-      "merged_utc": "2026-12-07T14:33:27Z",
-      "pr": 1816,
-      "title": "[decision] the FDBIAS amendment for a sample that fails production ratio coverage is bound"
-    },
-    {
-      "merged_utc": "2026-12-07T13:57:21Z",
-      "pr": 1815,
-      "title": "[receipt] listing of the old run-2 scratch directory (44,000 entries, no errors)"
-    },
-    {
-      "merged_utc": "2026-12-07T13:48:29Z",
-      "pr": 1814,
-      "title": "[fdbias] amendment for a sample that fails production ratio coverage before the partition (draft 7, for binding)"
-    },
-    {
-      "merged_utc": "2026-12-07T13:39:39Z",
-      "pr": 1813,
-      "title": "[receipt] CFS set 3 copy: 701 of 701 files copied and verified"
-    }
-  ],
-  "queue": [
-    {
-      "item": "Protected-data purge backups (~170 GB; HPSS nearly full)",
-      "state": "running",
-      "owner": "cov2d",
-      "after": "coverage table tonight",
-      "eta_text": "by 12-10",
-      "eta_basis": "earliest purge window 12-20; HPSS quota 48 GiB free; may need CFS copies or a quota increase (Joseph)"
-    },
-    {
-      "item": "Delta test campaigns: pilot + 30-case array done (per-core charge measured; 20.5 of 150 CPU-h this week)",
-      "state": "done",
-      "owner": "minerva-lib",
-      "eta_text": "done 12-06 ~06:40Z"
-    },
-    {
-      "item": "NERSC home 96.6% full: backup quota gate (live); move the backup copy to CFS m3246",
-      "state": "running",
-      "owner": "minerva-lib, cov2d",
-      "after": "CFS quota read + DTN route design",
-      "eta_text": "before the 12-07 backup",
-      "eta_basis": "tomorrow's NERSC copy refuses safely until then"
-    },
-    {
-      "item": "Region shape check: (a) low-recoil and (b) high-E_avail/high-W, each as a share of the total vs Tune v1 (normalization-free)",
-      "state": "done",
-      "owner": "limitation-resolver",
-      "eta_text": "done: all regions consistent with Tune v1's overall normalization once the energy-response term is included; high-E_avail/high-W at z=1.95 (close to the threshold)",
-      "after": "decides the abstract's low-recoil/high-E_avail wording",
-      "eta_utc": null,
-      "eta_basis": "v1.3 design ~21:00Z after a usage-limit reset; local, 0 node-h; the fetch needs cov2d's fence and a valid cert"
-    },
-    {
-      "item": "GENIE CV, GENIE+MEC and Tune v1 in (a1), (a2) and nearby recoil controls (local, existing grids)",
-      "state": "done",
-      "owner": "limitation-resolver",
-      "after": "region shape check",
-      "eta_text": "done 12-05: v1.4/v1.4.1 (all four generators; conclusion unchanged)"
-    },
-    {
-      "item": "(b) split at W = 2.2 with normalized contrasts; four-generator screen on local harmonized grids",
-      "state": "running",
-      "owner": "limitation-resolver",
-      "after": "region shape check",
-      "eta_text": "first look done; decisive check last in NERSC order",
-      "eta_basis": "needs a NERSC read of existing closure outputs (no compute); goes to the v2 list if purged"
-    },
-    {
-      "item": "NERSC follow-ups only if the above justify them: tagged-MEC scale test with hybrid closure; weighted mode recount in (b)",
-      "state": "dropped",
-      "owner": "limitation-resolver",
-      "after": "items above, and Joseph's cert",
-      "eta_text": "not needed: the extra terms can only widen the uncertainties"
-    },
-    {
-      "item": "High-energy generator supplement",
-      "state": "not started",
-      "owner": "unassigned",
-      "after": "a pilot",
-      "eta_text": "~150 core-h at historical settings (estimate); not scheduled"
-    },
-    {
-      "item": "Flux-integral difference vs Ref. [7]",
-      "state": "done",
-      "owner": "minerva-lib",
-      "eta_text": "about 0.4 of 1.2 points from the constraint version; the rest not reproducible from public inputs (0.31 sigma)"
-    },
-    {
-      "item": "B3 replay run 14 (schema fill)",
-      "state": "done",
-      "owner": "tune-generator, cov2d",
-      "after": "round 19",
-      "eta_text": "done 12-06 01:55Z: GO"
-    },
-    {
-      "item": "E_avail 139.57 rebuild of the results still at 135 MeV (open item OI-210; table in App. D)",
-      "state": "queued",
-      "owner": "ibu-chi",
-      "after": "v1 freeze; filed as OI-210 (#1705)",
-      "eta_text": "v2 or the combined deposit update"
-    },
-    {
-      "item": "Run-period robustness check (pre-posting item 3)",
-      "state": "queued",
-      "owner": "not yet assigned",
-      "eta_text": "before posting"
-    },
-    {
-      "item": "IBU comparison table for the note (pre-posting item 2)",
-      "state": "waiting",
-      "owner": "tier3-design",
-      "after": "IBU coverage bulk run"
-    },
-    {
-      "item": "Numbers freeze (soft)",
-      "state": "queued",
-      "owner": "all lanes",
-      "eta_utc": "2026-12-11T08:00:00Z"
-    },
-    {
-      "item": "Permission-prompt allowlist for the trip",
-      "state": "running",
-      "owner": "director, then Joseph approves",
-      "after": "first real prompt was a built-in safety check that can't be allowlisted; rule sent to all lanes",
-      "eta_text": "before 12/12"
-    },
-    {
-      "item": "Desktop hub: Claude Code pinned, setup script, Ubuntu USB, cert hand-off",
-      "state": "queued",
-      "owner": "director and Joseph",
-      "eta_text": "before 12/12"
-    },
-    {
-      "item": "GCP credit check; save the PC data; delete GCP disks once the hub works",
-      "state": "queued",
-      "owner": "Joseph"
-    },
-    {
-      "item": "Backup: list the NERSC recovery path in a cov2d window",
-      "state": "queued",
-      "owner": "minerva-lib, cov2d"
-    },
-    {
-      "item": "Deposit update (one combined update)",
-      "state": "waiting",
-      "owner": "Joseph",
-      "after": "Ben's read, about two weeks"
-    },
-    {
-      "item": "Posting (soft: during the trip)",
-      "state": "waiting",
-      "owner": "Joseph",
-      "after": "Ben's read and the freeze"
-    }
+ "schema": "omnifold-status/2",
+ "heartbeat_utc": "2026-12-07T21:30:06Z",
+ "heartbeat_interval_min": 60,
+ "source": "director session (laptop), updated by hand",
+ "state": "ok",
+ "state_note": "Joseph has directed (decision record in the merge queue) that the next version reports ONE measurement: the five-observable result with per-event weights for every replica, 2,000 statistical replicas, and every pseudo-experiment rerun with an extra histogram on a muon grid holding both this analysis's and the published pT edges; the 2D-only result becomes a cross-check. Finish line for the product and its tests: 12-11 to 12-13; the dates are a ceiling and each step starts when the one before finishes. Paper only so far: the ensemble design declaration and the closure and coverage declaration both came back from independent reads needing revision (accepted; revisions under way); a priced table of limitations is due about 03:00Z. No compute has been approved for this yet; the pilot is expected Tuesday about midday PT. Tonight on the machines: the first small tape archive ran and verified at 21:19Z (5 files, 264 MB, retrieved and compared, nothing deleted); a listing of the run-period inputs and a second tape archive of 17 laptop-only record files are reviewed and waiting to merge. Version 1 of the note is unchanged in scope; its second round (conclusions drafted, fresh read done) waits for Joseph's deeper read, then ONE Overleaf push. A standing Codex lane is being set up for bounded build tasks. Estimates are now given in hours with a measured basis.",
+ "joseph_needed": {
+  "needed": true,
+  "urgent": false,
+  "items": [
+   "Note round: your deeper read of the conclusions in the director-note session, then your word for ONE Overleaf push.",
+   "NERSC certificate renewal (about 2 minutes) only when a connect needs it after 16:18Z on 12-08; you will be asked then.",
+   "Director's model: the terminal's control channel is not answering, so the director cannot switch its own model yet; if asked, type /model in the director tab.",
+   "Before 12/12: desktop hub plan, and save the PC data."
   ]
+ },
+ "sessions": [
+  {
+   "name": "director",
+   "role": "director",
+   "area": "compute, NERSC, main merges",
+   "host": "laptop",
+   "account": "Max",
+   "model": "Fable 5.2",
+   "controlled_by": "Joseph",
+   "state": "running",
+   "effort": "high"
+  },
+  {
+   "name": "director-note",
+   "role": "director",
+   "area": "note and paper",
+   "host": "hub-vm",
+   "account": "Max",
+   "model": "Opus 5.5",
+   "controlled_by": "Joseph",
+   "state": "running",
+   "effort": "high"
+  },
+  {
+   "name": "cov2d",
+   "role": "lane",
+   "host": "laptop",
+   "controlled_by": "director",
+   "state": "running",
+   "account": "school",
+   "model": "Opus 5.5",
+   "effort": "high"
+  },
+  {
+   "name": "tier3-design",
+   "role": "lane",
+   "host": "laptop",
+   "controlled_by": "director",
+   "state": "running",
+   "account": "school",
+   "model": "Opus 5.5",
+   "effort": "high"
+  },
+  {
+   "name": "tune-generator",
+   "role": "lane",
+   "host": "laptop",
+   "controlled_by": "director",
+   "state": "closed"
+  },
+  {
+   "name": "limitation-resolver",
+   "role": "lane",
+   "host": "laptop",
+   "controlled_by": "director",
+   "state": "running",
+   "account": "school",
+   "model": "Opus 5.5",
+   "effort": "high"
+  },
+  {
+   "name": "ibu-chi",
+   "role": "lane",
+   "host": "laptop",
+   "controlled_by": "director",
+   "state": "running",
+   "account": "school",
+   "model": "Opus 5.5",
+   "effort": "high"
+  },
+  {
+   "name": "minerva-lib",
+   "role": "lane",
+   "host": "laptop",
+   "controlled_by": "director",
+   "state": "closed"
+  },
+  {
+   "name": "journal-editor",
+   "role": "lane",
+   "host": "hub-vm",
+   "controlled_by": "director-note",
+   "state": "running",
+   "account": "school",
+   "model": "Opus 5.5",
+   "effort": "high"
+  },
+  {
+   "name": "rewrite-helper",
+   "role": "lane",
+   "host": "hub-vm",
+   "controlled_by": "director-note",
+   "state": "running",
+   "account": "school",
+   "model": "Opus 5.5",
+   "effort": "high"
+  },
+  {
+   "name": "infra",
+   "role": "lane",
+   "host": "hub-vm",
+   "account": "Max",
+   "controlled_by": "director",
+   "state": "closed",
+   "model": "Opus 5.5"
+  },
+  {
+   "name": "desk",
+   "role": "desk",
+   "area": "Joseph's front door",
+   "host": "laptop",
+   "account": "personal",
+   "controlled_by": "Joseph",
+   "state": "running",
+   "model": "Opus 5.5",
+   "effort": "high"
+  },
+  {
+   "name": "infra-readers",
+   "role": "lane",
+   "host": "hub-vm",
+   "account": "school",
+   "model": "Opus 5.5",
+   "controlled_by": "director",
+   "state": "running"
+  }
+ ],
+ "lanes": [
+  {
+   "name": "One-measurement ensemble (v2)",
+   "owner": "ibu-chi, tier3-design, limitation-resolver",
+   "state": "design",
+   "line": "Paper only. Design declaration and closure/coverage declaration under revision after independent reads; shared writer code passes its first real-input checks on the central weights; work split so the lane that grades the pseudo-experiments does not write their wrappers. No compute approved yet.",
+   "updated_utc": "2026-12-07T21:30:06Z",
+   "eta_text": "declarations on main overnight; pilot Tuesday about midday PT; product and tests 12-11 to 12-13",
+   "eta_basis": "lanes' own lane-hour estimates (today's scored estimates ran at 15 to 38% of what was said); queue time not measurable in advance",
+   "next": "revised declarations to the director; priced limitations table about 03:00Z"
+  },
+  {
+   "name": "PG replay, B3",
+   "owner": "tune-generator",
+   "state": "ok",
+   "line": "Run 14 passed and its schema fill merged (#1759). Idle until next session's G plan.",
+   "updated_utc": "2026-12-06T05:47:32Z",
+   "eta_text": "G plan next session",
+   "eta_basis": "plan first; CPU bound 2.0 node-h with the balance gate",
+   "next": [
+    "G plan"
+   ]
+  },
+  {
+   "name": "Access-time fences",
+   "owner": "cov2d",
+   "state": "running",
+   "line": "First small tape archive done and verified at 21:19Z (5 files, 264 MB; originals' access times unchanged; nothing deleted). Next: a stat-only listing of the run-period inputs, their copy to the project disk (about 16 GB, possibly 16 GB more of lateral-shift inputs), and a second tape archive of record files.",
+   "updated_utc": "2026-12-07T21:30:06Z",
+   "eta_text": "listing and second archive tonight, each minutes once merged",
+   "next": "GO requests after each merge",
+   "eta_basis": "tonight's first archive: GO to verified in under 1 minute of machine time"
+  },
+  {
+   "name": "IBU coverage",
+   "owner": "tier3-design",
+   "state": "running",
+   "line": "Scratch cleanup phase 1 done 17:41Z: 43,951 paths removed, about 543 GB freed, nothing missing, no check stopped. Kept: 43 files (about 172 GB) until their copies are verified. Later phases need their own decision.",
+   "updated_utc": "2026-12-07T17:44:08Z",
+   "eta_text": "results ~12-07 if the fetch fits before the cert expires",
+   "eta_basis": "jobs end by ~23:00Z; the fetch needs ~1.5 h of cert, so it must start by ~23:10Z or wait for Joseph's renewal",
+   "next": [
+    "Jobs finish",
+    "Fetch-bulk (cov2d fence + ack)",
+    "Readout"
+   ]
+  },
+  {
+   "name": "E_avail 139.57 switch",
+   "owner": "ibu-chi",
+   "state": "running",
+   "line": "v1 closed at 135 MeV. The generator raw inputs (7.5 GB) are now on tape and verified. The one-cell size-check gap is recorded for v2 (rounding noise is the wrong comparator; a paired 135/139.57 test is the v2 plan).",
+   "updated_utc": "2026-12-07T00:24:14Z",
+   "eta_text": "v2 work queued",
+   "eta_basis": "P fix, U-B and the generator grids wait for v2",
+   "next": [
+    "Order-3 + R08 PRs",
+    "P fix rev (v2)"
+   ]
+  },
+  {
+   "name": "FDBIAS bias term",
+   "owner": "limitation-resolver",
+   "state": "running",
+   "line": "The A1 toy-ledger design (#1818) and the coverage-run records with the hardened read-set check (#1806) are on main. Production coverage run: not started; it needs its own package and GO.",
+   "updated_utc": "2026-12-07T20:24:51Z",
+   "eta_text": "coverage check 12-07",
+   "eta_basis": "lane usage limit tonight; nothing depends on it tonight",
+   "next": [
+    "Coverage check (NERSC, 12-07)",
+    "A1 closure reads",
+    "Release (v2)"
+   ]
+  },
+  {
+   "name": "Note",
+   "owner": "journal-editor, rewrite-helper",
+   "state": "running",
+   "line": "Restructure live on Overleaf since 16:16Z (hold back on). New round under way: bibliography titles, a generator subsection, the two summary tables removed, and the muon comparison in words only (Sec. 5.1 says it is a separate muon-only unfolding and brings the summed comparison forward as the first check; this closes the co-author's-suggestion costing). Conclusions wait for Joseph's input. Nothing is pushed without his word.",
+   "updated_utc": "2026-12-07T17:13:11Z",
+   "eta_text": "held for Joseph",
+   "eta_basis": "port plan ready soon; nothing prints until Joseph confirms",
+   "next": [
+    "Port plan for the Overleaf Sec. 1.2 rewrite",
+    "Joseph's 3 decisions",
+    "Resume syncs"
+   ]
+  },
+  {
+   "name": "Hub",
+   "owner": "director",
+   "state": "running",
+   "line": "Hub VM running: note director, journal-editor, rewrite-helper, and a tools session that installed the second-reader tools (not signed in yet). Second reads for VM lanes still run on the laptop.",
+   "updated_utc": "2026-12-07T01:24:01Z",
+   "eta_text": "hub before 12/12",
+   "next": [
+    "Backup copy to CFS (needs one config change from Joseph)",
+    "Self-hosted GitHub runner on the desktop",
+    "Family desktop as trip hub"
+   ],
+   "eta_basis": "desktop setup before the trip"
+  }
+ ],
+ "recent_merges": [
+  {
+   "merged_utc": "2026-12-07T21:16:58Z",
+   "pr": 1825,
+   "title": "[access-time fences] small tape job for five held stage files: tool, tests and a corrected summary of what is copied"
+  },
+  {
+   "merged_utc": "2026-12-07T20:24:04Z",
+   "pr": 1806,
+   "title": "[FDBIAS] records of the coverage rehearsal run and a hardened read-set check for its next run"
+  },
+  {
+   "merged_utc": "2026-12-07T19:04:55Z",
+   "pr": 1824,
+   "title": "[access-time fences] records of the 171 GB copy to the project disk (copied and verified) and of the scratch-cleanup read-set check"
+  },
+  {
+   "merged_utc": "2026-12-07T18:23:24Z",
+   "pr": 1821,
+   "title": "[note checks] publish manifest follows the restructured file names; records driver listed"
+  },
+  {
+   "merged_utc": "2026-12-07T18:20:00Z",
+   "pr": 1822,
+   "title": "[scratch cleanup] phase 1 record: 43,951 paths removed, about 543 GB freed"
+  },
+  {
+   "merged_utc": "2026-12-07T18:18:46Z",
+   "pr": 1819,
+   "title": "[access-time fences] tool for the 171 GB copy to the project disk, read from a staged copy (tests, mutants, second read)"
+  },
+  {
+   "merged_utc": "2026-12-07T17:33:08Z",
+   "pr": 1820,
+   "title": "[scratch cleanup] phase 1 removal package: literal-path list, kept list, remover and tests (nothing removed yet)"
+  },
+  {
+   "merged_utc": "2026-12-07T16:26:55Z",
+   "pr": 1818,
+   "title": "[fdbias] A1 v3: the toy-ledger design for the bias term (design and tests only; nothing run)"
+  },
+  {
+   "merged_utc": "2026-12-07T15:55:15Z",
+   "pr": 1817,
+   "title": "[release] manifest and usage README for the fine-grid per-replica files (10,578 files, 2.1 GB; nothing uploaded)"
+  },
+  {
+   "merged_utc": "2026-12-07T14:33:27Z",
+   "pr": 1816,
+   "title": "[decision] the FDBIAS amendment for a sample that fails production ratio coverage is bound"
+  },
+  {
+   "merged_utc": "2026-12-07T13:57:21Z",
+   "pr": 1815,
+   "title": "[receipt] listing of the old run-2 scratch directory (44,000 entries, no errors)"
+  },
+  {
+   "merged_utc": "2026-12-07T13:48:29Z",
+   "pr": 1814,
+   "title": "[fdbias] amendment for a sample that fails production ratio coverage before the partition (draft 7, for binding)"
+  }
+ ],
+ "queue": [
+  {
+   "pr": 1828,
+   "what": "listing of the run-period inputs before their copy to the project disk",
+   "state": "reviewed, merging (hosted tests)"
+  },
+  {
+   "pr": 1829,
+   "what": "provisional record: five-observable central values on the published muon grid (no uncertainty, no closure test at that binning)",
+   "state": "reviewed, queued"
+  },
+  {
+   "pr": 1830,
+   "what": "decision record: one measurement, per-event weights for every replica",
+   "state": "queued"
+  },
+  {
+   "pr": 1831,
+   "what": "records of the first tape archive run",
+   "state": "reviewed, queued"
+  },
+  {
+   "pr": 1826,
+   "what": "tape archive of 17 laptop-only record files",
+   "state": "reviewed, queued"
+  },
+  {
+   "pr": 1827,
+   "what": "closure and coverage declaration for the new binnings",
+   "state": "revision 4 being written after an independent read"
+  }
+ ]
 }
