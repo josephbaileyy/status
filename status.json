@@ -1,10 +1,10 @@
 {
   "schema": "omnifold-status/2",
-  "heartbeat_utc": "2026-12-07T13:07:12Z",
+  "heartbeat_utc": "2026-12-07T13:23:56Z",
   "heartbeat_interval_min": 60,
   "source": "director session (laptop), updated by hand",
   "state": "ok",
-  "state_note": "READY FOR JOSEPH: the restructured note is merged on note/v1, checked, and built for Overleaf (43 pages, 88 of 88 phrase checks, no undefined reference) at 13:06Z. Nothing has been pushed; ONE Overleaf push waits for his word. Also today: the set-3 copy to CFS finished in one connect, all 701 files verified and no access time moved; the FDBIAS amendment had its last independent read (no blocker) and is being finalized for the director's binding read. Twenty-three merges since yesterday evening.",
+  "state_note": "WAITING FOR JOSEPH: the restructured note is merged on note/v1, checked and built for Overleaf (43 pages, 88 of 88 phrase checks) since 13:06Z; ONE Overleaf push waits for his word. Since the last hour: the set-3 copy to CFS finished (701 files, all verified); the listing of the old run-2 scratch directory finished cleanly (714 GB, nothing deleted; a plain-words list comes to Joseph before any removal); the records show the model-spread products already have verified tape copies, so the fine-grid release files can be prepared; the FDBIAS amendment passed its last independent read and is queued to merge, then to be bound by the director. Two merges are waiting on hosted tests.",
   "joseph_needed": {
     "needed": true,
     "urgent": false,
@@ -193,8 +193,8 @@
       "name": "FDBIAS bias term",
       "owner": "limitation-resolver",
       "state": "running",
-      "line": "Coverage result: ten of eleven truth samples pass; one NuWro sample fails on 4 of 32.8 million rows. Ruled: the failure stands; production waits. The lane's memo on the bound texts is merged (#1807); a general amendment is in draft. Quiet until 12:40Z (shared account window).",
-      "updated_utc": "2026-12-07T09:24:23Z",
+      "line": "General amendment for a sample that fails the production coverage check: five reads done, the last (a different model family) found no blocker; PR #1814 queued to merge, then the director binds it. A1 receipts: 67 tests and 119 of 119 mutants; its local CI is running.",
+      "updated_utc": "2026-12-07T13:23:56Z",
       "eta_text": "coverage check 12-07",
       "eta_basis": "lane usage limit tonight; nothing depends on it tonight",
       "next": [
