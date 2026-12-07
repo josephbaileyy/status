@@ -1,10 +1,10 @@
 {
   "schema": "omnifold-status/2",
-  "heartbeat_utc": "2026-12-07T10:24:00Z",
+  "heartbeat_utc": "2026-12-07T11:23:48Z",
   "heartbeat_interval_min": 60,
   "source": "director session (laptop), updated by hand",
   "state": "ok",
-  "state_note": "Priority today, at Joseph's request: the note restructure merged on note/v1, checked, and ready for his Overleaf word at about 14:30Z (15:30 to 16:00Z if an independent reader finds a blocker). Step 1, the moves (#1810), is reviewed and accepted by the director (the verbatim-move proof re-run; no sentence changed) and merges when its hosted tests pass. Step 2 (cuts, reference rewrites, seams) is built and being read. The school account's 5-hour window is at 77% (resets 12:40Z); the laptop lanes are quiet until then, and the remaining note steps are arranged so they do not depend on it. Approval is issued for the set-3 copy to CFS, to run after the reset. Twenty-one merges since yesterday evening.",
+  "state_note": "Priority today, at Joseph's request: the note restructure merged on note/v1, checked, and ready for his Overleaf word at about 14:30Z (15:30 to 16:00Z if an independent reader finds a blocker). Step 1, the moves, MERGED at 10:33Z (#1810), ahead of plan. Step 2 (cuts, reference rewrites, seams) is built and in its reads; its full check run and push follow, then the director's review about 13:45Z. The school account's 5-hour window is at 80% and is no longer on course to run out before its 12:40Z reset; the laptop lanes resume then (the set-3 copy to CFS, the scratch listing, the FDBIAS amendment). Twenty-two merges since yesterday evening.",
   "joseph_needed": {
     "needed": true,
     "urgent": false,
@@ -207,8 +207,8 @@
       "name": "Note",
       "owner": "journal-editor, rewrite-helper",
       "state": "running",
-      "line": "Restructure in two PRs. Moves (#1810): accepted, queued to merge. Second PR (cuts, about 46 reference rewrites by script, seams): built; two independent reads on separate chunks plus one advisory fresh-reader read of how the limits read. Target: ready for Joseph's Overleaf word about 14:30Z.",
-      "updated_utc": "2026-12-07T10:24:00Z",
+      "line": "Restructure in two PRs. Moves: MERGED 10:33Z (#1810; verbatim-move proof re-run by the director, no sentence changed). Second PR (cuts, about 46 reference rewrites by script, seams): built, in its two independent reads plus one advisory fresh-reader read of how the limits read. Target: ready for Joseph's Overleaf word about 14:30Z.",
+      "updated_utc": "2026-12-07T11:23:48Z",
       "eta_text": "held for Joseph",
       "eta_basis": "port plan ready soon; nothing prints until Joseph confirms",
       "next": [
@@ -234,9 +234,19 @@
   ],
   "recent_merges": [
     {
+      "merged_utc": "2026-12-07T10:33:01Z",
+      "pr": 1810,
+      "title": "[note] #2: restructure the note body into Ben's outline (the moves), DECISION-20261207"
+    },
+    {
       "merged_utc": "2026-12-07T09:58:34Z",
       "pr": 1809,
       "title": "[decision] FDBIAS A0 ratio coverage fails for A7_nuwro: the failure stands; a general amendment to (b1) before production"
+    },
+    {
+      "merged_utc": "2026-12-07T09:31:19Z",
+      "pr": 1803,
+      "title": "[cov2d] set-3 CFS copy tool (bank_sweep_5d_bkgaware, protected path 11), for reading"
     },
     {
       "merged_utc": "2026-12-07T09:23:44Z",
@@ -272,16 +282,6 @@
       "merged_utc": "2026-12-07T05:23:59Z",
       "pr": 1799,
       "title": "[receipt] CFS set 1: copied (W-A) and verified (W-B on login05)"
-    },
-    {
-      "merged_utc": "2026-12-07T05:01:31Z",
-      "pr": 1800,
-      "title": "[note/v1] Sec. 1 port, fix B, line-17 fill, Sec. 6 2D sentence: byte copies from main #1797 (#1v)"
-    },
-    {
-      "pr": 1798,
-      "merged_utc": "2026-12-07T04:42:22Z",
-      "title": "[receipt] W1 fbtars HPSS tape copy: OUT, rc 0, read-back equal"
     }
   ],
   "queue": [
