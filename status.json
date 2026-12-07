@@ -1,10 +1,10 @@
 {
   "schema": "omnifold-status/2",
-  "heartbeat_utc": "2026-12-07T07:25:42Z",
+  "heartbeat_utc": "2026-12-07T08:23:44Z",
   "heartbeat_interval_min": 60,
   "source": "director session (laptop), updated by hand",
   "state": "ok",
-  "state_note": "The lanes are paused until 07:40Z (the school account's 5-hour session is used up); nothing is lost. Seventeen merges tonight; one PR open (the set-3 copy tool, under revision). The FDBIAS coverage job ran at NERSC; its fetch did not start before the pause and runs after 07:40Z. Approval is issued for the read-only listing of the staged IBU-coverage scratch copies. Weekly usage of the directors' account has slowed since the plan Joseph approved.",
+  "state_note": "The lanes are running again. The FDBIAS coverage job's result is in: ten of eleven truth samples pass the ratio check and one NuWro sample fails it on 4 of 32.8 million rows. The director ruled that the failure stands as measured and that nothing downstream assumes eleven samples; the lane is drafting a general rule for this case, to be fixed before the production measurement. This is version-2 work and does not change the v1 note. Joseph's questions on a fine-binned projection of the five-observable result were answered from the records; his choice among the options is open. Seventeen merges tonight; three PRs open (one in the merge queue).",
   "joseph_needed": {
     "needed": true,
     "urgent": false,
@@ -165,8 +165,8 @@
       "name": "IBU coverage",
       "owner": "tier3-design",
       "state": "running",
-      "line": "Readout done and held inside the blind procedure. Close-out: the read-only listing tool is merged (#1805) and approved for one listing run after 07:40Z; the removal list goes to Joseph before anything is deleted.",
-      "updated_utc": "2026-12-07T07:25:42Z",
+      "line": "Readout done and held inside the blind procedure. Close-out: the read-only listing tool is merged (#1805) and approved; its dry run passed and it waits for its NERSC window. The removal list goes to Joseph before anything is deleted.",
+      "updated_utc": "2026-12-07T08:23:44Z",
       "eta_text": "results ~12-07 if the fetch fits before the cert expires",
       "eta_basis": "jobs end by ~23:00Z; the fetch needs ~1.5 h of cert, so it must start by ~23:10Z or wait for Joseph's renewal",
       "next": [
@@ -192,8 +192,8 @@
       "name": "FDBIAS bias term",
       "owner": "limitation-resolver",
       "state": "running",
-      "line": "The fix for the lane's own safety check and its review record are merged (#1801, #1804). The coverage job ran (job 62792852, debug queue, 0.25 node-hours); the fetch was approved but did not start before the lanes paused, and runs after 07:40Z in a fresh window. A1 version 3: one mutant survived because of a loose test pattern; fixed in the test, reruns after 07:40Z.",
-      "updated_utc": "2026-12-07T07:25:42Z",
+      "line": "The coverage job ran and was fetched (job 62792852): ten of eleven truth samples pass; one NuWro sample has 4 of 32.8 million required rows with a ratio of zero, which the bound rule counts as a failure. Ruled: the failure stands, nothing is repaired, production does not start. The lane's memo on what the bound texts require is read by a second model family and in the merge queue (#1807); a general amendment is being drafted. A1 version 3 reruns are waiting for the local test slot.",
+      "updated_utc": "2026-12-07T08:23:44Z",
       "eta_text": "coverage check 12-07",
       "eta_basis": "lane usage limit tonight; nothing depends on it tonight",
       "next": [
