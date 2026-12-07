@@ -1,20 +1,10 @@
 {
  "schema": "omnifold-status/2",
- "heartbeat_utc": "2026-12-07T22:23:39Z",
+ "heartbeat_utc": "2026-12-07T22:54:41Z",
  "heartbeat_interval_min": 60,
  "source": "director session (laptop), updated by hand",
  "state": "ok",
- "state_note": [
-  "v2: ONE measurement, published on 139.57 MeV; 135 MeV = validation and baseline.",
-  "Product + tests target 12-11 to 12-13 (dates are a ceiling).",
-  "Declarations: being revised after independent reads (paper only); pilot ~Tue midday PT.",
-  "139.57 MeV inputs: not ready by Wed; fixes being drafted now on a Codex lane.",
-  "Limitations table merged; Joseph's choices recorded (#1834 queued).",
-  "Claude lanes paused by the 5-hour usage limit until 22:40Z; Codex lanes working.",
-  "Two standing Codex lanes + an ops lane (quota and lane tracking) now running.",
-  "Note v1 round: Joseph reviewing conclusions; push word given; Overleaf after gates.",
-  "Tape archive 1 done; listing + archive 2 wait for GO requests after the reset."
- ],
+ "state_note": "v2: ONE measurement, published on 139.57 MeV; 135 MeV = validation and baseline. • Product + tests target 12-11 to 12-13 (dates are a ceiling). • Declarations: being revised after independent reads (paper only); pilot ~Tue midday PT. • 139.57 MeV inputs: not ready by Wed; fixes being drafted now on a Codex lane. • Limitations table merged; Joseph's choices recorded (#1834 queued). • Claude lanes paused by the 5-hour usage limit until 22:40Z; Codex lanes working. • Two standing Codex lanes + an ops lane (quota and lane tracking) now running. • Note v1 round: Joseph reviewing conclusions; push word given; Overleaf after gates. • Tape archive 1 done; listing + archive 2 wait for GO requests after the reset.",
  "joseph_needed": {
   "needed": false,
   "urgent": false,
