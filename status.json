@@ -1,6 +1,6 @@
 {
   "schema": "omnifold-status/2",
-  "heartbeat_utc": "2026-12-07T16:24:11Z",
+  "heartbeat_utc": "2026-12-07T17:09:49Z",
   "heartbeat_interval_min": 60,
   "source": "director session (laptop), updated by hand",
   "state": "ok",
@@ -22,7 +22,8 @@
       "account": "Max",
       "model": "Fable 5.2",
       "controlled_by": "Joseph",
-      "state": "running"
+      "state": "running",
+      "effort": "high"
     },
     {
       "name": "director-note",
@@ -30,9 +31,10 @@
       "area": "note and paper",
       "host": "hub-vm",
       "account": "Max",
-      "model": "Fable 5.2",
+      "model": "Opus 5.5",
       "controlled_by": "Joseph",
-      "state": "running"
+      "state": "running",
+      "effort": "high"
     },
     {
       "name": "cov2d",
@@ -41,7 +43,8 @@
       "controlled_by": "director",
       "state": "running",
       "account": "school",
-      "model": "Opus 5.5"
+      "model": "Opus 5.5",
+      "effort": "high"
     },
     {
       "name": "tier3-design",
@@ -50,7 +53,8 @@
       "controlled_by": "director",
       "state": "running",
       "account": "school",
-      "model": "Opus 5.5"
+      "model": "Opus 5.5",
+      "effort": "high"
     },
     {
       "name": "tune-generator",
@@ -66,7 +70,8 @@
       "controlled_by": "director",
       "state": "running",
       "account": "school",
-      "model": "Opus 5.5"
+      "model": "Opus 5.5",
+      "effort": "high"
     },
     {
       "name": "ibu-chi",
@@ -75,7 +80,8 @@
       "controlled_by": "director",
       "state": "running",
       "account": "school",
-      "model": "Opus 5.5"
+      "model": "Opus 5.5",
+      "effort": "high"
     },
     {
       "name": "minerva-lib",
@@ -91,7 +97,8 @@
       "controlled_by": "director-note",
       "state": "running",
       "account": "school",
-      "model": "Opus 5.5"
+      "model": "Opus 5.5",
+      "effort": "high"
     },
     {
       "name": "rewrite-helper",
@@ -100,7 +107,8 @@
       "controlled_by": "director-note",
       "state": "running",
       "account": "school",
-      "model": "Opus 5.5"
+      "model": "Opus 5.5",
+      "effort": "high"
     },
     {
       "name": "infra",
@@ -118,7 +126,9 @@
       "host": "laptop",
       "account": "personal",
       "controlled_by": "Joseph",
-      "state": "running"
+      "state": "running",
+      "model": "Opus 5.5",
+      "effort": "high"
     },
     {
       "name": "infra-readers",

@@ -148,7 +148,7 @@ footer { margin-top: 32px; color: var(--muted); font-size: .8rem; }
     if (st) tags.appendChild(el("span", "st st-" + st, MARK[st] || st));
     if (tags.childNodes.length) n.appendChild(tags);
     if (x.area) n.appendChild(el("div", "sm", str(x.area)));
-    var meta = [showHost && x.host ? "on " + (HOSTS[x.host] || str(x.host)) : null, x.model, x.account].filter(Boolean).map(str).join(" · ");
+    var meta = [showHost && x.host ? "on " + (HOSTS[x.host] || str(x.host)) : null, x.model, x.effort ? str(x.effort) + " effort" : null, x.account].filter(Boolean).map(str).join(" · ");
     if (meta) n.appendChild(el("div", "sm", meta));
     return n;
   }
