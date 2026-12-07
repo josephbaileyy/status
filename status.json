@@ -1,28 +1,24 @@
 {
  "schema": "omnifold-status/2",
- "heartbeat_utc": "2026-12-07T22:01:17Z",
+ "heartbeat_utc": "2026-12-07T22:23:39Z",
  "heartbeat_interval_min": 60,
  "source": "director session (laptop), updated by hand",
  "state": "ok",
  "state_note": [
-  "v2 plan: ONE measurement (5D, per-event weights for every replica); decision on main (#1830).",
-  "Product + tests target: 12-11 to 12-13; dates are a ceiling.",
-  "Design declarations: being revised after independent reads (paper only).",
-  "Pilot: expected Tue 12-08 about midday PT; no compute approved yet.",
-  "Limitations table priced; Joseph's choices in (139.57 MeV + 135 both; test both estimator fixes).",
-  "Tape archive 1 done and verified 21:19Z; listing + archive 2 next.",
-  "Note v1 round: PR head to director ~23:45Z; Overleaf ready ~02:30Z, then Joseph's word.",
-  "New: a standing Codex lane (codex-school2) is running; first task done.",
-  "Director now on Opus 5.5 for routine work."
+  "v2: ONE measurement, published on 139.57 MeV; 135 MeV = validation and baseline.",
+  "Product + tests target 12-11 to 12-13 (dates are a ceiling).",
+  "Declarations: being revised after independent reads (paper only); pilot ~Tue midday PT.",
+  "139.57 MeV inputs: not ready by Wed; fixes being drafted now on a Codex lane.",
+  "Limitations table merged; Joseph's choices recorded (#1834 queued).",
+  "Claude lanes paused by the 5-hour usage limit until 22:40Z; Codex lanes working.",
+  "Two standing Codex lanes + an ops lane (quota and lane tracking) now running.",
+  "Note v1 round: Joseph reviewing conclusions; push word given; Overleaf after gates.",
+  "Tape archive 1 done; listing + archive 2 wait for GO requests after the reset."
  ],
  "joseph_needed": {
-  "needed": true,
+  "needed": false,
   "urgent": false,
-  "items": [
-   "Note v1 round: your word for ONE Overleaf push (ready ~02:30Z).",
-   "NERSC cert renewal when asked (after 16:18Z 12-08).",
-   "Before 12/12: desktop hub plan; save the PC data."
-  ]
+  "items": []
  },
  "sessions": [
   {
@@ -256,6 +252,21 @@
  ],
  "recent_merges": [
   {
+   "merged_utc": "2026-12-07T22:04:43Z",
+   "pr": 1831,
+   "title": "[access-time fences] records of tape archive 1"
+  },
+  {
+   "merged_utc": "2026-12-07T22:06:19Z",
+   "pr": 1826,
+   "title": "[access-time fences] tape archive package for 17 laptop-only record files"
+  },
+  {
+   "merged_utc": "2026-12-07T22:07:58Z",
+   "pr": 1832,
+   "title": "[limitations] priced limitations table of the one-measurement plan"
+  },
+  {
    "merged_utc": "2026-12-07T21:51:22Z",
    "pr": 1830,
    "title": "[decision] one measurement: per-event weights for every replica"
@@ -299,43 +310,23 @@
    "merged_utc": "2026-12-07T18:18:46Z",
    "pr": 1819,
    "title": "[access-time fences] tool for the 171 GB copy to the project disk, read from a staged copy (tests, mutants, second read)"
-  },
-  {
-   "merged_utc": "2026-12-07T17:33:08Z",
-   "pr": 1820,
-   "title": "[scratch cleanup] phase 1 removal package: literal-path list, kept list, remover and tests (nothing removed yet)"
-  },
-  {
-   "merged_utc": "2026-12-07T16:26:55Z",
-   "pr": 1818,
-   "title": "[fdbias] A1 v3: the toy-ledger design for the bias term (design and tests only; nothing run)"
-  },
-  {
-   "merged_utc": "2026-12-07T15:55:15Z",
-   "pr": 1817,
-   "title": "[release] manifest and usage README for the fine-grid per-replica files (10,578 files, 2.1 GB; nothing uploaded)"
   }
  ],
  "queue": [
-  {
-   "pr": 1831,
-   "what": "records of the first tape archive run",
-   "state": "reviewed, queued"
-  },
-  {
-   "pr": 1826,
-   "what": "tape archive of 17 laptop-only record files",
-   "state": "reviewed, queued"
-  },
   {
    "pr": 1827,
    "what": "closure and coverage declaration for the new binnings",
    "state": "revision 4 being written after an independent read"
   },
   {
-   "pr": 1832,
-   "what": "priced limitations table for the one-measurement plan",
-   "state": "reviewed, queued"
+   "pr": 1833,
+   "what": "input inventory for the per-event rerun (Codex lane)",
+   "state": "queued"
+  },
+  {
+   "pr": 1834,
+   "what": "decision record: Joseph's choices from the limitations table",
+   "state": "queued"
   }
  ]
 }
