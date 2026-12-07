@@ -1,10 +1,10 @@
 {
   "schema": "omnifold-status/2",
-  "heartbeat_utc": "2026-12-07T17:13:11Z",
+  "heartbeat_utc": "2026-12-07T17:24:52Z",
   "heartbeat_interval_min": 60,
   "source": "director session (laptop), updated by hand",
   "state": "ok",
-  "state_note": "The restructured note is LIVE on Overleaf since 16:16Z (one commit; the push hold is back on). Joseph said yes to phase 1 of the scratch cleanup; it is NOT started: its package is in local checks, then a PR, a read-set check and the director's GO. The NERSC certificate was renewed and now runs to 16:18Z tomorrow. In the merge queue: the FDBIAS A1 design PR (#1818), on hosted tests. Lanes take the one local test slot in turn.",
+  "state_note": "The restructured note is live on Overleaf since 16:16Z (hold back on). A second note round is under way before Joseph writes to the co-author: bibliography titles (done on a branch), the Sec. 5.1 opening (done on a branch), a generator subsection and two table removals (due about 20:00Z), and the conclusions, which wait for Joseph's input in the director-note session (packet ready). Scratch cleanup phase 1: approved by Joseph, NOT started; its PR is on hosted tests in the merge queue, then a read-set check and the director's GO. Behind it in the queue: the tool for the 171 GB copy to the project disk (reviewed). The FDBIAS coverage-run records PR is reviewed and waits for one second read.",
   "joseph_needed": {
     "needed": true,
     "urgent": false,
@@ -34,7 +34,7 @@
       "model": "Opus 5.5",
       "controlled_by": "Joseph",
       "state": "running",
-      "effort": "high"
+      "effort": "medium on its last turn; high requested 17:09Z, not yet confirmed"
     },
     {
       "name": "cov2d",
@@ -157,8 +157,8 @@
       "name": "Access-time fences",
       "owner": "cov2d",
       "state": "running",
-      "line": "Sets 1 and 3 copied to CFS and verified. Set 2 redesigned to read an existing byte copy of the file (the protected original is not opened); tool, tests and a second read come before any GO. A small tape job for five unsaved input files is approved in design.",
-      "updated_utc": "2026-12-07T15:23:59Z",
+      "line": "Set 3 copied and verified. The set-2 copy tool is reviewed and in the merge queue; it reads a staged copy, not the protected original. It runs only on the director's GO, in its own window.",
+      "updated_utc": "2026-12-07T17:24:52Z",
       "eta_text": "tonight: IBU coverage fetch, then rev 9",
       "next": [
         "IBU coverage fetch window",
@@ -198,8 +198,8 @@
       "name": "FDBIAS bias term",
       "owner": "limitation-resolver",
       "state": "running",
-      "line": "Amendment bound by the director's decision (#1816). This ends the hold on the production check and partition; it is not a GO. A1: local CI running at a new head after the seed-range ruling.",
-      "updated_utc": "2026-12-07T15:23:59Z",
+      "line": "The A1 toy-ledger design is on main (#1818). The coverage-run records PR (#1806) is reviewed by the director; it waits for one second-family read and the fence owner's word.",
+      "updated_utc": "2026-12-07T17:24:52Z",
       "eta_text": "coverage check 12-07",
       "eta_basis": "lane usage limit tonight; nothing depends on it tonight",
       "next": [
@@ -238,6 +238,11 @@
     }
   ],
   "recent_merges": [
+    {
+      "merged_utc": "2026-12-07T16:26:55Z",
+      "pr": 1818,
+      "title": "[fdbias] A1 v3: the toy-ledger design for the bias term (design and tests only; nothing run)"
+    },
     {
       "merged_utc": "2026-12-07T15:55:15Z",
       "pr": 1817,
@@ -292,26 +297,6 @@
       "merged_utc": "2026-12-07T09:22:57Z",
       "pr": 1807,
       "title": "[memo] FDBIAS A0: A7_nuwro fails ratio coverage — bound texts, 5,853 vs 4, options (records only)"
-    },
-    {
-      "merged_utc": "2026-12-07T06:48:28Z",
-      "pr": 1805,
-      "title": "IBUCOV-F close-out step 2: the ibucov-f-run2 listing package (not run) + the M4 launchers"
-    },
-    {
-      "merged_utc": "2026-12-07T06:32:37Z",
-      "pr": 1804,
-      "title": "[receipts] fence fix #1801: agy second-family read + director's closure ruling (F1-F4)"
-    },
-    {
-      "merged_utc": "2026-12-07T05:51:39Z",
-      "pr": 1802,
-      "title": "[catalog] three-sets CFS decision: set 1 copied and verified (condition 5)"
-    },
-    {
-      "merged_utc": "2026-12-07T05:45:15Z",
-      "pr": 1801,
-      "title": "[fdbias] A0 fence: exempt a run's own closed atime records (SELF_RECORDS); unblocks the A0 coverage connect"
     }
   ],
   "queue": [
