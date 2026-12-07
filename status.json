@@ -1,10 +1,10 @@
 {
   "schema": "omnifold-status/2",
-  "heartbeat_utc": "2026-12-07T14:25:20Z",
+  "heartbeat_utc": "2026-12-07T15:23:59Z",
   "heartbeat_interval_min": 60,
   "source": "director session (laptop), updated by hand",
   "state": "ok",
-  "state_note": "WAITING FOR JOSEPH: the restructured note is merged on note/v1, checked and built for Overleaf (43 pages, 88 of 88 phrase checks) since 13:06Z; ONE Overleaf push waits for his word. Since the last hour: three merges (set-3 copy receipts, the FDBIAS amendment, the run-2 scratch listing); the director's decision binding the amendment and the release manifest for the fine-grid files (10,578 files, 2.1 GB, with a usage README; nothing uploaded) are in the merge queue on hosted tests; the scratch removal was narrowed to a first phase that removes only files with a recorded copy elsewhere (about 540 of 714 GB), and a one-page list will come to Joseph before anything is deleted.",
+  "state_note": "WAITING FOR JOSEPH: the restructured note is merged on note/v1, checked and built for Overleaf (43 pages, 88 of 88 phrase checks) since 13:06Z; ONE Overleaf push waits for his word. Since the last hour: the director's decision binding the FDBIAS amendment merged (#1816). The release manifest for the fine-grid files (#1817) did NOT merge: its hosted tests failed on the seed-range check (the toy rows listed their seeds as bare numbers); the lane has fixed the manifest script and is re-running its local checks. The pending copy of a large protected file was redesigned to read an existing byte copy, so the protected original is not opened; nothing has run. Lanes are waiting on local test runs, one at a time.",
   "joseph_needed": {
     "needed": true,
     "urgent": false,
@@ -152,8 +152,8 @@
       "name": "Access-time fences",
       "owner": "cov2d",
       "state": "running",
-      "line": "Set 3 copied to CFS in one connect (701 files, 71.6 GB), every copy verified, no access time moved, the listing check clean; receipts in the merge queue (#1813). Sets 1 and 3 done; set 2 pending. Nothing deleted on scratch.",
-      "updated_utc": "2026-12-07T13:07:12Z",
+      "line": "Sets 1 and 3 copied to CFS and verified. Set 2 redesigned to read an existing byte copy of the file (the protected original is not opened); tool, tests and a second read come before any GO. A small tape job for five unsaved input files is approved in design.",
+      "updated_utc": "2026-12-07T15:23:59Z",
       "eta_text": "tonight: IBU coverage fetch, then rev 9",
       "next": [
         "IBU coverage fetch window",
@@ -193,8 +193,8 @@
       "name": "FDBIAS bias term",
       "owner": "limitation-resolver",
       "state": "running",
-      "line": "Amendment merged (#1814); the director's binding decision is PR #1816, in the merge queue. A1: a seed-range test failure in its local CI was ruled on (25 reviewed exceptions, 8 fixed in code); rerun pending.",
-      "updated_utc": "2026-12-07T14:25:20Z",
+      "line": "Amendment bound by the director's decision (#1816). This ends the hold on the production check and partition; it is not a GO. A1: local CI running at a new head after the seed-range ruling.",
+      "updated_utc": "2026-12-07T15:23:59Z",
       "eta_text": "coverage check 12-07",
       "eta_basis": "lane usage limit tonight; nothing depends on it tonight",
       "next": [
@@ -233,6 +233,11 @@
     }
   ],
   "recent_merges": [
+    {
+      "merged_utc": "2026-12-07T14:33:27Z",
+      "pr": 1816,
+      "title": "[decision] the FDBIAS amendment for a sample that fails production ratio coverage is bound"
+    },
     {
       "merged_utc": "2026-12-07T13:57:21Z",
       "pr": 1815,
