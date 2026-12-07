@@ -1,10 +1,10 @@
 {
  "schema": "omnifold-status/2",
- "heartbeat_utc": "2026-12-07T23:23:50Z",
+ "heartbeat_utc": "2026-12-07T23:56:12Z",
  "heartbeat_interval_min": 60,
  "source": "director session (laptop), updated by hand",
  "state": "ok",
- "state_note": "Note v1: conclusions final with Joseph; final gates running; Overleaf push ~17:15-17:30 PT (Joseph saw the text, not the final build). • v2 one measurement: declaration on its 3rd revision; all four rerun wrappers drafted and tested; launch package drafted. • 139.57 MeV: a new lane (eav139) is fixing the failed input job; its PR is expected ~19:30 PT. • Tape archives 1 and 2 done and verified; a copy of 20 scratch-only files (16 GB) to the project disk is being packaged. • Independent readers are low on quota until about 18:00-20:00 PT; Grok and other models are filling in. • Estimates keep running far high: about 0.8 lane-hours of wrapper work against 7.5-13 estimated.",
+ "state_note": "Note v1: conclusions final with Joseph; final gates running; Overleaf push ~17:15-17:30 PT. • v2 one measurement: declarations under revision; rerun wrappers and launch package drafted. • 139.57 MeV: the input-job fix PR is expected ~19:30 PT. • Independent readers are low on quota until about 18:00-20:00 PT; Grok and other models are filling in.",
  "joseph_needed": {
   "needed": false,
   "urgent": false,
@@ -20,7 +20,9 @@
    "model": "Opus 5.5",
    "controlled_by": "Joseph",
    "state": "running",
-   "effort": "high"
+   "effort": "high",
+   "blurb": "Merges to main, NERSC go-aheads, lane rulings. Tonight: staging package scope, rerun code versions, status page redesign.",
+   "blurb_utc": "2026-12-07T23:56:12Z"
   },
   {
    "name": "director-note",
@@ -31,7 +33,9 @@
    "model": "Opus 5.5",
    "controlled_by": "Joseph",
    "state": "running",
-   "effort": "high"
+   "effort": "high",
+   "blurb": "Note v1: conclusions final with Joseph; final gates running; Overleaf push ~17:15-17:30 PT (Joseph saw the text, not the final build).",
+   "blurb_utc": "2026-12-07T23:23:50Z"
   },
   {
    "name": "cov2d",
@@ -42,7 +46,9 @@
    "account": "school",
    "model": "Opus 5.5",
    "effort": "high",
-   "area": "NERSC windows, fences, tape archives"
+   "area": "NERSC windows, fences, tape archives",
+   "blurb": "Tape archives 1 and 2 done and verified. Packaging a copy of 20 scratch-only files (16 GB) to the project disk.",
+   "blurb_utc": "2026-12-07T23:23:50Z"
   },
   {
    "name": "tier3-design",
@@ -53,7 +59,9 @@
    "account": "school",
    "model": "Opus 5.5",
    "effort": "high",
-   "area": "declarations and amendments"
+   "area": "declarations and amendments",
+   "blurb": "One-measurement ensemble (v2): design and closure declarations under revision after independent reads. No compute approved yet.",
+   "blurb_utc": "2026-12-07T21:30:06Z"
   },
   {
    "name": "tune-generator",
@@ -75,7 +83,9 @@
    "account": "school",
    "model": "Opus 5.5",
    "effort": "high",
-   "area": "rerun wrappers and launch packages"
+   "area": "rerun wrappers and launch packages",
+   "blurb": "Refreshed into a new session. Drafting the one NERSC staging step that copies the rerun inputs to fresh paths.",
+   "blurb_utc": "2026-12-07T23:56:12Z"
   },
   {
    "name": "ibu-chi",
@@ -86,7 +96,9 @@
    "account": "school",
    "model": "Opus 5.5",
    "effort": "high",
-   "area": "one-measurement ensemble declaration"
+   "area": "one-measurement ensemble declaration",
+   "blurb": "One-measurement ensemble declaration, on its third revision; its PR follows the third independent read.",
+   "blurb_utc": "2026-12-07T23:23:50Z"
   },
   {
    "name": "minerva-lib",
@@ -108,7 +120,9 @@
    "account": "school",
    "model": "Opus 5.5",
    "effort": "high",
-   "area": "note editing"
+   "area": "note editing",
+   "blurb": "Note v1 editing, under director-note; Overleaf push planned ~17:15-17:30 PT.",
+   "blurb_utc": "2026-12-07T23:23:50Z"
   },
   {
    "name": "rewrite-helper",
@@ -119,7 +133,9 @@
    "account": "school",
    "model": "Opus 5.5",
    "effort": "high",
-   "area": "note rewriting"
+   "area": "note rewriting",
+   "blurb": "Note v1 rewriting, under director-note; Overleaf push planned ~17:15-17:30 PT.",
+   "blurb_utc": "2026-12-07T23:23:50Z"
   },
   {
    "name": "infra",
@@ -141,7 +157,9 @@
    "controlled_by": "Joseph",
    "state": "running",
    "model": "Opus 5.5",
-   "effort": "high"
+   "effort": "high",
+   "blurb": "Joseph's front door: takes his requests to the directors.",
+   "blurb_utc": "2026-12-07T23:23:50Z"
   },
   {
    "name": "infra-readers",
@@ -152,7 +170,9 @@
    "controlled_by": "director",
    "state": "running",
    "area": "second readers on the VM",
-   "effort": "-"
+   "effort": "-",
+   "blurb": "Second readers on the VM. Readers are low on quota until about 18:00-20:00 PT; Grok and other models are filling in.",
+   "blurb_utc": "2026-12-07T23:23:50Z"
   },
   {
    "name": "eav139",
@@ -163,116 +183,22 @@
    "model": "Opus 5.5",
    "controlled_by": "director",
    "state": "running",
-   "effort": "high"
-  }
- ],
- "lanes": [
-  {
-   "name": "One-measurement ensemble (v2)",
-   "owner": "ibu-chi, tier3-design, limitation-resolver",
-   "state": "design",
-   "line": "Paper only. Design declaration and closure/coverage declaration under revision after independent reads; shared writer code passes its first real-input checks on the central weights; work split so the lane that grades the pseudo-experiments does not write their wrappers. No compute approved yet.",
-   "updated_utc": "2026-12-07T21:30:06Z",
-   "eta_text": "declarations on main overnight; pilot Tuesday about midday PT; product and tests 12-11 to 12-13",
-   "eta_basis": "lanes' own lane-hour estimates (today's scored estimates ran at 15 to 38% of what was said); queue time not measurable in advance",
-   "next": [
-    "revised declarations to the director; priced limitations table about 03:00Z"
-   ]
-  },
-  {
-   "name": "PG replay, B3",
-   "owner": "tune-generator",
-   "state": "ok",
-   "line": "Run 14 passed and its schema fill merged (#1759). Idle until next session's G plan.",
-   "updated_utc": "2026-12-06T05:47:32Z",
-   "eta_text": "G plan next session",
-   "eta_basis": "plan first; CPU bound 2.0 node-h with the balance gate",
-   "next": [
-    "G plan"
-   ]
-  },
-  {
-   "name": "Access-time fences",
-   "owner": "cov2d",
-   "state": "running",
-   "line": "First small tape archive done and verified at 21:19Z (5 files, 264 MB; originals' access times unchanged; nothing deleted). Next: a stat-only listing of the run-period inputs, their copy to the project disk (about 16 GB, possibly 16 GB more of lateral-shift inputs), and a second tape archive of record files.",
-   "updated_utc": "2026-12-07T21:30:06Z",
-   "eta_text": "listing and second archive tonight, each minutes once merged",
-   "next": [
-    "GO requests after each merge"
-   ],
-   "eta_basis": "tonight's first archive: GO to verified in under 1 minute of machine time"
-  },
-  {
-   "name": "Scratch cleanup",
-   "owner": "tier3-design",
-   "state": "running",
-   "line": "Scratch cleanup phase 1 done 17:41Z: 43,951 paths removed, about 543 GB freed, nothing missing, no check stopped. Kept: 43 files (about 172 GB) until their copies are verified. Later phases need their own decision.",
-   "updated_utc": "2026-12-07T17:44:08Z",
-   "eta_text": "later phases need their own decision",
-   "eta_basis": "later phases need their own decision",
-   "next": [
-    "Jobs finish",
-    "Readout"
-   ]
-  },
-  {
-   "name": "E_avail 139.57 switch",
-   "owner": "ibu-chi",
-   "state": "running",
-   "line": "v1 closed at 135 MeV. The generator raw inputs (7.5 GB) are now on tape and verified. The one-cell size-check gap is recorded for v2 (rounding noise is the wrong comparator; a paired 135/139.57 test is the v2 plan).",
-   "updated_utc": "2026-12-07T00:24:14Z",
-   "eta_text": "v2 work queued",
-   "eta_basis": "P fix, U-B and the generator grids wait for v2",
-   "next": [
-    "Order-3 + R08 PRs",
-    "P fix rev (v2)"
-   ]
-  },
-  {
-   "name": "FDBIAS bias term",
-   "owner": "limitation-resolver",
-   "state": "running",
-   "line": "The A1 toy-ledger design (#1818) and the coverage-run records with the hardened read-set check (#1806) are on main. Production coverage run: not started; it needs its own package and GO.",
-   "updated_utc": "2026-12-07T20:24:51Z",
-   "eta_text": "coverage check 12-07",
-   "eta_basis": "lane usage limit tonight; nothing depends on it tonight",
-   "next": [
-    "Coverage check (NERSC, 12-07)",
-    "A1 closure reads",
-    "Release (v2)"
-   ]
-  },
-  {
-   "name": "Note",
-   "owner": "journal-editor, rewrite-helper",
-   "state": "running",
-   "line": "Restructure live on Overleaf since 16:16Z (hold back on). New round under way: bibliography titles, a generator subsection, the two summary tables removed, and the muon comparison in words only (Sec. 5.1 says it is a separate muon-only unfolding and brings the summed comparison forward as the first check; this closes the co-author's-suggestion costing). Conclusions wait for Joseph's input. Nothing is pushed without his word.",
-   "updated_utc": "2026-12-07T17:13:11Z",
-   "eta_text": "held for Joseph",
-   "eta_basis": "port plan ready soon; nothing prints until Joseph confirms",
-   "next": [
-    "Port plan for the Overleaf Sec. 1.2 rewrite",
-    "Joseph's 3 decisions",
-    "Resume syncs"
-   ]
-  },
-  {
-   "name": "Hub",
-   "owner": "director",
-   "state": "running",
-   "line": "Hub VM running: note director, journal-editor, rewrite-helper, and a tools session that installed the second-reader tools (not signed in yet). Second reads for VM lanes still run on the laptop.",
-   "updated_utc": "2026-12-07T01:24:01Z",
-   "eta_text": "hub before 12/12",
-   "next": [
-    "Backup copy to CFS (needs one config change from Joseph)",
-    "Self-hosted GitHub runner on the desktop",
-    "Family desktop as trip hub"
-   ],
-   "eta_basis": "desktop setup before the trip"
+   "effort": "high",
+   "blurb": "Fixing the failed 139.57 MeV input job (job P revision); PR expected ~19:30 PT (its estimate: 4 lane-hours).",
+   "blurb_utc": "2026-12-07T23:23:50Z"
   }
  ],
  "recent_merges": [
+  {
+   "merged_utc": "2026-12-07T23:45:49Z",
+   "pr": 1836,
+   "title": "[access-time fences] records of tape archive 2"
+  },
+  {
+   "merged_utc": "2026-12-07T23:29:23Z",
+   "pr": 1835,
+   "title": "[access-time fences] records of the scratch-only input listing"
+  },
   {
    "merged_utc": "2026-12-07T22:47:13Z",
    "pr": 1834,
@@ -322,16 +248,6 @@
    "merged_utc": "2026-12-07T20:24:04Z",
    "pr": 1806,
    "title": "[FDBIAS] records of the coverage rehearsal run and a hardened read-set check for its next run"
-  },
-  {
-   "merged_utc": "2026-12-07T19:04:55Z",
-   "pr": 1824,
-   "title": "[access-time fences] records of the 171 GB copy to the project disk (copied and verified) and of the scratch-cleanup read-set check"
-  },
-  {
-   "merged_utc": "2026-12-07T18:23:24Z",
-   "pr": 1821,
-   "title": "[note checks] publish manifest follows the restructured file names; records driver listed"
   }
  ],
  "queue": [
@@ -339,16 +255,72 @@
    "pr": 1827,
    "what": "closure and coverage declaration for the new binnings",
    "state": "revision 4 being written after an independent read"
+  }
+ ],
+ "timeline": [
+  {
+   "utc": "2026-12-08T01:15:00Z",
+   "label": "Note v1 Overleaf push",
+   "est": "01:15-01:30Z (17:15-17:30 PT)",
+   "basis": "director-note's plan",
+   "finish_line": "pushed to Overleaf and a \"ready\" message sent",
+   "joseph": false
   },
   {
-   "pr": 1835,
-   "what": "records of the scratch-only input listing",
-   "state": "queued"
+   "utc": "2026-12-08T03:30:00Z",
+   "label": "139.57 MeV job P revision PR",
+   "est": "~03:30Z (19:30 PT)",
+   "basis": "eav139's estimate, 4 lane-hours",
+   "finish_line": "PR open with tests and one independent read",
+   "joseph": false
   },
   {
-   "pr": 1836,
-   "what": "records of tape archive 2",
-   "state": "queued"
+   "utc": "2026-12-08T16:18:21Z",
+   "label": "NERSC certificate expires",
+   "est": "expires 16:18:21Z",
+   "basis": "the certificate's expiry time",
+   "finish_line": "renewed: any time before; early is fine",
+   "joseph": true
+  },
+  {
+   "utc": "2026-12-08T20:00:00Z",
+   "label": "Pilot of the one-measurement ensemble",
+   "est": "~midday PT, Tue Dec 8",
+   "basis": "plan",
+   "finish_line": "one member of every writer reproduces its saved result",
+   "joseph": false
+  },
+  {
+   "utc": "2026-12-11",
+   "label": "Estimator choice: decision point",
+   "est": "Dec 11",
+   "basis": "plan",
+   "finish_line": "Joseph decides whether v2 uses the stabilised estimator",
+   "joseph": true
+  },
+  {
+   "utc": "2026-12-11",
+   "label": "Version 2 product + tests",
+   "est": "Dec 11 to Dec 13; the dates are a ceiling",
+   "basis": "plan",
+   "finish_line": "product and its declared tests on main",
+   "joseph": false
+  },
+  {
+   "utc": "2027-01-19",
+   "label": "Allocation year ends",
+   "est": "~Jan 19, 2027",
+   "basis": "NERSC allocation year",
+   "finish_line": "allocation hours used by then",
+   "joseph": false
+  },
+  {
+   "utc": "",
+   "label": "Ensemble declaration PR (ibu-chi)",
+   "est": "after its third independent read; no time yet",
+   "basis": "waits on the third independent read",
+   "finish_line": "PR open, ready for the director's review",
+   "joseph": false
   }
  ]
 }
