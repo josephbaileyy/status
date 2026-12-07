@@ -214,8 +214,11 @@ footer { margin-top: 32px; color: var(--muted); font-size: .8rem; }
     var color = { ok: "var(--ok)", degraded: "var(--warn)", stale: "var(--warn)", stopped: "var(--bad)" }[state] || "var(--muted)";
     document.getElementById("state").textContent = label;
     document.getElementById("dot").style.background = color;
-    document.getElementById("beat").textContent =
-      "Last check-in " + ago(s.heartbeat_utc) + " (" + local(s.heartbeat_utc) + ")" + (s.state_note ? ". " + s.state_note : "");
+    var beat = document.getElementById("beat");
+    var notes = Array.isArray(s.state_note) ? s.state_note : [];
+    beat.textContent = "Last check-in " + ago(s.heartbeat_utc) + " (" + local(s.heartbeat_utc) + ")" +
+      (!notes.length && s.state_note ? ". " + s.state_note : "");
+    if (notes.length) { var nl = el("ul"); notes.forEach(function (t) { nl.appendChild(el("li", "line", t)); }); beat.appendChild(nl); }
 
     var need = document.getElementById("need"); need.textContent = "";
     var jn = s.joseph_needed || {};

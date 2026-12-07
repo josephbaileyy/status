@@ -1,18 +1,27 @@
 {
  "schema": "omnifold-status/2",
- "heartbeat_utc": "2026-12-07T21:30:06Z",
+ "heartbeat_utc": "2026-12-07T22:01:17Z",
  "heartbeat_interval_min": 60,
  "source": "director session (laptop), updated by hand",
  "state": "ok",
- "state_note": "Joseph has directed (decision record in the merge queue) that the next version reports ONE measurement: the five-observable result with per-event weights for every replica, 2,000 statistical replicas, and every pseudo-experiment rerun with an extra histogram on a muon grid holding both this analysis's and the published pT edges; the 2D-only result becomes a cross-check. Finish line for the product and its tests: 12-11 to 12-13; the dates are a ceiling and each step starts when the one before finishes. Paper only so far: the ensemble design declaration and the closure and coverage declaration both came back from independent reads needing revision (accepted; revisions under way); a priced table of limitations is due about 03:00Z. No compute has been approved for this yet; the pilot is expected Tuesday about midday PT. Tonight on the machines: the first small tape archive ran and verified at 21:19Z (5 files, 264 MB, retrieved and compared, nothing deleted); a listing of the run-period inputs and a second tape archive of 17 laptop-only record files are reviewed and waiting to merge. Version 1 of the note is unchanged in scope; its second round (conclusions drafted, fresh read done) waits for Joseph's deeper read, then ONE Overleaf push. A standing Codex lane is being set up for bounded build tasks. Estimates are now given in hours with a measured basis.",
+ "state_note": [
+  "v2 plan: ONE measurement (5D, per-event weights for every replica); decision on main (#1830).",
+  "Product + tests target: 12-11 to 12-13; dates are a ceiling.",
+  "Design declarations: being revised after independent reads (paper only).",
+  "Pilot: expected Tue 12-08 about midday PT; no compute approved yet.",
+  "Limitations table priced; Joseph's choices in (139.57 MeV + 135 both; test both estimator fixes).",
+  "Tape archive 1 done and verified 21:19Z; listing + archive 2 next.",
+  "Note v1 round: PR head to director ~23:45Z; Overleaf ready ~02:30Z, then Joseph's word.",
+  "New: a standing Codex lane (codex-school2) is running; first task done.",
+  "Director now on Opus 5.5 for routine work."
+ ],
  "joseph_needed": {
   "needed": true,
   "urgent": false,
   "items": [
-   "Note round: your deeper read of the conclusions in the director-note session, then your word for ONE Overleaf push.",
-   "NERSC certificate renewal (about 2 minutes) only when a connect needs it after 16:18Z on 12-08; you will be asked then.",
-   "Director's model: the terminal's control channel is not answering, so the director cannot switch its own model yet; if asked, type /model in the director tab.",
-   "Before 12/12: desktop hub plan, and save the PC data."
+   "Note v1 round: your word for ONE Overleaf push (ready ~02:30Z).",
+   "NERSC cert renewal when asked (after 16:18Z 12-08).",
+   "Before 12/12: desktop hub plan; save the PC data."
   ]
  },
  "sessions": [
@@ -22,7 +31,7 @@
    "area": "compute, NERSC, main merges",
    "host": "laptop",
    "account": "Max",
-   "model": "Fable 5.2",
+   "model": "Opus 5.5",
    "controlled_by": "Joseph",
    "state": "running",
    "effort": "high"
@@ -247,6 +256,21 @@
  ],
  "recent_merges": [
   {
+   "merged_utc": "2026-12-07T21:51:22Z",
+   "pr": 1830,
+   "title": "[decision] one measurement: per-event weights for every replica"
+  },
+  {
+   "merged_utc": "2026-12-07T21:47:41Z",
+   "pr": 1829,
+   "title": "[receipts] provisional: five-observable central values on the published muon grid"
+  },
+  {
+   "merged_utc": "2026-12-07T21:46:23Z",
+   "pr": 1828,
+   "title": "[access-time fences] stat-only listing of run-period inputs"
+  },
+  {
    "merged_utc": "2026-12-07T21:16:58Z",
    "pr": 1825,
    "title": "[access-time fences] small tape job for five held stage files: tool, tests and a corrected summary of what is copied"
@@ -290,39 +314,9 @@
    "merged_utc": "2026-12-07T15:55:15Z",
    "pr": 1817,
    "title": "[release] manifest and usage README for the fine-grid per-replica files (10,578 files, 2.1 GB; nothing uploaded)"
-  },
-  {
-   "merged_utc": "2026-12-07T14:33:27Z",
-   "pr": 1816,
-   "title": "[decision] the FDBIAS amendment for a sample that fails production ratio coverage is bound"
-  },
-  {
-   "merged_utc": "2026-12-07T13:57:21Z",
-   "pr": 1815,
-   "title": "[receipt] listing of the old run-2 scratch directory (44,000 entries, no errors)"
-  },
-  {
-   "merged_utc": "2026-12-07T13:48:29Z",
-   "pr": 1814,
-   "title": "[fdbias] amendment for a sample that fails production ratio coverage before the partition (draft 7, for binding)"
   }
  ],
  "queue": [
-  {
-   "pr": 1828,
-   "what": "listing of the run-period inputs before their copy to the project disk",
-   "state": "reviewed, merging (hosted tests)"
-  },
-  {
-   "pr": 1829,
-   "what": "provisional record: five-observable central values on the published muon grid (no uncertainty, no closure test at that binning)",
-   "state": "reviewed, queued"
-  },
-  {
-   "pr": 1830,
-   "what": "decision record: one measurement, per-event weights for every replica",
-   "state": "queued"
-  },
   {
    "pr": 1831,
    "what": "records of the first tape archive run",
@@ -337,6 +331,11 @@
    "pr": 1827,
    "what": "closure and coverage declaration for the new binnings",
    "state": "revision 4 being written after an independent read"
+  },
+  {
+   "pr": 1832,
+   "what": "priced limitations table for the one-measurement plan",
+   "state": "reviewed, queued"
   }
  ]
 }
