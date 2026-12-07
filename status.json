@@ -1,17 +1,17 @@
 {
   "schema": "omnifold-status/2",
-  "heartbeat_utc": "2026-12-07T00:24:14Z",
+  "heartbeat_utc": "2026-12-07T01:24:01Z",
   "heartbeat_interval_min": 60,
   "source": "director session (laptop), updated by hand",
   "state": "ok",
-  "state_note": "IBU coverage results downloaded at 23:57Z and committed unread; the access-time guard update is installed. Two directors now: compute/NERSC on the laptop, note and paper on the hub VM (with journal-editor and rewrite-helper). NERSC cert valid to 12-07 22:30Z.",
+  "state_note": "IBU coverage readout running locally (started 01:16Z). Note: the Sec. 1 update with the filled summary sentences passed its independent read. Three datasets approved for a CFS backup; the first copy is planned for this afternoon UTC. NERSC cert valid to 12-07 22:30Z.",
   "joseph_needed": {
     "needed": true,
     "urgent": false,
     "items": [
-      "desk tab on the laptop: answer its one-time 'trust this folder' question to start it.",
-      "Note restructure (none blocks; defaults in force): send the co-author the five facts for his summary placeholders? one Overleaf push after Sec. 1 lands? who drafts the new Sec. 2.1?",
-      "By ~12-09: back up two large protected datasets: more HPSS tape quota (~250 GB, your NERSC request) or a CFS m3246 copy (~243 GB; CFS has ~9.5 TB free, but it exceeds your personal 3 TB rule)?",
+      "When you have ten minutes: four sign-ins for the reader tools on the hub VM (steps are in the desk tab). Not blocking.",
+      "Note restructure: journal-editor is ready for you (`hub journal-editor`) with one list of choices: 13 heading lines, the new Sec. 2.1 text, how references to the cut appendices read.",
+      "Possibly today: an sshproxy renewal if the first CFS copy cannot start before the cert runs out (cov2d says by 18:00Z).",
       "Before 12/12: desktop hub plan, and save the PC data."
     ]
   },
@@ -66,7 +66,9 @@
       "role": "lane",
       "host": "laptop",
       "controlled_by": "director",
-      "state": "closed"
+      "state": "running",
+      "account": "school",
+      "model": "Opus 5.5"
     },
     {
       "name": "ibu-chi",
@@ -90,7 +92,7 @@
       "host": "hub-vm",
       "controlled_by": "director-note",
       "state": "running",
-      "account": "Max",
+      "account": "school",
       "model": "Opus 5.5"
     },
     {
@@ -118,7 +120,16 @@
       "host": "laptop",
       "account": "personal",
       "controlled_by": "Joseph",
-      "state": "planned"
+      "state": "running"
+    },
+    {
+      "name": "infra-readers",
+      "role": "lane",
+      "host": "hub-vm",
+      "account": "school",
+      "model": "Opus 5.5",
+      "controlled_by": "director",
+      "state": "running"
     }
   ],
   "lanes": [
@@ -138,8 +149,8 @@
       "name": "Access-time fences",
       "owner": "cov2d",
       "state": "running",
-      "line": "Guard update installed 00:04Z: any unfinished job of ours that is not on an exact approved list now blocks every new NERSC connection (PR #1784 queued). The raw download archives go to tape on 12-07 with the last protected backup batch.",
-      "updated_utc": "2026-12-07T00:24:14Z",
+      "line": "Guard update installed 00:04Z; its record PR (#1784) is being refreshed after a stale file index failed the hosted check. The last protected backup batch (537 files, 3.26 GB, #1790) is reviewed and waiting on hosted checks; the tape copy of the raw download archives (#1789) is revised and comes back for a GO. CFS backup of three large datasets approved (about 414 GB); the first copy tool (#1791) is under review after two independent reads asked for changes.",
+      "updated_utc": "2026-12-07T01:24:01Z",
       "eta_text": "tonight: IBU coverage fetch, then rev 9",
       "next": [
         "IBU coverage fetch window",
@@ -152,8 +163,8 @@
       "name": "IBU coverage",
       "owner": "tier3-design",
       "state": "running",
-      "line": "All 4 GPU bulk jobs completed. The results were downloaded at 23:57Z in one connection and committed without being read; the receipts PR (#1785) is queued to merge. Reading them follows under the agreed blind procedure.",
-      "updated_utc": "2026-12-07T00:24:14Z",
+      "line": "The download receipts are merged (#1785). The bound readout of the downloaded results is running locally on the laptop since 01:16Z, with no NERSC contact; its output stays unread by anyone outside the blind procedure and nothing is committed until the director rules on routing.",
+      "updated_utc": "2026-12-07T01:24:01Z",
       "eta_text": "results ~12-07 if the fetch fits before the cert expires",
       "eta_basis": "jobs end by ~23:00Z; the fetch needs ~1.5 h of cert, so it must start by ~23:10Z or wait for Joseph's renewal",
       "next": [
@@ -179,8 +190,8 @@
       "name": "FDBIAS bias term",
       "owner": "limitation-resolver",
       "state": "running",
-      "line": "A0-N legacy PASS bound. Toy driver A1 v2: all tests and deliberately broken versions pass; closure reads running. The coverage check is merging and runs tomorrow.",
-      "updated_utc": "2026-12-06T20:47:51Z",
+      "line": "A0 coverage job did not run: the lane's own safety check stopped it before any NERSC contact (a previous run's receipt blocked the rerun). A reviewed fix is being built; it needs a new approval before running. A1: both independent reads are in; version 3 follows.",
+      "updated_utc": "2026-12-07T01:24:01Z",
       "eta_text": "coverage check 12-07",
       "eta_basis": "lane usage limit tonight; nothing depends on it tonight",
       "next": [
@@ -193,8 +204,8 @@
       "name": "Note",
       "owner": "journal-editor, rewrite-helper",
       "state": "running",
-      "line": "Plan accepted for the co-author's restructure in v1 (about 4-5 working days): a small test fix, Sec. 1 with the one-line build fix, the moves into the new outline (each moved line proven identical), then the two appendix cuts. The hub VM builds the note identically to the laptop (text and page images match).",
-      "updated_utc": "2026-12-07T00:24:14Z",
+      "line": "Plan for the co-author's restructure in v1 accepted (about 4-5 working days). Test fix merged (#1788). Sec. 1: the co-author's text with the one-line build fix and the two placeholder sentences filled from statements already in the note; the fill passed an independent read with no defects. One Overleaf push of that Sec. 1 update is allowed once it is merged and checked; the moves and appendix cuts are not pushed yet.",
+      "updated_utc": "2026-12-07T01:24:01Z",
       "eta_text": "held for Joseph",
       "eta_basis": "port plan ready soon; nothing prints until Joseph confirms",
       "next": [
@@ -207,8 +218,8 @@
       "name": "Hub",
       "owner": "director",
       "state": "running",
-      "line": "Hub VM running since 22:48Z (8 cores, 32 GB): repo clone, Python 3.12 and TeX Live 2024 installed. A laptop-to-VM message test passed both ways. The first VM lane (infra) built the 'who runs where' figure on this page. Laptop: 79 GB free after the restart.",
-      "updated_utc": "2026-12-06T23:41:08Z",
+      "line": "Hub VM running: note director, journal-editor, rewrite-helper, and a tools session that installed the second-reader tools (not signed in yet). Second reads for VM lanes still run on the laptop.",
+      "updated_utc": "2026-12-07T01:24:01Z",
       "eta_text": "hub before 12/12",
       "next": [
         "Backup copy to CFS (needs one config change from Joseph)",
@@ -219,6 +230,21 @@
     }
   ],
   "recent_merges": [
+    {
+      "pr": 1788,
+      "merged_utc": "2026-12-07T01:08:07Z",
+      "title": "check_frozen_numbers: self-test fixture gives its two inputs distinct mtimes (ext4 tie; PR #0)"
+    },
+    {
+      "pr": 1787,
+      "merged_utc": "2026-12-07T00:55:40Z",
+      "title": "[decision] EAVAIL139 binding U1: amendment note binding the exempt-P connect (#1760)"
+    },
+    {
+      "pr": 1785,
+      "merged_utc": "2026-12-07T00:45:44Z",
+      "title": "[receipt] IBUCOV-F GPU fetch-bulk OUT fetch-bulk-20261206T235621Z"
+    },
     {
       "pr": 1760,
       "merged_utc": "2026-12-07T00:22:02Z",
@@ -243,21 +269,6 @@
       "pr": 1775,
       "merged_utc": "2026-12-06T12:45:05Z",
       "title": "[receipt] IBUCOV-F GPU fetch-bulk launcher"
-    },
-    {
-      "pr": 1774,
-      "merged_utc": "2026-12-06T12:21:32Z",
-      "title": "[guard] cov2d guard rev 8b"
-    },
-    {
-      "pr": 1773,
-      "merged_utc": "2026-12-06T12:08:14Z",
-      "title": "[fdbias] A0-N paired recompute + job package"
-    },
-    {
-      "pr": 1770,
-      "merged_utc": "2026-12-06T10:23:14Z",
-      "title": "[receipt] binding 3: the cv read"
     }
   ],
   "queue": [
