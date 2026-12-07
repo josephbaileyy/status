@@ -1,10 +1,10 @@
 {
   "schema": "omnifold-status/2",
-  "heartbeat_utc": "2026-12-07T03:24:22Z",
+  "heartbeat_utc": "2026-12-07T04:23:52Z",
   "heartbeat_interval_min": 60,
   "source": "director session (laptop), updated by hand",
   "state": "ok",
-  "state_note": "Tonight: the first CFS copy (twelve files, 171 GB, exposed to purge from 12-09) is planned to start once its last checks clear; it runs over one ssh session from the laptop. Seven merges since 01:00Z. NERSC cert valid to 12-07 22:30Z.",
+  "state_note": "Tonight: the first CFS copy (twelve files, 171 GB, exposed to purge from 12-09) starts once the copy tool's last local test run and merge are done; it runs over one ssh session from the laptop. The tape copy of the raw download archives is done and read back. Eight merges since 01:00Z. NERSC cert valid to 12-07 22:30Z.",
   "joseph_needed": {
     "needed": true,
     "urgent": false,
@@ -150,8 +150,8 @@
       "name": "Access-time fences",
       "owner": "cov2d",
       "state": "running",
-      "line": "Protected-set backup to tape is complete and verified; its receipts and the guard record are merged (#1793, #1784). CFS backup of three large datasets is decided (#1794). The first copy tool (#1791) passed the director's read after three revisions and is in its last independent read and tests; the copy is planned for tonight, with a second verification pass. The tape copy of the raw download archives (#1789) passed both reads and waits on tests.",
-      "updated_utc": "2026-12-07T03:24:22Z",
+      "line": "Protected-set backup to tape is complete and verified, including the raw download archives (tape copy run tonight, read back identical; tool #1789 merged, receipt #1798 in tests). Only the three CFS copies remain. The first CFS copy tool (#1791) passed the director's read and three independent reads with no blocking finding, and its hosted tests; its last local test run is in progress, then merge and launch tonight with a second verification pass.",
+      "updated_utc": "2026-12-07T04:23:52Z",
       "eta_text": "tonight: IBU coverage fetch, then rev 9",
       "next": [
         "IBU coverage fetch window",
@@ -164,8 +164,8 @@
       "name": "IBU coverage",
       "owner": "tier3-design",
       "state": "running",
-      "line": "Readout done and its receipt merged (#1792); the decision record on where the result lives and who may read it is PR #1796. The result is held inside the blind procedure. Open: tape copy of the download archives, then a reviewed removal of staged copies on scratch (a list goes to Joseph first).",
-      "updated_utc": "2026-12-07T03:24:22Z",
+      "line": "Readout done and its receipt merged (#1792); the decision record on where the result lives and who may read it (#1796) is in the merge queue. The result is held inside the blind procedure. The download archives are on tape and read back. Close-out started: local working copies that are byte-identical to the repository are listed for removal (reviewed, not yet removed); a reviewed removal of staged copies on scratch follows, and its list goes to Joseph first.",
+      "updated_utc": "2026-12-07T04:23:52Z",
       "eta_text": "results ~12-07 if the fetch fits before the cert expires",
       "eta_basis": "jobs end by ~23:00Z; the fetch needs ~1.5 h of cert, so it must start by ~23:10Z or wait for Joseph's renewal",
       "next": [
@@ -191,8 +191,8 @@
       "name": "FDBIAS bias term",
       "owner": "limitation-resolver",
       "state": "running",
-      "line": "The fix for the lane's own safety check is built and tested (all its mutants killed) and is in local tests before its PR; it then needs an independent read, a review and a new approval before the coverage job runs. A1: mutation score corrected to 63 of 66 under a stricter rule; version 3 fixes the three weak tests.",
-      "updated_utc": "2026-12-07T03:24:22Z",
+      "line": "The fix for the lane's own safety check is built and tested and waits for the local test slot before its PR; it then needs an independent read, a review and a new approval before the coverage job runs. A1 version 3 (stricter tests, all listed gaps closed) is committed locally; its receipts run after the fence tests.",
+      "updated_utc": "2026-12-07T04:23:52Z",
       "eta_text": "coverage check 12-07",
       "eta_basis": "lane usage limit tonight; nothing depends on it tonight",
       "next": [
@@ -205,8 +205,8 @@
       "name": "Note",
       "owner": "journal-editor, rewrite-helper",
       "state": "running",
-      "line": "The decision record for the restructure and the Sec. 1 fill is merged (#1786). Test fix merged to the v1 branch after a full gate run. The Sec. 1 update with the two filled summary sentences passed its gates (76 pages) and an independent read; it is being refreshed against main for the merge queue. One Overleaf push follows once it is merged and checked; the moves and appendix cuts are not pushed.",
-      "updated_utc": "2026-12-07T03:24:22Z",
+      "line": "The Sec. 1 update (the co-author's Sec. 1 with the two filled summary sentences, the build fix, and one restored sentence in Sec. 6) is reviewed and accepted as PR #1797 and is in the merge queue behind its hosted tests. One Overleaf push follows once it is merged and copied to the v1 branch; the moves and appendix cuts are not pushed.",
+      "updated_utc": "2026-12-07T04:23:52Z",
       "eta_text": "held for Joseph",
       "eta_basis": "port plan ready soon; nothing prints until Joseph confirms",
       "next": [
@@ -231,6 +231,11 @@
     }
   ],
   "recent_merges": [
+    {
+      "pr": 1789,
+      "merged_utc": "2026-12-07T03:57:01Z",
+      "title": "[purge-audit] cov2d: HPSS second copy of IBUCOV-F fetch-bulk's 4 raw tars (script, tests, mutants)"
+    },
     {
       "pr": 1784,
       "merged_utc": "2026-12-07T03:14:36Z",
@@ -265,11 +270,6 @@
       "pr": 1788,
       "merged_utc": "2026-12-07T01:08:07Z",
       "title": "check_frozen_numbers: self-test fixture gives its two inputs distinct mtimes (ext4 tie; PR #0)"
-    },
-    {
-      "pr": 1787,
-      "merged_utc": "2026-12-07T00:55:40Z",
-      "title": "[decision] EAVAIL139 binding U1: amendment note binding the exempt-P connect (#1760)"
     }
   ],
   "queue": [
