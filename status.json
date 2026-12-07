@@ -1,10 +1,10 @@
 {
   "schema": "omnifold-status/2",
-  "heartbeat_utc": "2026-12-07T17:34:12Z",
+  "heartbeat_utc": "2026-12-07T17:44:08Z",
   "heartbeat_interval_min": 60,
   "source": "director session (laptop), updated by hand",
   "state": "ok",
-  "state_note": "The restructured note is live on Overleaf since 16:16Z (hold back on). A second note round is under way before Joseph writes to the co-author: bibliography titles (done on a branch), the Sec. 5.1 opening (done on a branch), a generator subsection and two table removals (due about 20:00Z), and the conclusions, which wait for Joseph's input in the director-note session (packet ready). Scratch cleanup phase 1: approved by Joseph, NOT started; its package is on main since 17:33Z; next a read-set check and the director's GO. The tool for the 171 GB copy to the project disk is reviewed; it needs one merge of main for a text conflict in the catalog before it can land. The FDBIAS coverage-run records PR is reviewed and waits for one second read.",
+  "state_note": "The restructured note is live on Overleaf since 16:16Z (hold back on). A second note round is under way before Joseph writes to the co-author: bibliography titles (done on a branch), the Sec. 5.1 opening (done on a branch), a generator subsection and two table removals (due about 20:00Z), and the conclusions, which wait for Joseph's input in the director-note session (packet ready). Scratch cleanup phase 1 is DONE (17:38-17:41Z): all 43,951 listed paths removed, about 543 GB freed; the 43 kept files (about 172 GB) are still there; its record is in the merge queue. The tool for the 171 GB copy to the project disk is reviewed; it is in the merge queue on hosted tests. The FDBIAS coverage-run records PR is reviewed and waits for one second read.",
   "joseph_needed": {
     "needed": true,
     "urgent": false,
@@ -171,8 +171,8 @@
       "name": "IBU coverage",
       "owner": "tier3-design",
       "state": "running",
-      "line": "Readout done and held inside the blind procedure. Close-out: the read-only listing tool is merged (#1805) and approved; its dry run passed and it waits for its NERSC window. The removal list goes to Joseph before anything is deleted.",
-      "updated_utc": "2026-12-07T08:23:44Z",
+      "line": "Scratch cleanup phase 1 done 17:41Z: 43,951 paths removed, about 543 GB freed, nothing missing, no check stopped. Kept: 43 files (about 172 GB) until their copies are verified. Later phases need their own decision.",
+      "updated_utc": "2026-12-07T17:44:08Z",
       "eta_text": "results ~12-07 if the fetch fits before the cert expires",
       "eta_basis": "jobs end by ~23:00Z; the fetch needs ~1.5 h of cert, so it must start by ~23:10Z or wait for Joseph's renewal",
       "next": [
