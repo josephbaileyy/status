@@ -1,15 +1,15 @@
 {
   "schema": "omnifold-status/2",
-  "heartbeat_utc": "2026-12-07T04:23:52Z",
+  "heartbeat_utc": "2026-12-07T04:49:05Z",
   "heartbeat_interval_min": 60,
   "source": "director session (laptop), updated by hand",
   "state": "ok",
-  "state_note": "Tonight: the first CFS copy (twelve files, 171 GB, exposed to purge from 12-09) starts once the copy tool's last local test run and merge are done; it runs over one ssh session from the laptop. The tape copy of the raw download archives is done and read back. Eight merges since 01:00Z. NERSC cert valid to 12-07 22:30Z.",
+  "state_note": "Done tonight: the first CFS copy (twelve files, 171 GB, the set exposed to purge from 12-09) is on CFS and verified by a second pass from a different login node; sources unchanged, nothing deleted. The tape backup of the protected set is complete. Twelve merges since 01:00Z; no PR is open. The laptop no longer needs to stay open.",
   "joseph_needed": {
     "needed": true,
     "urgent": false,
     "items": [
-      "Tonight: please keep the laptop open and on power for the next few hours (CFS copy over ssh). If the lid closes nothing is lost; it resumes in the morning.",
+      "Nothing urgent. The laptop may be closed; the CFS copy is finished and verified.",
       "Overleaf: the one approved push carries the filled Sec. 1 sentences plus three small reviewed changes (build fix, one Sec. 6 sentence, one Sec. 4 sentence). Default: proceed; say so to hold any.",
       "When you have ten minutes: four sign-ins for the reader tools on the hub VM (steps are in the desk tab). Not blocking.",
       "Note restructure: journal-editor is ready for you (`hub journal-editor`).",
@@ -150,8 +150,8 @@
       "name": "Access-time fences",
       "owner": "cov2d",
       "state": "running",
-      "line": "Protected-set backup to tape is complete and verified, including the raw download archives (tape copy run tonight, read back identical; tool #1789 merged, receipt #1798 in tests). Only the three CFS copies remain. The first CFS copy tool (#1791) passed the director's read and three independent reads with no blocking finding, and its hosted tests; its last local test run is in progress, then merge and launch tonight with a second verification pass.",
-      "updated_utc": "2026-12-07T04:23:52Z",
+      "line": "Tape backup of the protected set is complete and verified. CFS set 1 of 3 (twelve per-playlist files, 171 GB) is copied and verified: every file's hash equals its source, a second pass from a different login node confirmed all twelve, source access times did not move, nothing was deleted (tool #1791 merged; receipt PR next). Sets 2 and 3 are next: design note first, no deadline before 12-20.",
+      "updated_utc": "2026-12-07T04:49:05Z",
       "eta_text": "tonight: IBU coverage fetch, then rev 9",
       "next": [
         "IBU coverage fetch window",
@@ -164,8 +164,8 @@
       "name": "IBU coverage",
       "owner": "tier3-design",
       "state": "running",
-      "line": "Readout done and its receipt merged (#1792); the decision record on where the result lives and who may read it (#1796) is in the merge queue. The result is held inside the blind procedure. The download archives are on tape and read back. Close-out started: local working copies that are byte-identical to the repository are listed for removal (reviewed, not yet removed); a reviewed removal of staged copies on scratch follows, and its list goes to Joseph first.",
-      "updated_utc": "2026-12-07T04:23:52Z",
+      "line": "Readout done; receipt (#1792) and the decision record on where the result lives and who may read it (#1796) are merged. The result is held inside the blind procedure. The download archives are on tape and read back (#1798). Close-out: local working copies identical to the repository were removed after a reviewed check; a read-only listing of the staged scratch copies is in review, then a reviewed removal whose list goes to Joseph first.",
+      "updated_utc": "2026-12-07T04:49:05Z",
       "eta_text": "results ~12-07 if the fetch fits before the cert expires",
       "eta_basis": "jobs end by ~23:00Z; the fetch needs ~1.5 h of cert, so it must start by ~23:10Z or wait for Joseph's renewal",
       "next": [
@@ -191,8 +191,8 @@
       "name": "FDBIAS bias term",
       "owner": "limitation-resolver",
       "state": "running",
-      "line": "The fix for the lane's own safety check is built and tested and waits for the local test slot before its PR; it then needs an independent read, a review and a new approval before the coverage job runs. A1 version 3 (stricter tests, all listed gaps closed) is committed locally; its receipts run after the fence tests.",
-      "updated_utc": "2026-12-07T04:23:52Z",
+      "line": "The fix for the lane's own safety check is in its local test run before its PR; it then needs an independent read, a review and a new approval before the coverage job runs. A1 version 3 (stricter tests, all listed gaps closed) is committed locally; its receipts run after the fence tests.",
+      "updated_utc": "2026-12-07T04:49:05Z",
       "eta_text": "coverage check 12-07",
       "eta_basis": "lane usage limit tonight; nothing depends on it tonight",
       "next": [
@@ -205,8 +205,8 @@
       "name": "Note",
       "owner": "journal-editor, rewrite-helper",
       "state": "running",
-      "line": "The Sec. 1 update (the co-author's Sec. 1 with the two filled summary sentences, the build fix, and one restored sentence in Sec. 6) is reviewed and accepted as PR #1797 and is in the merge queue behind its hosted tests. One Overleaf push follows once it is merged and copied to the v1 branch; the moves and appendix cuts are not pushed.",
-      "updated_utc": "2026-12-07T04:23:52Z",
+      "line": "The Sec. 1 update (the co-author's Sec. 1 with the two filled summary sentences, the build fix, and one restored sentence in Sec. 6) is merged to main (#1797). Next: its copy to the v1 branch and the one approved Overleaf push; the moves and appendix cuts are not pushed.",
+      "updated_utc": "2026-12-07T04:49:05Z",
       "eta_text": "held for Joseph",
       "eta_basis": "port plan ready soon; nothing prints until Joseph confirms",
       "next": [
@@ -232,6 +232,26 @@
   ],
   "recent_merges": [
     {
+      "pr": 1798,
+      "merged_utc": "2026-12-07T04:42:22Z",
+      "title": "[receipt] W1 fbtars HPSS tape copy: OUT, rc 0, read-back equal"
+    },
+    {
+      "pr": 1791,
+      "merged_utc": "2026-12-07T04:31:27Z",
+      "title": "[purge-audit] cov2d CFS copy set 1: the twelve 2D per-playlist universe event loops"
+    },
+    {
+      "pr": 1796,
+      "merged_utc": "2026-12-07T04:27:56Z",
+      "title": "[decision] IBUCOV-F readout record accepted; its folder, its readers, and the note hold"
+    },
+    {
+      "pr": 1797,
+      "merged_utc": "2026-12-07T04:27:10Z",
+      "title": "Sec. 1 port from Ben's restructure (v1): fix B, line-17 fill, 2D sentence in Sec. 6 (#1)"
+    },
+    {
       "pr": 1789,
       "merged_utc": "2026-12-07T03:57:01Z",
       "title": "[purge-audit] cov2d: HPSS second copy of IBUCOV-F fetch-bulk's 4 raw tars (script, tests, mutants)"
@@ -250,26 +270,6 @@
       "pr": 1794,
       "merged_utc": "2026-12-07T02:33:59Z",
       "title": "[decision] CFS copy of three at-risk sets; Joseph's hub VM, second director and reader-account answers"
-    },
-    {
-      "pr": 1793,
-      "merged_utc": "2026-12-07T02:24:07Z",
-      "title": "[receipt] B″ protected stream to HPSS: OUT (rc 0, 537/537 verified, atimes unchanged)"
-    },
-    {
-      "pr": 1792,
-      "merged_utc": "2026-12-07T02:10:06Z",
-      "title": "[receipt] IBUCOV-F readout OUT readout-bulk-20261207T011607Z (rc 0, status OK)"
-    },
-    {
-      "pr": 1790,
-      "merged_utc": "2026-12-07T01:41:33Z",
-      "title": "[purge-audit] cov2d B'': the last 537 protected files to HPSS"
-    },
-    {
-      "pr": 1788,
-      "merged_utc": "2026-12-07T01:08:07Z",
-      "title": "check_frozen_numbers: self-test fixture gives its two inputs distinct mtimes (ext4 tie; PR #0)"
     }
   ],
   "queue": [
