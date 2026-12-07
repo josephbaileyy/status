@@ -1,10 +1,10 @@
 {
   "schema": "omnifold-status/2",
-  "heartbeat_utc": "2026-12-07T13:23:56Z",
+  "heartbeat_utc": "2026-12-07T14:25:20Z",
   "heartbeat_interval_min": 60,
   "source": "director session (laptop), updated by hand",
   "state": "ok",
-  "state_note": "WAITING FOR JOSEPH: the restructured note is merged on note/v1, checked and built for Overleaf (43 pages, 88 of 88 phrase checks) since 13:06Z; ONE Overleaf push waits for his word. Since the last hour: the set-3 copy to CFS finished (701 files, all verified); the listing of the old run-2 scratch directory finished cleanly (714 GB, nothing deleted; a plain-words list comes to Joseph before any removal); the records show the model-spread products already have verified tape copies, so the fine-grid release files can be prepared; the FDBIAS amendment passed its last independent read and is queued to merge, then to be bound by the director. Two merges are waiting on hosted tests.",
+  "state_note": "WAITING FOR JOSEPH: the restructured note is merged on note/v1, checked and built for Overleaf (43 pages, 88 of 88 phrase checks) since 13:06Z; ONE Overleaf push waits for his word. Since the last hour: three merges (set-3 copy receipts, the FDBIAS amendment, the run-2 scratch listing); the director's decision binding the amendment and the release manifest for the fine-grid files (10,578 files, 2.1 GB, with a usage README; nothing uploaded) are in the merge queue on hosted tests; the scratch removal was narrowed to a first phase that removes only files with a recorded copy elsewhere (about 540 of 714 GB), and a one-page list will come to Joseph before anything is deleted.",
   "joseph_needed": {
     "needed": true,
     "urgent": false,
@@ -193,8 +193,8 @@
       "name": "FDBIAS bias term",
       "owner": "limitation-resolver",
       "state": "running",
-      "line": "General amendment for a sample that fails the production coverage check: five reads done, the last (a different model family) found no blocker; PR #1814 queued to merge, then the director binds it. A1 receipts: 67 tests and 119 of 119 mutants; its local CI is running.",
-      "updated_utc": "2026-12-07T13:23:56Z",
+      "line": "Amendment merged (#1814); the director's binding decision is PR #1816, in the merge queue. A1: a seed-range test failure in its local CI was ruled on (25 reviewed exceptions, 8 fixed in code); rerun pending.",
+      "updated_utc": "2026-12-07T14:25:20Z",
       "eta_text": "coverage check 12-07",
       "eta_basis": "lane usage limit tonight; nothing depends on it tonight",
       "next": [
@@ -233,6 +233,21 @@
     }
   ],
   "recent_merges": [
+    {
+      "merged_utc": "2026-12-07T13:57:21Z",
+      "pr": 1815,
+      "title": "[receipt] listing of the old run-2 scratch directory (44,000 entries, no errors)"
+    },
+    {
+      "merged_utc": "2026-12-07T13:48:29Z",
+      "pr": 1814,
+      "title": "[fdbias] amendment for a sample that fails production ratio coverage before the partition (draft 7, for binding)"
+    },
+    {
+      "merged_utc": "2026-12-07T13:39:39Z",
+      "pr": 1813,
+      "title": "[receipt] CFS set 3 copy: 701 of 701 files copied and verified"
+    },
     {
       "merged_utc": "2026-12-07T12:17:16Z",
       "pr": 1811,
