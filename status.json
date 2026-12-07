@@ -1,10 +1,10 @@
 {
   "schema": "omnifold-status/2",
-  "heartbeat_utc": "2026-12-07T01:24:01Z",
+  "heartbeat_utc": "2026-12-07T02:23:50Z",
   "heartbeat_interval_min": 60,
   "source": "director session (laptop), updated by hand",
   "state": "ok",
-  "state_note": "IBU coverage readout running locally (started 01:16Z). Note: the Sec. 1 update with the filled summary sentences passed its independent read. Three datasets approved for a CFS backup; the first copy is planned for this afternoon UTC. NERSC cert valid to 12-07 22:30Z.",
+  "state_note": "The last protected backup batch is on tape and verified (01:45Z). The IBU coverage readout finished and its receipt is merged; its result stays inside the blind procedure. Merge queue: #1793 then #1794 are in hosted checks. NERSC cert valid to 12-07 22:30Z.",
   "joseph_needed": {
     "needed": true,
     "urgent": false,
@@ -149,8 +149,8 @@
       "name": "Access-time fences",
       "owner": "cov2d",
       "state": "running",
-      "line": "Guard update installed 00:04Z; its record PR (#1784) is being refreshed after a stale file index failed the hosted check. The last protected backup batch (537 files, 3.26 GB, #1790) is reviewed and waiting on hosted checks; the tape copy of the raw download archives (#1789) is revised and comes back for a GO. CFS backup of three large datasets approved (about 414 GB); the first copy tool (#1791) is under review after two independent reads asked for changes.",
-      "updated_utc": "2026-12-07T01:24:01Z",
+      "line": "The last protected backup batch (537 files, 3.26 GB) ran at 01:44Z: on tape, read back equal, every source access time unchanged; receipt #1793 is in the merge queue. Next: the guard record (#1784) and the tape copy of the raw download archives (#1789) are revised and come back after the queue clears. CFS backup of three large datasets (about 414 GB) is decided (#1794); the first copy tool (#1791) is revised after two independent reads and is re-read before its GO.",
+      "updated_utc": "2026-12-07T02:23:50Z",
       "eta_text": "tonight: IBU coverage fetch, then rev 9",
       "next": [
         "IBU coverage fetch window",
@@ -163,8 +163,8 @@
       "name": "IBU coverage",
       "owner": "tier3-design",
       "state": "running",
-      "line": "The download receipts are merged (#1785). The bound readout of the downloaded results is running locally on the laptop since 01:16Z, with no NERSC contact; its output stays unread by anyone outside the blind procedure and nothing is committed until the director rules on routing.",
-      "updated_utc": "2026-12-07T01:24:01Z",
+      "line": "The bound readout ran locally (01:16Z to 01:24Z, exit code 0, all controls pass) and its receipt is merged (#1792). The result is held inside the blind procedure: it is not shown here, in the note, or to other lanes. Open: tape copy of the download archives, then a reviewed removal of the staged copies on scratch (a list goes to Joseph first).",
+      "updated_utc": "2026-12-07T02:23:50Z",
       "eta_text": "results ~12-07 if the fetch fits before the cert expires",
       "eta_basis": "jobs end by ~23:00Z; the fetch needs ~1.5 h of cert, so it must start by ~23:10Z or wait for Joseph's renewal",
       "next": [
@@ -204,8 +204,8 @@
       "name": "Note",
       "owner": "journal-editor, rewrite-helper",
       "state": "running",
-      "line": "Plan for the co-author's restructure in v1 accepted (about 4-5 working days). Test fix merged (#1788). Sec. 1: the co-author's text with the one-line build fix and the two placeholder sentences filled from statements already in the note; the fill passed an independent read with no defects. One Overleaf push of that Sec. 1 update is allowed once it is merged and checked; the moves and appendix cuts are not pushed yet.",
-      "updated_utc": "2026-12-07T01:24:01Z",
+      "line": "Test fix merged to the v1 branch after a full gate run (75 pages, clean tree). Sec. 1 update with the two filled summary sentences is committed and in its gates; the fill passed an independent read with no defects. One Overleaf push of that Sec. 1 update is allowed once merged and checked; the moves and appendix cuts are not pushed yet.",
+      "updated_utc": "2026-12-07T02:23:50Z",
       "eta_text": "held for Joseph",
       "eta_basis": "port plan ready soon; nothing prints until Joseph confirms",
       "next": [
@@ -230,6 +230,16 @@
     }
   ],
   "recent_merges": [
+    {
+      "pr": 1792,
+      "merged_utc": "2026-12-07T02:10:06Z",
+      "title": "[receipt] IBUCOV-F readout OUT readout-bulk-20261207T011607Z (rc 0, status OK)"
+    },
+    {
+      "pr": 1790,
+      "merged_utc": "2026-12-07T01:41:33Z",
+      "title": "[purge-audit] cov2d B'': the last 537 protected files to HPSS"
+    },
     {
       "pr": 1788,
       "merged_utc": "2026-12-07T01:08:07Z",
@@ -259,16 +269,6 @@
       "pr": 1776,
       "merged_utc": "2026-12-06T13:36:21Z",
       "title": "[receipts] FDBIAS A0-N job run 1: all runs pass"
-    },
-    {
-      "pr": 1771,
-      "merged_utc": "2026-12-06T13:56:48Z",
-      "title": "[c-publish] EAVAIL139-V1: all-135 manifest and open item"
-    },
-    {
-      "pr": 1775,
-      "merged_utc": "2026-12-06T12:45:05Z",
-      "title": "[receipt] IBUCOV-F GPU fetch-bulk launcher"
     }
   ],
   "queue": [
