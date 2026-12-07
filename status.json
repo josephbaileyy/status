@@ -1,10 +1,10 @@
 {
  "schema": "omnifold-status/2",
- "heartbeat_utc": "2026-12-07T22:54:41Z",
+ "heartbeat_utc": "2026-12-07T23:23:50Z",
  "heartbeat_interval_min": 60,
  "source": "director session (laptop), updated by hand",
  "state": "ok",
- "state_note": "v2: ONE measurement, published on 139.57 MeV; 135 MeV = validation and baseline. • Product + tests target 12-11 to 12-13 (dates are a ceiling). • Declarations: being revised after independent reads (paper only); pilot ~Tue midday PT. • 139.57 MeV inputs: not ready by Wed; fixes being drafted now on a Codex lane. • Limitations table merged; Joseph's choices recorded (#1834 queued). • Claude lanes paused by the 5-hour usage limit until 22:40Z; Codex lanes working. • Two standing Codex lanes + an ops lane (quota and lane tracking) now running. • Note v1 round: Joseph reviewing conclusions; push word given; Overleaf after gates. • Tape archive 1 done; listing + archive 2 wait for GO requests after the reset.",
+ "state_note": "Note v1: conclusions final with Joseph; final gates running; Overleaf push ~17:15-17:30 PT (Joseph saw the text, not the final build). • v2 one measurement: declaration on its 3rd revision; all four rerun wrappers drafted and tested; launch package drafted. • 139.57 MeV: a new lane (eav139) is fixing the failed input job; its PR is expected ~19:30 PT. • Tape archives 1 and 2 done and verified; a copy of 20 scratch-only files (16 GB) to the project disk is being packaged. • Independent readers are low on quota until about 18:00-20:00 PT; Grok and other models are filling in. • Estimates keep running far high: about 0.8 lane-hours of wrapper work against 7.5-13 estimated.",
  "joseph_needed": {
   "needed": false,
   "urgent": false,
@@ -135,6 +135,12 @@
    "model": "Opus 5.5",
    "controlled_by": "director",
    "state": "running"
+  },
+  {
+   "name": "eav139",
+   "model": "Opus 5.5",
+   "account": "claude-school",
+   "what": "139.57 MeV input rebuild"
   }
  ],
  "lanes": [
@@ -246,9 +252,19 @@
  ],
  "recent_merges": [
   {
-   "merged_utc": "2026-12-07T22:04:43Z",
-   "pr": 1831,
-   "title": "[access-time fences] records of tape archive 1"
+   "merged_utc": "2026-12-07T22:47:13Z",
+   "pr": 1834,
+   "title": "[decision] Joseph's choices from the limitations table"
+  },
+  {
+   "merged_utc": "2026-12-07T22:34:53Z",
+   "pr": 1833,
+   "title": "[inventory] inputs of the per-event rerun"
+  },
+  {
+   "merged_utc": "2026-12-07T22:07:58Z",
+   "pr": 1832,
+   "title": "[limitations] priced limitations table of the one-measurement plan"
   },
   {
    "merged_utc": "2026-12-07T22:06:19Z",
@@ -256,9 +272,9 @@
    "title": "[access-time fences] tape archive package for 17 laptop-only record files"
   },
   {
-   "merged_utc": "2026-12-07T22:07:58Z",
-   "pr": 1832,
-   "title": "[limitations] priced limitations table of the one-measurement plan"
+   "merged_utc": "2026-12-07T22:04:43Z",
+   "pr": 1831,
+   "title": "[access-time fences] records of tape archive 1"
   },
   {
    "merged_utc": "2026-12-07T21:51:22Z",
@@ -294,16 +310,6 @@
    "merged_utc": "2026-12-07T18:23:24Z",
    "pr": 1821,
    "title": "[note checks] publish manifest follows the restructured file names; records driver listed"
-  },
-  {
-   "merged_utc": "2026-12-07T18:20:00Z",
-   "pr": 1822,
-   "title": "[scratch cleanup] phase 1 record: 43,951 paths removed, about 543 GB freed"
-  },
-  {
-   "merged_utc": "2026-12-07T18:18:46Z",
-   "pr": 1819,
-   "title": "[access-time fences] tool for the 171 GB copy to the project disk, read from a staged copy (tests, mutants, second read)"
   }
  ],
  "queue": [
@@ -313,13 +319,13 @@
    "state": "revision 4 being written after an independent read"
   },
   {
-   "pr": 1833,
-   "what": "input inventory for the per-event rerun (Codex lane)",
+   "pr": 1835,
+   "what": "records of the scratch-only input listing",
    "state": "queued"
   },
   {
-   "pr": 1834,
-   "what": "decision record: Joseph's choices from the limitations table",
+   "pr": 1836,
+   "what": "records of tape archive 2",
    "state": "queued"
   }
  ]
