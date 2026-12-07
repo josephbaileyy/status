@@ -1,10 +1,10 @@
 {
   "schema": "omnifold-status/2",
-  "heartbeat_utc": "2026-12-07T18:24:07Z",
+  "heartbeat_utc": "2026-12-07T18:41:53Z",
   "heartbeat_interval_min": 60,
   "source": "director session (laptop), updated by hand",
   "state": "ok",
-  "state_note": "The restructured note is live on Overleaf since 16:16Z (hold back on). A second note round is under way before Joseph writes to the co-author: bibliography titles and the Sec. 5.1 opening are done on a branch; a generator subsection and two table removals are due about 20:00Z; the conclusions wait for Joseph's input in the director-note session (packet ready). Scratch cleanup phase 1 is DONE (17:41Z): 43,951 paths removed, about 543 GB freed; 43 kept files remain. The 171 GB copy of the 2D merge to the project disk STARTED at about 18:23Z on the director's GO (one connection, then a second one that re-reads the copy). The FDBIAS coverage-run records PR waits for one second read.",
+  "state_note": "The restructured note is live on Overleaf since 16:16Z (hold back on). A second note round is under way before Joseph writes to the co-author: bibliography titles and the Sec. 5.1 opening are done on a branch; a generator subsection and two table removals are due about 20:00Z; the conclusions wait for Joseph's input in the director-note session (packet ready). Scratch cleanup phase 1 is DONE (17:41Z): 43,951 paths removed, about 543 GB freed; 43 kept files remain. The 171 GB copy of the 2D merge is on the project disk and VERIFIED (copied 18:22-18:28Z, re-read from another node 18:31-18:33Z; the protected original was never opened). All three at-risk sets are now on the project disk. Its records are in the merge queue. The FDBIAS coverage-run records PR waits for one second read.",
   "joseph_needed": {
     "needed": true,
     "urgent": false,
@@ -157,8 +157,8 @@
       "name": "Access-time fences",
       "owner": "cov2d",
       "state": "running",
-      "line": "Set 3 copied and verified. Set 2 (171 GB, read from a staged copy, never the protected original) is copying now on the director's GO; a second launch then re-reads the copy from disk.",
-      "updated_utc": "2026-12-07T18:24:07Z",
+      "line": "All three at-risk sets are copied to the project disk and verified by re-read (171.1 GB, 171.1 GB, 71.6 GB). Set 2 was read from a staged copy; the protected original was never opened and no access time moved. Next: a small tape job for five files, with its own package and GO.",
+      "updated_utc": "2026-12-07T18:41:53Z",
       "eta_text": "tonight: IBU coverage fetch, then rev 9",
       "next": [
         "IBU coverage fetch window",
