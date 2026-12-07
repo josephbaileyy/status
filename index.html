@@ -243,7 +243,7 @@ footer { margin-top: 32px; color: var(--muted); font-size: .8rem; }
         li.appendChild(e);
       }
       if ((l.next || []).length) {
-        var nx = el("ul", "next"); l.next.forEach(function (t) { nx.appendChild(el("li", null, t)); }); li.appendChild(nx);
+        var nx = el("ul", "next"); (Array.isArray(l.next) ? l.next : [l.next]).forEach(function (t) { nx.appendChild(el("li", null, t)); }); li.appendChild(nx);
       }
       if (l.updated_utc) li.appendChild(el("div", "when", "updated " + ago(l.updated_utc)));
       lanes.appendChild(li);
@@ -272,8 +272,8 @@ footer { margin-top: 32px; color: var(--muted); font-size: .8rem; }
     fetch("status.json?t=" + Date.now(), { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(render)
-      .catch(function () {
-        document.getElementById("state").textContent = "Status file unavailable";
+      .catch(function (e) {
+        document.getElementById("state").textContent = (e && e.name === "TypeError" && String(e.message).indexOf("fetch") < 0) ? "Status page display error (the status file loaded): " + e.message : "Status file unavailable";
         document.getElementById("dot").style.background = "var(--bad)";
       });
   }

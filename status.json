@@ -146,7 +146,9 @@
    "updated_utc": "2026-12-07T21:30:06Z",
    "eta_text": "declarations on main overnight; pilot Tuesday about midday PT; product and tests 12-11 to 12-13",
    "eta_basis": "lanes' own lane-hour estimates (today's scored estimates ran at 15 to 38% of what was said); queue time not measurable in advance",
-   "next": "revised declarations to the director; priced limitations table about 03:00Z"
+   "next": [
+    "revised declarations to the director; priced limitations table about 03:00Z"
+   ]
   },
   {
    "name": "PG replay, B3",
@@ -167,7 +169,9 @@
    "line": "First small tape archive done and verified at 21:19Z (5 files, 264 MB; originals' access times unchanged; nothing deleted). Next: a stat-only listing of the run-period inputs, their copy to the project disk (about 16 GB, possibly 16 GB more of lateral-shift inputs), and a second tape archive of record files.",
    "updated_utc": "2026-12-07T21:30:06Z",
    "eta_text": "listing and second archive tonight, each minutes once merged",
-   "next": "GO requests after each merge",
+   "next": [
+    "GO requests after each merge"
+   ],
    "eta_basis": "tonight's first archive: GO to verified in under 1 minute of machine time"
   },
   {
