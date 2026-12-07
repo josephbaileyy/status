@@ -1,10 +1,10 @@
 {
   "schema": "omnifold-status/2",
-  "heartbeat_utc": "2026-12-07T06:27:53Z",
+  "heartbeat_utc": "2026-12-07T07:25:42Z",
   "heartbeat_interval_min": 60,
   "source": "director session (laptop), updated by hand",
   "state": "ok",
-  "state_note": "The school account's 5-hour session is used up until 07:40Z, so the laptop and VM lanes are paused until then; nothing is lost. Done since 05:20Z: three more merges (fifteen tonight); the four reader tools on the hub VM are signed in and tested; the FDBIAS coverage job ran at NERSC and its fetch is in progress; the usage plan Joseph approved is applied (note director on Opus). The laptop need not stay open, but closing the lid stops the fetch.",
+  "state_note": "The lanes are paused until 07:40Z (the school account's 5-hour session is used up); nothing is lost. Seventeen merges tonight; one PR open (the set-3 copy tool, under revision). The FDBIAS coverage job ran at NERSC; its fetch did not start before the pause and runs after 07:40Z. Approval is issued for the read-only listing of the staged IBU-coverage scratch copies. Weekly usage of the directors' account has slowed since the plan Joseph approved.",
   "joseph_needed": {
     "needed": true,
     "urgent": false,
@@ -165,8 +165,8 @@
       "name": "IBU coverage",
       "owner": "tier3-design",
       "state": "running",
-      "line": "Readout done and held inside the blind procedure. Close-out: the read-only listing tool for the staged scratch copies passed two independent reads, the read-set check and its local tests; its PR (#1805) is accepted and in hosted tests. After the merge: approval and one listing run, then the removal list goes to Joseph before anything is deleted.",
-      "updated_utc": "2026-12-07T06:27:53Z",
+      "line": "Readout done and held inside the blind procedure. Close-out: the read-only listing tool is merged (#1805) and approved for one listing run after 07:40Z; the removal list goes to Joseph before anything is deleted.",
+      "updated_utc": "2026-12-07T07:25:42Z",
       "eta_text": "results ~12-07 if the fetch fits before the cert expires",
       "eta_basis": "jobs end by ~23:00Z; the fetch needs ~1.5 h of cert, so it must start by ~23:10Z or wait for Joseph's renewal",
       "next": [
@@ -192,8 +192,8 @@
       "name": "FDBIAS bias term",
       "owner": "limitation-resolver",
       "state": "running",
-      "line": "The fix for the lane's own safety check is merged (#1801). The coverage job's first submit was refused by its own launcher before anything ran (a wrong local log file; no job, nothing written); the corrected submit ran (job 62792852, debug queue, 0.25 node-hours) and its fetch is in progress. A1 version 3: one mutant survived because of a loose test pattern; fixed in the test, reruns after 07:40Z.",
-      "updated_utc": "2026-12-07T06:27:53Z",
+      "line": "The fix for the lane's own safety check and its review record are merged (#1801, #1804). The coverage job ran (job 62792852, debug queue, 0.25 node-hours); the fetch was approved but did not start before the lanes paused, and runs after 07:40Z in a fresh window. A1 version 3: one mutant survived because of a loose test pattern; fixed in the test, reruns after 07:40Z.",
+      "updated_utc": "2026-12-07T07:25:42Z",
       "eta_text": "coverage check 12-07",
       "eta_basis": "lane usage limit tonight; nothing depends on it tonight",
       "next": [
@@ -233,6 +233,36 @@
   ],
   "recent_merges": [
     {
+      "merged_utc": "2026-12-07T06:48:28Z",
+      "pr": 1805,
+      "title": "IBUCOV-F close-out step 2: the ibucov-f-run2 listing package (not run) + the M4 launchers"
+    },
+    {
+      "merged_utc": "2026-12-07T06:32:37Z",
+      "pr": 1804,
+      "title": "[receipts] fence fix #1801: agy second-family read + director's closure ruling (F1-F4)"
+    },
+    {
+      "merged_utc": "2026-12-07T05:51:39Z",
+      "pr": 1802,
+      "title": "[catalog] three-sets CFS decision: set 1 copied and verified (condition 5)"
+    },
+    {
+      "merged_utc": "2026-12-07T05:45:15Z",
+      "pr": 1801,
+      "title": "[fdbias] A0 fence: exempt a run's own closed atime records (SELF_RECORDS); unblocks the A0 coverage connect"
+    },
+    {
+      "merged_utc": "2026-12-07T05:23:59Z",
+      "pr": 1799,
+      "title": "[receipt] CFS set 1: copied (W-A) and verified (W-B on login05)"
+    },
+    {
+      "merged_utc": "2026-12-07T05:01:31Z",
+      "pr": 1800,
+      "title": "[note/v1] Sec. 1 port, fix B, line-17 fill, Sec. 6 2D sentence: byte copies from main #1797 (#1v)"
+    },
+    {
       "pr": 1798,
       "merged_utc": "2026-12-07T04:42:22Z",
       "title": "[receipt] W1 fbtars HPSS tape copy: OUT, rc 0, read-back equal"
@@ -251,26 +281,6 @@
       "pr": 1797,
       "merged_utc": "2026-12-07T04:27:10Z",
       "title": "Sec. 1 port from Ben's restructure (v1): fix B, line-17 fill, 2D sentence in Sec. 6 (#1)"
-    },
-    {
-      "pr": 1789,
-      "merged_utc": "2026-12-07T03:57:01Z",
-      "title": "[purge-audit] cov2d: HPSS second copy of IBUCOV-F fetch-bulk's 4 raw tars (script, tests, mutants)"
-    },
-    {
-      "pr": 1784,
-      "merged_utc": "2026-12-07T03:14:36Z",
-      "title": "[guard] cov2d condition-(b) guard rev 9: the closed world"
-    },
-    {
-      "pr": 1786,
-      "merged_utc": "2026-12-07T03:07:47Z",
-      "title": "[decision] Joseph: fix B approved; Ben's restructure with the appendix cuts is v1"
-    },
-    {
-      "pr": 1794,
-      "merged_utc": "2026-12-07T02:33:59Z",
-      "title": "[decision] CFS copy of three at-risk sets; Joseph's hub VM, second director and reader-account answers"
     }
   ],
   "queue": [
