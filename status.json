@@ -1,10 +1,10 @@
 {
   "schema": "omnifold-status/2",
-  "heartbeat_utc": "2026-12-07T11:23:48Z",
+  "heartbeat_utc": "2026-12-07T12:23:47Z",
   "heartbeat_interval_min": 60,
   "source": "director session (laptop), updated by hand",
   "state": "ok",
-  "state_note": "Priority today, at Joseph's request: the note restructure merged on note/v1, checked, and ready for his Overleaf word at about 14:30Z (15:30 to 16:00Z if an independent reader finds a blocker). Step 1, the moves, MERGED at 10:33Z (#1810), ahead of plan. Step 2 (cuts, reference rewrites, seams) is built and in its reads; its full check run and push follow, then the director's review about 13:45Z. The school account's 5-hour window is at 80% and is no longer on course to run out before its 12:40Z reset; the laptop lanes resume then (the set-3 copy to CFS, the scratch listing, the FDBIAS amendment). Twenty-two merges since yesterday evening.",
+  "state_note": "The note restructure is on main: step 1 (moves) merged 10:33Z and step 2 (cuts, reference rewrites, seams) merged 12:17Z, both reviewed by the director, about two hours ahead of plan. The copy to note/v1 is open as a PR (#1812) and in its checks; then the sync is built, and the director reports 'ready' for Joseph's word for ONE Overleaf push. Nothing is pushed before his word. A fresh-reader report on how the note's limits read (advisory) is with Joseph. The laptop lanes resume at 12:40Z when the school account's window resets: the set-3 copy to CFS, the scratch listing, the FDBIAS amendment. Twenty-three merges since yesterday evening.",
   "joseph_needed": {
     "needed": true,
     "urgent": false,
@@ -207,8 +207,8 @@
       "name": "Note",
       "owner": "journal-editor, rewrite-helper",
       "state": "running",
-      "line": "Restructure in two PRs. Moves: MERGED 10:33Z (#1810; verbatim-move proof re-run by the director, no sentence changed). Second PR (cuts, about 46 reference rewrites by script, seams): built, in its two independent reads plus one advisory fresh-reader read of how the limits read. Target: ready for Joseph's Overleaf word about 14:30Z.",
-      "updated_utc": "2026-12-07T11:23:48Z",
+      "line": "Restructure merged on main in two PRs (#1810 moves, #1811 cuts, reference rewrites and seams); two independent reads done, their blockers fixed. Now: the copy to note/v1 (#1812) in its checks, then the sync build, then 'ready' for Joseph's Overleaf word.",
+      "updated_utc": "2026-12-07T12:23:47Z",
       "eta_text": "held for Joseph",
       "eta_basis": "port plan ready soon; nothing prints until Joseph confirms",
       "next": [
@@ -233,6 +233,11 @@
     }
   ],
   "recent_merges": [
+    {
+      "merged_utc": "2026-12-07T12:17:16Z",
+      "pr": 1811,
+      "title": "[note] restructure step 2: the cuts to the records companion, reference rewrites and seams"
+    },
     {
       "merged_utc": "2026-12-07T10:33:01Z",
       "pr": 1810,
@@ -277,11 +282,6 @@
       "merged_utc": "2026-12-07T05:45:15Z",
       "pr": 1801,
       "title": "[fdbias] A0 fence: exempt a run's own closed atime records (SELF_RECORDS); unblocks the A0 coverage connect"
-    },
-    {
-      "merged_utc": "2026-12-07T05:23:59Z",
-      "pr": 1799,
-      "title": "[receipt] CFS set 1: copied (W-A) and verified (W-B on login05)"
     }
   ],
   "queue": [
