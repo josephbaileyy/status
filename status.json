@@ -1,10 +1,10 @@
 {
   "schema": "omnifold-status/2",
-  "heartbeat_utc": "2026-12-07T09:24:23Z",
+  "heartbeat_utc": "2026-12-07T10:24:00Z",
   "heartbeat_interval_min": 60,
   "source": "director session (laptop), updated by hand",
   "state": "ok",
-  "state_note": "Priority today, at Joseph's request: the note restructure merged on note/v1, checked, and ready for his Overleaf word at about 14:30Z (15:30 to 16:00Z if an independent reader finds a blocker). It is built as two PRs with the mechanical and wording halves in parallel; nothing is pushed to Overleaf without his word. The school account's 5-hour window was at 56% at 09:23Z (resets 12:40Z), so the three laptop lanes are quiet until then to leave it for the note lanes. Earlier today: the FDBIAS coverage job found one of eleven truth samples failing its ratio check; the director ruled the failure stands and a general rule is being drafted (version-2 work). Joseph's decision to add the per-replica fine-grid files to the deposit update is recorded (#1808, merging).",
+  "state_note": "Priority today, at Joseph's request: the note restructure merged on note/v1, checked, and ready for his Overleaf word at about 14:30Z (15:30 to 16:00Z if an independent reader finds a blocker). Step 1, the moves (#1810), is reviewed and accepted by the director (the verbatim-move proof re-run; no sentence changed) and merges when its hosted tests pass. Step 2 (cuts, reference rewrites, seams) is built and being read. The school account's 5-hour window is at 77% (resets 12:40Z); the laptop lanes are quiet until then, and the remaining note steps are arranged so they do not depend on it. Approval is issued for the set-3 copy to CFS, to run after the reset. Twenty-one merges since yesterday evening.",
   "joseph_needed": {
     "needed": true,
     "urgent": false,
@@ -152,8 +152,8 @@
       "name": "Access-time fences",
       "owner": "cov2d",
       "state": "running",
-      "line": "Tape backup of the protected set is complete and verified. CFS set 1 of 3 is copied, verified and catalogued (#1799, #1802). The set-3 copy tool (the 5D sweep bank, 72 GB, exposed from 12-20) was reviewed by the director and an independent reader, who found the same gap (a file's access time was not compared on some failure exits); a revision is being tested. Set 2 (one 171 GB protected file, exposed from 2027-01-08) still needs a measured test at its size on a stand-in file.",
-      "updated_utc": "2026-12-07T06:27:53Z",
+      "line": "Set-3 copy tool revision 2 merged (#1803) after a second independent read found no blocker. Approval issued for the copy, to run after 12:40Z, with a listing check on every run's output.",
+      "updated_utc": "2026-12-07T10:24:00Z",
       "eta_text": "tonight: IBU coverage fetch, then rev 9",
       "next": [
         "IBU coverage fetch window",
@@ -207,8 +207,8 @@
       "name": "Note",
       "owner": "journal-editor, rewrite-helper",
       "state": "running",
-      "line": "The one approved Overleaf push is done (76 pages); pushing is off again. The restructure into the co-author's outline is in progress on the hub VM: the move commit and a checker that proves every moved line lands exactly once are written, the check tables are re-bound, and the PR is being assembled. Nothing of it is on Overleaf. The note director now runs on Opus.",
-      "updated_utc": "2026-12-07T06:27:53Z",
+      "line": "Restructure in two PRs. Moves (#1810): accepted, queued to merge. Second PR (cuts, about 46 reference rewrites by script, seams): built; two independent reads on separate chunks plus one advisory fresh-reader read of how the limits read. Target: ready for Joseph's Overleaf word about 14:30Z.",
+      "updated_utc": "2026-12-07T10:24:00Z",
       "eta_text": "held for Joseph",
       "eta_basis": "port plan ready soon; nothing prints until Joseph confirms",
       "next": [
@@ -233,6 +233,11 @@
     }
   ],
   "recent_merges": [
+    {
+      "merged_utc": "2026-12-07T09:58:34Z",
+      "pr": 1809,
+      "title": "[decision] FDBIAS A0 ratio coverage fails for A7_nuwro: the failure stands; a general amendment to (b1) before production"
+    },
     {
       "merged_utc": "2026-12-07T09:23:44Z",
       "pr": 1808,
@@ -277,11 +282,6 @@
       "pr": 1798,
       "merged_utc": "2026-12-07T04:42:22Z",
       "title": "[receipt] W1 fbtars HPSS tape copy: OUT, rc 0, read-back equal"
-    },
-    {
-      "pr": 1791,
-      "merged_utc": "2026-12-07T04:31:27Z",
-      "title": "[purge-audit] cov2d CFS copy set 1: the twelve 2D per-playlist universe event loops"
     }
   ],
   "queue": [
