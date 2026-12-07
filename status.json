@@ -204,16 +204,15 @@
    "eta_basis": "tonight's first archive: GO to verified in under 1 minute of machine time"
   },
   {
-   "name": "IBU coverage",
+   "name": "Scratch cleanup",
    "owner": "tier3-design",
    "state": "running",
    "line": "Scratch cleanup phase 1 done 17:41Z: 43,951 paths removed, about 543 GB freed, nothing missing, no check stopped. Kept: 43 files (about 172 GB) until their copies are verified. Later phases need their own decision.",
    "updated_utc": "2026-12-07T17:44:08Z",
-   "eta_text": "results ~12-07 if the fetch fits before the cert expires",
-   "eta_basis": "jobs end by ~23:00Z; the fetch needs ~1.5 h of cert, so it must start by ~23:10Z or wait for Joseph's renewal",
+   "eta_text": "later phases need their own decision",
+   "eta_basis": "later phases need their own decision",
    "next": [
     "Jobs finish",
-    "Fetch-bulk (cov2d fence + ack)",
     "Readout"
    ]
   },
