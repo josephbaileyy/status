@@ -1,18 +1,18 @@
 {
   "schema": "omnifold-status/2",
-  "heartbeat_utc": "2026-12-07T04:49:05Z",
+  "heartbeat_utc": "2026-12-07T05:23:45Z",
   "heartbeat_interval_min": 60,
   "source": "director session (laptop), updated by hand",
   "state": "ok",
-  "state_note": "Done tonight: the first CFS copy (twelve files, 171 GB, the set exposed to purge from 12-09) is on CFS and verified by a second pass from a different login node; sources unchanged, nothing deleted. The tape backup of the protected set is complete. Twelve merges since 01:00Z; no PR is open. The laptop no longer needs to stay open.",
+  "state_note": "Done tonight: CFS set 1 (twelve files, 171 GB, exposed to purge from 12-09) copied and verified from a second login node; the protected tape backup is complete; the one approved Overleaf push is done (76 pages). Twelve merges since 01:00Z; two PRs in hosted tests. The laptop need not stay open.",
   "joseph_needed": {
     "needed": true,
     "urgent": false,
     "items": [
-      "Nothing urgent. The laptop may be closed; the CFS copy is finished and verified.",
-      "Overleaf: the one approved push carries the filled Sec. 1 sentences plus three small reviewed changes (build fix, one Sec. 6 sentence, one Sec. 4 sentence). Default: proceed; say so to hold any.",
+      "Nothing urgent.",
+      "Note restructure, four defaults being built now (change any with a word, here or in `hub journal-editor`): the co-author's outline words as section titles; the 'Particle-level simulations' subsection not printed until text exists; 'Estimators and cross-section extraction' folded into the OmniFold overview; references to appendices that will be cut become pointers to the records companion.",
+      "Possibly later today: one sshproxy renewal for the remaining two CFS copies (the lane says by 18:00Z whether it is needed; the cert ends 22:30Z).",
       "When you have ten minutes: four sign-ins for the reader tools on the hub VM (steps are in the desk tab). Not blocking.",
-      "Note restructure: journal-editor is ready for you (`hub journal-editor`).",
       "Before 12/12: desktop hub plan, and save the PC data."
     ]
   },
@@ -150,8 +150,8 @@
       "name": "Access-time fences",
       "owner": "cov2d",
       "state": "running",
-      "line": "Tape backup of the protected set is complete and verified. CFS set 1 of 3 (twelve per-playlist files, 171 GB) is copied and verified: every file's hash equals its source, a second pass from a different login node confirmed all twelve, source access times did not move, nothing was deleted (tool #1791 merged; receipt PR next). Sets 2 and 3 are next: design note first, no deadline before 12-20.",
-      "updated_utc": "2026-12-07T04:49:05Z",
+      "line": "Tape backup of the protected set is complete and verified. CFS set 1 of 3 is copied and verified (receipt PR #1799 in hosted tests). Design for sets 2 and 3 is ruled: set 3 (the 5D sweep bank, 72 GB, exposed from 12-20) goes first under the existing measured read rule; set 2 (one 171 GB protected file, exposed from 2027-01-08) first needs a measured test at its size on a stand-in file.",
+      "updated_utc": "2026-12-07T05:23:45Z",
       "eta_text": "tonight: IBU coverage fetch, then rev 9",
       "next": [
         "IBU coverage fetch window",
@@ -164,8 +164,8 @@
       "name": "IBU coverage",
       "owner": "tier3-design",
       "state": "running",
-      "line": "Readout done; receipt (#1792) and the decision record on where the result lives and who may read it (#1796) are merged. The result is held inside the blind procedure. The download archives are on tape and read back (#1798). Close-out: local working copies identical to the repository were removed after a reviewed check; a read-only listing of the staged scratch copies is in review, then a reviewed removal whose list goes to Joseph first.",
-      "updated_utc": "2026-12-07T04:49:05Z",
+      "line": "Readout done; receipts and the decision record on where the result lives are merged. The result is held inside the blind procedure. Download archives are on tape and read back. Close-out: local working copies identical to the repository were removed after a reviewed check; the read-only listing tool for the staged scratch copies passed two independent reads and the read-set check, and waits for its local tests, PR and approval; the removal list goes to Joseph first.",
+      "updated_utc": "2026-12-07T05:23:45Z",
       "eta_text": "results ~12-07 if the fetch fits before the cert expires",
       "eta_basis": "jobs end by ~23:00Z; the fetch needs ~1.5 h of cert, so it must start by ~23:10Z or wait for Joseph's renewal",
       "next": [
@@ -191,8 +191,8 @@
       "name": "FDBIAS bias term",
       "owner": "limitation-resolver",
       "state": "running",
-      "line": "The fix for the lane's own safety check is in its local test run before its PR; it then needs an independent read, a review and a new approval before the coverage job runs. A1 version 3 (stricter tests, all listed gaps closed) is committed locally; its receipts run after the fence tests.",
-      "updated_utc": "2026-12-07T04:49:05Z",
+      "line": "The fix for the lane's own safety check passed local tests, the director's review and an independent read with no blocking finding; PR #1801 is in hosted tests. After the merge: a dry run, a full read-set re-check and a new approval before the coverage job runs. A1 version 3 is committed locally; its test and mutation receipts are running.",
+      "updated_utc": "2026-12-07T05:23:45Z",
       "eta_text": "coverage check 12-07",
       "eta_basis": "lane usage limit tonight; nothing depends on it tonight",
       "next": [
@@ -205,8 +205,8 @@
       "name": "Note",
       "owner": "journal-editor, rewrite-helper",
       "state": "running",
-      "line": "The Sec. 1 update (the co-author's Sec. 1 with the two filled summary sentences, the build fix, and one restored sentence in Sec. 6) is merged to main (#1797). Next: its copy to the v1 branch and the one approved Overleaf push; the moves and appendix cuts are not pushed.",
-      "updated_utc": "2026-12-07T04:49:05Z",
+      "line": "The Sec. 1 update is on main (#1797) and on the v1 branch, and the one approved Overleaf push is done: the co-author's Sec. 1 builds again with its two placeholders filled, plus one sentence each in Sec. 4 and Sec. 6; 76 pages. Pushing is off again. The restructure into the co-author's outline has started (moves first, with a checker that proves every moved line lands exactly once); nothing of it is on Overleaf.",
+      "updated_utc": "2026-12-07T05:23:45Z",
       "eta_text": "held for Joseph",
       "eta_basis": "port plan ready soon; nothing prints until Joseph confirms",
       "next": [
