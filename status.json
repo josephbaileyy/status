@@ -1,18 +1,16 @@
 {
   "schema": "omnifold-status/2",
-  "heartbeat_utc": "2026-12-07T16:15:56Z",
+  "heartbeat_utc": "2026-12-07T16:17:08Z",
   "heartbeat_interval_min": 60,
   "source": "director session (laptop), updated by hand",
   "state": "ok",
-  "state_note": "Joseph answered at 16:14Z: push the restructured note to Overleaf (one commit), and yes to phase 1 of the scratch cleanup. The note director is making the one push now and will report the remote head. The scratch removal is NOT started: its package goes through a PR, a read-set check and the director's GO first. Also since the last check: the release manifest for the fine-grid files merged (#1817) after its fix; the FDBIAS A1 design PR (#1818) is in the merge queue.",
+  "state_note": "The restructured note is LIVE on Overleaf since 16:16Z (one commit, fast-forward; 43 pages; all 88 phrase checks passed just before the push). The push hold is back on. Joseph also said yes to phase 1 of the scratch cleanup; it is NOT started: its package goes through a PR, a read-set check and the director's GO first. The release manifest for the fine-grid files is on main (#1817); the FDBIAS A1 design PR (#1818) is in the merge queue.",
   "joseph_needed": {
     "needed": true,
     "urgent": false,
     "items": [
       "The co-author's suggestion (take the muon comparison from the summed 16-cell result): a one-page costing with three options is with the desk session. Recommended and default: words only for v1 (put the summed comparison first, keep the 2D result as the finer check), about half a day after the reorganization.",
-      "Note restructure, four defaults being built now (change any with a word): the co-author's outline words as section titles; the 'Particle-level simulations' subsection not printed until text exists; 'Estimators and cross-section extraction' folded into the OmniFold overview; references to appendices that will be cut become pointers to the records companion.",
       "Possibly later today: one sshproxy renewal for the remaining two CFS copies (the lane says by 18:00Z whether it is needed; the cert ends 22:30Z).",
-      "If either codex sign-in on the VM was your personal account rather than a school one, say so.",
       "Before 12/12: desktop hub plan, and save the PC data."
     ]
   },
@@ -205,8 +203,8 @@
       "name": "Note",
       "owner": "journal-editor, rewrite-helper",
       "state": "running",
-      "line": "Joseph's word for one Overleaf push received at 16:14Z; the note director is pushing the one commit and will report the remote head. Nothing further is pushed without a new word.",
-      "updated_utc": "2026-12-07T16:15:56Z",
+      "line": "Restructure live on Overleaf since 16:16Z (one commit; the hold is back on). Follow-ups wait for a new word: the sentence about the fine-grid release, and any softening of how the limits read.",
+      "updated_utc": "2026-12-07T16:17:08Z",
       "eta_text": "held for Joseph",
       "eta_basis": "port plan ready soon; nothing prints until Joseph confirms",
       "next": [
