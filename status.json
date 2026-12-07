@@ -41,7 +41,8 @@
    "state": "running",
    "account": "school",
    "model": "Opus 5.5",
-   "effort": "high"
+   "effort": "high",
+   "area": "NERSC windows, fences, tape archives"
   },
   {
    "name": "tier3-design",
@@ -51,14 +52,19 @@
    "state": "running",
    "account": "school",
    "model": "Opus 5.5",
-   "effort": "high"
+   "effort": "high",
+   "area": "declarations and amendments"
   },
   {
    "name": "tune-generator",
    "role": "lane",
    "host": "laptop",
    "controlled_by": "director",
-   "state": "closed"
+   "state": "closed",
+   "area": "generator tunes",
+   "account": "-",
+   "model": "-",
+   "effort": "-"
   },
   {
    "name": "limitation-resolver",
@@ -68,7 +74,8 @@
    "state": "running",
    "account": "school",
    "model": "Opus 5.5",
-   "effort": "high"
+   "effort": "high",
+   "area": "rerun wrappers and launch packages"
   },
   {
    "name": "ibu-chi",
@@ -78,14 +85,19 @@
    "state": "running",
    "account": "school",
    "model": "Opus 5.5",
-   "effort": "high"
+   "effort": "high",
+   "area": "one-measurement ensemble declaration"
   },
   {
    "name": "minerva-lib",
    "role": "lane",
    "host": "laptop",
    "controlled_by": "director",
-   "state": "closed"
+   "state": "closed",
+   "area": "library",
+   "account": "-",
+   "model": "-",
+   "effort": "-"
   },
   {
    "name": "journal-editor",
@@ -95,7 +107,8 @@
    "state": "running",
    "account": "school",
    "model": "Opus 5.5",
-   "effort": "high"
+   "effort": "high",
+   "area": "note editing"
   },
   {
    "name": "rewrite-helper",
@@ -105,7 +118,8 @@
    "state": "running",
    "account": "school",
    "model": "Opus 5.5",
-   "effort": "high"
+   "effort": "high",
+   "area": "note rewriting"
   },
   {
    "name": "infra",
@@ -114,7 +128,9 @@
    "account": "Max",
    "controlled_by": "director",
    "state": "closed",
-   "model": "Opus 5.5"
+   "model": "Opus 5.5",
+   "area": "hub VM setup",
+   "effort": "-"
   },
   {
    "name": "desk",
@@ -134,13 +150,20 @@
    "account": "school",
    "model": "Opus 5.5",
    "controlled_by": "director",
-   "state": "running"
+   "state": "running",
+   "area": "second readers on the VM",
+   "effort": "-"
   },
   {
    "name": "eav139",
+   "role": "lane",
+   "area": "139.57 MeV input rebuild",
+   "host": "laptop",
+   "account": "school",
    "model": "Opus 5.5",
-   "account": "claude-school",
-   "what": "139.57 MeV input rebuild"
+   "controlled_by": "director",
+   "state": "running",
+   "effort": "high"
   }
  ],
  "lanes": [
