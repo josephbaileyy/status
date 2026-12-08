@@ -1,10 +1,10 @@
 {
  "schema": "omnifold-status/2",
- "heartbeat_utc": "2026-12-08T03:23:29Z",
+ "heartbeat_utc": "2026-12-08T04:23:35Z",
  "heartbeat_interval_min": 60,
  "source": "director session (laptop), updated by hand",
  "state": "ok",
- "state_note": "Note v1 pushed to Overleaf at 17:43 PT; a second small push follows after its final checks (~19:30 PT). • Next note round: trimming Sec. 3 in Joseph's own style; push around 04:30-05:30 PT if each of his three checkpoints is answered promptly. • Claude lanes paused by the usage limit until 19:40 PT; Codex lanes are doing reads meanwhile. • v2: declarations under revision; rerun wrappers, launch package and staging plan drafted.",
+ "state_note": "Note v1 is on Overleaf, with the second small push done at 19:57 PT. • Trim round: Joseph is rewriting Sec. 3.2 directly with the note lane, then Sec. 3.3, then the cut map. • Claude lanes are back from the usage limit and working. • v2: declarations in their next revision; the per-event-weights plan is up for merge after one more read.",
  "joseph_needed": {
   "needed": false,
   "urgent": false,
@@ -190,6 +190,16 @@
  ],
  "recent_merges": [
   {
+   "merged_utc": "2026-12-08T03:55:42Z",
+   "pr": 1841,
+   "title": "[note] v1 copy of push 2"
+  },
+  {
+   "merged_utc": "2026-12-08T03:55:09Z",
+   "pr": 1840,
+   "title": "[note] push 2: Secs. 4.1 and 6 text and check re-bind"
+  },
+  {
    "merged_utc": "2026-12-08T01:38:20Z",
    "pr": 1839,
    "title": "[note] v1 copy of round 4"
@@ -238,16 +248,6 @@
    "merged_utc": "2026-12-07T22:04:43Z",
    "pr": 1831,
    "title": "[access-time fences] records of tape archive 1"
-  },
-  {
-   "merged_utc": "2026-12-07T21:51:22Z",
-   "pr": 1830,
-   "title": "[decision] one measurement: per-event weights for every replica"
-  },
-  {
-   "merged_utc": "2026-12-07T21:47:41Z",
-   "pr": 1829,
-   "title": "[receipts] provisional: five-observable central values on the published muon grid"
   }
  ],
  "queue": [
@@ -333,15 +333,15 @@
   {
    "utc": "2026-12-08T13:00:00Z",
    "label": "Note trim round push (Sec. 3)",
-   "est": "~04:30-05:30 PT 12-08",
+   "est": "after Joseph's direct rewrite of Secs. 3.2 and 3.3; later on 12-08",
    "basis": "director-note's plan; 12-07 round measured 8.7 h",
    "finish_line": "pushed after Joseph's cut-map, text and push word",
-   "joseph": false
+   "joseph": true
   },
   {
-   "utc": "2026-12-08T03:30:00Z",
+   "utc": "2026-12-08T03:57:28Z",
    "label": "Note push 2 (one added paragraph)",
-   "est": "final checks passed; merging now, push ~19:45 PT",
+   "est": "done 19:57 PT",
    "basis": "final checks running",
    "finish_line": "pushed",
    "joseph": false
