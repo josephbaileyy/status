@@ -1,15 +1,15 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-08T09:25:21Z",
+ "heartbeat_utc": "2026-12-08T09:54:05Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
   "state": "slipping",
-  "sentence": "The pilot input staging is cleared after its fixes merged and waits for its final file-access check; the note trim goes to Overleaf around 3 AM PT."
+  "sentence": "Pilot inputs staged on NERSC in 7 minutes, all checks clean; the pilot follows Tuesday afternoon or evening PT."
  },
  "running": [
   {
-   "label": "Pilot staging run",
+   "label": "Pilot of the one-measurement ensemble",
    "state": "next",
    "done": null,
    "total": null,
@@ -17,7 +17,7 @@
    "where": "NERSC",
    "eta_utc": "",
    "back_at_utc": "",
-   "note": "fixes merged; final access check, then go"
+   "note": "after the last code merges and the pilot package"
   }
  ],
  "milestones": [
