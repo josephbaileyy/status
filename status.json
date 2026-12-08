@@ -1,11 +1,11 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-08T22:33:21Z",
+  "heartbeat_utc": "2026-12-08T23:00:16Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
     "state": "slipping",
-    "sentence": "Note sections 4-5 heading to Overleaf; the ensemble pilot stopped at a safety check before running, and a one-line fix is in review."
+    "sentence": "Note sections 4-5 are on Overleaf for review, final checks running; the ensemble pilot fix is in CI before a new go-ahead."
   },
   "running": [
     {
