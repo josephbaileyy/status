@@ -1,11 +1,11 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-08T11:28:14Z",
+ "heartbeat_utc": "2026-12-08T12:18:16Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
   "state": "slipping",
-  "sentence": "Pilot inputs staged on NERSC in 7 minutes, all checks clean; the pilot follows Tuesday afternoon or evening PT."
+  "sentence": "Note Secs. 2-3 trim is on Overleaf (4:17 AM PT); pilot inputs are staged; the pilot follows Tuesday afternoon or evening PT."
  },
  "running": [
   {
