@@ -1,11 +1,11 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-08T15:33:29Z",
+ "heartbeat_utc": "2026-12-08T16:33:22Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
   "state": "slipping",
-  "sentence": "139.57 MeV job connect fixed and cleared to submit; pilot package in CI, review ~17:30Z."
+  "sentence": "139.57 MeV job queued at NERSC (start ~Wed); pilot package in CI, review ~18:00Z."
  },
  "running": [
   {
@@ -28,7 +28,7 @@
    "where": "NERSC",
    "eta_utc": "",
    "back_at_utc": "",
-   "note": "fix merged; submit cleared 15:32Z"
+   "note": "queued; Slurm start estimate Wed 14:00 PT"
   }
  ],
  "milestones": [
@@ -52,7 +52,7 @@
    "label": "Pilot of the one-measurement ensemble",
    "original_utc": "2026-12-08T20:00Z",
    "estimate_utc": "2026-12-08",
-   "estimate_note": "evening PT; package ~17:30Z",
+   "estimate_note": "evening PT; package ~18:00Z",
    "done_utc": "",
    "joseph": false
   },
@@ -98,7 +98,7 @@
    "controlled_by": "Joseph",
    "state": "running",
    "area": "note and paper",
-   "doing": "Overleaf frozen; waits for Joseph's next note read."
+   "doing": "Sec. 4 on a branch; Overleaf frozen."
   },
   {
    "name": "cov2d",
@@ -134,7 +134,7 @@
    "controlled_by": "director",
    "state": "running",
    "area": "rerun wrappers and launch packages",
-   "doing": "Flux tape addendum merged; next its NERSC run."
+   "doing": "Flux tape addendum, then removing staging tape copies."
   },
   {
    "name": "ibu-chi",
@@ -206,7 +206,7 @@
    "controlled_by": "director",
    "state": "running",
    "area": "139.57 MeV input rebuild",
-   "doing": "Submitting the U-C job with the fixed connect."
+   "doing": "U-C job queued at NERSC; results fetch after it ends."
   }
  ]
 }
