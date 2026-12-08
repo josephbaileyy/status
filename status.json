@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/2",
- "heartbeat_utc": "2026-12-08T02:23:34Z",
+ "heartbeat_utc": "2026-12-08T03:23:29Z",
  "heartbeat_interval_min": 60,
  "source": "director session (laptop), updated by hand",
  "state": "ok",
@@ -341,7 +341,7 @@
   {
    "utc": "2026-12-08T03:30:00Z",
    "label": "Note push 2 (one added paragraph)",
-   "est": "~19:30 PT",
+   "est": "final checks passed; merging now, push ~19:45 PT",
    "basis": "final checks running",
    "finish_line": "pushed",
    "joseph": false
