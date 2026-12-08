@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-08T17:39:35Z",
+ "heartbeat_utc": "2026-12-08T18:33:43Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -143,7 +143,7 @@
    "controlled_by": "director",
    "state": "running",
    "area": "one-measurement ensemble declaration",
-   "doing": "Pilot package with all 7 members; CI next."
+   "doing": "Pilot package in CI (record checks running)."
   },
   {
    "name": "minerva-lib",
