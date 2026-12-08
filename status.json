@@ -1,41 +1,93 @@
 {
- "schema": "omnifold-status/2",
- "heartbeat_utc": "2026-12-08T06:23:35Z",
+ "schema": "omnifold-status/3",
+ "heartbeat_utc": "2026-12-08T06:59:52Z",
  "heartbeat_interval_min": 60,
- "source": "director session (laptop), updated by hand",
- "state": "ok",
- "state_note": "Note: Joseph agreed the Sec. 2-3 trim (about 5,800 to 2,200 words); the note lane is applying it, then one review and the merge. • v2 pilot: the per-event-weights plan is merged; the staging package and its access check are in the merge queue, then one short review and the staging run (up to ~4 h). • Pilot estimate: Tuesday afternoon or evening PT (not measured). • Reviews are capped: one last full review per declaration, then blocking findings only.",
- "joseph_needed": {
-  "needed": false,
-  "urgent": false,
-  "items": []
+ "private_url": "",
+ "top_line": {
+  "state": "slipping",
+  "sentence": "The v2 pilot moved from Tuesday midday to afternoon or evening PT while the input staging finishes review; the note trim is being applied."
  },
- "sessions": [
+ "running": [
+  {
+   "label": "Pilot staging run",
+   "state": "next",
+   "done": null,
+   "total": null,
+   "unit": "",
+   "where": "NERSC",
+   "eta_utc": "",
+   "back_at_utc": "",
+   "note": "after the staging package merges and one short review; up to ~4 h"
+  }
+ ],
+ "milestones": [
+  {
+   "label": "Note v1 pushed to Overleaf",
+   "original_utc": "2026-12-08T01:30Z",
+   "estimate_utc": "2026-12-08T01:30Z",
+   "estimate_note": "",
+   "done_utc": "2026-12-08T01:43:21Z",
+   "joseph": false
+  },
+  {
+   "label": "139.57 MeV job P revision PR",
+   "original_utc": "2026-12-08T03:30Z",
+   "estimate_utc": "",
+   "estimate_note": "PR opened late; review, then merge",
+   "done_utc": "2026-12-08T05:45:10Z",
+   "joseph": false
+  },
+  {
+   "label": "Pilot of the one-measurement ensemble",
+   "original_utc": "2026-12-08T20:00Z",
+   "estimate_utc": "2026-12-08",
+   "estimate_note": "afternoon or evening PT",
+   "done_utc": "",
+   "joseph": false
+  },
+  {
+   "label": "Estimator choice decided",
+   "original_utc": "2026-12-11",
+   "estimate_utc": "2026-12-11",
+   "estimate_note": "",
+   "done_utc": "",
+   "joseph": true
+  },
+  {
+   "label": "Version 2 product + tests on main",
+   "original_utc": "2026-12-13",
+   "estimate_utc": "2026-12-13",
+   "estimate_note": "Dec 11-13; the 13th is a ceiling",
+   "done_utc": "",
+   "joseph": false
+  },
+  {
+   "label": "Allocation year ends",
+   "original_utc": "2027-01-19",
+   "estimate_utc": "2027-01-19",
+   "estimate_note": "",
+   "done_utc": "",
+   "joseph": false
+  }
+ ],
+ "hierarchy": [
   {
    "name": "director",
    "role": "director",
-   "area": "compute, NERSC, main merges",
    "host": "laptop",
-   "account": "Max",
-   "model": "Opus 5.5",
    "controlled_by": "Joseph",
    "state": "running",
-   "effort": "high",
-   "blurb": "Merges to main, NERSC go-aheads, lane rulings. Tonight: staging package scope, rerun code versions, status page redesign.",
-   "blurb_utc": "2026-12-07T23:56:12Z"
+   "area": "compute, NERSC, main merges",
+   "doing": "Merges to main, NERSC go-aheads, lane rulings."
   },
   {
    "name": "director-note",
    "role": "director",
-   "area": "note and paper",
    "host": "hub-vm",
-   "account": "Max",
-   "model": "Opus 5.5",
    "controlled_by": "Joseph",
    "state": "running",
-   "effort": "high",
-   "blurb": "Note v1: conclusions final with Joseph; final gates running; Overleaf push ~17:15-17:30 PT (Joseph saw the text, not the final build).",
-   "blurb_utc": "2026-12-07T23:23:50Z"
+   "area": "note and paper",
+   "doing": "Runs the note and paper lanes."
   },
   {
    "name": "cov2d",
@@ -43,12 +95,8 @@
    "host": "laptop",
    "controlled_by": "director",
    "state": "running",
-   "account": "school",
-   "model": "Opus 5.5",
-   "effort": "high",
    "area": "NERSC windows, fences, tape archives",
-   "blurb": "Tape archives 1 and 2 done and verified. Packaging a copy of 20 scratch-only files (16 GB) to the project disk. Paused by the usage limit until 19:40 PT.",
-   "blurb_utc": "2026-12-08T00:24:11Z"
+   "doing": ""
   },
   {
    "name": "tier3-design",
@@ -56,12 +104,8 @@
    "host": "laptop",
    "controlled_by": "director",
    "state": "running",
-   "account": "school",
-   "model": "Opus 5.5",
-   "effort": "high",
    "area": "declarations and amendments",
-   "blurb": "One-measurement ensemble (v2): design and closure declarations under revision after independent reads. No compute approv Paused by the usage limit until 19:40 PT.",
-   "blurb_utc": "2026-12-08T00:24:11Z"
+   "doing": ""
   },
   {
    "name": "tune-generator",
@@ -70,9 +114,7 @@
    "controlled_by": "director",
    "state": "closed",
    "area": "generator tunes",
-   "account": "-",
-   "model": "-",
-   "effort": "-"
+   "doing": ""
   },
   {
    "name": "limitation-resolver",
@@ -80,12 +122,8 @@
    "host": "laptop",
    "controlled_by": "director",
    "state": "running",
-   "account": "school",
-   "model": "Opus 5.5",
-   "effort": "high",
    "area": "rerun wrappers and launch packages",
-   "blurb": "Refreshed into a new session. Drafting the one NERSC staging step that copies the rerun inputs to fresh paths. Paused by the usage limit until 19:40 PT.",
-   "blurb_utc": "2026-12-08T00:24:11Z"
+   "doing": ""
   },
   {
    "name": "ibu-chi",
@@ -93,12 +131,8 @@
    "host": "laptop",
    "controlled_by": "director",
    "state": "running",
-   "account": "school",
-   "model": "Opus 5.5",
-   "effort": "high",
    "area": "one-measurement ensemble declaration",
-   "blurb": "One-measurement ensemble declaration, on its third revision; its PR follows the third independent read. Paused by the usage limit until 19:40 PT.",
-   "blurb_utc": "2026-12-08T00:24:11Z"
+   "doing": ""
   },
   {
    "name": "minerva-lib",
@@ -107,9 +141,7 @@
    "controlled_by": "director",
    "state": "closed",
    "area": "library",
-   "account": "-",
-   "model": "-",
-   "effort": "-"
+   "doing": ""
   },
   {
    "name": "journal-editor",
@@ -117,12 +149,8 @@
    "host": "hub-vm",
    "controlled_by": "director-note",
    "state": "running",
-   "account": "school",
-   "model": "Opus 5.5",
-   "effort": "high",
    "area": "note editing",
-   "blurb": "Note v1 editing, under director-note; Overleaf push planned ~17:15-17:30 PT.",
-   "blurb_utc": "2026-12-07T23:23:50Z"
+   "doing": ""
   },
   {
    "name": "rewrite-helper",
@@ -130,221 +158,44 @@
    "host": "hub-vm",
    "controlled_by": "director-note",
    "state": "running",
-   "account": "school",
-   "model": "Opus 5.5",
-   "effort": "high",
    "area": "note rewriting",
-   "blurb": "Note v1 rewriting, under director-note; Overleaf push planned ~17:15-17:30 PT.",
-   "blurb_utc": "2026-12-07T23:23:50Z"
+   "doing": ""
   },
   {
    "name": "infra",
    "role": "lane",
    "host": "hub-vm",
-   "account": "Max",
    "controlled_by": "director",
    "state": "closed",
-   "model": "Opus 5.5",
    "area": "hub VM setup",
-   "effort": "-"
+   "doing": ""
   },
   {
    "name": "desk",
    "role": "desk",
-   "area": "Joseph's front door",
    "host": "laptop",
-   "account": "personal",
    "controlled_by": "Joseph",
    "state": "running",
-   "model": "Opus 5.5",
-   "effort": "high",
-   "blurb": "Joseph's front door: takes his requests to the directors.",
-   "blurb_utc": "2026-12-07T23:23:50Z"
+   "area": "Joseph's front door",
+   "doing": "Takes Joseph's requests to the directors."
   },
   {
    "name": "infra-readers",
    "role": "lane",
    "host": "hub-vm",
-   "account": "school",
-   "model": "Opus 5.5",
    "controlled_by": "director",
    "state": "running",
    "area": "second readers on the VM",
-   "effort": "-",
-   "blurb": "Second readers on the VM. Readers are low on quota until about 18:00-20:00 PT; Grok and other models are filling in.",
-   "blurb_utc": "2026-12-07T23:23:50Z"
+   "doing": ""
   },
   {
    "name": "eav139",
    "role": "lane",
-   "area": "139.57 MeV input rebuild",
    "host": "laptop",
-   "account": "school",
-   "model": "Opus 5.5",
    "controlled_by": "director",
    "state": "running",
-   "effort": "high",
-   "blurb": "Fixing the failed 139.57 MeV input job (job P revision); PR expected ~19:30 PT (its estimate: 4 lane-hours). Paused by the usage limit until 19:40 PT.",
-   "blurb_utc": "2026-12-08T00:24:11Z"
-  }
- ],
- "recent_merges": [
-  {
-   "merged_utc": "2026-12-08T06:21:09Z",
-   "pr": 1842,
-   "title": "[declaration] per-event weights for every data unfolding (rev 4.2)"
-  },
-  {
-   "merged_utc": "2026-12-08T05:23:27Z",
-   "pr": 1844,
-   "title": "[receipt] project-disk copy: 20 files verified"
-  },
-  {
-   "merged_utc": "2026-12-08T04:48:54Z",
-   "pr": 1843,
-   "title": "[package] project-disk copy of 20 at-risk input files"
-  },
-  {
-   "merged_utc": "2026-12-08T03:55:42Z",
-   "pr": 1841,
-   "title": "[note] v1 copy of push 2"
-  },
-  {
-   "merged_utc": "2026-12-08T03:55:09Z",
-   "pr": 1840,
-   "title": "[note] push 2: Secs. 4.1 and 6 text and check re-bind"
-  },
-  {
-   "merged_utc": "2026-12-08T01:38:20Z",
-   "pr": 1839,
-   "title": "[note] v1 copy of round 4"
-  },
-  {
-   "merged_utc": "2026-12-08T01:37:51Z",
-   "pr": 1838,
-   "title": "[note] round 4: conclusions trimmed with Joseph; gap 4 withdrawn"
-  },
-  {
-   "merged_utc": "2026-12-08T00:35:34Z",
-   "pr": 1837,
-   "title": "[decision] Joseph: a held result goes into version 1; the 2D covariance study's design moves to a new lane"
-  },
-  {
-   "merged_utc": "2026-12-07T23:45:49Z",
-   "pr": 1836,
-   "title": "[access-time fences] records of tape archive 2"
-  },
-  {
-   "merged_utc": "2026-12-07T23:29:23Z",
-   "pr": 1835,
-   "title": "[access-time fences] records of the scratch-only input listing"
-  },
-  {
-   "merged_utc": "2026-12-07T22:47:13Z",
-   "pr": 1834,
-   "title": "[decision] Joseph's choices from the limitations table"
-  },
-  {
-   "merged_utc": "2026-12-07T22:34:53Z",
-   "pr": 1833,
-   "title": "[inventory] inputs of the per-event rerun"
-  }
- ],
- "queue": [
-  {
-   "pr": 1827,
-   "what": "closure and coverage declaration for the new binnings",
-   "state": "revision 4 being written after an independent read"
-  }
- ],
- "timeline": [
-  {
-   "utc": "2026-12-08T01:43:21Z",
-   "label": "Note v1 Overleaf push",
-   "est": "done 17:43 PT",
-   "basis": "director-note's plan",
-   "finish_line": "pushed; ready message sent",
-   "joseph": false
-  },
-  {
-   "utc": "2026-12-08T03:30:00Z",
-   "label": "139.57 MeV job P revision PR",
-   "est": "~03:30Z (19:30 PT)",
-   "basis": "eav139's estimate, 4 lane-hours",
-   "finish_line": "PR open with tests and one independent read",
-   "joseph": false
-  },
-  {
-   "utc": "2026-12-08T16:18:21Z",
-   "label": "NERSC certificate expires",
-   "est": "expires 16:18:21Z",
-   "basis": "the certificate's expiry time",
-   "finish_line": "renewed: any time before; early is fine",
-   "joseph": true
-  },
-  {
-   "utc": "2026-12-08T20:00:00Z",
-   "label": "Pilot of the one-measurement ensemble",
-   "est": "Tue afternoon/evening PT (was midday); after the staging run",
-   "basis": "plan",
-   "finish_line": "one member of every writer reproduces its saved result",
-   "joseph": false
-  },
-  {
-   "utc": "2026-12-11",
-   "label": "Estimator choice: decision point",
-   "est": "Dec 11",
-   "basis": "plan",
-   "finish_line": "Joseph decides whether v2 uses the stabilised estimator",
-   "joseph": true
-  },
-  {
-   "utc": "2026-12-11",
-   "label": "Version 2 product + tests",
-   "est": "Dec 11 to Dec 13; the dates are a ceiling",
-   "basis": "plan",
-   "finish_line": "product and its declared tests on main",
-   "joseph": false
-  },
-  {
-   "utc": "2027-01-19",
-   "label": "Allocation year ends",
-   "est": "~Jan 19, 2027",
-   "basis": "NERSC allocation year",
-   "finish_line": "allocation hours used by then",
-   "joseph": false
-  },
-  {
-   "utc": "2026-12-08T06:21:09Z",
-   "label": "Ensemble declaration PR (ibu-chi)",
-   "est": "merged",
-   "basis": "waits on the third independent read",
-   "finish_line": "PR open, ready for the director's review",
-   "joseph": false
-  },
-  {
-   "utc": "",
-   "label": "2D covariance fix (blind study): seal",
-   "est": "likely CLOSED for v2 (Joseph agreed, pending one check); a 114 node-h re-test kept as fallback",
-   "basis": "independent pricing read 12-08: it changes no conclusion, only one 2D sentence",
-   "finish_line": "the blind study sealed; held results may then enter the note",
-   "joseph": false
-  },
-  {
-   "utc": "2026-12-08T13:00:00Z",
-   "label": "Note trim round push (Sec. 3)",
-   "est": "after Joseph's direct rewrite of Secs. 3.2 and 3.3; later on 12-08",
-   "basis": "director-note's plan; 12-07 round measured 8.7 h",
-   "finish_line": "pushed after Joseph's cut-map, text and push word",
-   "joseph": true
-  },
-  {
-   "utc": "2026-12-08T03:57:28Z",
-   "label": "Note push 2 (one added paragraph)",
-   "est": "done 19:57 PT",
-   "basis": "final checks running",
-   "finish_line": "pushed",
-   "joseph": false
+   "area": "139.57 MeV input rebuild",
+   "doing": ""
   }
  ]
 }
