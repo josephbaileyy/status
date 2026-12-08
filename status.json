@@ -1,10 +1,10 @@
 {
  "schema": "omnifold-status/2",
- "heartbeat_utc": "2026-12-08T05:25:07Z",
+ "heartbeat_utc": "2026-12-08T06:23:35Z",
  "heartbeat_interval_min": 60,
  "source": "director session (laptop), updated by hand",
  "state": "ok",
- "state_note": "Note v1 is on Overleaf (two pushes done). • Trim round: Joseph is rewriting Sec. 3.2 directly with the note lane. • v2 inputs: 20 at-risk input files copied to the project disk and verified; the staging package for the reruns is in its final revision. • Declarations for the reruns are in their next revisions.",
+ "state_note": "Note: Joseph agreed the Sec. 2-3 trim (about 5,800 to 2,200 words); the note lane is applying it, then one review and the merge. • v2 pilot: the per-event-weights plan is merged; the staging package and its access check are in the merge queue, then one short review and the staging run (up to ~4 h). • Pilot estimate: Tuesday afternoon or evening PT (not measured). • Reviews are capped: one last full review per declaration, then blocking findings only.",
  "joseph_needed": {
   "needed": false,
   "urgent": false,
@@ -190,6 +190,11 @@
  ],
  "recent_merges": [
   {
+   "merged_utc": "2026-12-08T06:21:09Z",
+   "pr": 1842,
+   "title": "[declaration] per-event weights for every data unfolding (rev 4.2)"
+  },
+  {
    "merged_utc": "2026-12-08T05:23:27Z",
    "pr": 1844,
    "title": "[receipt] project-disk copy: 20 files verified"
@@ -243,11 +248,6 @@
    "merged_utc": "2026-12-07T22:34:53Z",
    "pr": 1833,
    "title": "[inventory] inputs of the per-event rerun"
-  },
-  {
-   "merged_utc": "2026-12-07T22:07:58Z",
-   "pr": 1832,
-   "title": "[limitations] priced limitations table of the one-measurement plan"
   }
  ],
  "queue": [
@@ -285,7 +285,7 @@
   {
    "utc": "2026-12-08T20:00:00Z",
    "label": "Pilot of the one-measurement ensemble",
-   "est": "~midday PT, Tue Dec 8",
+   "est": "Tue afternoon/evening PT (was midday); after the staging run",
    "basis": "plan",
    "finish_line": "one member of every writer reproduces its saved result",
    "joseph": false
@@ -315,9 +315,9 @@
    "joseph": false
   },
   {
-   "utc": "",
+   "utc": "2026-12-08T06:21:09Z",
    "label": "Ensemble declaration PR (ibu-chi)",
-   "est": "after its third independent read; no time yet",
+   "est": "merged",
    "basis": "waits on the third independent read",
    "finish_line": "PR open, ready for the director's review",
    "joseph": false
