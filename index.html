@@ -58,6 +58,17 @@ ul { list-style: none; margin: 0; padding: 0; }
 .lock .sub { flex: 1; min-width: 0; }
 [hidden] { display: none !important; }
 .lock-foot { margin: 22px 0 0; text-align: center; }
+.u-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px 22px; }
+.u-acct { font-size: .74rem; font-weight: 700; color: var(--muted, #888); margin: 0 0 2px; text-transform: uppercase; letter-spacing: .04em; }
+.u-row { display: grid; grid-template-columns: 5.6em 1fr 2.6em; gap: 8px; align-items: center; padding: 2px 0; }
+.u-name { font-size: .85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.u-track { position: relative; height: 12px; border-radius: 6px; background: rgba(127,127,127,.18); }
+.u-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; background: var(--info); }
+.u-fill.ahead { background: var(--warn); } .u-fill.full { background: var(--bad); }
+.u-pace { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: currentColor; opacity: .75; }
+.u-pct { font-size: .8rem; text-align: right; font-variant-numeric: tabular-nums; }
+.u-sub { grid-column: 2 / 4; font-size: .68rem; color: var(--muted, #888); margin-top: -3px; line-height: 1.25; }
+.u-key { font-size: .75rem; color: var(--muted, #888); margin-top: 8px; }
 .lock-foot .quiet { color: var(--muted, #888); text-decoration: none; opacity: .7; }
 .btn { flex: none; display: inline-block; border: 1px solid var(--info); color: var(--info); background: var(--info-bg); border-radius: 999px;
   padding: 6px 12px; font-size: .85rem; font-weight: 600; text-decoration: none; cursor: pointer; white-space: nowrap; }
@@ -149,6 +160,7 @@ footer { margin-top: 18px; color: var(--muted); font-size: .74rem; }
   <section id="running-s"><h2>Running now</h2><div class="card" id="running"></div></section>
   <section id="miles-s"><h2>Milestones <span class="aside">Pacific time</span></h2><div class="card" id="miles"></div></section>
   <section id="health-s" hidden><h2>Health</h2><div class="health" id="health"></div></section>
+  <section id="usage-s" hidden><h2>Usage <span class="aside" id="usage-age"></span></h2><div class="card" id="usage"></div></section>
   <section id="agents-s"><h2>Agents <span class="aside">tap one</span></h2><div class="card" id="agents"></div></section>
 
   <details class="more" id="more" hidden><summary>Details</summary><div id="more-body"></div></details>
@@ -333,6 +345,41 @@ footer { margin-top: 18px; color: var(--muted); font-size: .74rem; }
     box.appendChild(lg);
   }
 
+  /* ---------- 5b. usage meters (private): bar = % used; line = even pace to 100% at the reset ---------- */
+  function renderUsage() {
+    var s = $("usage-s"), box = $("usage"); box.textContent = "";
+    var a = priv && priv.accounts; s.hidden = !(a && a.meters); if (s.hidden) return;
+    $("usage-age").textContent = "snapshot " + ago(a.written_utc);
+    var proj = {}; (Array.isArray(a.projections) ? a.projections : []).forEach(function (x) { proj[x.account + "\u0000" + x.meter] = x; });
+    var now = Date.now(), grid = el("div", "u-grid"); box.appendChild(grid);
+    var NAMES = { geminiSession: "Gemini 5h", geminiWeekly: "Gemini wk", nonGeminiSession: "other 5h", nonGeminiWeekly: "other wk", session: "5-hour", weekly: "weekly", fable: "Fable wk" };
+    Object.keys(a.meters).forEach(function (acct) {
+      var g = el("div"); grid.appendChild(g); g.appendChild(el("div", "u-acct", acct));
+      var ms = a.meters[acct];
+      Object.keys(ms).forEach(function (k) {
+        var m = ms[k], u = m.used_pct, p = proj[acct + "\u0000" + k];
+        var rs = m.resets_utc ? Date.parse(String(m.resets_utc).replace(/(T\d\d:\d\d)$/, "$1Z")) : NaN;
+        var pace = null;
+        if (typeof m.window_s === "number" && m.window_s > 0 && !isNaN(rs)) pace = Math.max(0, Math.min(100, 100 * (now - (rs - m.window_s * 1000)) / (m.window_s * 1000)));
+        var row = el("div", "u-row"), nm = el("div", "u-name", NAMES[k] || k); nm.title = k; row.appendChild(nm);
+        var tr = el("div", "u-track"), f = el("div", "u-fill" + (u != null && u >= 100 ? " full" : (p && p.caps_utc ? " ahead" : "")));
+        f.style.width = (u == null ? 0 : Math.max(0, Math.min(100, u))) + "%"; tr.appendChild(f);
+        if (pace != null) { var mk = el("div", "u-pace"); mk.style.left = pace + "%"; mk.title = "even pace: " + Math.round(pace) + "% by now"; tr.appendChild(mk); }
+        tr.title = (u == null ? "?" : Math.round(u) + "% used") + (pace != null ? " · even pace " + Math.round(pace) + "%" : "");
+        row.appendChild(tr); row.appendChild(el("div", "u-pct", u == null ? "?" : Math.round(u) + "%"));
+        var sub = [];
+        if (!isNaN(rs)) sub.push("resets " + show(when(new Date(rs).toISOString().slice(0, 16) + "Z")));
+        if (p && p.caps_utc) sub.push("runs out " + show(when(p.caps_utc)) + " at this pace");
+        else if (p && p.pace_pp_h > 0) sub.push("~" + Math.round(Math.min(p.at_reset_pct, 999)) + "% at reset");
+        if (sub.length) row.appendChild(el("div", "u-sub", sub.join(" · ")));
+        g.appendChild(row);
+      });
+    });
+    var cr = a.credits && typeof a.credits === "object" ? a.credits : {}, cs = [];
+    Object.keys(cr).forEach(function (x) { Object.keys(cr[x]).forEach(function (k) { if (cr[x][k] > 0) cs.push(x + " " + cr[x][k]); }); });
+    box.appendChild(el("div", "u-key", "Bar: used. Line: where use would be at an even pace to 100% at the reset. Amber: on pace to run out before the reset." + (cs.length ? " Limit-reset credits: " + cs.join(", ") + "." : "")));
+  }
+
   /* ---------- 5. health (private) ---------- */
   function renderHealth() {
     var s = $("health-s"), box = $("health"); box.textContent = "";
@@ -427,20 +474,6 @@ footer { margin-top: 18px; color: var(--muted); font-size: .74rem; }
       d.appendChild(el("b", null, str(t.label))); if (t.joseph) d.appendChild(el("span", "jo-tag", "you"));
       d.appendChild(el("div", "m", [show(when(t.utc)) || "no time yet", t.est, "basis: " + str(t.basis), "finish line: " + str(t.finish_line)].filter(Boolean).join(" · ")));
     });
-    if (priv.accounts && priv.accounts.meters) {
-      var proj = {}; (Array.isArray(priv.accounts.projections) ? priv.accounts.projections : []).forEach(function (x) { proj[x.account + "\u0000" + x.meter] = x; });
-      var rows = []; Object.keys(priv.accounts.meters).forEach(function (a) { var ms = priv.accounts.meters[a]; Object.keys(ms).forEach(function (k) { rows.push([a, k, ms[k], proj[a + "\u0000" + k]]); }); });
-      block("Account meters (" + ago(priv.accounts.written_utc) + ")", rows, function (d, r) {
-        var p = r[3], caps = p && p.caps_utc ? when(p.caps_utc) : null;
-        d.appendChild(caps ? el("b", null, r[0] + " · " + r[1] + ": " + Math.round(r[2].used_pct) + "% used") : document.createTextNode(r[0] + " · " + r[1] + ": " + (r[2].used_pct == null ? "?" : Math.round(r[2].used_pct) + "%") + " used"));
-        if (r[2].resets_utc) d.appendChild(el("span", "m", " · resets " + show(when(String(r[2].resets_utc).replace(/(T\d\d:\d\d)$/, "$1Z")))));
-        if (p) d.appendChild(el("div", "m", (p.pace_pp_h > 0 ? "+" : "") + p.pace_pp_h.toFixed(1) + " pts/h over the last " + p.n + " snapshots" +
-          (caps ? " · at this pace it runs out " + show(caps) + ", before the reset" : " · at this pace ~" + Math.round(Math.min(p.at_reset_pct, 999)) + "% at reset")));
-      });
-      var cr = priv.accounts.credits && typeof priv.accounts.credits === "object" ? priv.accounts.credits : {}, crows = [];
-      Object.keys(cr).forEach(function (a) { Object.keys(cr[a]).forEach(function (k) { crows.push([a, k, cr[a][k]]); }); });
-      if (crows.length) block("Reset credits", crows, function (d, r) { d.appendChild(document.createTextNode(r[0] + " · " + (r[1] === "rateLimitResets" ? "limit resets" : r[1]) + ": " + r[2] + " available")); });
-    }
   }
 
   function renderAll() {
@@ -451,6 +484,7 @@ footer { margin-top: 18px; color: var(--muted); font-size: .74rem; }
     section("running", "running", renderRunning);
     section("milestones", "miles", renderMiles);
     section("health", "health", renderHealth);
+    section("usage", "usage", renderUsage);
     section("agents", "agents", renderAgents);
     section("details", "more-body", renderMore);
     window.__statusRendered = true;
