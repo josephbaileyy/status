@@ -1,6 +1,6 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-08T23:00:16Z",
+  "heartbeat_utc": "2026-12-08T23:33:20Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
@@ -17,7 +17,7 @@
       "where": "NERSC",
       "eta_utc": "",
       "back_at_utc": "",
-      "note": "stopped at a safety check before running; fix in review"
+      "note": "safety-check fix passed tests; final checks, then a new go-ahead"
     },
     {
       "label": "139.57 MeV U-C job",
@@ -28,7 +28,7 @@
       "where": "NERSC",
       "eta_utc": "",
       "back_at_utc": "",
-      "note": "submitted at NERSC 15:37Z; results fetched when it ends"
+      "note": "finished at NERSC; results fetched after a small connect fix"
     }
   ],
   "milestones": [
