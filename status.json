@@ -1,6 +1,6 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-08T22:03:22Z",
+  "heartbeat_utc": "2026-12-08T22:33:21Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
