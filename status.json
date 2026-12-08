@@ -1,11 +1,11 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-08T20:33:28Z",
+ "heartbeat_utc": "2026-12-08T21:24:58Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
   "state": "slipping",
-  "sentence": "Secs. 4-5 being prepared for an Overleaf push (Joseph's word); pilot package ~18:45Z."
+  "sentence": "Note sections 4-5 heading to Overleaf today; the ensemble pilot package is merged and nears its run."
  },
  "running": [
   {
@@ -17,7 +17,7 @@
    "where": "NERSC",
    "eta_utc": "",
    "back_at_utc": "",
-   "note": "package review ~17:30Z, then go-ahead"
+   "note": "package merged; run go-ahead next"
   },
   {
    "label": "139.57 MeV U-C job",
@@ -28,7 +28,7 @@
    "where": "NERSC",
    "eta_utc": "",
    "back_at_utc": "",
-   "note": "running at NERSC since ~16:35Z"
+   "note": "submitted at NERSC 15:37Z; results fetched when it ends"
   }
  ],
  "milestones": [
