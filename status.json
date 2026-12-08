@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/2",
- "heartbeat_utc": "2026-12-07T23:56:12Z",
+ "heartbeat_utc": "2026-12-08T00:03:11Z",
  "heartbeat_interval_min": 60,
  "source": "director session (laptop), updated by hand",
  "state": "ok",
@@ -320,6 +320,14 @@
    "est": "after its third independent read; no time yet",
    "basis": "waits on the third independent read",
    "finish_line": "PR open, ready for the director's review",
+   "joseph": false
+  },
+  {
+   "utc": "",
+   "label": "2D covariance fix (blind study): seal",
+   "est": "no estimate yet; paused since 12-06",
+   "basis": "its tune lane is closed; next step is a plan document; estimate requested 12-07",
+   "finish_line": "the blind study sealed; held results may then enter the note",
    "joseph": false
   }
  ]
