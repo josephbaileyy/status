@@ -1,11 +1,11 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-08T14:34:11Z",
+ "heartbeat_utc": "2026-12-08T15:33:29Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
   "state": "slipping",
-  "sentence": "Pilot package in progress (ready ~17:30Z); a 139.57 MeV job hit an ssh reset and needs a small fix."
+  "sentence": "139.57 MeV job connect fixed and cleared to submit; pilot package in CI, review ~17:30Z."
  },
  "running": [
   {
@@ -28,7 +28,7 @@
    "where": "NERSC",
    "eta_utc": "",
    "back_at_utc": "",
-   "note": "after a connect fix for long path lists"
+   "note": "fix merged; submit cleared 15:32Z"
   }
  ],
  "milestones": [
@@ -134,7 +134,7 @@
    "controlled_by": "director",
    "state": "running",
    "area": "rerun wrappers and launch packages",
-   "doing": "One-file tape staging addendum for the pilot."
+   "doing": "Flux tape addendum merged; next its NERSC run."
   },
   {
    "name": "ibu-chi",
@@ -143,7 +143,7 @@
    "controlled_by": "director",
    "state": "running",
    "area": "one-measurement ensemble declaration",
-   "doing": "Pilot launch package, members 1-7."
+   "doing": "Pilot launch package in local CI."
   },
   {
    "name": "minerva-lib",
@@ -206,7 +206,7 @@
    "controlled_by": "director",
    "state": "running",
    "area": "139.57 MeV input rebuild",
-   "doing": "Fixing the job connect for long path lists."
+   "doing": "Submitting the U-C job with the fixed connect."
   }
  ]
 }
