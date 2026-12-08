@@ -468,7 +468,7 @@ footer { margin-top: 18px; color: var(--muted); font-size: .74rem; }
         response: { clientDataJSON: b64u(r.clientDataJSON), authenticatorData: b64u(r.authenticatorData), signature: b64u(r.signature),
                     userHandle: r.userHandle ? b64u(r.userHandle) : undefined } });
     }).then(function (r) { if (!r.ok) throw new Error(r.status === 401 ? "passkey not accepted" : "HTTP " + r.status); return loadPrivate(false); })
-      .catch(function (e) { section("lock", "lock", function () { renderLock("Unlock failed: " + (e && e.name === "NotAllowedError" ? "cancelled" : (e && e.message) || e)); }); });
+      .catch(function (e) { section("lock", "lock", function () { renderLock("Unlock failed: " + (e && e.name === "NotAllowedError" ? "cancelled, or no passkey on this device" : (e && e.message) || e)); }); });
   }
   function lock() { api("/api/logout", {}).then(function () { priv = null; renderAll(); }, function () { priv = null; renderAll(); }); }
 
