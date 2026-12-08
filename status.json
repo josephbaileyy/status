@@ -1,8 +1,8 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-08T06:59:52Z",
+ "heartbeat_utc": "2026-12-08T07:18:58Z",
  "heartbeat_interval_min": 60,
- "private_url": "",
+ "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
   "state": "slipping",
   "sentence": "The v2 pilot moved from Tuesday midday to afternoon or evening PT while the input staging finishes review; the note trim is being applied."
@@ -17,7 +17,7 @@
    "where": "NERSC",
    "eta_utc": "",
    "back_at_utc": "",
-   "note": "after the staging package merges and one short review; up to ~4 h"
+   "note": "package merged; one short review, then go"
   }
  ],
  "milestones": [

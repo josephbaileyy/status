@@ -56,6 +56,9 @@ ul { list-style: none; margin: 0; padding: 0; }
 /* lock / unlock */
 .lock { margin-top: 8px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; }
 .lock .sub { flex: 1; min-width: 0; }
+[hidden] { display: none !important; }
+.lock-foot { margin: 18px 0 0; text-align: center; font-size: 12px; }
+.lock-foot .quiet { color: var(--muted, #888); text-decoration: none; opacity: .7; }
 .btn { flex: none; display: inline-block; border: 1px solid var(--info); color: var(--info); background: var(--info-bg); border-radius: 999px;
   padding: 6px 12px; font-size: .85rem; font-weight: 600; text-decoration: none; cursor: pointer; white-space: nowrap; }
 .btn[disabled] { opacity: .5; cursor: default; }
@@ -150,6 +153,8 @@ footer { margin-top: 18px; color: var(--muted); font-size: .74rem; }
 
   <details class="more" id="more" hidden><summary>Details</summary><div id="more-body"></div></details>
 
+  <div class="lock-foot" id="lock-foot" hidden></div>
+
   <footer>Times are Pacific. Estimates say what they rest on in the private details. The page refreshes every 2 minutes;
     it shows STALE when the last check-in is older than two heartbeat intervals.</footer>
 </main>
@@ -224,20 +229,20 @@ footer { margin-top: 18px; color: var(--muted); font-size: .74rem; }
 
   /* ---------- lock ---------- */
   function renderLock(msg) {
-    var box = $("lock"); box.textContent = ""; box.hidden = false;
+    var box = PRIVATE_MODE ? $("lock") : $("lock-foot"); box.textContent = ""; box.hidden = false;
     if (priv) {
       box.appendChild(el("span", "sub", "Private details shown" + (priv.updated_utc ? " (updated " + ago(priv.updated_utc) + ")" : "") + "."));
       var lk = el("button", "linkbtn", "Lock"); lk.type = "button"; lk.addEventListener("click", lock); box.appendChild(lk); return;
     }
-    box.appendChild(el("span", "sub", msg || "🔒 Needs you, health and lane detail are private."));
     if (PRIVATE_MODE) {
+      box.appendChild(el("span", "sub", msg || "🔒 Needs you, health and lane detail are private."));
       var b = el("button", "btn", "Unlock (Face ID)"); b.type = "button"; b.id = "unlock";
       if (!window.PublicKeyCredential) { b.disabled = true; b.title = "This browser has no passkey support"; }
       b.addEventListener("click", unlock); box.appendChild(b);
     } else if (/^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev\/?$/.test(str(pub.private_url))) {
-      var a = el("a", "btn", "Unlock (Face ID)"); a.href = pub.private_url; a.id = "unlock"; box.appendChild(a);
+      var a = el("a", "quiet", "Owner view"); a.href = pub.private_url; a.id = "unlock"; box.appendChild(a);
     } else {
-      var ns = el("span", "btn", "Unlock: not set up yet"); ns.setAttribute("aria-disabled", "true"); ns.style.opacity = ".5"; box.appendChild(ns);
+      box.hidden = true;
     }
   }
 
