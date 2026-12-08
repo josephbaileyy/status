@@ -1,11 +1,11 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-08T13:23:34Z",
+ "heartbeat_utc": "2026-12-08T14:34:11Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
   "state": "slipping",
-  "sentence": "Note Secs. 2-3 trim is on Overleaf (4:17 AM PT); pilot inputs are staged; the pilot follows Tuesday afternoon or evening PT."
+  "sentence": "Pilot package in progress (ready ~17:30Z); a 139.57 MeV job hit an ssh reset and needs a small fix."
  },
  "running": [
   {
@@ -17,7 +17,18 @@
    "where": "NERSC",
    "eta_utc": "",
    "back_at_utc": "",
-   "note": "after the last code merges and the pilot package"
+   "note": "package review ~17:30Z, then go-ahead"
+  },
+  {
+   "label": "139.57 MeV U-C job",
+   "state": "next",
+   "done": null,
+   "total": null,
+   "unit": "",
+   "where": "NERSC",
+   "eta_utc": "",
+   "back_at_utc": "",
+   "note": "after a connect fix for long path lists"
   }
  ],
  "milestones": [
@@ -41,7 +52,7 @@
    "label": "Pilot of the one-measurement ensemble",
    "original_utc": "2026-12-08T20:00Z",
    "estimate_utc": "2026-12-08",
-   "estimate_note": "afternoon or evening PT",
+   "estimate_note": "evening PT; package ~17:30Z",
    "done_utc": "",
    "joseph": false
   },
@@ -78,7 +89,7 @@
    "controlled_by": "Joseph",
    "state": "running",
    "area": "compute, NERSC, main merges",
-   "doing": "Merges to main, NERSC go-aheads, lane rulings."
+   "doing": "Merges to main, NERSC go-aheads, lane rulings. New session since 13:24Z."
   },
   {
    "name": "director-note",
@@ -87,7 +98,7 @@
    "controlled_by": "Joseph",
    "state": "running",
    "area": "note and paper",
-   "doing": "Runs the note and paper lanes."
+   "doing": "Overleaf frozen; waits for Joseph's next note read."
   },
   {
    "name": "cov2d",
@@ -96,7 +107,7 @@
    "controlled_by": "director",
    "state": "running",
    "area": "NERSC windows, fences, tape archives",
-   "doing": ""
+   "doing": "NERSC windows and access checks."
   },
   {
    "name": "tier3-design",
@@ -105,7 +116,7 @@
    "controlled_by": "director",
    "state": "running",
    "area": "declarations and amendments",
-   "doing": ""
+   "doing": "Grader code; waits for a CI slot."
   },
   {
    "name": "tune-generator",
@@ -123,7 +134,7 @@
    "controlled_by": "director",
    "state": "running",
    "area": "rerun wrappers and launch packages",
-   "doing": ""
+   "doing": "One-file tape staging addendum for the pilot."
   },
   {
    "name": "ibu-chi",
@@ -132,7 +143,7 @@
    "controlled_by": "director",
    "state": "running",
    "area": "one-measurement ensemble declaration",
-   "doing": ""
+   "doing": "Pilot launch package, members 1-7."
   },
   {
    "name": "minerva-lib",
@@ -195,7 +206,7 @@
    "controlled_by": "director",
    "state": "running",
    "area": "139.57 MeV input rebuild",
-   "doing": ""
+   "doing": "Fixing the job connect for long path lists."
   }
  ]
 }
