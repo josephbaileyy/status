@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-08T18:33:43Z",
+ "heartbeat_utc": "2026-12-08T19:33:27Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -98,7 +98,7 @@
    "controlled_by": "Joseph",
    "state": "running",
    "area": "note and paper",
-   "doing": "Secs. 4 and 5 for an Overleaf push (Joseph's word)."
+   "doing": "Sec. 4 merging; Sec. 5 next, then the Overleaf push."
   },
   {
    "name": "cov2d",
@@ -143,7 +143,7 @@
    "controlled_by": "director",
    "state": "running",
    "area": "one-measurement ensemble declaration",
-   "doing": "Pilot package in CI (record checks running)."
+   "doing": "Pilot package CI finished; PR next."
   },
   {
    "name": "minerva-lib",
