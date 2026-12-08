@@ -60,7 +60,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 .lock-foot { margin: 22px 0 0; text-align: center; }
 .u-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px 22px; }
 .u-acct { font-size: .74rem; font-weight: 700; color: var(--muted, #888); margin: 0 0 2px; text-transform: uppercase; letter-spacing: .04em; }
-.u-row { display: grid; grid-template-columns: 5.6em 1fr 2.6em; gap: 8px; align-items: center; padding: 2px 0; }
+.u-row { display: grid; grid-template-columns: 5.6em 1fr 4.4em; gap: 8px; align-items: center; padding: 2px 0; }
 .u-name { font-size: .85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .u-track { position: relative; height: 12px; border-radius: 6px; background: rgba(127,127,127,.18); }
 .u-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; background: var(--info); }
@@ -363,21 +363,22 @@ footer { margin-top: 18px; color: var(--muted); font-size: .74rem; }
         if (typeof m.window_s === "number" && m.window_s > 0 && !isNaN(rs)) pace = Math.max(0, Math.min(100, 100 * (now - (rs - m.window_s * 1000)) / (m.window_s * 1000)));
         var row = el("div", "u-row"), nm = el("div", "u-name", NAMES[k] || k); nm.title = k; row.appendChild(nm);
         var tr = el("div", "u-track"), f = el("div", "u-fill" + (u != null && u >= 100 ? " full" : (p && p.caps_utc ? " ahead" : "")));
-        f.style.width = (u == null ? 0 : Math.max(0, Math.min(100, u))) + "%"; tr.appendChild(f);
-        if (pace != null) { var mk = el("div", "u-pace"); mk.style.left = pace + "%"; mk.title = "even pace: " + Math.round(pace) + "% by now"; tr.appendChild(mk); }
-        tr.title = (u == null ? "?" : Math.round(u) + "% used") + (pace != null ? " · even pace " + Math.round(pace) + "%" : "");
-        row.appendChild(tr); row.appendChild(el("div", "u-pct", u == null ? "?" : Math.round(u) + "%"));
+        var left = u == null ? null : Math.max(0, Math.min(100, 100 - u)), evenLeft = pace == null ? null : 100 - pace;
+        f.style.width = (left == null ? 0 : left) + "%"; tr.appendChild(f);
+        if (evenLeft != null) { var mk = el("div", "u-pace"); mk.style.left = evenLeft + "%"; mk.title = "even pace: " + Math.round(evenLeft) + "% left by now"; tr.appendChild(mk); }
+        tr.title = (left == null ? "?" : Math.round(left) + "% left") + (evenLeft != null ? " · even pace " + Math.round(evenLeft) + "% left" : "");
+        row.appendChild(tr); row.appendChild(el("div", "u-pct", left == null ? "?" : Math.round(left) + "% left"));
         var sub = [];
         if (!isNaN(rs)) sub.push("resets " + show(when(new Date(rs).toISOString().slice(0, 16) + "Z")));
         if (p && p.caps_utc) sub.push("runs out " + show(when(p.caps_utc)) + " at this pace");
-        else if (p && p.pace_pp_h > 0) sub.push("~" + Math.round(Math.min(p.at_reset_pct, 999)) + "% at reset");
+        else if (p && p.pace_pp_h > 0) sub.push("~" + Math.max(0, Math.round(100 - p.at_reset_pct)) + "% left at reset");
         if (sub.length) row.appendChild(el("div", "u-sub", sub.join(" · ")));
         g.appendChild(row);
       });
     });
     var cr = a.credits && typeof a.credits === "object" ? a.credits : {}, cs = [];
     Object.keys(cr).forEach(function (x) { Object.keys(cr[x]).forEach(function (k) { if (cr[x][k] > 0) cs.push(x + " " + cr[x][k]); }); });
-    box.appendChild(el("div", "u-key", "Bar: used. Line: where use would be at an even pace to 100% at the reset. Amber: on pace to run out before the reset." + (cs.length ? " Limit-reset credits: " + cs.join(", ") + "." : "")));
+    box.appendChild(el("div", "u-key", "Bar: what is left. Line: what would be left now at an even pace to zero at the reset; a bar shorter than its line is burning faster than that. Amber: on pace to run out before the reset." + (cs.length ? " Limit-reset credits: " + cs.join(", ") + "." : "")));
   }
 
   /* ---------- 5. health (private) ---------- */
