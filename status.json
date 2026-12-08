@@ -1,212 +1,212 @@
 {
- "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-08T21:24:58Z",
- "heartbeat_interval_min": 60,
- "private_url": "https://omnifold-status.josephbailey.workers.dev",
- "top_line": {
-  "state": "slipping",
-  "sentence": "Note sections 4-5 heading to Overleaf today; the ensemble pilot package is merged and nears its run."
- },
- "running": [
-  {
-   "label": "Pilot of the one-measurement ensemble",
-   "state": "next",
-   "done": null,
-   "total": null,
-   "unit": "",
-   "where": "NERSC",
-   "eta_utc": "",
-   "back_at_utc": "",
-   "note": "package merged; run go-ahead next"
+  "schema": "omnifold-status/3",
+  "heartbeat_utc": "2026-12-08T22:03:22Z",
+  "heartbeat_interval_min": 60,
+  "private_url": "https://omnifold-status.josephbailey.workers.dev",
+  "top_line": {
+    "state": "slipping",
+    "sentence": "Note sections 4-5 heading to Overleaf; the ensemble pilot stopped at a safety check before running, and a one-line fix is in review."
   },
-  {
-   "label": "139.57 MeV U-C job",
-   "state": "next",
-   "done": null,
-   "total": null,
-   "unit": "",
-   "where": "NERSC",
-   "eta_utc": "",
-   "back_at_utc": "",
-   "note": "submitted at NERSC 15:37Z; results fetched when it ends"
-  }
- ],
- "milestones": [
-  {
-   "label": "Note v1 pushed to Overleaf",
-   "original_utc": "2026-12-08T01:30Z",
-   "estimate_utc": "2026-12-08T01:30Z",
-   "estimate_note": "",
-   "done_utc": "2026-12-08T01:43:21Z",
-   "joseph": false
-  },
-  {
-   "label": "139.57 MeV job P revision PR",
-   "original_utc": "2026-12-08T03:30Z",
-   "estimate_utc": "",
-   "estimate_note": "PR opened late; review, then merge",
-   "done_utc": "2026-12-08T05:45:10Z",
-   "joseph": false
-  },
-  {
-   "label": "Pilot of the one-measurement ensemble",
-   "original_utc": "2026-12-08T20:00Z",
-   "estimate_utc": "2026-12-08",
-   "estimate_note": "evening PT; package ~18:45Z",
-   "done_utc": "",
-   "joseph": false
-  },
-  {
-   "label": "Estimator choice decided",
-   "original_utc": "2026-12-11",
-   "estimate_utc": "2026-12-11",
-   "estimate_note": "",
-   "done_utc": "",
-   "joseph": true
-  },
-  {
-   "label": "Version 2 product + tests on main",
-   "original_utc": "2026-12-13",
-   "estimate_utc": "2026-12-13",
-   "estimate_note": "Dec 11-13; the 13th is a ceiling",
-   "done_utc": "",
-   "joseph": false
-  },
-  {
-   "label": "Allocation year ends",
-   "original_utc": "2027-01-19",
-   "estimate_utc": "2027-01-19",
-   "estimate_note": "",
-   "done_utc": "",
-   "joseph": false
-  }
- ],
- "hierarchy": [
-  {
-   "name": "director",
-   "role": "director",
-   "host": "laptop",
-   "controlled_by": "Joseph",
-   "state": "running",
-   "area": "compute, NERSC, main merges",
-   "doing": "Merges to main, NERSC go-aheads, lane rulings. New session since 13:24Z."
-  },
-  {
-   "name": "director-note",
-   "role": "director",
-   "host": "hub-vm",
-   "controlled_by": "Joseph",
-   "state": "running",
-   "area": "note and paper",
-   "doing": "Sec. 4 merged; Sec. 5 gates next, then the Overleaf push."
-  },
-  {
-   "name": "cov2d",
-   "role": "lane",
-   "host": "laptop",
-   "controlled_by": "director",
-   "state": "running",
-   "area": "NERSC windows, fences, tape archives",
-   "doing": "NERSC windows and access checks."
-  },
-  {
-   "name": "tier3-design",
-   "role": "lane",
-   "host": "laptop",
-   "controlled_by": "director",
-   "state": "running",
-   "area": "declarations and amendments",
-   "doing": "Design for a combined-uncertainty scan (Sec. 5.1)."
-  },
-  {
-   "name": "tune-generator",
-   "role": "lane",
-   "host": "laptop",
-   "controlled_by": "director",
-   "state": "closed",
-   "area": "generator tunes",
-   "doing": ""
-  },
-  {
-   "name": "limitation-resolver",
-   "role": "lane",
-   "host": "laptop",
-   "controlled_by": "director",
-   "state": "running",
-   "area": "rerun wrappers and launch packages",
-   "doing": "Flux tape addendum, then removing staging tape copies."
-  },
-  {
-   "name": "ibu-chi",
-   "role": "lane",
-   "host": "laptop",
-   "controlled_by": "director",
-   "state": "running",
-   "area": "one-measurement ensemble declaration",
-   "doing": "Pilot package PR open; final record checks running."
-  },
-  {
-   "name": "minerva-lib",
-   "role": "lane",
-   "host": "laptop",
-   "controlled_by": "director",
-   "state": "closed",
-   "area": "library",
-   "doing": ""
-  },
-  {
-   "name": "journal-editor",
-   "role": "lane",
-   "host": "hub-vm",
-   "controlled_by": "director-note",
-   "state": "running",
-   "area": "note editing",
-   "doing": ""
-  },
-  {
-   "name": "rewrite-helper",
-   "role": "lane",
-   "host": "hub-vm",
-   "controlled_by": "director-note",
-   "state": "running",
-   "area": "note rewriting",
-   "doing": ""
-  },
-  {
-   "name": "infra",
-   "role": "lane",
-   "host": "hub-vm",
-   "controlled_by": "director",
-   "state": "closed",
-   "area": "hub VM setup",
-   "doing": ""
-  },
-  {
-   "name": "desk",
-   "role": "desk",
-   "host": "laptop",
-   "controlled_by": "Joseph",
-   "state": "running",
-   "area": "Joseph's front door",
-   "doing": "Takes Joseph's requests to the directors."
-  },
-  {
-   "name": "infra-readers",
-   "role": "lane",
-   "host": "hub-vm",
-   "controlled_by": "director",
-   "state": "running",
-   "area": "second readers on the VM",
-   "doing": ""
-  },
-  {
-   "name": "eav139",
-   "role": "lane",
-   "host": "laptop",
-   "controlled_by": "director",
-   "state": "running",
-   "area": "139.57 MeV input rebuild",
-   "doing": "E_avail definition comparison code ready; CI next. U-C job running."
-  }
- ]
+  "running": [
+    {
+      "label": "Pilot of the one-measurement ensemble",
+      "state": "next",
+      "done": null,
+      "total": null,
+      "unit": "",
+      "where": "NERSC",
+      "eta_utc": "",
+      "back_at_utc": "",
+      "note": "stopped at a safety check before running; fix in review"
+    },
+    {
+      "label": "139.57 MeV U-C job",
+      "state": "next",
+      "done": null,
+      "total": null,
+      "unit": "",
+      "where": "NERSC",
+      "eta_utc": "",
+      "back_at_utc": "",
+      "note": "submitted at NERSC 15:37Z; results fetched when it ends"
+    }
+  ],
+  "milestones": [
+    {
+      "label": "Note v1 pushed to Overleaf",
+      "original_utc": "2026-12-08T01:30Z",
+      "estimate_utc": "2026-12-08T01:30Z",
+      "estimate_note": "",
+      "done_utc": "2026-12-08T01:43:21Z",
+      "joseph": false
+    },
+    {
+      "label": "139.57 MeV job P revision PR",
+      "original_utc": "2026-12-08T03:30Z",
+      "estimate_utc": "",
+      "estimate_note": "PR opened late; review, then merge",
+      "done_utc": "2026-12-08T05:45:10Z",
+      "joseph": false
+    },
+    {
+      "label": "Pilot of the one-measurement ensemble",
+      "original_utc": "2026-12-08T20:00Z",
+      "estimate_utc": "2026-12-09",
+      "estimate_note": "first try stopped safely; fix in review",
+      "done_utc": "",
+      "joseph": false
+    },
+    {
+      "label": "Estimator choice decided",
+      "original_utc": "2026-12-11",
+      "estimate_utc": "2026-12-11",
+      "estimate_note": "",
+      "done_utc": "",
+      "joseph": true
+    },
+    {
+      "label": "Version 2 product + tests on main",
+      "original_utc": "2026-12-13",
+      "estimate_utc": "2026-12-13",
+      "estimate_note": "Dec 11-13; the 13th is a ceiling",
+      "done_utc": "",
+      "joseph": false
+    },
+    {
+      "label": "Allocation year ends",
+      "original_utc": "2027-01-19",
+      "estimate_utc": "2027-01-19",
+      "estimate_note": "",
+      "done_utc": "",
+      "joseph": false
+    }
+  ],
+  "hierarchy": [
+    {
+      "name": "director",
+      "role": "director",
+      "host": "laptop",
+      "controlled_by": "Joseph",
+      "state": "running",
+      "area": "compute, NERSC, main merges",
+      "doing": "Merges to main, NERSC go-aheads, lane rulings. New session since 13:24Z."
+    },
+    {
+      "name": "director-note",
+      "role": "director",
+      "host": "hub-vm",
+      "controlled_by": "Joseph",
+      "state": "running",
+      "area": "note and paper",
+      "doing": "Sec. 4 merged; Sec. 5 gates next, then the Overleaf push."
+    },
+    {
+      "name": "cov2d",
+      "role": "lane",
+      "host": "laptop",
+      "controlled_by": "director",
+      "state": "running",
+      "area": "NERSC windows, fences, tape archives",
+      "doing": "NERSC windows and access checks."
+    },
+    {
+      "name": "tier3-design",
+      "role": "lane",
+      "host": "laptop",
+      "controlled_by": "director",
+      "state": "running",
+      "area": "declarations and amendments",
+      "doing": "Design for a combined-uncertainty scan (Sec. 5.1)."
+    },
+    {
+      "name": "tune-generator",
+      "role": "lane",
+      "host": "laptop",
+      "controlled_by": "director",
+      "state": "closed",
+      "area": "generator tunes",
+      "doing": ""
+    },
+    {
+      "name": "limitation-resolver",
+      "role": "lane",
+      "host": "laptop",
+      "controlled_by": "director",
+      "state": "running",
+      "area": "rerun wrappers and launch packages",
+      "doing": "Flux tape addendum, then removing staging tape copies."
+    },
+    {
+      "name": "ibu-chi",
+      "role": "lane",
+      "host": "laptop",
+      "controlled_by": "director",
+      "state": "running",
+      "area": "one-measurement ensemble declaration",
+      "doing": "Pilot package PR open; final record checks running."
+    },
+    {
+      "name": "minerva-lib",
+      "role": "lane",
+      "host": "laptop",
+      "controlled_by": "director",
+      "state": "closed",
+      "area": "library",
+      "doing": ""
+    },
+    {
+      "name": "journal-editor",
+      "role": "lane",
+      "host": "hub-vm",
+      "controlled_by": "director-note",
+      "state": "running",
+      "area": "note editing",
+      "doing": ""
+    },
+    {
+      "name": "rewrite-helper",
+      "role": "lane",
+      "host": "hub-vm",
+      "controlled_by": "director-note",
+      "state": "running",
+      "area": "note rewriting",
+      "doing": ""
+    },
+    {
+      "name": "infra",
+      "role": "lane",
+      "host": "hub-vm",
+      "controlled_by": "director",
+      "state": "closed",
+      "area": "hub VM setup",
+      "doing": ""
+    },
+    {
+      "name": "desk",
+      "role": "desk",
+      "host": "laptop",
+      "controlled_by": "Joseph",
+      "state": "running",
+      "area": "Joseph's front door",
+      "doing": "Takes Joseph's requests to the directors."
+    },
+    {
+      "name": "infra-readers",
+      "role": "lane",
+      "host": "hub-vm",
+      "controlled_by": "director",
+      "state": "running",
+      "area": "second readers on the VM",
+      "doing": ""
+    },
+    {
+      "name": "eav139",
+      "role": "lane",
+      "host": "laptop",
+      "controlled_by": "director",
+      "state": "running",
+      "area": "139.57 MeV input rebuild",
+      "doing": "E_avail definition comparison code ready; CI next. U-C job running."
+    }
+  ]
 }
