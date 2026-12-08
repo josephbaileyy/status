@@ -1,10 +1,10 @@
 {
  "schema": "omnifold-status/2",
- "heartbeat_utc": "2026-12-08T01:23:34Z",
+ "heartbeat_utc": "2026-12-08T02:23:34Z",
  "heartbeat_interval_min": 60,
  "source": "director session (laptop), updated by hand",
  "state": "ok",
- "state_note": "Note v1: final checks passing; Overleaf push ~17:15-17:30 PT; a second small push adds the IBU comparison after Joseph approves its wording. • Claude lanes paused by the 5-hour usage limit until 19:40 PT; they continue automatically. A Codex lane is pricing the 2D covariance study meanwhile. • v2: declarations under revision; rerun wrappers, launch package and staging plan drafted. • 139.57 MeV: input-job fix in progress (eav139).",
+ "state_note": "Note v1 pushed to Overleaf at 17:43 PT; a second small push follows after its final checks (~19:30 PT). • Next note round: trimming Sec. 3 in Joseph's own style; push around 04:30-05:30 PT if each of his three checkpoints is answered promptly. • Claude lanes paused by the usage limit until 19:40 PT; Codex lanes are doing reads meanwhile. • v2: declarations under revision; rerun wrappers, launch package and staging plan drafted.",
  "joseph_needed": {
   "needed": false,
   "urgent": false,
@@ -190,6 +190,16 @@
  ],
  "recent_merges": [
   {
+   "merged_utc": "2026-12-08T01:38:20Z",
+   "pr": 1839,
+   "title": "[note] v1 copy of round 4"
+  },
+  {
+   "merged_utc": "2026-12-08T01:37:51Z",
+   "pr": 1838,
+   "title": "[note] round 4: conclusions trimmed with Joseph; gap 4 withdrawn"
+  },
+  {
    "merged_utc": "2026-12-08T00:35:34Z",
    "pr": 1837,
    "title": "[decision] Joseph: a held result goes into version 1; the 2D covariance study's design moves to a new lane"
@@ -238,16 +248,6 @@
    "merged_utc": "2026-12-07T21:47:41Z",
    "pr": 1829,
    "title": "[receipts] provisional: five-observable central values on the published muon grid"
-  },
-  {
-   "merged_utc": "2026-12-07T21:46:23Z",
-   "pr": 1828,
-   "title": "[access-time fences] stat-only listing of run-period inputs"
-  },
-  {
-   "merged_utc": "2026-12-07T21:16:58Z",
-   "pr": 1825,
-   "title": "[access-time fences] small tape job for five held stage files: tool, tests and a corrected summary of what is copied"
   }
  ],
  "queue": [
@@ -259,11 +259,11 @@
  ],
  "timeline": [
   {
-   "utc": "2026-12-08T01:15:00Z",
+   "utc": "2026-12-08T01:43:21Z",
    "label": "Note v1 Overleaf push",
-   "est": "01:15-01:30Z (17:15-17:30 PT)",
+   "est": "done 17:43 PT",
    "basis": "director-note's plan",
-   "finish_line": "pushed to Overleaf and a \"ready\" message sent",
+   "finish_line": "pushed; ready message sent",
    "joseph": false
   },
   {
@@ -328,6 +328,22 @@
    "est": "likely CLOSED for v2 (Joseph agreed, pending one check); a 114 node-h re-test kept as fallback",
    "basis": "independent pricing read 12-08: it changes no conclusion, only one 2D sentence",
    "finish_line": "the blind study sealed; held results may then enter the note",
+   "joseph": false
+  },
+  {
+   "utc": "2026-12-08T13:00:00Z",
+   "label": "Note trim round push (Sec. 3)",
+   "est": "~04:30-05:30 PT 12-08",
+   "basis": "director-note's plan; 12-07 round measured 8.7 h",
+   "finish_line": "pushed after Joseph's cut-map, text and push word",
+   "joseph": false
+  },
+  {
+   "utc": "2026-12-08T03:30:00Z",
+   "label": "Note push 2 (one added paragraph)",
+   "est": "~19:30 PT",
+   "basis": "final checks running",
+   "finish_line": "pushed",
    "joseph": false
   }
  ]
