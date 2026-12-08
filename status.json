@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-08T07:23:52Z",
+ "heartbeat_utc": "2026-12-08T08:23:36Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -17,7 +17,7 @@
    "where": "NERSC",
    "eta_utc": "",
    "back_at_utc": "",
-   "note": "package merged; one short review, then go"
+   "note": "safety-check fixes in progress, then go"
   }
  ],
  "milestones": [
