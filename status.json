@@ -1,11 +1,11 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-09T01:02:38Z",
+  "heartbeat_utc": "2026-12-09T01:33:25Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
     "state": "slipping",
-    "sentence": "Note section 5 is merged and on Overleaf for review; the ensemble pilot is submitted and waiting in the GPU queue."
+    "sentence": "Note sections 4-5 passed final checks and are on Overleaf for review; the ensemble pilot is in the NERSC GPU queue."
   },
   "running": [
     {
