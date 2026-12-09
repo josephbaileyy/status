@@ -418,7 +418,7 @@ footer { margin-top: 18px; color: var(--muted); font-size: .74rem; }
     if (!x) { d.appendChild(el("span", "m", "Tap a name to see what it is doing.")); return; }
     var p = priv && priv.lanes && priv.lanes[x.name];
     d.appendChild(el("span", "t", str(x.name)));
-    d.appendChild(el("span", "m", "  " + [x.role, "on " + (HOSTS[x.host] || str(x.host)), x.state, "under " + str(x.controlled_by)].join(" · ")));
+    d.appendChild(el("span", "m", "  " + [x.role, "on " + (HOSTS[x.host] || str(x.host)), x.state, (x.controlled_by === "-" ? "top level" : "under " + str(x.controlled_by))].join(" · ")));
     d.appendChild(el("p", null, str(x.area) + (str(x.doing) ? ": " + str(x.doing) : "")));
     if (p) {
       if (str(p.blurb)) d.appendChild(el("p", null, str(p.blurb) + (str(p.blurb_utc) ? " (" + ago(p.blurb_utc) + ")" : "")));
@@ -448,7 +448,6 @@ footer { margin-top: 18px; color: var(--muted); font-size: .74rem; }
     }
     function mark() { buttons.forEach(function (o) { o.b.setAttribute("aria-pressed", o.x.name === sel ? "true" : "false"); }); }
     var tree = el("div", "tree");
-    tree.appendChild(el("span", "root", roots.join(", ") || "top"));
     var ul = el("ul", "branches");
     tops.forEach(function (t) {
       var li = el("li", "branch"); li.appendChild(btn(t, "node", null));

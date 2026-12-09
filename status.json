@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-09T18:59:22Z",
+ "heartbeat_utc": "2026-12-09T19:06:07Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -75,7 +75,7 @@
    "name": "director",
    "role": "director",
    "host": "laptop",
-   "controlled_by": "top",
+   "controlled_by": "-",
    "state": "running",
    "area": "compute, NERSC, main merges",
    "doing": "Merges, NERSC go-aheads, rulings; fed idle lanes v2 work tonight."
@@ -84,7 +84,7 @@
    "name": "director-note",
    "role": "director",
    "host": "hub-vm",
-   "controlled_by": "top",
+   "controlled_by": "-",
    "state": "running",
    "area": "note and paper",
    "doing": "Note frozen on Overleaf; drafting next-round edits on branches."
@@ -174,10 +174,10 @@
    "name": "desk",
    "role": "desk",
    "host": "laptop",
-   "controlled_by": "director",
+   "controlled_by": "Joseph",
    "state": "running",
    "area": "Joseph's front door",
-   "doing": "Joseph's front door: relays his questions and suggestions to the directors."
+   "doing": "Joseph's own channel to both directors; takes instructions only from him."
   },
   {
    "name": "infra-readers",
