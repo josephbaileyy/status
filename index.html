@@ -58,6 +58,11 @@ ul { list-style: none; margin: 0; padding: 0; }
 .lock .sub { flex: 1; min-width: 0; }
 [hidden] { display: none !important; }
 .lock-foot { margin: 22px 0 0; text-align: center; }
+/* owner view while locked: one minimal unlock screen, not a second copy of the public page */
+body.owner-locked main > :not(.head):not(#lock) { display: none !important; }
+body.owner-locked #lock { flex-direction: column; align-items: center; text-align: center; gap: 14px; padding: 28px 16px; margin-top: 18px; }
+body.owner-locked #lock .btn { font-size: 1rem; padding: 10px 22px; }
+body.owner-locked #lock .quiet { color: var(--muted, #888); font-size: .8rem; text-decoration: none; }
 .u-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px 22px; }
 .u-acct { font-size: .74rem; font-weight: 700; color: var(--muted, #888); margin: 0 0 2px; text-transform: uppercase; letter-spacing: .04em; }
 .u-row { display: grid; grid-template-columns: 5.6em 1fr 4.4em; gap: 8px; align-items: center; padding: 2px 0; }
@@ -180,7 +185,8 @@ footer { margin-top: 18px; color: var(--muted); font-size: .74rem; }
   var modeMeta = document.querySelector('meta[name="omnifold-mode"]');
   var PRIVATE_MODE = !!modeMeta && modeMeta.getAttribute("content") === "private";
   window.__statusErrors = [];
-  var pub = null, priv = null, sel = null;
+  var pub = null, priv = null, sel = null, privChecked = false, autoTried = false;
+  var PUBLIC_URL = "https://josephrbailey.com/status/";
 
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -247,10 +253,12 @@ footer { margin-top: 18px; color: var(--muted); font-size: .74rem; }
       var lk = el("button", "linkbtn", "Lock"); lk.type = "button"; lk.addEventListener("click", lock); box.appendChild(lk); return;
     }
     if (PRIVATE_MODE) {
-      box.appendChild(el("span", "sub", msg || "🔒 Needs you, health and lane detail are private."));
+      if (!privChecked) { box.appendChild(el("span", "sub", "Checking\u2026")); return; }
+      box.appendChild(el("span", "sub", msg || "\ud83d\udd12 Owner view"));
       var b = el("button", "btn", "Unlock (Face ID)"); b.type = "button"; b.id = "unlock";
       if (!window.PublicKeyCredential) { b.disabled = true; b.title = "This browser has no passkey support"; }
-      b.addEventListener("click", unlock); box.appendChild(b);
+      b.addEventListener("click", function () { unlock(false); }); box.appendChild(b);
+      if (/^https:\/\//.test(PUBLIC_URL)) { var q = el("a", "quiet", "\u2190 Public status"); q.href = PUBLIC_URL; box.appendChild(q); }
     } else if (/^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev\/?$/.test(str(pub.private_url))) {
       var a = el("a", "btn", "Owner view (private) \u2192"); a.href = pub.private_url; a.id = "unlock"; box.appendChild(a);
     } else {
@@ -481,6 +489,7 @@ footer { margin-top: 18px; color: var(--muted); font-size: .74rem; }
 
   function renderAll() {
     if (!pub) return;
+    document.body.classList.toggle("owner-locked", PRIVATE_MODE && !priv);
     section("top line", "top", renderTop);
     section("lock", "lock", function () { renderLock(); });
     section("needs you", "needs", renderNeeds);
@@ -503,12 +512,12 @@ footer { margin-top: 18px; color: var(--muted); font-size: .74rem; }
   function loadPrivate(quiet) {
     if (!PRIVATE_MODE) return Promise.resolve();
     return api("/api/private").then(function (r) {
-      if (r.status === 401) { priv = null; return; }
+      if (r.status === 401) { priv = null; privChecked = true; if (!autoTried) { autoTried = true; setTimeout(function () { unlock(true); }, 0); } return; }
       if (!r.ok) throw new Error("private data: HTTP " + r.status);
-      return r.json().then(function (j) { priv = j; });
+      return r.json().then(function (j) { priv = j; privChecked = true; });
     }).then(function () { renderAll(); }, function (e) { if (!quiet) section("lock", "lock", function () { renderLock(String(e.message || e)); }); });
   }
-  function unlock() {
+  function unlock(auto) {
     var b = $("unlock"); if (b) b.disabled = true;
     api("/api/login/options", {}).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(function (o) {
       return navigator.credentials.get({ publicKey: { challenge: unb64u(o.challenge), rpId: o.rpId, timeout: o.timeout, userVerification: o.userVerification,
@@ -520,7 +529,7 @@ footer { margin-top: 18px; color: var(--muted); font-size: .74rem; }
         response: { clientDataJSON: b64u(r.clientDataJSON), authenticatorData: b64u(r.authenticatorData), signature: b64u(r.signature),
                     userHandle: r.userHandle ? b64u(r.userHandle) : undefined } });
     }).then(function (r) { if (!r.ok) throw new Error(r.status === 401 ? "passkey not accepted" : "HTTP " + r.status); return loadPrivate(false); })
-      .catch(function (e) { section("lock", "lock", function () { renderLock("Unlock failed: " + (e && e.name === "NotAllowedError" ? "cancelled, or no passkey on this device" : (e && e.message) || e)); }); });
+      .catch(function (e) { if (auto) { section("lock", "lock", function () { renderLock(); }); return; } section("lock", "lock", function () { renderLock("Unlock failed: " + (e && e.name === "NotAllowedError" ? "cancelled, or no passkey on this device" : (e && e.message) || e)); }); });
   }
   function lock() { api("/api/logout", {}).then(function () { priv = null; renderAll(); }, function () { priv = null; renderAll(); }); }
 
