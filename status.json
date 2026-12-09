@@ -1,11 +1,11 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-09T02:40:24Z",
+  "heartbeat_utc": "2026-12-09T03:30:51Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
     "state": "on_track",
-    "sentence": "Note sections 4-5 passed final checks and are on Overleaf for review; the ensemble pilot is in the NERSC GPU queue."
+    "sentence": "The ensemble pilot is in the NERSC GPU queue; meanwhile every v2 step that does not need its result is being built."
   },
   "running": [
     {
@@ -28,7 +28,7 @@
       "where": "NERSC",
       "eta_utc": "",
       "back_at_utc": "",
-      "note": "job finished; fetch once the pilot jobs end"
+      "note": "job finished; fetch after the pilot jobs end"
     }
   ],
   "milestones": [
@@ -89,7 +89,7 @@
       "controlled_by": "Joseph",
       "state": "running",
       "area": "compute, NERSC, main merges",
-      "doing": "Merges to main, NERSC go-aheads, lane rulings. New session since 13:24Z."
+      "doing": "Merges, NERSC go-aheads, rulings; fed idle lanes v2 work tonight."
     },
     {
       "name": "director-note",
@@ -98,7 +98,7 @@
       "controlled_by": "Joseph",
       "state": "running",
       "area": "note and paper",
-      "doing": "Sec. 4 merged; Sec. 5 gates next, then the Overleaf push."
+      "doing": "Note frozen on Overleaf; drafting next-round edits on branches."
     },
     {
       "name": "cov2d",
@@ -107,7 +107,7 @@
       "controlled_by": "director",
       "state": "running",
       "area": "NERSC windows, fences, tape archives",
-      "doing": "NERSC windows and access checks."
+      "doing": "Building parallel NERSC windows (new guard); in review."
     },
     {
       "name": "tier3-design",
@@ -116,7 +116,7 @@
       "controlled_by": "director",
       "state": "running",
       "area": "declarations and amendments",
-      "doing": "Design for a combined-uncertainty scan (Sec. 5.1)."
+      "doing": "Grading tool and LL5D input amendment in checks; next: B2/C5."
     },
     {
       "name": "tune-generator",
@@ -134,7 +134,7 @@
       "controlled_by": "director",
       "state": "running",
       "area": "rerun wrappers and launch packages",
-      "doing": "Flux tape addendum, then removing staging tape copies."
+      "doing": "Fixing a missing wrapper check; then a small pilot re-run."
     },
     {
       "name": "ibu-chi",
@@ -143,7 +143,7 @@
       "controlled_by": "director",
       "state": "running",
       "area": "one-measurement ensemble declaration",
-      "doing": "Pilot package PR open; final record checks running."
+      "doing": "Pilot readout written before results; estimator memo next."
     },
     {
       "name": "minerva-lib",
@@ -207,6 +207,15 @@
       "state": "running",
       "area": "139.57 MeV input rebuild",
       "doing": "E_avail definition comparison code ready; CI next. U-C job running."
+    },
+    {
+      "name": "ens-build",
+      "role": "lane",
+      "host": "laptop",
+      "controlled_by": "director",
+      "state": "running",
+      "area": "ensemble support packages",
+      "doing": "Lateral re-dump package, class checker, archive copy."
     }
   ]
 }
