@@ -4,8 +4,8 @@
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
-    "state": "on_track",
-    "sentence": "The ensemble pilot was submitted to the NERSC GPU queue at 4:59 PM PT; its progress has not been checked since, and a status check is being arranged. Every v2 step that does not need its result is being built meanwhile."
+    "state": "slipping",
+    "sentence": "The ensemble pilot is in the NERSC GPU queue, unchecked since submit; a status check comes after 1:40 AM PT. v2 steps not needing it are being built."
   },
   "running": [
     {
@@ -52,7 +52,7 @@
       "label": "Pilot of the one-measurement ensemble",
       "original_utc": "2026-12-08T20:00Z",
       "estimate_utc": "",
-      "estimate_note": "queue position unknown since submit; status check pending (the 10 PM PT guess is withdrawn)",
+      "estimate_note": "unchecked since submit",
       "done_utc": "",
       "joseph": false
     },
