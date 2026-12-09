@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-09T21:18:02Z",
+ "heartbeat_utc": "2026-12-09T21:51:37Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -219,19 +219,19 @@
    "name": "codex-ops",
    "role": "lane",
    "host": "laptop",
-   "controlled_by": "compute-director",
+   "controlled_by": "ops-director",
    "state": "paused",
    "area": "account meters and ops rules",
-   "doing": "Capped until Thu 07:42Z; the director runs its meter scripts hourly meanwhile."
+   "doing": "Capped until 11:42 PM PT; ops-director restores it then and routes the ops feed to it."
   },
   {
    "name": "codex-b",
    "role": "lane",
    "host": "laptop",
-   "controlled_by": "compute-director",
+   "controlled_by": "independent (audit)",
    "state": "paused",
    "area": "code audits",
-   "doing": "Two audits done today (stale code pins, ensemble guard); parked until Codex quota frees."
+   "doing": "Independent audits; reports go to desk and the director concerned. Parked until Codex quota frees."
   },
   {
    "name": "note-exec",
