@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-09T18:57:58Z",
+ "heartbeat_utc": "2026-12-09T18:59:22Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -150,7 +150,7 @@
    "controlled_by": "director-note",
    "state": "paused",
    "area": "note editing",
-   "doing": "No report since 12-07; director-note is confirming whether it is still open."
+   "doing": "Open but idle: no task since its 12-07 gap fix."
   },
   {
    "name": "rewrite-helper",
@@ -159,7 +159,7 @@
    "controlled_by": "director-note",
    "state": "paused",
    "area": "note rewriting",
-   "doing": "No report since 12-07; director-note is confirming whether it is still open."
+   "doing": "Open but idle: stood down 12-08 at its account limit; no task since."
   },
   {
    "name": "infra",
@@ -184,9 +184,9 @@
    "role": "lane",
    "host": "hub-vm",
    "controlled_by": "director",
-   "state": "paused",
+   "state": "closed",
    "area": "second readers on the VM",
-   "doing": "No report since 12-07; second reads now run from lanes directly."
+   "doing": "Closed; VM second reads run from a plain shell."
   },
   {
    "name": "eav139",
@@ -223,6 +223,15 @@
    "state": "paused",
    "area": "code audits",
    "doing": "Two audits done today (stale code pins, ensemble guard); parked until Codex quota frees."
+  },
+  {
+   "name": "note-exec",
+   "role": "lane",
+   "host": "hub-vm",
+   "controlled_by": "director-note",
+   "state": "paused",
+   "area": "note edits",
+   "doing": "At its account limit since early today; resumes 11:40 AM PT."
   }
  ]
 }
