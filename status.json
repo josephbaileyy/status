@@ -15,9 +15,9 @@
    "total": null,
    "unit": "",
    "where": "NERSC",
-   "eta_utc": "2026-12-09T20:20Z",
+   "eta_utc": "2026-12-09T20:50Z",
    "back_at_utc": "",
-   "note": "main job's time limit 12:20 PM PT; a repeat runs after it; then fetch"
+   "note": "both jobs done by ~12:50 PM PT at latest (time limits); then fetch and ruling"
   }
  ],
  "milestones": [
@@ -62,11 +62,11 @@
    "joseph": false
   },
   {
-   "label": "Two/three-director rule (#1925): confirm",
+   "label": "Two/three-director rule (#1925) confirmed",
    "original_utc": "2026-12-10",
    "estimate_utc": "",
-   "estimate_note": "awaiting your confirm",
-   "done_utc": "",
+   "estimate_note": "",
+   "done_utc": "2026-12-09T20:21:01Z",
    "joseph": true
   }
  ],
