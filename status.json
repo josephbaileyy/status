@@ -5,19 +5,19 @@
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
   "state": "slipping",
-  "sentence": "Ensemble pilot stopped at its first step (a bug in our code; fix in progress); one re-pilot follows a short smoke run. U-C results fetched, all checks passed."
+  "sentence": "Re-pilot is under way: fix (#1913) and package (#1924) merged; its debug smoke is running at NERSC. The first pilot failed at start on 12-09 (2:30 AM PT)."
  },
  "running": [
   {
-   "label": "Pilot of the one-measurement ensemble",
-   "state": "next",
+   "label": "Debug smoke for the re-pilot",
+   "state": "running",
    "done": null,
    "total": null,
    "unit": "",
    "where": "NERSC",
-   "eta_utc": "",
+   "eta_utc": "2026-12-09T20:20Z",
    "back_at_utc": "",
-   "note": "failed in 3 s (our code); fix, then smoke run, then one re-pilot"
+   "note": "main job's time limit 12:20 PM PT; a repeat runs after it; then fetch"
   }
  ],
  "milestones": [
@@ -33,7 +33,7 @@
    "label": "Pilot of the one-measurement ensemble",
    "original_utc": "2026-12-08T20:00Z",
    "estimate_utc": "",
-   "estimate_note": "failed at start; re-pilot after fix",
+   "estimate_note": "re-pilot after smoke; 12-09 run failed",
    "done_utc": "",
    "joseph": false
   },
