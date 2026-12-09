@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-09T19:42:51Z",
+ "heartbeat_utc": "2026-12-09T21:18:02Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -17,7 +17,7 @@
    "where": "NERSC",
    "eta_utc": "2026-12-09T20:50Z",
    "back_at_utc": "",
-   "note": "both jobs done by ~12:50 PM PT at latest (time limits); then fetch and ruling"
+   "note": "both jobs past their time limits (12:50 PM PT); fetch and ruling next"
   }
  ],
  "milestones": [
@@ -87,7 +87,7 @@
    "controlled_by": "-",
    "state": "running",
    "area": "status page, quota, idle lanes",
-   "doing": "Hourly status, quota and idle-lane checks; merge queue later."
+   "doing": "Hourly status, quota and idle-lane checks; VM test-parity probe."
   },
   {
    "name": "note-director",
