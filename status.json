@@ -1,11 +1,11 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-09T00:33:27Z",
+  "heartbeat_utc": "2026-12-09T01:02:38Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
     "state": "slipping",
-    "sentence": "Note section 5 rewrite is merged and on Overleaf for review; final checks before the last push. The ensemble pilot fix is merged."
+    "sentence": "Note section 5 is merged and on Overleaf for review; the ensemble pilot is submitted and waiting in the GPU queue."
   },
   "running": [
     {
@@ -17,7 +17,7 @@
       "where": "NERSC",
       "eta_utc": "",
       "back_at_utc": "",
-      "note": "safety-check fix passed tests; final checks, then a new go-ahead"
+      "note": "submitted at NERSC 00:59Z; waiting in the GPU queue"
     },
     {
       "label": "139.57 MeV U-C job",
