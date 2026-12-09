@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-09T19:42:30Z",
+ "heartbeat_utc": "2026-12-09T19:42:51Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -72,13 +72,22 @@
  ],
  "hierarchy": [
   {
-   "name": "director",
+   "name": "compute-director",
    "role": "director",
    "host": "laptop",
    "controlled_by": "-",
    "state": "running",
-   "area": "compute, NERSC, main merges",
-   "doing": "Merges, NERSC go-aheads, rulings; fed idle lanes v2 work tonight."
+   "area": "compute, NERSC, science lanes, merge approvals",
+   "doing": "Pilot-c smoke has its go; re-pilot readout tonight; merge approvals."
+  },
+  {
+   "name": "ops-director",
+   "role": "director",
+   "host": "laptop",
+   "controlled_by": "-",
+   "state": "running",
+   "area": "status page, quota, idle lanes",
+   "doing": "Hourly status, quota and idle-lane checks; merge queue later."
   },
   {
    "name": "note-director",
@@ -93,7 +102,7 @@
    "name": "cov2d",
    "role": "lane",
    "host": "laptop",
-   "controlled_by": "director",
+   "controlled_by": "compute-director",
    "state": "running",
    "area": "NERSC windows, fences, tape archives",
    "doing": "Building parallel NERSC windows (new guard); in review."
@@ -102,7 +111,7 @@
    "name": "tier3-design",
    "role": "lane",
    "host": "laptop",
-   "controlled_by": "director",
+   "controlled_by": "compute-director",
    "state": "running",
    "area": "declarations and amendments",
    "doing": "Grading tool merged; LL5D input amendment in CI; grading driver next."
@@ -111,7 +120,7 @@
    "name": "tune-generator",
    "role": "lane",
    "host": "laptop",
-   "controlled_by": "director",
+   "controlled_by": "compute-director",
    "state": "closed",
    "area": "generator tunes",
    "doing": ""
@@ -120,7 +129,7 @@
    "name": "limitation-resolver",
    "role": "lane",
    "host": "laptop",
-   "controlled_by": "director",
+   "controlled_by": "compute-director",
    "state": "running",
    "area": "rerun wrappers and launch packages",
    "doing": "Wrapper check fix ready for CI; LL5D launch package next."
@@ -129,7 +138,7 @@
    "name": "ibu-chi",
    "role": "lane",
    "host": "laptop",
-   "controlled_by": "director",
+   "controlled_by": "compute-director",
    "state": "running",
    "area": "one-measurement ensemble declaration",
    "doing": "Pilot readout in final checks; handing off to a fresh session."
@@ -138,7 +147,7 @@
    "name": "minerva-lib",
    "role": "lane",
    "host": "laptop",
-   "controlled_by": "director",
+   "controlled_by": "compute-director",
    "state": "closed",
    "area": "library",
    "doing": ""
@@ -165,7 +174,7 @@
    "name": "infra",
    "role": "lane",
    "host": "hub-vm",
-   "controlled_by": "director",
+   "controlled_by": "compute-director",
    "state": "closed",
    "area": "hub VM setup",
    "doing": ""
@@ -183,7 +192,7 @@
    "name": "infra-readers",
    "role": "lane",
    "host": "hub-vm",
-   "controlled_by": "director",
+   "controlled_by": "compute-director",
    "state": "closed",
    "area": "second readers on the VM",
    "doing": "Closed; VM second reads run from a plain shell."
@@ -192,7 +201,7 @@
    "name": "eav139",
    "role": "lane",
    "host": "laptop",
-   "controlled_by": "director",
+   "controlled_by": "compute-director",
    "state": "running",
    "area": "139.57 MeV input rebuild",
    "doing": "Results package for the 139.57 MeV run ready for CI."
@@ -201,7 +210,7 @@
    "name": "ens-build",
    "role": "lane",
    "host": "laptop",
-   "controlled_by": "director",
+   "controlled_by": "compute-director",
    "state": "running",
    "area": "ensemble support packages",
    "doing": "Lateral re-dump package up for review; reference-free mode next."
@@ -210,7 +219,7 @@
    "name": "codex-ops",
    "role": "lane",
    "host": "laptop",
-   "controlled_by": "director",
+   "controlled_by": "compute-director",
    "state": "paused",
    "area": "account meters and ops rules",
    "doing": "Capped until Thu 07:42Z; the director runs its meter scripts hourly meanwhile."
@@ -219,7 +228,7 @@
    "name": "codex-b",
    "role": "lane",
    "host": "laptop",
-   "controlled_by": "director",
+   "controlled_by": "compute-director",
    "state": "paused",
    "area": "code audits",
    "doing": "Two audits done today (stale code pins, ensemble guard); parked until Codex quota frees."
