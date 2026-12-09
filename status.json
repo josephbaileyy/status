@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-09T21:51:37Z",
+ "heartbeat_utc": "2026-12-09T21:55:03Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -169,6 +169,15 @@
    "state": "paused",
    "area": "note rewriting",
    "doing": "Open but idle: stood down 12-08 at its account limit; no task since."
+  },
+  {
+   "name": "rc12-rewrite",
+   "role": "lane",
+   "host": "laptop",
+   "controlled_by": "compute-director",
+   "state": "running",
+   "area": "deposit notation respin (RC12)",
+   "doing": "Opened 1:55 PM PT; reading its brief, then an hours estimate."
   },
   {
    "name": "infra",
