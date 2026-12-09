@@ -1,6 +1,6 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-09T04:30:27Z",
+  "heartbeat_utc": "2026-12-09T05:30:30Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
@@ -116,7 +116,7 @@
       "controlled_by": "director",
       "state": "running",
       "area": "declarations and amendments",
-      "doing": "Grading tool and LL5D input amendment in checks; next: B2/C5."
+      "doing": "Grading tool merged; LL5D input amendment in CI; grading driver next."
     },
     {
       "name": "tune-generator",
