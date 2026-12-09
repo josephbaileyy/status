@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-09T18:28:58Z",
+ "heartbeat_utc": "2026-12-09T18:57:58Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -75,7 +75,7 @@
    "name": "director",
    "role": "director",
    "host": "laptop",
-   "controlled_by": "Joseph",
+   "controlled_by": "top",
    "state": "running",
    "area": "compute, NERSC, main merges",
    "doing": "Merges, NERSC go-aheads, rulings; fed idle lanes v2 work tonight."
@@ -84,7 +84,7 @@
    "name": "director-note",
    "role": "director",
    "host": "hub-vm",
-   "controlled_by": "Joseph",
+   "controlled_by": "top",
    "state": "running",
    "area": "note and paper",
    "doing": "Note frozen on Overleaf; drafting next-round edits on branches."
@@ -148,18 +148,18 @@
    "role": "lane",
    "host": "hub-vm",
    "controlled_by": "director-note",
-   "state": "running",
+   "state": "paused",
    "area": "note editing",
-   "doing": ""
+   "doing": "No report since 12-07; director-note is confirming whether it is still open."
   },
   {
    "name": "rewrite-helper",
    "role": "lane",
    "host": "hub-vm",
    "controlled_by": "director-note",
-   "state": "running",
+   "state": "paused",
    "area": "note rewriting",
-   "doing": ""
+   "doing": "No report since 12-07; director-note is confirming whether it is still open."
   },
   {
    "name": "infra",
@@ -174,19 +174,19 @@
    "name": "desk",
    "role": "desk",
    "host": "laptop",
-   "controlled_by": "Joseph",
+   "controlled_by": "director",
    "state": "running",
    "area": "Joseph's front door",
-   "doing": "Takes Joseph's requests to the directors."
+   "doing": "Joseph's front door: relays his questions and suggestions to the directors."
   },
   {
    "name": "infra-readers",
    "role": "lane",
    "host": "hub-vm",
    "controlled_by": "director",
-   "state": "running",
+   "state": "paused",
    "area": "second readers on the VM",
-   "doing": ""
+   "doing": "No report since 12-07; second reads now run from lanes directly."
   },
   {
    "name": "eav139",
@@ -205,6 +205,24 @@
    "state": "running",
    "area": "ensemble support packages",
    "doing": "Lateral re-dump package up for review; reference-free mode next."
+  },
+  {
+   "name": "codex-ops",
+   "role": "lane",
+   "host": "laptop",
+   "controlled_by": "director",
+   "state": "paused",
+   "area": "account meters and ops rules",
+   "doing": "Capped until Thu 07:42Z; the director runs its meter scripts hourly meanwhile."
+  },
+  {
+   "name": "codex-b",
+   "role": "lane",
+   "host": "laptop",
+   "controlled_by": "director",
+   "state": "paused",
+   "area": "code audits",
+   "doing": "Two audits done today (stale code pins, ensemble guard); parked until Codex quota frees."
   }
  ]
 }
