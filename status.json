@@ -22,19 +22,11 @@
  ],
  "milestones": [
   {
-   "label": "Note v1 pushed to Overleaf",
-   "original_utc": "2026-12-08T01:30Z",
-   "estimate_utc": "2026-12-08T01:30Z",
-   "estimate_note": "",
-   "done_utc": "2026-12-08T01:43:21Z",
-   "joseph": false
-  },
-  {
-   "label": "Note sections 4-5 on Overleaf, final checks passed",
-   "original_utc": "2026-12-08",
+   "label": "Estimator fix study: declaration to first results",
+   "original_utc": "2026-12-11",
    "estimate_utc": "",
-   "estimate_note": "",
-   "done_utc": "2026-12-09T01:29:55Z",
+   "estimate_note": "after v2; asap",
+   "done_utc": "",
    "joseph": false
   },
   {
@@ -68,6 +60,14 @@
    "estimate_note": "",
    "done_utc": "",
    "joseph": false
+  },
+  {
+   "label": "Two/three-director rule (#1925): confirm",
+   "original_utc": "2026-12-10",
+   "estimate_utc": "",
+   "estimate_note": "awaiting your confirm",
+   "done_utc": "",
+   "joseph": true
   }
  ],
  "hierarchy": [
