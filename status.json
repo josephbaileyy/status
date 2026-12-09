@@ -1,10 +1,10 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-09T02:33:18Z",
+  "heartbeat_utc": "2026-12-09T02:40:24Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
-    "state": "slipping",
+    "state": "on_track",
     "sentence": "Note sections 4-5 passed final checks and are on Overleaf for review; the ensemble pilot is in the NERSC GPU queue."
   },
   "running": [
@@ -17,10 +17,10 @@
       "where": "NERSC",
       "eta_utc": "",
       "back_at_utc": "",
-      "note": "submitted at NERSC 00:59Z; waiting in the GPU queue"
+      "note": "submitted 4:59 PM PT; waiting in the GPU queue"
     },
     {
-      "label": "139.57 MeV U-C job",
+      "label": "139.57 MeV U-C results fetch",
       "state": "next",
       "done": null,
       "total": null,
@@ -28,7 +28,7 @@
       "where": "NERSC",
       "eta_utc": "",
       "back_at_utc": "",
-      "note": "finished at NERSC; results fetched after a small connect fix"
+      "note": "job finished; fetch once the pilot jobs end"
     }
   ],
   "milestones": [
@@ -41,18 +41,18 @@
       "joseph": false
     },
     {
-      "label": "139.57 MeV job P revision PR",
-      "original_utc": "2026-12-08T03:30Z",
+      "label": "Note sections 4-5 on Overleaf, final checks passed",
+      "original_utc": "2026-12-08",
       "estimate_utc": "",
-      "estimate_note": "PR opened late; review, then merge",
-      "done_utc": "2026-12-08T05:45:10Z",
+      "estimate_note": "",
+      "done_utc": "2026-12-09T01:29:55Z",
       "joseph": false
     },
     {
       "label": "Pilot of the one-measurement ensemble",
       "original_utc": "2026-12-08T20:00Z",
-      "estimate_utc": "2026-12-09",
-      "estimate_note": "first try stopped safely; fix in review",
+      "estimate_utc": "2026-12-09T06:00Z",
+      "estimate_note": "in GPU queue; up to 3 h run",
       "done_utc": "",
       "joseph": false
     },
