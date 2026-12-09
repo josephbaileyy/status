@@ -1,6 +1,6 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-09T05:30:30Z",
+  "heartbeat_utc": "2026-12-09T06:31:32Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
@@ -134,7 +134,7 @@
       "controlled_by": "director",
       "state": "running",
       "area": "rerun wrappers and launch packages",
-      "doing": "Fixing a missing wrapper check; then a small pilot re-run."
+      "doing": "Wrapper check fix ready for CI; LL5D launch package next."
     },
     {
       "name": "ibu-chi",
@@ -143,7 +143,7 @@
       "controlled_by": "director",
       "state": "running",
       "area": "one-measurement ensemble declaration",
-      "doing": "Pilot readout written before results; estimator memo next."
+      "doing": "Pilot readout in final checks; handing off to a fresh session."
     },
     {
       "name": "minerva-lib",
@@ -206,7 +206,7 @@
       "controlled_by": "director",
       "state": "running",
       "area": "139.57 MeV input rebuild",
-      "doing": "E_avail definition comparison code ready; CI next. U-C job running."
+      "doing": "Results package for the 139.57 MeV run ready for CI."
     },
     {
       "name": "ens-build",
@@ -215,7 +215,7 @@
       "controlled_by": "director",
       "state": "running",
       "area": "ensemble support packages",
-      "doing": "Lateral re-dump package, class checker, archive copy."
+      "doing": "Lateral re-dump package up for review; reference-free mode next."
     }
   ]
 }
