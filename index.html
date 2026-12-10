@@ -405,7 +405,7 @@ footer { margin-top: 18px; color: var(--muted); font-size: .74rem; }
     var u = ar.used_pct, rw = when(ar.resets_utc);
     tile(u == null ? "—" : str(ar.account) + " " + Math.round(u) + "%", u == null ? "closest account: not measured" : "used; resets " + (rw ? show(rw) : "?"), u != null && u >= ACT.used_pct, u == null, str(ar.basis));
     var names = Array.isArray(sl.names) ? sl.names : [];
-    tile(String(names.length), names.length ? "stalled > 2 h: " + names.join(", ") : "lanes stalled > 2 h", names.length >= ACT.stalled, false, str(sl.basis));
+    tile(String(names.length), names.length ? "stalled (error 3 h+ or idle 90 min+): " + names.join(", ") : "lanes stalled (error 3 h+ or idle 90 min+)", names.length >= ACT.stalled, false, str(sl.basis));
     var g = dk.value;
     tile(g == null ? "—" : Math.round(g) + " GB", "free disk" + (str(dk.where) ? ", " + str(dk.where).split(",")[0] : ""), g != null && g < ACT.disk_gb, g == null, str(dk.where));
   }
