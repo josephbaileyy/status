@@ -1,6 +1,6 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-10T20:51:56Z",
+  "heartbeat_utc": "2026-12-10T20:52:28Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
@@ -246,7 +246,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "step (iv) readout",
-      "doing": "T0 readout merged; now the T1 readout."
+      "doing": "T1 readout merged (#1987); now the T0 rerun gate inputs."
     }
   ]
 }
