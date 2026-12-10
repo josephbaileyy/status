@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-10T01:18:23Z",
+ "heartbeat_utc": "2026-12-10T02:01:51Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -114,7 +114,7 @@
    "controlled_by": "compute-director",
    "state": "running",
    "area": "declarations and amendments",
-   "doing": "Grading tool merged; LL5D input amendment in CI; grading driver next."
+   "doing": "Fresh session (refreshed 12-10). Fix-study step (iii) PR #1946 in hosted CI."
   },
   {
    "name": "tune-generator",
