@@ -1,11 +1,11 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-10T17:20:55Z",
+  "heartbeat_utc": "2026-12-10T20:42:37Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
     "state": "slipping",
-    "sentence": "Pilot-c real run passed (#1976, Dec 10, 2:56 AM PT); the fix study step (iii) rerun merged (#1970). The 2,801-event costing is in review (#1995)."
+    "sentence": "Pilot-c real run passed (#1976) and the 2,801-event costing for v2 is done (#1995). Joseph's abstract wording merged (#1998)."
   },
   "running": [],
   "milestones": [
