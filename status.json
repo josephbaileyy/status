@@ -1,6 +1,6 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-10T20:42:37Z",
+  "heartbeat_utc": "2026-12-10T20:51:56Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
@@ -75,7 +75,7 @@
       "controlled_by": "-",
       "state": "running",
       "area": "status page, quota, idle lanes",
-      "doing": "Hourly status, quota and idle-lane checks; VM parity proven (long runs can move to the VM)."
+      "doing": "Hourly status, quota, disk and idle-lane checks (fresh session on bailey since 20:50Z)."
     },
     {
       "name": "note-director",
@@ -238,6 +238,15 @@
       "state": "paused",
       "area": "note edits",
       "doing": "At its account limit since early today; resumes 11:40 AM PT."
+    },
+    {
+      "name": "fs4-readout",
+      "role": "lane",
+      "host": "laptop",
+      "controlled_by": "compute-director",
+      "state": "running",
+      "area": "step (iv) readout",
+      "doing": "T0 readout merged; now the T1 readout."
     }
   ]
 }
