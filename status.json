@@ -1,6 +1,6 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-10T20:52:28Z",
+  "heartbeat_utc": "2026-12-10T20:53:05Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
@@ -235,9 +235,9 @@
       "role": "lane",
       "host": "hub-vm",
       "controlled_by": "note-director",
-      "state": "paused",
+      "state": "running",
       "area": "note edits",
-      "doing": "At its account limit since early today; resumes 11:40 AM PT."
+      "doing": "VM, under director-note: two note PRs (#1980, #1992) open."
     },
     {
       "name": "fs4-readout",
