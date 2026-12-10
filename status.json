@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-10T02:18:41Z",
+ "heartbeat_utc": "2026-12-10T03:19:26Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -168,7 +168,7 @@
    "controlled_by": "note-director",
    "state": "running",
    "area": "note rewriting",
-   "doing": "Portable copies of 7 test runners (originals kept as evidence); PR open, CI running."
+   "doing": "Portable test-runner copies (PR #1947): hosted check passed; awaiting merge decision."
   },
   {
    "name": "rc12-rewrite",
