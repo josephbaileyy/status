@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-10T03:19:26Z",
+ "heartbeat_utc": "2026-12-10T03:20:02Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -168,7 +168,7 @@
    "controlled_by": "note-director",
    "state": "running",
    "area": "note rewriting",
-   "doing": "Portable test-runner copies (PR #1947): hosted check passed; awaiting merge decision."
+   "doing": "PR #1947 accepted and queued to merge; then a small README follow-up."
   },
   {
    "name": "rc12-rewrite",
@@ -213,7 +213,7 @@
    "controlled_by": "compute-director",
    "state": "running",
    "area": "139.57 MeV input rebuild",
-   "doing": "Results package for the 139.57 MeV run ready for CI."
+   "doing": "Pull-forward: re-pin prep for ens-build's fix, and the refill against the record shape."
   },
   {
    "name": "ens-build",
