@@ -1,11 +1,11 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-10T20:53:05Z",
+  "heartbeat_utc": "2026-12-10T21:38:02Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
     "state": "slipping",
-    "sentence": "Pilot-c real run passed (#1976) and the 2,801-event costing for v2 is done (#1995). Joseph's abstract wording merged (#1998)."
+    "sentence": "Launch run 3 passed and is frozen (#2000); IMD counts as signal for v2 (#1999). Note posting waits on three of Joseph's items."
   },
   "running": [],
   "milestones": [
@@ -84,7 +84,7 @@
       "controlled_by": "-",
       "state": "running",
       "area": "note and paper",
-      "doing": "Note frozen on Overleaf; drafting next-round edits on branches."
+      "doing": "Note posting-readiness list sent; corrections round tonight."
     },
     {
       "name": "cov2d",
@@ -102,7 +102,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "declarations and amendments",
-      "doing": "Fresh session (refreshed 12-10). Fix-study step (iii) PR #1946 in hosted CI."
+      "doing": "T0 diagnosis accepted; fix in progress."
     },
     {
       "name": "tune-generator",
@@ -120,7 +120,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "rerun wrappers and launch packages",
-      "doing": "Wrapper check fix ready for CI; LL5D launch package next."
+      "doing": "Readying the C-LAT code for binding."
     },
     {
       "name": "ibu-chi",
@@ -129,7 +129,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "one-measurement ensemble declaration",
-      "doing": "Pilot readout in final checks; handing off to a fresh session."
+      "doing": "IMD record merged (#1999); next the v2 IMD readout."
     },
     {
       "name": "minerva-lib",
@@ -210,7 +210,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "ensemble support packages",
-      "doing": "Lateral re-dump package up for review; reference-free mode next."
+      "doing": "Run 3 package frozen (#2000); scoping the LL5D pilot part."
     },
     {
       "name": "codex-ops",
@@ -246,7 +246,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "step (iv) readout",
-      "doing": "T1 readout merged (#1987); now the T0 rerun gate inputs."
+      "doing": "T1 readout merged (#1987); now the T0 queue tests."
     }
   ]
 }
