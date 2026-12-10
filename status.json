@@ -1,11 +1,11 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-10T23:37:44Z",
+  "heartbeat_utc": "2026-12-10T23:53:06Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
     "state": "slipping",
-    "sentence": "v2 production is running: the 139.57 MeV job started at 22:56Z. Three lanes moved to bailey at the school cap; two wait for 5:40 PM PT."
+    "sentence": "The first v2 production job (139.57 MeV) failed at 23:28Z; its logs are being fetched. Three lanes moved to bailey at the school cap; two wait for 5:40 PM PT."
   },
   "running": [],
   "milestones": [
@@ -201,7 +201,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "139.57 MeV input rebuild",
-      "doing": "139.57 MeV production job running."
+      "doing": "Production job failed; diagnosing."
     },
     {
       "name": "ens-build",
