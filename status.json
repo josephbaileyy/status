@@ -1,11 +1,11 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-10T22:38:24Z",
+  "heartbeat_utc": "2026-12-10T23:37:44Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
     "state": "slipping",
-    "sentence": "v2 production has started: the 139.57 MeV job was submitted at 22:22Z. The first array class (universes) is being packaged."
+    "sentence": "v2 production is running: the 139.57 MeV job started at 22:56Z. Three lanes moved to bailey at the school cap; two wait for 5:40 PM PT."
   },
   "running": [],
   "milestones": [
@@ -93,7 +93,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "NERSC windows, fences, tape archives",
-      "doing": "Fencing v2 jobs; staging period inputs."
+      "doing": "Watching the production job; period inputs staged."
     },
     {
       "name": "tier3-design",
@@ -102,7 +102,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "declarations and amendments",
-      "doing": "T0 fix tests passed; binding record ready."
+      "doing": "Waiting for the school reset (5:40 PM PT)."
     },
     {
       "name": "tune-generator",
@@ -201,7 +201,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "139.57 MeV input rebuild",
-      "doing": "139.57 MeV production job submitted; in the queue."
+      "doing": "139.57 MeV production job running."
     },
     {
       "name": "ens-build",
@@ -210,7 +210,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "ensemble support packages",
-      "doing": "Run 3 package frozen (#2000); scoping the LL5D pilot part."
+      "doing": "LL5D pilot part: mutant run 3 in progress."
     },
     {
       "name": "codex-ops",
@@ -246,7 +246,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "step (iv) readout",
-      "doing": "Reference-free leg for v2 started."
+      "doing": "Waiting for the school reset (5:40 PM PT)."
     }
   ]
 }
