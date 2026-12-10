@@ -1,11 +1,11 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-10T16:19:03Z",
+  "heartbeat_utc": "2026-12-10T16:34:06Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
     "state": "slipping",
-    "sentence": "Re-pilot: the debug smoke passed on its second run, per the director's ruling; that record merged (#1963) Dec 9, 10:39 PM PT."
+    "sentence": "Pilot-c real run passed (#1976, Dec 10, 2:56 AM PT); the fix study step (iii) rerun merged (#1970). The 2,801-event costing is in review (#1995)."
   },
   "running": [],
   "milestones": [
