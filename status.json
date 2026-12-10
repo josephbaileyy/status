@@ -1,255 +1,243 @@
 {
- "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-10T06:18:36Z",
- "heartbeat_interval_min": 60,
- "private_url": "https://omnifold-status.josephbailey.workers.dev",
- "top_line": {
-  "state": "slipping",
-  "sentence": "Re-pilot is under way: fix (#1913) and package (#1924) merged; its debug smoke is running at NERSC. The first pilot failed at start on 12-08, 5:03 PM PT."
- },
- "running": [
-  {
-   "label": "Debug smoke for the re-pilot",
-   "state": "running",
-   "done": null,
-   "total": null,
-   "unit": "",
-   "where": "NERSC",
-   "eta_utc": "2026-12-09T20:50Z",
-   "back_at_utc": "",
-   "note": "both jobs past their time limits (12:50 PM PT); fetch and ruling next"
-  }
- ],
- "milestones": [
-  {
-   "label": "Estimator fix study: declaration to first results",
-   "original_utc": "2026-12-11",
-   "estimate_utc": "",
-   "estimate_note": "after v2; asap",
-   "done_utc": "",
-   "joseph": false
+  "schema": "omnifold-status/3",
+  "heartbeat_utc": "2026-12-10T07:18:44Z",
+  "heartbeat_interval_min": 60,
+  "private_url": "https://omnifold-status.josephbailey.workers.dev",
+  "top_line": {
+    "state": "slipping",
+    "sentence": "Re-pilot: the debug smoke passed on its second run, per the director's ruling; that record merged (#1963) Dec 9, 10:39 PM PT."
   },
-  {
-   "label": "Pilot of the one-measurement ensemble",
-   "original_utc": "2026-12-08T20:00Z",
-   "estimate_utc": "",
-   "estimate_note": "re-pilot after smoke; 12-08 run failed",
-   "done_utc": "",
-   "joseph": false
-  },
-  {
-   "label": "Estimator choice decided",
-   "original_utc": "2026-12-11",
-   "estimate_utc": "2026-12-11",
-   "estimate_note": "",
-   "done_utc": "",
-   "joseph": true
-  },
-  {
-   "label": "Version 2 product + tests on main",
-   "original_utc": "2026-12-13",
-   "estimate_utc": "2026-12-13",
-   "estimate_note": "Dec 11-13; the 13th is a ceiling",
-   "done_utc": "",
-   "joseph": false
-  },
-  {
-   "label": "Allocation year ends",
-   "original_utc": "2027-01-19",
-   "estimate_utc": "2027-01-19",
-   "estimate_note": "",
-   "done_utc": "",
-   "joseph": false
-  },
-  {
-   "label": "Two/three-director rule (#1925) confirmed",
-   "original_utc": "2026-12-10",
-   "estimate_utc": "",
-   "estimate_note": "",
-   "done_utc": "2026-12-09T20:21:01Z",
-   "joseph": true
-  }
- ],
- "hierarchy": [
-  {
-   "name": "compute-director",
-   "role": "director",
-   "host": "laptop",
-   "controlled_by": "-",
-   "state": "running",
-   "area": "compute, NERSC, science lanes, merge approvals",
-   "doing": "Pilot-c smoke has its go; re-pilot readout tonight; merge approvals."
-  },
-  {
-   "name": "ops-director",
-   "role": "director",
-   "host": "laptop",
-   "controlled_by": "-",
-   "state": "running",
-   "area": "status page, quota, idle lanes",
-   "doing": "Hourly status, quota and idle-lane checks; VM parity proven (long runs can move to the VM)."
-  },
-  {
-   "name": "note-director",
-   "role": "director",
-   "host": "hub-vm",
-   "controlled_by": "-",
-   "state": "running",
-   "area": "note and paper",
-   "doing": "Note frozen on Overleaf; drafting next-round edits on branches."
-  },
-  {
-   "name": "cov2d",
-   "role": "lane",
-   "host": "laptop",
-   "controlled_by": "compute-director",
-   "state": "running",
-   "area": "NERSC windows, fences, tape archives",
-   "doing": "Building parallel NERSC windows (new guard); in review."
-  },
-  {
-   "name": "tier3-design",
-   "role": "lane",
-   "host": "laptop",
-   "controlled_by": "compute-director",
-   "state": "running",
-   "area": "declarations and amendments",
-   "doing": "Fresh session (refreshed 12-10). Fix-study step (iii) PR #1946 in hosted CI."
-  },
-  {
-   "name": "tune-generator",
-   "role": "lane",
-   "host": "laptop",
-   "controlled_by": "compute-director",
-   "state": "closed",
-   "area": "generator tunes",
-   "doing": ""
-  },
-  {
-   "name": "limitation-resolver",
-   "role": "lane",
-   "host": "laptop",
-   "controlled_by": "compute-director",
-   "state": "running",
-   "area": "rerun wrappers and launch packages",
-   "doing": "Wrapper check fix ready for CI; LL5D launch package next."
-  },
-  {
-   "name": "ibu-chi",
-   "role": "lane",
-   "host": "laptop",
-   "controlled_by": "compute-director",
-   "state": "running",
-   "area": "one-measurement ensemble declaration",
-   "doing": "Pilot readout in final checks; handing off to a fresh session."
-  },
-  {
-   "name": "minerva-lib",
-   "role": "lane",
-   "host": "laptop",
-   "controlled_by": "compute-director",
-   "state": "closed",
-   "area": "library",
-   "doing": ""
-  },
-  {
-   "name": "journal-editor",
-   "role": "lane",
-   "host": "hub-vm",
-   "controlled_by": "note-director",
-   "state": "paused",
-   "area": "note editing",
-   "doing": "Open but idle: no task since its 12-07 gap fix."
-  },
-  {
-   "name": "rewrite-helper",
-   "role": "lane",
-   "host": "hub-vm",
-   "controlled_by": "note-director",
-   "state": "paused",
-   "area": "note rewriting",
-   "doing": "Idle: runner-portability task done (#1947, #1956 merged); back to note-director."
-  },
-  {
-   "name": "rc12-rewrite",
-   "role": "lane",
-   "host": "laptop",
-   "controlled_by": "compute-director",
-   "state": "closed",
-   "area": "deposit notation respin (RC12)",
-   "doing": ""
-  },
-  {
-   "name": "infra",
-   "role": "lane",
-   "host": "hub-vm",
-   "controlled_by": "compute-director",
-   "state": "closed",
-   "area": "hub VM setup",
-   "doing": ""
-  },
-  {
-   "name": "desk",
-   "role": "desk",
-   "host": "laptop",
-   "controlled_by": "Joseph",
-   "state": "running",
-   "area": "Joseph's front door",
-   "doing": "Joseph's own channel to both directors; takes instructions only from him."
-  },
-  {
-   "name": "infra-readers",
-   "role": "lane",
-   "host": "hub-vm",
-   "controlled_by": "compute-director",
-   "state": "closed",
-   "area": "second readers on the VM",
-   "doing": "Closed; VM second reads run from a plain shell."
-  },
-  {
-   "name": "eav139",
-   "role": "lane",
-   "host": "laptop",
-   "controlled_by": "compute-director",
-   "state": "running",
-   "area": "139.57 MeV input rebuild",
-   "doing": "Pull-forward: re-pin prep for ens-build's fix, and the refill against the record shape."
-  },
-  {
-   "name": "ens-build",
-   "role": "lane",
-   "host": "laptop",
-   "controlled_by": "compute-director",
-   "state": "running",
-   "area": "ensemble support packages",
-   "doing": "Lateral re-dump package up for review; reference-free mode next."
-  },
-  {
-   "name": "codex-ops",
-   "role": "lane",
-   "host": "laptop",
-   "controlled_by": "ops-director",
-   "state": "paused",
-   "area": "account meters and ops rules",
-   "doing": "Capped until 11:42 PM PT; ops-director restores it then and routes the ops feed to it."
-  },
-  {
-   "name": "codex-b",
-   "role": "lane",
-   "host": "laptop",
-   "controlled_by": "independent (audit)",
-   "state": "paused",
-   "area": "code audits",
-   "doing": "Independent audits; reports go to desk and the director concerned. Parked until Codex quota frees."
-  },
-  {
-   "name": "note-exec",
-   "role": "lane",
-   "host": "hub-vm",
-   "controlled_by": "note-director",
-   "state": "paused",
-   "area": "note edits",
-   "doing": "At its account limit since early today; resumes 11:40 AM PT."
-  }
- ]
+  "running": [],
+  "milestones": [
+    {
+      "label": "Estimator fix study: declaration to first results",
+      "original_utc": "2026-12-11",
+      "estimate_utc": "",
+      "estimate_note": "after v2; asap",
+      "done_utc": "",
+      "joseph": false
+    },
+    {
+      "label": "Pilot of the one-measurement ensemble",
+      "original_utc": "2026-12-08T20:00Z",
+      "estimate_utc": "",
+      "estimate_note": "re-pilot after smoke; 12-08 run failed",
+      "done_utc": "",
+      "joseph": false
+    },
+    {
+      "label": "Estimator choice decided",
+      "original_utc": "2026-12-11",
+      "estimate_utc": "2026-12-11",
+      "estimate_note": "",
+      "done_utc": "",
+      "joseph": true
+    },
+    {
+      "label": "Version 2 product + tests on main",
+      "original_utc": "2026-12-13",
+      "estimate_utc": "2026-12-13",
+      "estimate_note": "Dec 11-13; the 13th is a ceiling",
+      "done_utc": "",
+      "joseph": false
+    },
+    {
+      "label": "Allocation year ends",
+      "original_utc": "2027-01-19",
+      "estimate_utc": "2027-01-19",
+      "estimate_note": "",
+      "done_utc": "",
+      "joseph": false
+    },
+    {
+      "label": "Two/three-director rule (#1925) confirmed",
+      "original_utc": "2026-12-10",
+      "estimate_utc": "",
+      "estimate_note": "",
+      "done_utc": "2026-12-09T20:21:01Z",
+      "joseph": true
+    }
+  ],
+  "hierarchy": [
+    {
+      "name": "compute-director",
+      "role": "director",
+      "host": "laptop",
+      "controlled_by": "-",
+      "state": "running",
+      "area": "compute, NERSC, science lanes, merge approvals",
+      "doing": "Pilot-c smoke has its go; re-pilot readout tonight; merge approvals."
+    },
+    {
+      "name": "ops-director",
+      "role": "director",
+      "host": "laptop",
+      "controlled_by": "-",
+      "state": "running",
+      "area": "status page, quota, idle lanes",
+      "doing": "Hourly status, quota and idle-lane checks; VM parity proven (long runs can move to the VM)."
+    },
+    {
+      "name": "note-director",
+      "role": "director",
+      "host": "hub-vm",
+      "controlled_by": "-",
+      "state": "running",
+      "area": "note and paper",
+      "doing": "Note frozen on Overleaf; drafting next-round edits on branches."
+    },
+    {
+      "name": "cov2d",
+      "role": "lane",
+      "host": "laptop",
+      "controlled_by": "compute-director",
+      "state": "running",
+      "area": "NERSC windows, fences, tape archives",
+      "doing": "Building parallel NERSC windows (new guard); in review."
+    },
+    {
+      "name": "tier3-design",
+      "role": "lane",
+      "host": "laptop",
+      "controlled_by": "compute-director",
+      "state": "running",
+      "area": "declarations and amendments",
+      "doing": "Fresh session (refreshed 12-10). Fix-study step (iii) PR #1946 in hosted CI."
+    },
+    {
+      "name": "tune-generator",
+      "role": "lane",
+      "host": "laptop",
+      "controlled_by": "compute-director",
+      "state": "closed",
+      "area": "generator tunes",
+      "doing": ""
+    },
+    {
+      "name": "limitation-resolver",
+      "role": "lane",
+      "host": "laptop",
+      "controlled_by": "compute-director",
+      "state": "running",
+      "area": "rerun wrappers and launch packages",
+      "doing": "Wrapper check fix ready for CI; LL5D launch package next."
+    },
+    {
+      "name": "ibu-chi",
+      "role": "lane",
+      "host": "laptop",
+      "controlled_by": "compute-director",
+      "state": "running",
+      "area": "one-measurement ensemble declaration",
+      "doing": "Pilot readout in final checks; handing off to a fresh session."
+    },
+    {
+      "name": "minerva-lib",
+      "role": "lane",
+      "host": "laptop",
+      "controlled_by": "compute-director",
+      "state": "closed",
+      "area": "library",
+      "doing": ""
+    },
+    {
+      "name": "journal-editor",
+      "role": "lane",
+      "host": "hub-vm",
+      "controlled_by": "note-director",
+      "state": "paused",
+      "area": "note editing",
+      "doing": "Open but idle: no task since its 12-07 gap fix."
+    },
+    {
+      "name": "rewrite-helper",
+      "role": "lane",
+      "host": "hub-vm",
+      "controlled_by": "note-director",
+      "state": "paused",
+      "area": "note rewriting",
+      "doing": "Idle: runner-portability task done (#1947, #1956 merged); back to note-director."
+    },
+    {
+      "name": "rc12-rewrite",
+      "role": "lane",
+      "host": "laptop",
+      "controlled_by": "compute-director",
+      "state": "closed",
+      "area": "deposit notation respin (RC12)",
+      "doing": ""
+    },
+    {
+      "name": "infra",
+      "role": "lane",
+      "host": "hub-vm",
+      "controlled_by": "compute-director",
+      "state": "closed",
+      "area": "hub VM setup",
+      "doing": ""
+    },
+    {
+      "name": "desk",
+      "role": "desk",
+      "host": "laptop",
+      "controlled_by": "Joseph",
+      "state": "running",
+      "area": "Joseph's front door",
+      "doing": "Joseph's own channel to both directors; takes instructions only from him."
+    },
+    {
+      "name": "infra-readers",
+      "role": "lane",
+      "host": "hub-vm",
+      "controlled_by": "compute-director",
+      "state": "closed",
+      "area": "second readers on the VM",
+      "doing": "Closed; VM second reads run from a plain shell."
+    },
+    {
+      "name": "eav139",
+      "role": "lane",
+      "host": "laptop",
+      "controlled_by": "compute-director",
+      "state": "running",
+      "area": "139.57 MeV input rebuild",
+      "doing": "Pull-forward: re-pin prep for ens-build's fix, and the refill against the record shape."
+    },
+    {
+      "name": "ens-build",
+      "role": "lane",
+      "host": "laptop",
+      "controlled_by": "compute-director",
+      "state": "running",
+      "area": "ensemble support packages",
+      "doing": "Lateral re-dump package up for review; reference-free mode next."
+    },
+    {
+      "name": "codex-ops",
+      "role": "lane",
+      "host": "laptop",
+      "controlled_by": "ops-director",
+      "state": "paused",
+      "area": "account meters and ops rules",
+      "doing": "Capped until 11:42 PM PT; ops-director restores it then and routes the ops feed to it."
+    },
+    {
+      "name": "codex-b",
+      "role": "lane",
+      "host": "laptop",
+      "controlled_by": "independent (audit)",
+      "state": "paused",
+      "area": "code audits",
+      "doing": "Independent audits; reports go to desk and the director concerned. Parked until Codex quota frees."
+    },
+    {
+      "name": "note-exec",
+      "role": "lane",
+      "host": "hub-vm",
+      "controlled_by": "note-director",
+      "state": "paused",
+      "area": "note edits",
+      "doing": "At its account limit since early today; resumes 11:40 AM PT."
+    }
+  ]
 }
