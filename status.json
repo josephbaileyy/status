@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-10T04:18:13Z",
+ "heartbeat_utc": "2026-12-10T04:20:16Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -166,9 +166,9 @@
    "role": "lane",
    "host": "hub-vm",
    "controlled_by": "note-director",
-   "state": "running",
+   "state": "paused",
    "area": "note rewriting",
-   "doing": "Runner copies merged (#1947); README follow-up #1956 passed CI, awaiting merge."
+   "doing": "Idle: runner-portability task done (#1947, #1956 merged); back to note-director."
   },
   {
    "name": "rc12-rewrite",
