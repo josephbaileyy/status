@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-10T00:45:14Z",
+ "heartbeat_utc": "2026-12-10T01:18:23Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -168,7 +168,7 @@
    "controlled_by": "note-director",
    "state": "running",
    "area": "note rewriting",
-   "doing": "Making 7 test runners portable to the VM (compute-director's task); estimate first."
+   "doing": "Portable copies of 7 test runners (originals kept as evidence); PR open, CI running."
   },
   {
    "name": "rc12-rewrite",
