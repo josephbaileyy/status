@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-10T03:20:02Z",
+ "heartbeat_utc": "2026-12-10T04:18:13Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -168,7 +168,7 @@
    "controlled_by": "note-director",
    "state": "running",
    "area": "note rewriting",
-   "doing": "PR #1947 accepted and queued to merge; then a small README follow-up."
+   "doing": "Runner copies merged (#1947); README follow-up #1956 passed CI, awaiting merge."
   },
   {
    "name": "rc12-rewrite",
