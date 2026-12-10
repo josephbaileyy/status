@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-10T00:43:30Z",
+ "heartbeat_utc": "2026-12-10T00:45:14Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -166,9 +166,9 @@
    "role": "lane",
    "host": "hub-vm",
    "controlled_by": "note-director",
-   "state": "paused",
+   "state": "running",
    "area": "note rewriting",
-   "doing": "Open but idle: stood down 12-08 at its account limit; no task since."
+   "doing": "Making 7 test runners portable to the VM (compute-director's task); estimate first."
   },
   {
    "name": "rc12-rewrite",
