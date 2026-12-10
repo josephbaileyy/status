@@ -1,11 +1,11 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-10T21:38:02Z",
+  "heartbeat_utc": "2026-12-10T22:38:24Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
     "state": "slipping",
-    "sentence": "Launch run 3 passed and is frozen (#2000); IMD counts as signal for v2 (#1999). Note posting waits on three of Joseph's items."
+    "sentence": "v2 production has started: the 139.57 MeV job was submitted at 22:22Z. The first array class (universes) is being packaged."
   },
   "running": [],
   "milestones": [
@@ -93,7 +93,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "NERSC windows, fences, tape archives",
-      "doing": "Building parallel NERSC windows (new guard); in review."
+      "doing": "Fencing v2 jobs; staging period inputs."
     },
     {
       "name": "tier3-design",
@@ -102,7 +102,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "declarations and amendments",
-      "doing": "T0 diagnosis accepted; fix in progress."
+      "doing": "T0 fix tests passed; binding record ready."
     },
     {
       "name": "tune-generator",
@@ -120,7 +120,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "rerun wrappers and launch packages",
-      "doing": "Readying the C-LAT code for binding."
+      "doing": "Building the final-members job."
     },
     {
       "name": "ibu-chi",
@@ -129,7 +129,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "one-measurement ensemble declaration",
-      "doing": "IMD record merged (#1999); next the v2 IMD readout."
+      "doing": "Building the v2 array package (universes first)."
     },
     {
       "name": "minerva-lib",
@@ -201,7 +201,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "139.57 MeV input rebuild",
-      "doing": "Pull-forward: re-pin prep for ens-build's fix, and the refill against the record shape."
+      "doing": "139.57 MeV production job submitted; in the queue."
     },
     {
       "name": "ens-build",
@@ -246,7 +246,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "step (iv) readout",
-      "doing": "T1 readout merged (#1987); now the T0 queue tests."
+      "doing": "Reference-free leg for v2 started."
     }
   ]
 }
