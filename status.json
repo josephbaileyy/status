@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-10T05:26:16Z",
+ "heartbeat_utc": "2026-12-10T06:18:08Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -175,9 +175,9 @@
    "role": "lane",
    "host": "laptop",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "deposit notation respin (RC12)",
-   "doing": "Opened 1:55 PM PT; reading its brief, then an hours estimate."
+   "doing": "Done: deposit renamed to the note's symbols, no number changed (#1949 merged). Idle."
   },
   {
    "name": "infra",
