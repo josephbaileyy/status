@@ -1,11 +1,11 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-11T12:37:26Z",
+  "heartbeat_utc": "2026-12-11T13:37:27Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
     "state": "slipping",
-    "sentence": "Reference-free smoke 2 is running at NERSC. The copy step merged; LL5D and the second 139.57 MeV band are still in review."
+    "sentence": "Reference-free smoke 2 and the universes copy list both PASSED. The LL5D re-smoke fix is in its last review round."
   },
   "running": [],
   "milestones": [
@@ -102,7 +102,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "declarations and amendments",
-      "doing": "Login replay kit."
+      "doing": "Replay kit delivered."
     },
     {
       "name": "tune-generator",
@@ -129,7 +129,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "one-measurement ensemble declaration",
-      "doing": "Copy list job next."
+      "doing": "Copy list PASSED."
     },
     {
       "name": "minerva-lib",
@@ -210,7 +210,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "ensemble support packages",
-      "doing": "LL5D review round 9."
+      "doing": "LL5D fix: PR next."
     },
     {
       "name": "codex-ops",
@@ -246,7 +246,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "step (iv) readout",
-      "doing": "Smoke 2 running at NERSC."
+      "doing": "Smoke 2 PASSED."
     }
   ]
 }
