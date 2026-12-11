@@ -1,11 +1,11 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-10T23:53:06Z",
+  "heartbeat_utc": "2026-12-11T00:37:50Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
     "state": "slipping",
-    "sentence": "The first v2 production job (139.57 MeV) failed at 23:28Z; its logs are being fetched. Three lanes moved to bailey at the school cap; two wait for 5:40 PM PT."
+    "sentence": "The first v2 production job (139.57 MeV) failed an exactness check on two columns; the cause is being tested. The LL5D pilot part is in final tests."
   },
   "running": [],
   "milestones": [
@@ -93,7 +93,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "NERSC windows, fences, tape archives",
-      "doing": "Watching the production job; period inputs staged."
+      "doing": "Production logs fetched; refresh planned."
     },
     {
       "name": "tier3-design",
@@ -201,7 +201,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "139.57 MeV input rebuild",
-      "doing": "Production job failed; diagnosing."
+      "doing": "Testing why the production job failed."
     },
     {
       "name": "ens-build",
@@ -210,7 +210,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "ensemble support packages",
-      "doing": "LL5D pilot part: mutant run 3 in progress."
+      "doing": "LL5D pilot part: final mutant run."
     },
     {
       "name": "codex-ops",
