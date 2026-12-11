@@ -1,11 +1,11 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-11T15:37:29Z",
+  "heartbeat_utc": "2026-12-11T16:37:35Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
     "state": "slipping",
-    "sentence": "The LL5D re-smoke and the MINOS_0 rerun are both submitted at NERSC. The universes copy PASSED earlier."
+    "sentence": "MINOS_0 is released. The LL5D re-smoke failed on an access-time check; the fix is in tests before re-smoke 3."
   },
   "running": [],
   "milestones": [
@@ -102,7 +102,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "declarations and amendments",
-      "doing": "Replay kit delivered."
+      "doing": "Kit re-pinned."
     },
     {
       "name": "tune-generator",
@@ -201,7 +201,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "139.57 MeV input rebuild",
-      "doing": "MINOS_0 rerun running."
+      "doing": "MINOS_0 RELEASED."
     },
     {
       "name": "ens-build",
@@ -210,7 +210,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "ensemble support packages",
-      "doing": "LL5D re-smoke submitted."
+      "doing": "LL5D fix in tests."
     },
     {
       "name": "codex-ops",
