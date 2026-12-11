@@ -1,11 +1,11 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-11T19:37:33Z",
+  "heartbeat_utc": "2026-12-11T20:42:08Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
     "state": "slipping",
-    "sentence": "LL5D re-smoke 3 is cleared and next. The universes tape copy is done and verified. Tape storage is 98% full; next steps are Joseph's call."
+    "sentence": "LL5D re-smoke 3 is in the NERSC queue. Next v2 classes are packaged tonight: seeds, periods, model spread. Tape storage is 98% full."
   },
   "running": [],
   "milestones": [
@@ -120,7 +120,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "rerun wrappers and launch packages",
-      "doing": "Fig 10 by period."
+      "doing": "Model-spread package."
     },
     {
       "name": "ibu-chi",
@@ -129,7 +129,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "one-measurement ensemble declaration",
-      "doing": "Tape copy done; verdict."
+      "doing": "Seeds package."
     },
     {
       "name": "minerva-lib",
@@ -201,7 +201,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "139.57 MeV input rebuild",
-      "doing": "MINOS_0 RELEASED."
+      "doing": "Period package P."
     },
     {
       "name": "ens-build",
@@ -210,7 +210,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "ensemble support packages",
-      "doing": "LL5D fix merged; re-smoke 3 next."
+      "doing": "Re-smoke 3 queued."
     },
     {
       "name": "codex-ops",
@@ -246,7 +246,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "step (iv) readout",
-      "doing": "Refree passed; readout."
+      "doing": "Tape-staging package."
     }
   ]
 }
