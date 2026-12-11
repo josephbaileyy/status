@@ -1,11 +1,11 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-11T03:41:09Z",
+  "heartbeat_utc": "2026-12-11T04:37:26Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
     "state": "slipping",
-    "sentence": "The first v2 production arrays (universes) were submitted at 03:36Z after the debug smoke passed. A MINOS diagnostic is running."
+    "sentence": "The universes production arrays are queued at NERSC. The LL5D pilot smoke waits on a fix to the job-status tool."
   },
   "running": [],
   "milestones": [
@@ -93,7 +93,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "NERSC windows, fences, tape archives",
-      "doing": "Fences for the v2 submits."
+      "doing": "Fixing the job-status guard for arrays."
     },
     {
       "name": "tier3-design",
@@ -120,7 +120,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "rerun wrappers and launch packages",
-      "doing": "Final-members smoke GO requested."
+      "doing": "D3 control passed CI."
     },
     {
       "name": "ibu-chi",
@@ -210,7 +210,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "ensemble support packages",
-      "doing": "LL5D pilot part: final mutant run."
+      "doing": "LL5D pilot smoke waits on a tool fix."
     },
     {
       "name": "codex-ops",
@@ -246,7 +246,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "step (iv) readout",
-      "doing": "T0 tests done; reference-free leg next."
+      "doing": "Fixing reference-free leg defects."
     }
   ]
 }
