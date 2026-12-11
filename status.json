@@ -1,11 +1,11 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-11T13:37:27Z",
+  "heartbeat_utc": "2026-12-11T14:37:41Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
     "state": "slipping",
-    "sentence": "Reference-free smoke 2 and the universes copy list both PASSED. The LL5D re-smoke fix is in its last review round."
+    "sentence": "The universes copy and its second reader both PASSED. The reference-free production jobs are queued at NERSC."
   },
   "running": [],
   "milestones": [
@@ -120,7 +120,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "rerun wrappers and launch packages",
-      "doing": "Fetch hardening rev 4."
+      "doing": "Second reader PASSED."
     },
     {
       "name": "ibu-chi",
@@ -129,7 +129,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "one-measurement ensemble declaration",
-      "doing": "Copy list PASSED."
+      "doing": "Universes copy PASSED."
     },
     {
       "name": "minerva-lib",
@@ -246,7 +246,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "step (iv) readout",
-      "doing": "Smoke 2 PASSED."
+      "doing": "Production jobs queued."
     }
   ]
 }
