@@ -1,11 +1,11 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-11T11:39:54Z",
+  "heartbeat_utc": "2026-12-11T12:37:26Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
     "state": "slipping",
-    "sentence": "Final-members production PASSED. Two smoke tests stopped safely at login checks and are being fixed; one 139.57 MeV band is released."
+    "sentence": "Reference-free smoke 2 is running at NERSC. The copy step merged; LL5D and the second 139.57 MeV band are still in review."
   },
   "running": [],
   "milestones": [
@@ -102,7 +102,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "declarations and amendments",
-      "doing": "C6 kit merged."
+      "doing": "Login replay kit."
     },
     {
       "name": "tune-generator",
@@ -120,7 +120,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "rerun wrappers and launch packages",
-      "doing": "Final-members PASS."
+      "doing": "Fetch hardening rev 4."
     },
     {
       "name": "ibu-chi",
@@ -129,7 +129,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "one-measurement ensemble declaration",
-      "doing": "Copy step tested."
+      "doing": "Copy list job next."
     },
     {
       "name": "minerva-lib",
@@ -201,7 +201,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "139.57 MeV input rebuild",
-      "doing": "Second band rerun in review."
+      "doing": "Second band rerun tests."
     },
     {
       "name": "ens-build",
@@ -210,7 +210,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "ensemble support packages",
-      "doing": "LL5D re-smoke fix."
+      "doing": "LL5D review round 9."
     },
     {
       "name": "codex-ops",
@@ -246,7 +246,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "step (iv) readout",
-      "doing": "Smoke fix tested."
+      "doing": "Smoke 2 running at NERSC."
     }
   ]
 }
