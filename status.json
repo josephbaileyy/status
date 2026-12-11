@@ -1,11 +1,11 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-11T05:37:26Z",
+  "heartbeat_utc": "2026-12-11T06:37:36Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
     "state": "slipping",
-    "sentence": "The universes production finished at NERSC (175/175 steps). The 139.57 MeV cause is found, with no v1 impact; the LL5D pilot smoke is being debugged."
+    "sentence": "Universes production is done and in verification. The LL5D pilot smoke failed a check; its cause is found and the fix is in progress."
   },
   "running": [],
   "milestones": [
@@ -118,9 +118,9 @@
       "role": "lane",
       "host": "laptop",
       "controlled_by": "compute-director",
-      "state": "running",
+      "state": "paused",
       "area": "rerun wrappers and launch packages",
-      "doing": "D3 control passed CI."
+      "doing": "Paused until account reset."
     },
     {
       "name": "ibu-chi",
@@ -129,7 +129,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "one-measurement ensemble declaration",
-      "doing": "Universes done; verify package next."
+      "doing": "Verify package in review."
     },
     {
       "name": "minerva-lib",
@@ -201,7 +201,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "139.57 MeV input rebuild",
-      "doing": "MINOS cause found; rerun next."
+      "doing": "Release package built."
     },
     {
       "name": "ens-build",
@@ -210,7 +210,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "ensemble support packages",
-      "doing": "Debugging the LL5D pilot smoke."
+      "doing": "LL5D smoke fixes in progress."
     },
     {
       "name": "codex-ops",
@@ -246,7 +246,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "step (iv) readout",
-      "doing": "Fixing reference-free leg defects."
+      "doing": "Read-12 fixes in."
     }
   ]
 }
