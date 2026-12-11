@@ -1,6 +1,6 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-11T00:37:50Z",
+  "heartbeat_utc": "2026-12-11T01:37:37Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
@@ -93,7 +93,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "NERSC windows, fences, tape archives",
-      "doing": "Production logs fetched; refresh planned."
+      "doing": "Fences ready for the next v2 jobs."
     },
     {
       "name": "tier3-design",
@@ -120,7 +120,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "rerun wrappers and launch packages",
-      "doing": "Building the final-members job."
+      "doing": "Final-members PR waiting on CI."
     },
     {
       "name": "ibu-chi",
