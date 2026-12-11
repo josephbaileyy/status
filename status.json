@@ -1,11 +1,11 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-11T07:38:36Z",
+  "heartbeat_utc": "2026-12-11T08:37:28Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
     "state": "slipping",
-    "sentence": "Universes verification is running at NERSC. The final-members smoke passed its first job; the LL5D fix is queued to merge."
+    "sentence": "Universes verification PASSED. Final-members production got its go-ahead; the LL5D fix is in its last mutant run."
   },
   "running": [],
   "milestones": [
@@ -102,7 +102,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "declarations and amendments",
-      "doing": "Building C6 test kit."
+      "doing": "C6 kit waiting for slot."
     },
     {
       "name": "tune-generator",
@@ -120,7 +120,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "rerun wrappers and launch packages",
-      "doing": "Final-members smoke finishing."
+      "doing": "Final-members production starting."
     },
     {
       "name": "ibu-chi",
@@ -129,7 +129,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "one-measurement ensemble declaration",
-      "doing": "Universes verify job running."
+      "doing": "Universes verified: PASS."
     },
     {
       "name": "minerva-lib",
@@ -201,7 +201,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "139.57 MeV input rebuild",
-      "doing": "Release package in review."
+      "doing": "Release package: mutant run."
     },
     {
       "name": "ens-build",
@@ -210,7 +210,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "ensemble support packages",
-      "doing": "LL5D fix queued."
+      "doing": "LL5D fix: mutant run."
     },
     {
       "name": "codex-ops",
@@ -246,7 +246,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "step (iv) readout",
-      "doing": "Mutant run in progress."
+      "doing": "Last mutant before PR head."
     }
   ]
 }
