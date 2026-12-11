@@ -1,11 +1,11 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-11T08:37:28Z",
+  "heartbeat_utc": "2026-12-11T09:37:43Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
     "state": "slipping",
-    "sentence": "Universes verification PASSED. Final-members production got its go-ahead; the LL5D fix is in its last mutant run."
+    "sentence": "Final-members production is running at NERSC. Universes verification passed; LL5D and the 139.57 MeV rerun are in review."
   },
   "running": [],
   "milestones": [
@@ -102,7 +102,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "declarations and amendments",
-      "doing": "C6 kit waiting for slot."
+      "doing": "C6 kit queued to merge."
     },
     {
       "name": "tune-generator",
@@ -120,7 +120,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "rerun wrappers and launch packages",
-      "doing": "Final-members production starting."
+      "doing": "Final-members production running."
     },
     {
       "name": "ibu-chi",
@@ -201,7 +201,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "139.57 MeV input rebuild",
-      "doing": "Release package: mutant run."
+      "doing": "Release package in review."
     },
     {
       "name": "ens-build",
@@ -210,7 +210,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "ensemble support packages",
-      "doing": "LL5D fix: mutant run."
+      "doing": "LL5D fetch fixes in review."
     },
     {
       "name": "codex-ops",
@@ -246,7 +246,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "step (iv) readout",
-      "doing": "Last mutant before PR head."
+      "doing": "Leg ready for merge."
     }
   ]
 }
