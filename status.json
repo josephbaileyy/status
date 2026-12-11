@@ -1,11 +1,11 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-11T14:37:41Z",
+  "heartbeat_utc": "2026-12-11T15:37:29Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
     "state": "slipping",
-    "sentence": "The universes copy and its second reader both PASSED. The reference-free production jobs are queued at NERSC."
+    "sentence": "The LL5D re-smoke and the MINOS_0 rerun are both submitted at NERSC. The universes copy PASSED earlier."
   },
   "running": [],
   "milestones": [
@@ -120,7 +120,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "rerun wrappers and launch packages",
-      "doing": "Second reader PASSED."
+      "doing": "Fetch port merged."
     },
     {
       "name": "ibu-chi",
@@ -201,7 +201,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "139.57 MeV input rebuild",
-      "doing": "Second band rerun tests."
+      "doing": "MINOS_0 rerun running."
     },
     {
       "name": "ens-build",
@@ -210,7 +210,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "ensemble support packages",
-      "doing": "LL5D fix: PR next."
+      "doing": "LL5D re-smoke submitted."
     },
     {
       "name": "codex-ops",
