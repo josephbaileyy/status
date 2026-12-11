@@ -1,11 +1,11 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-11T01:37:37Z",
+  "heartbeat_utc": "2026-12-11T02:38:12Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
     "state": "slipping",
-    "sentence": "The first v2 production job (139.57 MeV) failed an exactness check on two columns; the cause is being tested. The LL5D pilot part is in final tests."
+    "sentence": "The first v2 array class (universes) is packaged (#2008) and its debug smoke was submitted at 02:34Z. The 139.57 MeV rerun waits on a cause test."
   },
   "running": [],
   "milestones": [
@@ -93,7 +93,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "NERSC windows, fences, tape archives",
-      "doing": "Fences ready for the next v2 jobs."
+      "doing": "Fences ready; watching the universes smoke."
     },
     {
       "name": "tier3-design",
@@ -102,7 +102,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "declarations and amendments",
-      "doing": "Waiting for the school reset (5:40 PM PT)."
+      "doing": "A3/A2 record merged."
     },
     {
       "name": "tune-generator",
@@ -120,7 +120,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "rerun wrappers and launch packages",
-      "doing": "Final-members PR waiting on CI."
+      "doing": "Final-members PR in CI; §7.2 reader started."
     },
     {
       "name": "ibu-chi",
@@ -129,7 +129,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "one-measurement ensemble declaration",
-      "doing": "Building the v2 array package (universes first)."
+      "doing": "Universes debug smoke submitted."
     },
     {
       "name": "minerva-lib",
@@ -246,7 +246,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "step (iv) readout",
-      "doing": "Waiting for the school reset (5:40 PM PT)."
+      "doing": "T0 tests done; reference-free leg next."
     }
   ]
 }
