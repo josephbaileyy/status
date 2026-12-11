@@ -1,11 +1,11 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-11T22:38:02Z",
+  "heartbeat_utc": "2026-12-11T23:38:12Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
     "state": "slipping",
-    "sentence": "LL5D re-smoke 3 failed at NERSC; the cause is being fetched. Package P is running; the seeds and model-spread packages are ready."
+    "sentence": "Two NERSC jobs failed tonight (LL5D re-smoke 3, package P); both causes are found and fixes are due by morning."
   },
   "running": [],
   "milestones": [
@@ -102,7 +102,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "declarations and amendments",
-      "doing": "Kit re-pinned."
+      "doing": "Mutation tests."
     },
     {
       "name": "tune-generator",
@@ -129,7 +129,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "one-measurement ensemble declaration",
-      "doing": "Seeds queued; 139 universes."
+      "doing": "Seeds, laterals queued."
     },
     {
       "name": "minerva-lib",
@@ -201,7 +201,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "139.57 MeV input rebuild",
-      "doing": "P running."
+      "doing": "P rev 3 fix."
     },
     {
       "name": "ens-build",
@@ -210,7 +210,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "ensemble support packages",
-      "doing": "Re-smoke 3 failed; fetching."
+      "doing": "LL5D fix."
     },
     {
       "name": "codex-ops",
