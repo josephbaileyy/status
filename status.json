@@ -1,11 +1,11 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-11T02:38:12Z",
+  "heartbeat_utc": "2026-12-11T03:41:09Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
     "state": "slipping",
-    "sentence": "The first v2 array class (universes) is packaged (#2008) and its debug smoke was submitted at 02:34Z. The 139.57 MeV rerun waits on a cause test."
+    "sentence": "The first v2 production arrays (universes) were submitted at 03:36Z after the debug smoke passed. A MINOS diagnostic is running."
   },
   "running": [],
   "milestones": [
@@ -93,7 +93,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "NERSC windows, fences, tape archives",
-      "doing": "Fences ready; watching the universes smoke."
+      "doing": "Fences for the v2 submits."
     },
     {
       "name": "tier3-design",
@@ -102,7 +102,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "declarations and amendments",
-      "doing": "A3/A2 record merged."
+      "doing": "T0 fix merged."
     },
     {
       "name": "tune-generator",
@@ -120,7 +120,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "rerun wrappers and launch packages",
-      "doing": "Final-members PR in CI; §7.2 reader started."
+      "doing": "Final-members smoke GO requested."
     },
     {
       "name": "ibu-chi",
@@ -129,7 +129,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "one-measurement ensemble declaration",
-      "doing": "Universes debug smoke submitted."
+      "doing": "Universes production submitted."
     },
     {
       "name": "minerva-lib",
@@ -201,7 +201,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "139.57 MeV input rebuild",
-      "doing": "Testing why the production job failed."
+      "doing": "MINOS diagnostic running."
     },
     {
       "name": "ens-build",
