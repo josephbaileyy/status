@@ -1,11 +1,11 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-11T20:42:08Z",
+  "heartbeat_utc": "2026-12-11T21:37:41Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
     "state": "slipping",
-    "sentence": "LL5D re-smoke 3 is in the NERSC queue. Next v2 classes are packaged tonight: seeds, periods, model spread. Tape storage is 98% full."
+    "sentence": "v2 runs on the 139 definition: universes and laterals are reopened for 139. Re-smoke 3 and package P are in the NERSC queue."
   },
   "running": [],
   "milestones": [
@@ -129,7 +129,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "one-measurement ensemble declaration",
-      "doing": "Seeds package."
+      "doing": "Seeds + 139 universes."
     },
     {
       "name": "minerva-lib",
@@ -201,7 +201,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "139.57 MeV input rebuild",
-      "doing": "Period package P."
+      "doing": "P queued."
     },
     {
       "name": "ens-build",
@@ -210,7 +210,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "ensemble support packages",
-      "doing": "Re-smoke 3 queued."
+      "doing": "Re-smoke 3; 139 inputs."
     },
     {
       "name": "codex-ops",
