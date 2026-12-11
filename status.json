@@ -1,11 +1,11 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-11T18:41:14Z",
+  "heartbeat_utc": "2026-12-11T19:37:33Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
     "state": "slipping",
-    "sentence": "The LL5D fix is merged; re-smoke 3 is next, with a result about 2-5 PM PT. The reference-rerun production jobs finished."
+    "sentence": "LL5D re-smoke 3 is cleared and next. The universes tape copy is done and verified. Tape storage is 98% full; next steps are Joseph's call."
   },
   "running": [],
   "milestones": [
@@ -120,7 +120,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "rerun wrappers and launch packages",
-      "doing": "Verifier merged."
+      "doing": "Fig 10 by period."
     },
     {
       "name": "ibu-chi",
@@ -129,7 +129,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "one-measurement ensemble declaration",
-      "doing": "Tape copy: waiting on go."
+      "doing": "Tape copy done; verdict."
     },
     {
       "name": "minerva-lib",
@@ -246,7 +246,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "step (iv) readout",
-      "doing": "Production jobs queued."
+      "doing": "Refree passed; readout."
     }
   ]
 }
