@@ -1,11 +1,11 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-11T16:37:35Z",
+  "heartbeat_utc": "2026-12-11T17:37:29Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
     "state": "slipping",
-    "sentence": "MINOS_0 is released. The LL5D re-smoke failed on an access-time check; the fix is in tests before re-smoke 3."
+    "sentence": "The LL5D fix is through its last review; re-smoke 3 should report about 2-5 PM PT. MINOS_0 is released."
   },
   "running": [],
   "milestones": [
@@ -120,7 +120,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "rerun wrappers and launch packages",
-      "doing": "Fetch port merged."
+      "doing": "Verifier mutants pass."
     },
     {
       "name": "ibu-chi",
@@ -129,7 +129,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "one-measurement ensemble declaration",
-      "doing": "Universes copy PASSED."
+      "doing": "Copy-login queued."
     },
     {
       "name": "minerva-lib",
@@ -210,7 +210,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "ensemble support packages",
-      "doing": "LL5D fix in tests."
+      "doing": "LL5D fix: final mutants."
     },
     {
       "name": "codex-ops",
