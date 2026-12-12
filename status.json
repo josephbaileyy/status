@@ -1,11 +1,11 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-12T22:21:28Z",
+  "heartbeat_utc": "2026-12-12T22:38:58Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
     "state": "slipping",
-    "sentence": "Lanes have resumed on one account; tonight's computing-center submissions are queued in order, and the schedule was re-dated after this afternoon's pause."
+    "sentence": "Lanes are working; tonight's computing-center jobs are queued in order, and the schedule was re-dated after this afternoon's pause."
   },
   "running": [],
   "milestones": [
