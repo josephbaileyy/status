@@ -1,11 +1,11 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-12T02:37:41Z",
+  "heartbeat_utc": "2026-12-12T03:37:49Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
     "state": "slipping",
-    "sentence": "Seeds debug job submitted at NERSC; LL5D re-smoke 4 is being checked for submit around 03:45Z. Paused lanes resume at 02:39Z."
+    "sentence": "LL5D re-smoke 4 is queued at NERSC; the seeds debug job passed; both tests that were failing on main are fixed."
   },
   "running": [],
   "milestones": [
@@ -120,7 +120,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "rerun wrappers and launch packages",
-      "doing": "Model-spread ready."
+      "doing": "Order 3."
     },
     {
       "name": "ibu-chi",
@@ -129,7 +129,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "one-measurement ensemble declaration",
-      "doing": "Seeds debug at NERSC."
+      "doing": "Universes 139."
     },
     {
       "name": "minerva-lib",
@@ -201,7 +201,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "139.57 MeV input rebuild",
-      "doing": "P rev 3 tests."
+      "doing": "P rev 3 review."
     },
     {
       "name": "ens-build",
@@ -210,7 +210,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "ensemble support packages",
-      "doing": "Re-smoke 4 checks."
+      "doing": "Re-smoke 4 queued."
     },
     {
       "name": "codex-ops",
@@ -246,7 +246,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "step (iv) readout",
-      "doing": "Tape stage in review."
+      "doing": "Tape stage."
     }
   ]
 }
