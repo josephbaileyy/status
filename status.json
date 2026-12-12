@@ -1,11 +1,11 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-12T05:38:09Z",
+  "heartbeat_utc": "2026-12-12T06:38:12Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
     "state": "slipping",
-    "sentence": "Measuring and fixing a bootstrap defect (KI-113) in the 5D set-A sample; v1 totals move by at most 0.2%."
+    "sentence": "Fixing a bootstrap defect (KI-113); LL5D re-smoke 4 passed; seeds and LL5D runs wait for the fix (15:00Z)."
   },
   "running": [],
   "milestones": [
@@ -102,7 +102,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "declarations and amendments",
-      "doing": "re2 check."
+      "doing": "Fix-validation modes."
     },
     {
       "name": "tune-generator",
@@ -120,7 +120,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "rerun wrappers and launch packages",
-      "doing": "Order 3 mutants."
+      "doing": "Order 3 done."
     },
     {
       "name": "ibu-chi",
@@ -129,7 +129,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "one-measurement ensemble declaration",
-      "doing": "KI-113 sizing + fix."
+      "doing": "KI-113 fix tests."
     },
     {
       "name": "minerva-lib",
@@ -210,7 +210,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "ensemble support packages",
-      "doing": "Re-smoke 4 running."
+      "doing": "LL5D re-pin next."
     },
     {
       "name": "codex-ops",
