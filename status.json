@@ -1,11 +1,11 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-12T04:37:51Z",
+  "heartbeat_utc": "2026-12-12T05:38:09Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
     "state": "slipping",
-    "sentence": "Tape stage fetched and passed early; P rev 3 submitted; a set-A defect in the 5D bootstrap is being fixed."
+    "sentence": "Measuring and fixing a bootstrap defect (KI-113) in the 5D set-A sample; v1 totals move by at most 0.2%."
   },
   "running": [],
   "milestones": [
@@ -102,7 +102,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "declarations and amendments",
-      "doing": "Universes mutants."
+      "doing": "re2 check."
     },
     {
       "name": "tune-generator",
@@ -129,7 +129,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "one-measurement ensemble declaration",
-      "doing": "Set-A fix."
+      "doing": "KI-113 sizing + fix."
     },
     {
       "name": "minerva-lib",
@@ -246,7 +246,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "step (iv) readout",
-      "doing": "Tape stage done."
+      "doing": "Stage-0 fetch."
     }
   ]
 }
