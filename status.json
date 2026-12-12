@@ -1,11 +1,11 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-12T01:37:44Z",
+  "heartbeat_utc": "2026-12-12T02:37:41Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
     "state": "slipping",
-    "sentence": "The LL5D fix is merged and re-smoke 4 is next; most lanes are paused until 02:39Z at an account usage limit, then resume."
+    "sentence": "Seeds debug job submitted at NERSC; LL5D re-smoke 4 is being checked for submit around 03:45Z. Paused lanes resume at 02:39Z."
   },
   "running": [],
   "milestones": [
@@ -129,7 +129,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "one-measurement ensemble declaration",
-      "doing": "Universes 139."
+      "doing": "Seeds debug at NERSC."
     },
     {
       "name": "minerva-lib",
@@ -210,7 +210,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "ensemble support packages",
-      "doing": "Re-smoke 4 next."
+      "doing": "Re-smoke 4 checks."
     },
     {
       "name": "codex-ops",
