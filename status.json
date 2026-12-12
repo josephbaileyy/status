@@ -1,11 +1,11 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-12T15:38:06Z",
+  "heartbeat_utc": "2026-12-12T16:40:07Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
     "state": "slipping",
-    "sentence": "Several lanes are paused at an account usage limit until 17:40 UTC; fence tests and the cleanup checks continue on other accounts."
+    "sentence": "Several lanes are paused at an account usage limit until 17:40 UTC; the cleanup ran and its follow-up is being built and tested."
   },
   "running": [],
   "milestones": [
