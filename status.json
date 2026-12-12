@@ -1,11 +1,11 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-12T06:38:12Z",
+  "heartbeat_utc": "2026-12-12T07:37:47Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
     "state": "slipping",
-    "sentence": "Fixing a bootstrap defect (KI-113); LL5D re-smoke 4 passed; seeds and LL5D runs wait for the fix (15:00Z)."
+    "sentence": "Fixing a bootstrap defect (KI-113): final test loop running, fix up for review by 15:00Z; P rev 3 job finished, its fetch resumes after a usage reset."
   },
   "running": [],
   "milestones": [
