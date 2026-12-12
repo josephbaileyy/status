@@ -1,11 +1,11 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-12T00:38:08Z",
+  "heartbeat_utc": "2026-12-12T01:37:44Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
     "state": "slipping",
-    "sentence": "Fixes for both of tonight's failed NERSC jobs are in testing; seeds and laterals packages passed mutation tests."
+    "sentence": "The LL5D fix is merged and re-smoke 4 is next; most lanes are paused until 02:39Z at an account usage limit, then resume."
   },
   "running": [],
   "milestones": [
@@ -210,7 +210,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "ensemble support packages",
-      "doing": "LL5D fix."
+      "doing": "Re-smoke 4 next."
     },
     {
       "name": "codex-ops",
@@ -246,7 +246,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "step (iv) readout",
-      "doing": "Tape-staging package."
+      "doing": "Tape stage in review."
     }
   ]
 }
