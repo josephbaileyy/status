@@ -1,11 +1,11 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-11T23:38:12Z",
+  "heartbeat_utc": "2026-12-12T00:38:08Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
     "state": "slipping",
-    "sentence": "Two NERSC jobs failed tonight (LL5D re-smoke 3, package P); both causes are found and fixes are due by morning."
+    "sentence": "Fixes for both of tonight's failed NERSC jobs are in testing; seeds and laterals packages passed mutation tests."
   },
   "running": [],
   "milestones": [
@@ -102,7 +102,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "declarations and amendments",
-      "doing": "Mutation tests."
+      "doing": "Universes mutants."
     },
     {
       "name": "tune-generator",
@@ -129,7 +129,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "one-measurement ensemble declaration",
-      "doing": "Seeds, laterals queued."
+      "doing": "Universes 139."
     },
     {
       "name": "minerva-lib",
@@ -201,7 +201,7 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "139.57 MeV input rebuild",
-      "doing": "P rev 3 fix."
+      "doing": "P rev 3 tests."
     },
     {
       "name": "ens-build",
