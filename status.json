@@ -1,11 +1,11 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-12T09:38:12Z",
+  "heartbeat_utc": "2026-12-12T10:38:10Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
     "state": "slipping",
-    "sentence": "KI-113 fix merged; data-fetch package merged and in final checks. NERSC scratch is 89% full: cleanup list due 12:30Z before the large LL5D run."
+    "sentence": "KI-113 fix merged; data-fetch package in final checks (one test case to settle). Several lanes paused at a usage limit until 4:40 AM PST."
   },
   "running": [],
   "milestones": [
