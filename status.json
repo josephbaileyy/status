@@ -1,11 +1,11 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-12T13:54:35Z",
+  "heartbeat_utc": "2026-12-12T14:38:27Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
     "state": "slipping",
-    "sentence": "Ensemble v2 lanes all active; figure redraw code passed its re-review; two test-fix PRs and a setup-script check are in review."
+    "sentence": "Ensemble v2 lanes all active; fence tests passed for order 3 and U-B; the setup-script check merged; two test-fix PRs in review."
   },
   "running": [],
   "milestones": [
