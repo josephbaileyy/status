@@ -1,11 +1,11 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-12T12:37:21Z",
+  "heartbeat_utc": "2026-12-12T13:54:35Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
     "state": "slipping",
-    "sentence": "KI-113 data fetch done; scratch-disk cleanup plan approved in principle, per-folder checks next. Paused lanes resume at 4:40 AM PST."
+    "sentence": "Ensemble v2 lanes all active; figure redraw code passed its re-review; two test-fix PRs and a setup-script check are in review."
   },
   "running": [],
   "milestones": [
