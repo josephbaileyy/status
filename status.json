@@ -1,11 +1,11 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-12T14:38:27Z",
+  "heartbeat_utc": "2026-12-12T15:38:06Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
     "state": "slipping",
-    "sentence": "Ensemble v2 lanes all active; fence tests passed for order 3 and U-B; the setup-script check merged; two test-fix PRs in review."
+    "sentence": "Several lanes are paused at an account usage limit until 17:40 UTC; fence tests and the cleanup checks continue on other accounts."
   },
   "running": [],
   "milestones": [
