@@ -1,11 +1,11 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-13T15:08:35Z",
+  "heartbeat_utc": "2026-12-13T15:46:34Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
     "state": "slipping",
-    "sentence": "A third account limit (10:50-14:20Z) paused most lanes; the laptop is on battery (40%), so laptop test runs wait for power. Firm v2 date by Monday 00:00Z."
+    "sentence": "Laptop battery at 18% with no power cable; another account limit is due ~15:53Z (until 19:20Z). Please plug in. Firm v2 date by Monday 00:00Z."
   },
   "running": [],
   "milestones": [
