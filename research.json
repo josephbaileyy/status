@@ -1,46 +1,261 @@
 {
-  "schema": 1,
+  "schema": 2,
   "projects": [
     {
       "id": "minerva",
       "title": "MINERvA / Neutrino scattering",
       "nodes": [
         {
-          "id": "question",
+          "id": "pion",
+          "label": "The question",
+          "date": "2026-10-31",
           "kind": "Question",
-          "state": "open",
-          "title": "Can machine learning recover the physics hidden by a detector?",
-          "summary": "Neutrinos leave indirect traces in detectors. OmniFold reweights simulated events to estimate the underlying interaction distribution, starting with MINERvA's published two-variable measurement and extending it to more observables.",
-          "attribution": "Joseph Bailey and collaborators. The following investigations summarize selected public records from October 2026.",
+          "title": "What changes if we use the right mass?",
+          "summary": "When a neutrino hits matter, it can produce a charged particle called a pion. To find its energy of motion, the code subtracted the rest energy of a lighter, neutral pion. Joseph asked what it would take to correct that.",
+          "attribution": "Joseph Bailey requested the assessment after reading the paper. The director traced the mismatch to inherited code.",
           "sources": [
             {
-              "label": "Analysis overview",
-              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/README.md"
+              "label": "Joseph’s request",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/DECISION-20261031-joseph-eavail-switch-pricing-and-edits.md"
             },
             {
-              "label": "Published MINERvA reference",
-              "url": "https://arxiv.org/abs/2106.16210"
+              "label": "Energy assessment · §1 and §7",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/ASSESSMENT-20261031-eavail-charged-pion-mass-switch-pricing.md"
             }
+          ],
+          "quote": "Price a switch to 139.57",
+          "values": [
+            ["Used", "135 MeV"],
+            ["Charged pion", "139.57 MeV"]
+          ]
+        },
+        {
+          "id": "sites",
+          "label": "Seven sites",
+          "date": "2026-10-31",
+          "kind": "Audit",
+          "title": "One constant lived in seven places",
+          "summary": "The audit agent traced the number through the analysis. Subtracting another 4.57 MeV per charged pion could move a collision from one energy range to another. How often would that happen?",
+          "attribution": "The coverage-5b-audit session prepared the dependency map for the director. The first estimate used assumptions about pion counts.",
+          "sources": [
+            {
+              "label": "Energy assessment · §1 and §7",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/ASSESSMENT-20261031-eavail-charged-pion-mass-switch-pricing.md"
+            }
+          ],
+          "demo": "pions"
+        },
+        {
+          "id": "review",
+          "label": "Challenge",
+          "date": "2026-10-31",
+          "kind": "Review",
+          "title": "Did both routines count the same pions?",
+          "summary": "The AI reviewer questioned a shortcut. The correction relies on a stored count of charged pions. If that count skips even one pion included in the energy sum, the correction can be wrong. The director expanded the checks.",
+          "attribution": "A Sonnet agent reviewed four files. The director recorded which checks were added. The reviewer did not rerun the analysis.",
+          "sources": [
+            {
+              "label": "Reviewer’s recommendations",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/state/2d-closeout/stageF/methods/secondary-results/sonnet-consult-eavail-pricing-20261031/REPORT.md"
+            },
+            {
+              "label": "Energy assessment · §1 and §7",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/ASSESSMENT-20261031-eavail-charged-pion-mass-switch-pricing.md"
+            }
+          ],
+          "detail": "The counter requires E > 139.57 MeV. The energy sum accepts every charged pion. The test looks for pions at or below that threshold."
+        },
+        {
+          "id": "count",
+          "label": "Particle check",
+          "date": "2026-11-01",
+          "kind": "Check",
+          "title": "Look for the exception",
+          "summary": "The audit found no charged pion at or below the cutoff in this sample. Rebuilding the original energy from individual particles also reproduced every stored value exactly.",
+          "attribution": "The audit report documents the particle check and the matching control in §7.5.",
+          "sources": [
+            {
+              "label": "Energy assessment · §1 and §7",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/ASSESSMENT-20261031-eavail-charged-pion-mass-switch-pricing.md"
+            }
+          ],
+          "values": [
+            ["Pions below or at cutoff", "0 / 34,858,834"],
+            ["Rows matched", "32,849,103"]
+          ],
+          "limit": "This checks the shortcut on the simulated sample. Retraining the model with the new energy could still change the result."
+        },
+        {
+          "id": "move",
+          "label": "Redistribution",
+          "date": "2026-11-01",
+          "kind": "Finding",
+          "title": "The total hid a redistribution",
+          "summary": "The reviewer questioned a number described as a net change. Some energy ranges gained weight as others lost it. Across all 16 regions the gains and losses canceled to numerical precision.",
+          "attribution": "The audit agent corrected the interpretation in §7.6. The displayed shifts are simulation results before unfolding.",
+          "sources": [
+            {
+              "label": "Energy assessment · §1 and §7",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/ASSESSMENT-20261031-eavail-charged-pion-mass-switch-pricing.md"
+            },
+            {
+              "label": "Reviewer’s recommendations",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/state/2d-closeout/stageF/methods/secondary-results/sonnet-consult-eavail-pricing-20261031/REPORT.md"
+            }
+          ],
+          "detail": "Gross migration is half the sum of absolute weight changes divided by total weight (0.110%). Net relative change was −1.6 × 10⁻¹⁶. Bars show each region’s own percentage change, so their heights cannot be summed.",
+          "shifts": [
+            0.28, 0, -1.135, -0.312, 0.18, 0, -1.261, -0.324, 0.497, 0, -0.703,
+            -0.196, 0.383, 0, 0, -0.735
+          ]
+        },
+        {
+          "id": "keep",
+          "label": "First decision",
+          "date": "2026-11-01",
+          "kind": "Decision",
+          "title": "Keep the original definition visible",
+          "summary": "The audit agent recommended keeping 135 MeV for the first version. Joseph agreed. Every prediction used the same convention, and changing this number alone would still leave differences in which particles other studies counted.",
+          "attribution": "The director presented the audit recommendation and the reviewer’s concerns. Joseph agreed to retain the constant and spell out the differences.",
+          "sources": [
+            {
+              "label": "November decision",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/DECISION-20261101-joseph-eavail-keep-135.md"
+            },
+            {
+              "label": "Energy assessment · §1 and §7",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/ASSESSMENT-20261031-eavail-charged-pion-mass-switch-pricing.md"
+            }
+          ],
+          "limit": "The impact estimate used average weights within each fine bin. It omitted retraining."
+        },
+        {
+          "id": "reopen",
+          "label": "Reconsider",
+          "date": "2026-11-30",
+          "kind": "Question",
+          "title": "A small effect still bothered Joseph",
+          "summary": "Joseph asked why a term for charged pions should keep using the neutral mass. He wanted to know whether that choice was temporary. He approved using the charged mass in the next version.",
+          "attribution": "The director recorded Joseph’s objection and the change in scope. The original decision remained in force for version 1.",
+          "sources": [
+            {
+              "label": "Joseph reopens the question",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/DECISION-20261130-joseph-eavail-139-for-v2.md"
+            },
+            {
+              "label": "November decision",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/DECISION-20261101-joseph-eavail-keep-135.md"
+            }
+          ]
+        },
+        {
+          "id": "both",
+          "label": "Test both",
+          "date": "2026-12-07",
+          "kind": "Design",
+          "title": "Keep both calculations for comparison",
+          "summary": "When the director offered a choice, Joseph asked to try both definitions if the cost allowed. The version 2 plan called for running both, so the effect could be examined directly.",
+          "attribution": "Joseph answered the director’s choice sheet through the desk session. The director recorded the two-definition plan.",
+          "sources": [
+            {
+              "label": "Version 2 choices · O1",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/DECISION-20261207c-joseph-limitations-choices.md"
+            }
+          ],
+          "limit": "A plan for a comparison does not establish its outcome."
+        },
+        {
+          "id": "pilot",
+          "label": "Pilot check",
+          "date": "2026-12-08",
+          "kind": "Verification",
+          "title": "One check had to wait",
+          "summary": "The energy team’s pilot at 139.57 MeV passed checks on seven variations. Its central output matched a separate calculation bit for bit. Two reference products were missing, so the director deferred that comparison.",
+          "attribution": "The eav139 session provided the pilot record. The director accepted it on checks G3 and G4, leaving G2 open.",
+          "sources": [
+            {
+              "label": "Pilot checks · 2a",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/DECISION-20261208c-director-eavail139-2a-admitted-2b-own-job.md"
+            }
+          ],
+          "limit": "This decision covers the pilot only. It does not establish the final difference between the two definitions.",
+          "detail": "The pilot’s central control matched O5 exactly. The equality check against data_R and P5 was deferred because neither reference existed at 139.57 MeV."
+        },
+        {
+          "id": "flag",
+          "label": "Hidden bias",
+          "date": "2026-10-22",
+          "kind": "Discovery",
+          "title": "The total passed. Fourteen regions didn’t.",
+          "summary": "Two ways of removing background events gave almost the same total in simulation. But when an AI agent grouped collisions by the outgoing muon’s momentum, 14 of 205 regions crossed the review threshold.",
+          "attribution": "The re-1 agent (Claude) reported the flag to the director. It triggered review under a rule set in advance.",
+          "sources": [
+            {
+              "label": "Closure test · §2",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/state/2d-closeout/stageF/methods/re1/RE1-REPORT-2.md"
+            },
+            {
+              "label": "Director’s recomputation",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/state/2d-closeout/stageF/methods/re1/RE1-REPORT-2-RULINGS.md"
+            },
+            {
+              "label": "Joseph’s rebuild decision",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/DECISION-20261023-joseph-2d-refined-integrate-ci.md"
+            }
+          ],
+          "detail": "Across 20 matched pseudo-experiments at nominal truth, the integrated difference was −0.198% against a 0.5% threshold. The local trigger was |mean difference| > 1 σ_stat. Bars show mean estimate minus truth, in S5 statistical standard deviations. This is a closure test, with no claim about coverage.",
+          "limit": "The test checks recovery of a known simulation. A small residual need not be zero.",
+          "cells": [
+            [0, "0–0.07", "1.5–2.0", 2.54, -0.21],
+            [16, "0.07–0.15", "1.5–2.0", 4.56, 0.04],
+            [32, "0.15–0.25", "1.5–2.0", 2.8, 0.07],
+            [48, "0.25–0.33", "1.5–2.0", 2.42, 0.35],
+            [64, "0.33–0.40", "1.5–2.0", 2.19, 0.19],
+            [80, "0.40–0.47", "1.5–2.0", 2.3, -0.15],
+            [96, "0.47–0.55", "1.5–2.0", 2.75, -0.06],
+            [112, "0.55–0.70", "1.5–2.0", 3.24, 0.22],
+            [128, "0.70–0.85", "1.5–2.0", 5.89, 0.44],
+            [129, "0.70–0.85", "2.0–2.5", 4.11, 0.32],
+            [145, "0.85–1.00", "2.0–2.5", 1.89, -0.06],
+            [146, "0.85–1.00", "2.5–3.0", 0.78, -0.23],
+            [162, "1.00–1.25", "2.5–3.0", 1.35, -0.05],
+            [163, "1.00–1.25", "3.0–3.5", 1.18, -0.03]
           ]
         },
         {
           "id": "anchor",
-          "parent": "question",
-          "kind": "Hypothesis",
-          "state": "open",
-          "title": "Does a refined estimate agree better with published data?",
-          "summary": "First reproduce the old numbers. Then compare the revised measurement with MINERvA’s published data, one region of muon momentum at a time.",
-          "attribution": "Question summarized from the recorded research decision; not a claim of a separate preregistration.",
+          "kind": "Verification",
+          "title": "Check the numbers before asking Joseph",
+          "summary": "The director went back to the table of 205 regions and counted the exceptions again. All 14 matched. The largest difference appeared in region 128.",
+          "attribution": "The director recomputed the comparison from the same table. This verifies the arithmetic and shares the original simulation.",
           "sources": [
             {
-              "label": "Refined-estimator decision record",
-              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/DECISION-20261024-joseph-adopt-re2-2d-refined.md"
+              "label": "Director’s recomputation",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/state/2d-closeout/stageF/methods/re1/RE1-REPORT-2-RULINGS.md"
             }
-          ]
+          ],
+          "date": "2026-10-23",
+          "label": "Recount",
+          "detail": "At pT 0.70–0.85 and p∥ 1.5–2.0 GeV/c, refined minus original was −5.4537 σ_stat (standard error 0.4552 σ_stat). The director also checked the data comparison separately."
+        },
+        {
+          "id": "switch",
+          "label": "Rebuild",
+          "date": "2026-10-23",
+          "kind": "Decision",
+          "title": "Changing the method meant rebuilding the result",
+          "summary": "The director offered three choices. Joseph chose to change the background treatment and rebuild the uncertainties, comparisons and printed values that depended on it.",
+          "attribution": "The director recommended the full rebuild. Joseph chose that option and requested immediate integration of the earlier findings.",
+          "sources": [
+            {
+              "label": "Joseph’s rebuild decision",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/DECISION-20261023-joseph-2d-refined-integrate-ci.md"
+            }
+          ],
+          "detail": "The alternatives were to retain the original method and disclose its bias, or replace only the central estimate. Joseph chose to integrate the earlier findings immediately, ahead of the human reading round the director had recommended."
         },
         {
           "id": "stop",
-          "parent": "anchor",
           "state": "recorded",
           "date": "2026-10-24",
           "kind": "Stop",
@@ -51,13 +266,16 @@
             {
               "label": "Stop report · §1–2",
               "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/state/2d-closeout/stageF/methods/re2/RE2-PARTC-STOP.md"
+            },
+            {
+              "label": "First amendment",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/state/2d-closeout/stageF/methods/re2/RE2-BINDING-C-AMENDMENT-1.md"
             }
           ],
-          "handoff": ["Analysis agent", "Director"]
+          "label": "Missing value"
         },
         {
           "id": "repair",
-          "parent": "stop",
           "state": "recorded",
           "date": "2026-10-24",
           "kind": "Amendment",
@@ -70,11 +288,10 @@
               "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/state/2d-closeout/stageF/methods/re2/RE2-BINDING-C-AMENDMENT-1.md"
             }
           ],
-          "handoff": ["Director", "Analysis agent"]
+          "label": "Repair"
         },
         {
           "id": "diff",
-          "parent": "repair",
           "state": "recorded",
           "date": "2026-10-24",
           "kind": "Second stop",
@@ -85,13 +302,16 @@
             {
               "label": "Second amendment",
               "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/state/2d-closeout/stageF/methods/re2/RE2-BINDING-C-AMENDMENT-2.md"
+            },
+            {
+              "label": "Stop report · §1–2",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/state/2d-closeout/stageF/methods/re2/RE2-PARTC-STOP.md"
             }
           ],
-          "handoff": ["Analysis agent", "Director"]
+          "label": "Six differences"
         },
         {
           "id": "report",
-          "parent": "diff",
           "state": "recorded",
           "date": "2026-10-24",
           "kind": "Report",
@@ -108,16 +328,15 @@
               "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/DECISION-20261024-joseph-adopt-re2-2d-refined.md"
             }
           ],
-          "handoff": ["Analysis report", "Director review"]
+          "label": "Repeat check"
         },
         {
           "id": "decision",
-          "parent": "report",
           "kind": "Decision",
           "state": "recorded",
           "title": "Joseph adopts the refined estimate",
           "date": "2026-10-24",
-          "summary": "The director recommended the revised estimate of how often neutrinos interact, measured across two components of muon momentum. Joseph Bailey approved the estimate and its uncertainty matrix.",
+          "summary": "The director recommended a revised measurement of how often neutrinos interact. Joseph asked how the report informed the recommendation and approved the estimate and its uncertainty matrix.",
           "metrics": [
             {
               "value": "2.27",
@@ -132,7 +351,6 @@
               "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/DECISION-20261024-joseph-adopt-re2-2d-refined.md"
             }
           ],
-          "handoff": ["Director", "Joseph Bailey"],
           "plot": {
             "caption": "Share of bins within 5% of published values",
             "maximum": 100,
@@ -140,16 +358,16 @@
               ["Earlier", 82.9],
               ["Refined", 86.8]
             ]
-          }
+          },
+          "label": "Adoption"
         },
         {
           "id": "control",
-          "parent": "decision",
           "kind": "Limitation",
           "state": "limit",
           "title": "An older cross-check no longer matches",
           "date": "2026-10-24",
-          "summary": "The full-phase-space study's old reference control reproduces the previous estimator, but not the refined one. The validation ledger explicitly preserves this mismatch.",
+          "summary": "An older cross-check reproduced the previous total exactly at the precision quoted. The refined total differed. That earlier statement of agreement could no longer travel with the result.",
           "metrics": [
             {
               "value": "−0.14%",
@@ -163,15 +381,38 @@
               "label": "Validation ledger · VL177",
               "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/VALIDATION_LEDGER.md"
             }
+          ],
+          "label": "Mismatch"
+        },
+        {
+          "id": "question",
+          "kind": "Question",
+          "state": "open",
+          "title": "Can we recover a hidden signal?",
+          "summary": "MINERvA sees the particles a neutrino collision leaves behind. OmniFold adjusts simulated collisions until their detector traces look like the real ones. It then uses those simulations to estimate what happened before detection.",
+          "attribution": "Project overview by Joseph Bailey and collaborators. The following test uses simulated events with a known answer.",
+          "sources": [
+            {
+              "label": "Analysis overview",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/README.md"
+            },
+            {
+              "label": "Published MINERvA reference",
+              "url": "https://arxiv.org/abs/2106.16210"
+            }
+          ],
+          "label": "The physics",
+          "display": [
+            "Simulation test",
+            "Truth → Detector",
+            "Can we reverse the process?"
           ]
         },
         {
           "id": "shape",
-          "parent": "question",
-          "kind": "Hypothesis",
-          "state": "open",
+          "kind": "Retrospective",
           "title": "Could the analysis recover a signal hidden in simulated data?",
-          "summary": "An earlier test placed a bump at 0.3 GeV, below the physical mass range. It passed without changing the signal. The new plan moved the bump to 1.23 GeV and set the passing threshold before the run.",
+          "summary": "In June the team tried to hide a bump in a simulated mass distribution. They placed it at 0.3 GeV, below the physical range. The test appeared to pass without adding a signal. The October plan explains why.",
           "attribution": "Joseph Bailey authorized the corrected test. The plan was committed before submission.",
           "sources": [
             {
@@ -179,20 +420,49 @@
               "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/PREREG-20261012-5d-injected-w-closure.md"
             }
           ],
-          "date": "2026-10-12"
+          "date": "2026-10-12",
+          "label": "Empty test",
+          "display": [
+            "First injection",
+            "0.30 GeV",
+            "Below the physical range"
+          ],
+          "detail": "The physical mass range begins around 0.94 GeV. The diagram marks the center of the injected feature.",
+          "demo": "shape"
+        },
+        {
+          "id": "plan",
+          "label": "New rule",
+          "date": "2026-10-12",
+          "kind": "Test design",
+          "title": "Make an empty test fail",
+          "summary": "The revised plan put the bump at 1.23 GeV. It required proof that the simulated signal actually changed, then set a maximum remaining error before the analysis ran.",
+          "attribution": "Joseph authorized the corrected test. The preregistration does not identify the individual who ran it.",
+          "sources": [
+            {
+              "label": "Preregistered test",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/PREREG-20261012-5d-injected-w-closure.md"
+            }
+          ],
+          "detail": "A +30% Gaussian with width 0.15 GeV modifies truth W. The mean weight factor must reach at least 1.01. The residual-to-injected deviation ratio must be strictly below 0.20 in the feature region. The physical mass range begins around 0.94 GeV. The diagram marks the center of the injected feature.",
+          "display": [
+            "Corrected injection",
+            "1.23 GeV",
+            "Inside the physical range"
+          ],
+          "demo": "plan"
         },
         {
           "id": "closure",
-          "parent": "shape",
           "kind": "Evidence · narrow pass",
           "state": "recorded",
           "title": "The bump returns, narrowly",
           "date": "2026-10-13",
-          "summary": "In the mass range 1.1–1.4 GeV, the remaining error was 18% of the injected change. That cleared the 20% cutoff. Splitting the same region by available energy revealed cells up to 9.4% low.",
+          "summary": "In the one mass bin containing the feature, the remaining error was 18% of the injected change. That narrowly cleared the 20% cutoff.",
           "metrics": [
             {
               "value": "0.180 / 0.20",
-              "label": "Residual-to-injected deviation ratio / maximum allowed"
+              "label": "Residual fraction / strict upper limit"
             }
           ],
           "limit": "The test used simulated signal alone, one random seed and one mass bin. It cannot show that the full five-dimensional distribution is recovered or that uncertainty intervals are reliable.",
@@ -214,21 +484,427 @@
               ["Injected", 23.1],
               ["Remaining", 4.16]
             ]
-          }
+          },
+          "label": "Narrow pass",
+          "detail": "The positive control reached 1.0529. Only W = 1.1–1.4 GeV qualified as a feature bin. The ratio across all bins was 0.249, outside the decision rule.",
+          "display": ["Residual ÷ injected", "0.180", "Predeclared limit 0.20"]
+        },
+        {
+          "id": "joint",
+          "label": "Zoom in",
+          "date": "2026-10-13",
+          "kind": "Limitation",
+          "title": "Where did the method fall short?",
+          "summary": "The mass distribution looked close when all available energies were grouped together. Split the peak by energy and some regions fell as much as 9.4% short.",
+          "attribution": "The outcome records these joint cells as a diagnostic. The plan specified a verdict only for the mass projection.",
+          "sources": [
+            {
+              "label": "October 13 outcome and limitations",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/OUTCOME-20261013-5d-injected-w-closure-pass.md"
+            },
+            {
+              "label": "Validation ledger · VL176",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/VALIDATION_LEDGER.md"
+            }
+          ],
+          "limit": "One random seed and one feature bin cannot demonstrate recovery in all five variables.",
+          "display": ["Peak cells", "2.2–9.4% low", "Split by available energy"]
         },
         {
           "id": "coverage",
-          "parent": "shape",
           "kind": "Open question",
           "state": "open",
           "title": "How reliably do uncertainty intervals cover the truth?",
-          "summary": "Method coverage in two and five dimensions is a distinct validation problem. The public work register lists separate investigations; the narrow feature test does not answer it.",
+          "summary": "If the experiment were repeated, how often would the quoted range include the true value? Recovering one bump cannot answer that. The work register tracks separate studies in two and five dimensions.",
           "limit": "Open in the cited register snapshot; no current execution or outcome is inferred.",
           "attribution": "Public research work register, OI-200 and OI-201; graph summary.",
           "sources": [
             {
               "label": "Work register snapshot",
               "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/CURRENT_WORK.md"
+            }
+          ],
+          "label": "Reliability",
+          "display": [
+            "Next question",
+            "Coverage",
+            "How often does the interval include the truth?"
+          ]
+        },
+        {
+          "id": "parallel",
+          "label": "Four reviews",
+          "date": "2026-07-29",
+          "kind": "Parallel audit",
+          "title": "Can the checks catch a broken analysis?",
+          "summary": "Four AI sessions split up a review of an experimental method that uses the full pattern of particles in a collision. A coordinator checked the findings against the source code.",
+          "attribution": "The audit identifies two Codex sessions, one Gemini and one Claude. A and B distinguish the two Codex sessions on this map. Individual assignments are not inferred.",
+          "sources": [
+            {
+              "label": "Parallel audit · July 29",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/AUDIT-FINDINGS-20260729-B.md"
+            }
+          ],
+          "limit": "This July snapshot covers diagnostic PET development only. It establishes no publication uncertainty."
+        },
+        {
+          "id": "stale",
+          "label": "Stale brief",
+          "date": "2026-07-29",
+          "kind": "Rejected report",
+          "title": "One review started from the wrong setup",
+          "summary": "An old brief described a configuration the project had already moved past. The Gemini session warned of a memory problem for that setup. The coordinator discarded the report.",
+          "attribution": "The coordinating session documented the stale instructions and the rejected output in §6.",
+          "sources": [
+            {
+              "label": "Parallel audit · July 29",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/AUDIT-FINDINGS-20260729-B.md"
+            }
+          ],
+          "detail": "The review treated 40 million events on four ranks as the production configuration and also identified the wrong runtime record."
+        },
+        {
+          "id": "mutation",
+          "label": "Test failures",
+          "date": "2026-07-29",
+          "kind": "Experiment",
+          "title": "What if we change the code on purpose?",
+          "summary": "The audit tried six changes in memory. The tests noticed looser tolerances and swapped labels, but missed four changes to the physics setup. Select a change to inspect the outcome.",
+          "attribution": "The audit records the executed tests in §4. No repository files were modified by these probes.",
+          "sources": [
+            {
+              "label": "Parallel audit · July 29",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/AUDIT-FINDINGS-20260729-B.md"
+            }
+          ],
+          "demo": "mutations",
+          "detail": "The baseline already had 7 environment-related failures, 333 passes and one skip. “Missed” means the suite returned the same result as that baseline."
+        },
+        {
+          "id": "fixture",
+          "label": "Blind spot",
+          "date": "2026-07-29",
+          "kind": "Diagnosis",
+          "title": "The test copied its own answer",
+          "summary": "The tests built their examples from the same setting they were supposed to verify. When that setting changed, the expected answer changed with it.",
+          "attribution": "The coordinating report describes this failure in the provenance tests in §4.",
+          "sources": [
+            {
+              "label": "Parallel audit · July 29",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/AUDIT-FINDINGS-20260729-B.md"
+            }
+          ],
+          "limit": "This describes a historical test suite. An unchanged result here says nothing about the current code."
+        },
+        {
+          "id": "refute",
+          "label": "Countercheck",
+          "date": "2026-07-29",
+          "kind": "Correction",
+          "title": "A reviewer challenged the audit itself",
+          "summary": "A reviewer suspected that more files escaped verification because their names never appeared in the output. But the verifier also stayed silent when a file matched perfectly. Checking the underlying records refuted the wider claim.",
+          "attribution": "The reviewing session documented the refutation in §9. The original gap for two model files survived.",
+          "sources": [
+            {
+              "label": "Parallel audit · July 29",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/AUDIT-FINDINGS-20260729-B.md"
+            }
+          ],
+          "detail": "The verifier remapped absolute paths to the local checkout. The data loaders were covered. The vendored net.py and omnifold.py remained outside those bindings at that snapshot."
+        },
+        {
+          "id": "beam",
+          "label": "The beam",
+          "date": "2026-05-29",
+          "kind": "Question",
+          "title": "Why did the beam look so certain?",
+          "summary": "To measure how often neutrinos interact, you need to know how many flew through the detector. Compared with MINERvA’s published analysis, the result barely seemed to change when the simulated beam varied.",
+          "attribution": "The repair commit credits Claude Opus 4.8 as co-author. The record does not separate the roles of investigator and implementer.",
+          "sources": [
+            {
+              "label": "May run log",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/983e3568dba739a03ecdb21352efd7ad63909d12/2d-unfolding/2D_OMNIFOLD_RUN_LOG.md#L16"
+            },
+            {
+              "label": "Repair commit",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/commit/983e3568dba739a03ecdb21352efd7ad63909d12"
+            }
+          ],
+          "limit": "This is a May debugging record. The historical uncertainty products have been superseded.",
+          "detail": "Flux is the number of incoming neutrinos per unit area. Varying it probes how much an uncertain beam intensity affects the inferred interaction rate.",
+          "display": ["Beam intensity", "Φ", "Incoming neutrinos per unit area"]
+        },
+        {
+          "id": "denom",
+          "label": "Fixed divisor",
+          "date": "2026-05-29",
+          "kind": "Diagnosis",
+          "title": "Every simulated beam used the same divisor",
+          "summary": "The analysis varied how much each simulated event counted, but it always divided by the original beam intensity. That left out a major source of uncertainty.",
+          "attribution": "The repair commit credits Claude Opus 4.8 as co-author. The record does not separate the roles of investigator and implementer.",
+          "sources": [
+            {
+              "label": "May run log",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/983e3568dba739a03ecdb21352efd7ad63909d12/2d-unfolding/2D_OMNIFOLD_RUN_LOG.md#L16"
+            },
+            {
+              "label": "Repair commit",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/commit/983e3568dba739a03ecdb21352efd7ad63909d12"
+            }
+          ],
+          "detail": "The cross section scales as 1/Φ, where Φ is integrated neutrino flux. Each variation needs its own Φ in the denominator.",
+          "display": [
+            "Original calculation",
+            "σᵤ ∝ 1 / Φ₀",
+            "Same flux for every variation"
+          ]
+        },
+        {
+          "id": "rescale",
+          "label": "Rescaling",
+          "date": "2026-05-29",
+          "kind": "Repair",
+          "title": "The missing inputs were already saved",
+          "summary": "Each of 100 beam variations already had its own intensity recorded. Multiplying the previous results by the ratio of the original intensity to the varied one corrected the missing factor without retraining.",
+          "attribution": "The repair commit credits Claude Opus 4.8 as co-author. The record does not separate the roles of investigator and implementer.",
+          "sources": [
+            {
+              "label": "May run log",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/983e3568dba739a03ecdb21352efd7ad63909d12/2d-unfolding/2D_OMNIFOLD_RUN_LOG.md#L16"
+            },
+            {
+              "label": "Repair commit",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/commit/983e3568dba739a03ecdb21352efd7ad63909d12"
+            }
+          ],
+          "demo": "flux",
+          "detail": "The correction is Φ₀ / Φᵤ in each transverse momentum bin. Only the denominator changes in this repair.",
+          "display": [
+            "Correction factor",
+            "Φ₀ / Φᵤ",
+            "Example · fixed event count"
+          ]
+        },
+        {
+          "id": "exact",
+          "label": "Direct check",
+          "date": "2026-05-29",
+          "kind": "Verification",
+          "title": "Two routes gave identical bits",
+          "summary": "The updated analysis code used the varied intensity directly. For the recorded check on variation 99, its result matched the algebraic repair bit for bit.",
+          "attribution": "The repair commit credits Claude Opus 4.8 as co-author. The record does not separate the roles of investigator and implementer.",
+          "sources": [
+            {
+              "label": "May run log",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/983e3568dba739a03ecdb21352efd7ad63909d12/2d-unfolding/2D_OMNIFOLD_RUN_LOG.md#L16"
+            },
+            {
+              "label": "Repair commit",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/commit/983e3568dba739a03ecdb21352efd7ad63909d12"
+            }
+          ],
+          "limit": "The direct check covers one variation. Both routes shared inputs. This does not establish independent replication of the measurement.",
+          "display": [
+            "Flux variation 99",
+            "Bitwise match",
+            "Driver and algebraic repair"
+          ]
+        }
+      ],
+      "investigations": [
+        {
+          "title": "The pion mass",
+          "people": [
+            "Joseph Bailey",
+            "AI director",
+            "Audit agent",
+            "AI reviewer"
+          ],
+          "events": [
+            {
+              "id": "pion",
+              "roles": ["Joseph Bailey", "AI director"],
+              "exchange": true
+            },
+            {
+              "id": "sites",
+              "roles": ["Audit agent", "AI director"],
+              "exchange": true
+            },
+            {
+              "id": "review",
+              "roles": ["AI reviewer", "AI director"],
+              "exchange": true
+            },
+            {
+              "id": "count",
+              "roles": ["Audit agent", "AI director"],
+              "exchange": true
+            },
+            {
+              "id": "move",
+              "roles": ["Audit agent", "AI director"],
+              "exchange": true
+            },
+            {
+              "id": "keep",
+              "roles": ["AI director", "Joseph Bailey"],
+              "exchange": true
+            },
+            {
+              "id": "reopen",
+              "roles": ["Joseph Bailey", "AI director"],
+              "exchange": true
+            },
+            {
+              "id": "both",
+              "roles": ["Joseph Bailey", "AI director"],
+              "exchange": true
+            },
+            {
+              "id": "pilot",
+              "roles": ["AI director"]
+            }
+          ]
+        },
+        {
+          "title": "Hidden bias",
+          "people": ["Joseph Bailey", "AI director", "Analysis agent"],
+          "events": [
+            {
+              "id": "flag",
+              "roles": ["Analysis agent", "AI director"],
+              "exchange": true
+            },
+            {
+              "id": "anchor",
+              "roles": ["AI director"]
+            },
+            {
+              "id": "switch",
+              "roles": ["Joseph Bailey", "AI director"],
+              "exchange": true
+            },
+            {
+              "id": "stop",
+              "roles": ["Analysis agent", "AI director"],
+              "exchange": true
+            },
+            {
+              "id": "repair",
+              "roles": ["AI director", "Analysis agent"],
+              "exchange": true
+            },
+            {
+              "id": "diff",
+              "roles": ["Analysis agent", "AI director"],
+              "exchange": true
+            },
+            {
+              "id": "report",
+              "roles": ["Analysis agent", "AI director"],
+              "exchange": true
+            },
+            {
+              "id": "decision",
+              "roles": ["AI director", "Joseph Bailey"],
+              "exchange": true
+            },
+            {
+              "id": "control",
+              "roles": []
+            }
+          ]
+        },
+        {
+          "title": "A hidden signal",
+          "people": [],
+          "events": [
+            {
+              "id": "question",
+              "roles": []
+            },
+            {
+              "id": "shape",
+              "roles": []
+            },
+            {
+              "id": "plan",
+              "roles": []
+            },
+            {
+              "id": "closure",
+              "roles": []
+            },
+            {
+              "id": "joint",
+              "roles": []
+            },
+            {
+              "id": "coverage",
+              "roles": []
+            }
+          ]
+        },
+        {
+          "title": "Testing the tests",
+          "people": [
+            "Gemini agent",
+            "Coordinator",
+            "Review session",
+            "Claude agent",
+            "Codex A",
+            "Codex B"
+          ],
+          "events": [
+            {
+              "id": "parallel",
+              "roles": [
+                "Coordinator",
+                "Claude agent",
+                "Codex A",
+                "Codex B",
+                "Gemini agent"
+              ]
+            },
+            {
+              "id": "stale",
+              "roles": ["Gemini agent", "Coordinator"],
+              "exchange": true
+            },
+            {
+              "id": "mutation",
+              "roles": ["Coordinator"]
+            },
+            {
+              "id": "fixture",
+              "roles": ["Coordinator"]
+            },
+            {
+              "id": "refute",
+              "roles": ["Review session"]
+            }
+          ]
+        },
+        {
+          "title": "Beam intensity",
+          "people": [],
+          "events": [
+            {
+              "id": "beam",
+              "roles": []
+            },
+            {
+              "id": "denom",
+              "roles": []
+            },
+            {
+              "id": "rescale",
+              "roles": []
+            },
+            {
+              "id": "exact",
+              "roles": []
             }
           ]
         }

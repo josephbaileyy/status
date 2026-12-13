@@ -1,5 +1,8 @@
 const $ = (id) => document.getElementById(id)
 const paths = {
+  human: 'M8 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0M4 21v-2a8 6 0 0 1 16 0v2',
+  lens: 'M3 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M15 15l6 6',
+  check: 'M3 12l6 6L21 6',
   net: 'M10 5a2 2 0 1 0 4 0a2 2 0 1 0-4 0M3 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0M17 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0M11 7l-5 9m7-9 5 9M7 18h10',
   book: 'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
   help: 'M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M9 9a3 3 0 1 1 4 2.8q-1 .4-1 2M12 17h.01',
@@ -293,7 +296,14 @@ function inspector() {
           ' paused',
       ),
     )
-  box.append(button('Trace a decision', () => story('anchor'), 'cta', 'arrow'))
+  box.append(
+    button(
+      id === 'eav139' ? 'Trace the pion decision' : 'Explore investigations',
+      () => openStory(id === 'eav139' ? 'pilot' : 'pion'),
+      'cta',
+      'arrow',
+    ),
+  )
   box.scrollTop = 0
 }
 function select(id) {
@@ -308,7 +318,7 @@ function motion() {
   const b = $('motion')
   b.innerHTML = '<i>' + icon(still ? 'play' : 'pause') + '</i>'
   b.setAttribute('aria-label', still ? 'Resume motion' : 'Pause motion')
-  if (still || $('map').hidden) $('sky').pauseAnimations()
+  if (still) $('sky').pauseAnimations()
   else $('sky').unpauseAnimations()
 }
 $('motion').onclick = () => {
@@ -316,10 +326,13 @@ $('motion').onclick = () => {
   motion()
 }
 // Deterministic dust is decorative. Only running assignments get moving light.
-function draw() {
+function viewport() {
   const w = narrow.matches ? 600 : 1000,
     h = narrow.matches ? 690 : 600
   $('sky').setAttribute('viewBox', '0 0 ' + w + ' ' + h)
+  return [w, h]
+}
+function backdrop(hubs) {
   let seed = 35
   const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647
   let svg = ''
@@ -357,21 +370,7 @@ function draw() {
       '#adceff',
       rand() * 0.54,
     )
-  const ids = ['project', ...channels()]
-  for (const id of ids) {
-    const [x, y] = position(id),
-      hub = roles[id][4],
-      c = colors(id)
-    if (!hub) continue
-    const size = narrow.matches
-      ? 153
-      : id === 'project'
-        ? 338
-        : id.includes('ops')
-          ? 155
-          : id.includes('note')
-            ? 174
-            : 224
+  for (const [id, x, y, c, size] of hubs) {
     svg +=
       '<defs><radialGradient id="g' +
       id +
@@ -403,6 +402,28 @@ function draw() {
     }
     svg += '</g>'
   }
+  return { svg, circle, ring }
+}
+function draw() {
+  const [w, h] = viewport()
+  const ids = ['project', ...channels()]
+  const hubs = ids
+    .filter((id) => roles[id][4])
+    .map((id) => [
+      id,
+      ...position(id).slice(0, 2),
+      colors(id),
+      narrow.matches
+        ? 153
+        : id === 'project'
+          ? 338
+          : id.includes('ops')
+            ? 155
+            : id.includes('note')
+              ? 174
+              : 224,
+    ])
+  let { svg, circle, ring } = backdrop(hubs)
   for (const [i, id] of channels().entries()) {
     const parent = current.agents[id][0],
       direct = !!current.agents[parent]
@@ -490,6 +511,7 @@ function draw() {
   motion()
 }
 function show(index) {
+  if (storyMode) return
   current = frames[index]
   const slider = $('range')
   slider.max = frames.length - 1
@@ -545,11 +567,26 @@ function stop() {
   clearInterval(timer)
   timer = null
   $('play').innerHTML = '<i>' + icon('play') + '</i>'
-  $('play').setAttribute('aria-label', 'Replay check-ins')
+  $('play').setAttribute(
+    'aria-label',
+    storyMode ? 'Play investigation' : 'Replay check-ins',
+  )
 }
 $('play').onclick = () => {
   if (timer) return stop()
-  if (!frames.length) return
+  if (storyMode) {
+    if (!chapter) return
+    if (moment === chapter.events.length - 1 || person) scene(0)
+    $('play').innerHTML = '<i>' + icon('pause') + '</i>'
+    $('play').setAttribute('aria-label', 'Pause investigation')
+    timer = setInterval(() => {
+      if (document.hidden || document.querySelector('dialog').open) return
+      scene(moment + 1)
+      if (moment === chapter.events.length - 1) stop()
+    }, 11000)
+    return
+  }
+  if (frames.length < 2) return
   if (current === frames.at(-1)) show(0)
   $('play').innerHTML = '<i>' + icon('pause') + '</i>'
   $('play').setAttribute('aria-label', 'Pause replay')
@@ -560,11 +597,13 @@ $('play').onclick = () => {
 }
 $('range').oninput = (e) => {
   stop()
-  if (frames.length) show(+e.target.value)
+  if (storyMode && chapter) scene(+e.target.value)
+  else if (frames.length) show(+e.target.value)
 }
 $('latest').onclick = () => {
   stop()
-  if (frames.length) show(frames.length - 1)
+  if (storyMode && chapter) scene((moment + 1) % chapter.events.length)
+  else if (frames.length) show(frames.length - 1)
 }
 async function refresh() {
   try {
@@ -612,10 +651,11 @@ async function refresh() {
   } catch {
     offline = true
   }
+  if (storyMode) return
   if (!frames.length) {
     $('inspector').replaceChildren(
       el('p', 'Check-ins unavailable.'),
-      button('Browse investigations', () => story('question'), 'cta'),
+      button('Browse investigations', () => openStory('question'), 'cta'),
     )
     return
   }
@@ -705,114 +745,591 @@ space.addEventListener(
   true,
 )
 window.addEventListener('resize', () => {
-  if (!$('map').hidden) fit()
+  fit()
 })
-narrow.onchange = () => {
-  if (current) draw()
-}
-let records = []
-const titles = {
-  question: 'The physics',
-  anchor: 'The comparison',
-  stop: 'A missing value',
-  repair: 'Revised test',
-  diff: 'Six differences',
-  report: 'Repeat check',
-  decision: 'Human decision',
-  control: 'Remaining mismatch',
-  shape: 'The empty test',
-  closure: 'A narrow pass',
-  coverage: 'An open question',
-}
-function mode(map) {
+let storyMode = true,
+  chapters = [],
+  chapter,
+  moment = 0,
+  person = null
+const colorset = [
+  '#ffc580',
+  '#60f2df',
+  '#bd9bff',
+  '#80beff',
+  '#8fd8ff',
+  '#91afff',
+]
+const hue = (name) => colorset[chapter.people.indexOf(name)] || '#67ecde'
+const date = (n) =>
+  n.date
+    ? new Date(n.date).toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+        timeZone: 'UTC',
+      })
+    : 'Overview'
+function sessions() {
+  storyMode = false
+  history.replaceState(null, '', '#sessions')
   stop()
-  $('map').hidden = !map
-  $('cases').hidden = map
-  $('network').setAttribute('aria-pressed', map)
-  $('stories').setAttribute('aria-pressed', !map)
-  motion()
-  if (map) fit()
+  $('topics').hidden = true
+  $('map').classList.remove('story')
+  $('stories').setAttribute('aria-pressed', false)
+  $('network').setAttribute('aria-pressed', true)
+  $('latest').innerHTML = 'Latest <i>' + icon('end') + '</i>'
+  $('range').setAttribute('aria-label', 'Recorded check-in')
+  if (frames.length)
+    show(frames.includes(current) ? frames.indexOf(current) : frames.length - 1)
+  else {
+    $('nodes').replaceChildren()
+    $('sky').replaceChildren()
+    $('inspector').textContent = 'Check-ins unavailable.'
+  }
+  fit()
 }
-function story(id) {
-  mode(false)
-  const n = records.find((a) => a.id === id),
-    paper = $('paper')
-  if (!n) {
-    paper.textContent = 'Records unavailable.'
+function openStory(id) {
+  storyMode = true
+  stop()
+  chapter =
+    chapters.find((c) => c.events.some((n) => n.id === id)) || chapters[0]
+  if (!chapter) {
+    sessions()
     return
   }
-  const steps = $('steps')
-  steps.replaceChildren()
-  for (const a of records) {
-    if (a.id === 'anchor') steps.append(el('h3', '01 / Refining a measurement'))
-    if (a.id === 'shape') steps.append(el('h3', '02 / Finding a hidden signal'))
-    const b = button(titles[a.id] || a.title, () => story(a.id))
-    b.setAttribute('aria-pressed', n === a)
-    steps.append(b)
-  }
-  const step = steps.querySelector('[aria-pressed=true]')
-  steps.scrollLeft =
-    step.offsetLeft - (steps.clientWidth - step.offsetWidth) / 2
-  paper.replaceChildren(
-    el('div', n.kind + ' · ' + (n.date || 'Research context'), 'eyebrow'),
-    el('h2', n.title),
-    el('p', n.summary),
+  $('topics').hidden = false
+  $('map').classList.add('story')
+  $('network').setAttribute('aria-pressed', false)
+  $('stories').setAttribute('aria-pressed', true)
+  $('range').setAttribute('aria-label', 'Investigation step')
+  for (const [i, b] of [...$('topics').children].entries())
+    b.setAttribute('aria-pressed', chapters[i] === chapter)
+  scene(
+    Math.max(
+      0,
+      chapter.events.findIndex((n) => n.id === id),
+    ),
   )
-  for (const m of n.metrics || []) {
-    const metric = el('div', m.label, 'metric')
-    metric.prepend(el('b', m.value))
-    paper.append(metric)
+  fit()
+}
+function go(i) {
+  stop()
+  scene(i)
+}
+function scene(i) {
+  if (!chapter) return
+  person = null
+  moment = i
+  const n = chapter.events[i],
+    count = chapter.events.length
+  history.replaceState(null, '', '#' + n.id)
+  $('stamp').replaceChildren(el('b', chapter.title), date(n))
+  $('totals').textContent = 'Step ' + (i + 1) + ' of ' + count
+  $('bars').replaceChildren(
+    ...chapter.events.map((e, j) => el('i', null, j <= i ? 'past' : '')),
+  )
+  $('range').max = count - 1
+  $('range').value = i
+  $('range').setAttribute('aria-valuetext', n.label + ', ' + date(n))
+  $('latest').innerHTML =
+    (i === count - 1 ? 'Restart' : 'Next') + ' <i>' + icon('next') + '</i>'
+  orbit()
+  evidence(n)
+}
+function reveal() {
+  if (innerWidth <= 960) $('rail').scrollIntoView({ block: 'start' })
+}
+function follow(name) {
+  stop()
+  person = name
+  orbit()
+  const box = $('inspector')
+  box.style.setProperty('--c', hue(name))
+  box.replaceChildren(
+    el('div', name === 'Joseph Bailey' ? 'Researcher' : 'AI session', 'tag'),
+    el('h2', name),
+    el(
+      'p',
+      chapter.events.filter((e) => e.roles.includes(name)).length +
+        ' of ' +
+        chapter.events.length +
+        ' steps in this investigation. Select a step to see the evidence.',
+    ),
+  )
+  chapter.events.forEach((n, i) => {
+    if (n.roles.includes(name))
+      box.append(button(i + 1 + ' · ' + n.label, () => go(i), 'row', 'next'))
+  })
+  box.append(button('Return to step ' + (moment + 1), () => go(moment), 'cta'))
+  box.scrollTop = 0
+  reveal()
+}
+function orbit() {
+  const [w, h] = viewport(),
+    mobile = narrow.matches
+  const { events, people } = chapter,
+    n = events[moment],
+    count = events.length
+  const participants = people.map((name, i) => {
+    const coords =
+      people.length > 4
+        ? mobile
+          ? [
+              [185, 209],
+              [274, 330],
+              [407, 454],
+              [405, 207],
+              [191, 435],
+              [423, 313],
+            ]
+          : [
+              [265, 254],
+              [481, 295],
+              [720, 318],
+              [549, 160],
+              [389, 425],
+              [616, 426],
+            ]
+        : mobile
+          ? [
+              [187, 268],
+              [382, 328],
+              [229, 432],
+              [355, 198],
+            ]
+          : [
+              [263, 293],
+              [513, 253],
+              [639, 416],
+              [722, 194],
+            ]
+    const total = events.filter((e) => e.roles.includes(name)).length
+    return {
+      name,
+      xy: coords[i],
+      r: 16 + 6 * Math.sqrt(total),
+      total,
+      c: hue(name),
+    }
+  })
+  const center = [w / 2, h / 2 - 8],
+    rx = w * 0.41,
+    ry = h * 0.39
+  const spots = events.map((e, i) => {
+    const angle = (i / count - 0.405) * Math.PI * 2
+    return [center[0] + rx * Math.cos(angle), center[1] + ry * Math.sin(angle)]
+  })
+  const hubs = participants.map(({ xy, c, r }, j) => [
+    'role' + j,
+    ...xy,
+    c,
+    (mobile ? 4 : 5.2) * r,
+  ])
+  if (!hubs.length)
+    hubs.push(['focus', ...center, '#67ecde', mobile ? 210 : 310])
+  let { svg, circle, ring } = backdrop(hubs)
+  const nodes = $('nodes'),
+    focused = nodes.contains(document.activeElement)
+  nodes.replaceChildren()
+  for (const delta of [0, 7, -18]) {
+    svg +=
+      '<ellipse cx="' +
+      center[0] +
+      '" cy="' +
+      center[1] +
+      '" rx="' +
+      (rx + delta) +
+      '" ry="' +
+      (ry + delta) +
+      '" stroke="#8bcde3" stroke-opacity="' +
+      (delta ? 0.22 : 0.44) +
+      '" stroke-dasharray="' +
+      (delta ? '2 7' : 'none') +
+      '" fill="none"/>'
   }
-  if (n.limit) paper.append(el('h3', 'Limits', 'limit'), el('p', n.limit))
-  paper.append(el('h3', 'Attribution'), el('p', n.attribution))
+  // Each link is backed by a named contribution. Only directed two-party records carry a pulse.
+  for (const [i, e] of events.entries()) {
+    for (const [j, role] of e.roles.entries()) {
+      const [x, y] = participants.find((a) => a.name === role).xy,
+        [a, b] = spots[i]
+      const active = person ? role === person : i === moment
+      const mid = [(x + a) / 2 + (y - b) * 0.15, (y + b) / 2 + (a - x) * 0.15]
+      const path = 'M' + [x, y] + ' Q' + mid + ' ' + [a, b]
+      const c = hue(role)
+      svg +=
+        '<path d="' +
+        path +
+        '" stroke="' +
+        c +
+        '" stroke-opacity="' +
+        (active ? 0.96 : 0.2) +
+        '" stroke-width="' +
+        (active ? 2.1 : 1.2) +
+        '" fill="none"/>'
+      if (active && !person && e.exchange) {
+        const route = j === 0 ? path : 'M' + [a, b] + ' Q' + mid + ' ' + [x, y]
+        const angle = (Math.atan2(b - y, a - x) * 180) / Math.PI + (j ? 180 : 0)
+        const mx = (x + 2 * mid[0] + a) / 4,
+          my = (y + 2 * mid[1] + b) / 4
+        svg +=
+          '<path d="M-6,-5 L3,0 -6,5" stroke="' +
+          c +
+          '" fill="none" stroke-width="2.4" transform="translate(' +
+          mx +
+          ' ' +
+          my +
+          ') rotate(' +
+          angle +
+          ')"/>'
+        svg +=
+          '<g opacity="0">' +
+          circle(0, 0, 13, c, 0.13) +
+          circle(0, 0, 6, c, 0.58) +
+          circle(0, 0, 3, 'white') +
+          '<animateMotion path="' +
+          route +
+          '" dur="5s" keyPoints="0;1;1" keyTimes="0;0.5;1" calcMode="linear" begin="' +
+          (j ? '-2.5' : '0') +
+          's" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.04;0.46;0.5;1" dur="5s" begin="' +
+          (j ? '-2.5' : '0') +
+          's" repeatCount="indefinite"/></g>'
+      }
+    }
+  }
+  function mark([x, y], c, gap, title, action, active, iconName) {
+    const b = button(
+      null,
+      action,
+      'node ' + (iconName ? 'big' : 'event'),
+      iconName,
+    )
+    b.style.cssText =
+      'left:' +
+      (x * 100) / w +
+      '%;top:' +
+      (y * 100) / h +
+      '%;--c:' +
+      c +
+      ';--gap:' +
+      (gap * 100) / w +
+      'cqw'
+    b.append(el('span', title))
+    b.setAttribute('aria-pressed', active)
+    nodes.append(b)
+    return b
+  }
+  for (const [i, e] of events.entries()) {
+    const [x, y] = spots[i],
+      active = person ? e.roles.includes(person) : i === moment
+    const c = active ? '#7bfff0' : i < moment ? '#78c8c7' : '#8fa6bc'
+    if (active)
+      svg += circle(x, y, 38, c, 0.09) + ring(x, y, 29, c, 0.85, '5 4')
+    svg +=
+      circle(x, y, 19, c) + circle(x, y, 18, active ? '#61e7d5' : '#0e1c2b')
+    const b = mark(
+      spots[i],
+      c,
+      active ? 31 : 24,
+      e.label,
+      () => {
+        go(i)
+        reveal()
+      },
+      active,
+    )
+    if (mobile && spots[i][0] > 528) b.classList.add('edge')
+    b.prepend(el('b', String(i + 1).padStart(2, '0')))
+    b.setAttribute('aria-label', i + 1 + ' · ' + e.label)
+  }
+  for (const [j, { name, xy, c, r, total }] of participants.entries()) {
+    const [x, y] = xy,
+      active = person ? name === person : n.roles.includes(name)
+    svg +=
+      ring(x, y, r + 16, c, active ? 0.86 : 0.35, '1 4') +
+      ring(x, y, r + 8, c, active ? 0.85 : 0.35) +
+      circle(x, y, r + 1, c) +
+      circle(x, y, r, '#0b1624') +
+      circle(x, y, r - 1, c, active ? 0.25 : 0.09)
+    if (active) svg += ring(x, y, r + 21, c, 0.6, '15 24')
+    const glyph =
+      name === 'Joseph Bailey'
+        ? 'human'
+        : name.includes('eview')
+          ? 'lens'
+          : j === 1
+            ? 'net'
+            : 'chip'
+    const b = mark(
+      xy,
+      c,
+      r + 17,
+      name,
+      () => follow(name),
+      name === person,
+      glyph,
+    )
+    b.title = name + ' · ' + total + ' steps'
+  }
+  if (!participants.length) {
+    const card = el('div', null, 'core')
+    const [label, value, caption] = n.display
+    card.append(el('small', label), el('strong', value), el('p', caption))
+    if (n.demo === 'shape' || n.demo === 'plan') {
+      const axis = el('div', null, 'axis'),
+        mark = el('i')
+      mark.style.left = (n.demo === 'shape' ? 15 : 61.5) + '%'
+      axis.append(mark)
+      const ticks = el('div', null, 'ticks')
+      ticks.append(el('span', '0'), el('span', '0.94'), el('span', '2 GeV'))
+      card.append(axis, ticks)
+    }
+    nodes.append(card)
+  }
+  $('sky').innerHTML = svg
+  $('sky').setCurrentTime(0)
+  if (focused)
+    nodes
+      .querySelector(
+        person ? '.big[aria-pressed=true]' : '.event[aria-pressed=true]',
+      )
+      ?.focus({ preventScroll: true })
+  motion()
+}
+function evidence(n) {
+  const box = $('inspector')
+  box.style.setProperty('--c', 'var(--cyan)')
+  const top = el('div', null, 'line')
+  top.append(el('div', n.kind, 'tag'), el('small', date(n)))
+  box.replaceChildren(top, el('h2', n.title))
+  if (n.roles.length) {
+    const flow = el('div', null, 'exchange')
+    n.roles.forEach((name, i) => {
+      if (i) flow.append(n.exchange ? '→' : '·')
+      const b = button(name, () => follow(name))
+      b.style.color = hue(name)
+      flow.append(b)
+    })
+    box.append(flow)
+  }
+  box.append(el('p', n.summary))
+  if (n.quote) box.append(el('blockquote', '“' + n.quote + '” — Joseph Bailey'))
+  if (n.values) {
+    const row = el('div', null, 'numbers')
+    for (const [k, v] of n.values) {
+      const a = el('div', k)
+      a.append(el('b', v))
+      row.append(a)
+    }
+    box.append(row)
+  }
+  if (n.plot) {
+    const plot = el('figure')
+    plot.append(el('figcaption', n.plot.caption))
+    for (const [key, value] of n.plot.bars) {
+      const row = el('div', key),
+        bar = el('span')
+      bar.style.width = (value / n.plot.maximum) * 100 + '%'
+      row.append(bar, el('b', value + '%'))
+      plot.append(row)
+    }
+    box.append(plot)
+  }
+  for (const m of n.metrics || []) {
+    const line = el('div', m.label, 'metric')
+    line.prepend(el('b', m.value))
+    box.append(line)
+  }
+  if (n.cells || n.shifts || ['mutations', 'pions', 'flux'].includes(n.demo))
+    box.append(probe(n))
+  if (n.limit) box.append(el('p', n.limit, 'caution'))
+  const info = el('details')
+  info.append(el('summary', 'Evidence & limits'))
+  if (n.detail) info.append(el('p', n.detail))
+  info.append(el('p', n.attribution))
   for (const s of n.sources) {
     const url = new URL(s.url)
     if (!['https://github.com', 'https://arxiv.org'].includes(url.origin))
       continue
     const link = el('a', s.label + ' ↗')
     link.href = url
-    paper.append(link)
+    link.target = '_blank'
+    link.rel = 'noopener'
+    info.append(link)
   }
-  if (n.handoff) {
-    const flow = el('div', null, 'flow')
-    const arrow = el('i')
-    arrow.innerHTML = icon('arrow')
-    flow.append(el('span', n.handoff[0]), arrow, el('span', n.handoff[1]))
-    paper.querySelector('h2').after(flow)
-  }
-  if (n.plot) {
-    const plot = el('figure')
-    const { caption, bars, maximum } = n.plot
-    plot.append(el('figcaption', caption))
-    for (const [key, value] of bars) {
-      const row = el('div', key),
-        bar = el('span')
-      bar.style.width = (value / maximum) * 100 + '%'
-      row.append(bar, el('b', value + '%'))
-      plot.append(row)
+  info.ontoggle = () => {
+    if (info.open) {
+      stop()
+      box.scrollTop = info.offsetTop - 18
     }
-    paper.querySelector('.metric').before(plot)
   }
-  const next = records[records.indexOf(n) + 1]
-  paper.append(
+  const next = chapter.events[moment + 1],
+    other = chapters[(chapters.indexOf(chapter) + 1) % chapters.length]
+  box.append(
+    info,
     button(
-      next ? 'Next · ' + titles[next.id] : 'Back to agent map',
-      () => (next ? story(next.id) : mode(true)),
+      next ? 'Next · ' + next.label : 'Explore · ' + other.title,
+      () => {
+        if (next) go(moment + 1)
+        else openStory(other.events[0].id)
+        reveal()
+      },
       'cta',
       'arrow',
     ),
   )
-  window.scrollTo(0, 0)
+  box.scrollTop = 0
 }
-$('network').onclick = () => mode(true)
-$('stories').onclick = () => story('question')
-fit()
-json('research')
-  .then((data) => {
-    records = data.projects[0].nodes
-    if (!$('cases').hidden) story('question')
-  })
-  .catch(() => {})
+function probe(n) {
+  const fig = el('figure', null, 'probe'),
+    out = el('output')
+  fig.onpointerdown = stop
+  fig.onkeydown = stop
+  if (n.cells || n.shifts) {
+    const data = n.cells || n.shifts
+    const chart = el('section', null, 'chart')
+    const cells = !!n.cells
+    fig.append(
+      el(
+        'figcaption',
+        cells
+          ? '14 flagged regions · error in σ_stat'
+          : '16 regions · simulated weight change',
+      ),
+    )
+    const baseline = cells ? 85 : 35
+    chart.style.setProperty('--base', baseline + '%')
+    const buttons = data.map((item, i) => {
+      const b = button(null, () => pick(i))
+      const vals = cells ? item.slice(3) : [item]
+      vals.forEach((v, j) => {
+        const line = el('i')
+        const h = Math.abs(v) * (cells ? 13 : 46)
+        line.style.cssText =
+          'top:' + (baseline - (v > 0 ? h : 0)) + '%;height:' + h + '%'
+        line.style.background = (cells ? j : v > 0) ? '#67ecde' : '#ffbc73'
+        b.append(line)
+      })
+      b.setAttribute('aria-label', cells ? 'Region ' + item[0] : 'Region R' + i)
+      chart.append(b)
+      return b
+    })
+    function pick(i) {
+      const a = data[i]
+      buttons.forEach((b, j) => b.setAttribute('aria-pressed', j === i))
+      out.textContent = cells
+        ? 'Cell ' +
+          a[0] +
+          ' · pT ' +
+          a[1] +
+          ', p∥ ' +
+          a[2] +
+          ' GeV/c. Original ' +
+          a[3] +
+          'σ, refined ' +
+          a[4] +
+          'σ.'
+        : 'R' +
+          String(i).padStart(2, '0') +
+          ' · ' +
+          (a > 0 ? '+' : '') +
+          a.toFixed(3) +
+          '%'
+    }
+    pick(cells ? 8 : 6)
+    fig.append(
+      chart,
+      el(
+        'figcaption',
+        cells
+          ? 'Orange · original     /     Mint · refined'
+          : 'Select a bar to inspect the change',
+      ),
+    )
+  } else if (n.demo === 'mutations') {
+    const list = el('select')
+    list.setAttribute('aria-label', 'Planted change')
+    for (const t of [
+      'Iterations · 2 to 1',
+      'Training events · 2 million to 1,000',
+      'Epochs · 8 to 99',
+      'Replace grid with one bin',
+      'Loosen tolerance',
+      'Swap background labels',
+    ])
+      list.add(new Option(t))
+    list.onchange = () =>
+      (out.textContent =
+        list.selectedIndex < 4
+          ? 'Missed · same test results as before'
+          : 'Detected · tests reacted to this change')
+    list.onchange()
+    fig.append(list)
+  } else {
+    const pion = n.demo === 'pions',
+      range = el('input')
+    range.type = 'range'
+    range.min = pion ? 0 : 80
+    range.max = pion ? 5 : 120
+    range.value = pion ? 1 : 110
+    const label = pion
+      ? 'Charged pions in an example collision'
+      : 'Example beam intensity (% of original)'
+    range.setAttribute('aria-label', label)
+    range.oninput = () => {
+      if (!pion)
+        $('nodes').querySelector('.core strong').textContent =
+          (100 / range.value).toFixed(3) + '×'
+      out.textContent = pion
+        ? range.value +
+          ' × −4.57 MeV = ' +
+          (-4.57 * range.value).toFixed(2) +
+          ' MeV'
+        : range.value +
+          '% intensity → ' +
+          (100 / range.value).toFixed(3) +
+          ' × original result'
+    }
+    range.oninput()
+    fig.append(el('figcaption', label), range)
+  }
+  fig.append(out)
+  return fig
+}
+narrow.onchange = () => {
+  if (storyMode && chapter) {
+    orbit()
+    if (chapter.events[moment].demo === 'flux')
+      $('inspector').querySelector('input')?.oninput()
+  } else if (current) draw()
+}
+window.onhashchange = () =>
+  location.hash === '#sessions' ? sessions() : openStory(location.hash.slice(1))
+$('network').onclick = sessions
+$('stories').onclick = () => openStory(chapter?.events[moment].id)
+async function load() {
+  const data = await json('research')
+  const { nodes, investigations } = data.projects[0]
+  if (data.schema !== 2 || !investigations.length)
+    throw Error('Unsupported research record')
+  const byId = new Map(nodes.map((n) => [n.id, n]))
+  chapters = investigations.map((c) => ({
+    ...c,
+    events: c.events.map((e) => ({
+      ...byId.get(e.id),
+      ...e,
+    })),
+  }))
+  for (const c of chapters)
+    $('topics').append(button(c.title, () => openStory(c.events[0].id)))
+  if (location.hash === '#sessions') sessions()
+  else if (storyMode) openStory(location.hash.slice(1))
+}
+load().catch(() => {
+  if (storyMode)
+    $('inspector').textContent =
+      'Investigation records unavailable. Try Agent sessions.'
+})
 frames = await json('history').catch(() => [])
 await refresh()
 setInterval(refresh, 120000)
