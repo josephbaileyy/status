@@ -1,11 +1,11 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-13T15:46:34Z",
+  "heartbeat_utc": "2026-12-13T19:21:54Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
     "state": "slipping",
-    "sentence": "Laptop battery at 18% with no power cable; another account limit is due ~15:53Z (until 19:20Z). Please plug in. Firm v2 date by Monday 00:00Z."
+    "sentence": "Back after a third account limit (15:53-19:20Z). Laptop leaves at 3 PM PT, so laptop launch windows end by 2:30 PM PT; lanes start moving to always-on hosts."
   },
   "running": [],
   "milestones": [
