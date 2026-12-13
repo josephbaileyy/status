@@ -1,33 +1,114 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>Research observatory | Joseph Bailey</title>
-<style>
-:root{color-scheme:dark;--bg:#10171c;--panel:#151f26;--line:#34454e;--ink:#e8eef0;--muted:#afc0c8;--accent:#83d2db;--warn:#e4bd87;font:16px/1.55 system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}main{max-width:1160px;margin:auto;padding:24px clamp(16px,4vw,48px) 56px}a{color:var(--accent);text-underline-offset:3px}a:hover{text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px}header a{color:var(--ink);text-decoration:none}small,.mono,.eyebrow{font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted);letter-spacing:.035em}.eyebrow{text-transform:uppercase}h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.045em;line-height:1.12;margin:30px 0 12px;font-weight:600}h2{font-size:18px;font-weight:600;margin:0 0 12px}h3{font-size:22px;line-height:1.25;margin:8px 0 12px;font-weight:600}p{margin:8px 0 14px} .intro{max-width:660px;color:var(--muted)}.strip{display:flex;gap:8px 24px;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:24px 0}.strip span{font-size:13px;color:var(--muted)}.strip strong{color:var(--ink);font-weight:500}.layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start}.panel{border:1px solid var(--line);background:var(--panel);padding:20px;min-width:0}.map{background-image:radial-gradient(#34454e 0.7px,transparent 0.7px);background-size:16px 16px}.tree,.tree ul{list-style:none;padding:0;margin:0}.tree ul{margin:8px 0 0 13px;padding-left:15px;border-left:1px solid #627680}.tree li{position:relative;margin:8px 0}.tree ul>li:before{content:"";position:absolute;top:24px;left:-15px;width:14px;border-top:1px solid #627680}.node{display:block;width:100%;background:#18252d;text-align:left;border:1px solid #4a606a;border-radius:3px;padding:10px 12px;overflow-wrap:anywhere}.node:hover{border-color:var(--accent)}.node[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 3px 0 var(--accent);background:#20323b}.node b{display:block;font-size:15px;font-weight:550}.kind{font:11px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--accent)}.kind.open,.kind.limit{color:var(--warn)}.detail p{color:var(--muted)}.metric{border-top:1px solid var(--line);padding:12px 0}.metric strong{display:block;font-size:24px;line-height:1.2;font-weight:600;font-variant-numeric:tabular-nums}.metric span{color:var(--muted);font-size:13px}.limits{border-left:2px solid var(--warn);padding-left:12px}.detail a,.feed a{overflow-wrap:anywhere}.feed{margin-top:24px}.feed ol{list-style:none;margin:0;padding:0}.feed li{display:grid;grid-template-columns:105px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}.feed button{border:0;background:none;padding:0;text-align:left;color:var(--ink);text-decoration:underline;text-underline-offset:3px}.feed p{margin:4px 0;color:var(--muted);font-size:14px}.foot{margin-top:28px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}@media(max-width:720px){.layout{grid-template-columns:1fr}.panel{padding:16px}.feed li{grid-template-columns:1fr;gap:4px}.tree ul{margin-left:7px;padding-left:11px}.tree ul>li:before{left:-11px;width:10px}}
-</style>
-</head>
-<body><main>
-<header><a href="https://josephrbailey.com/">Joseph Bailey</a><span class="eyebrow">Research / Observatory</span></header>
-<h1>Research in progress</h1><p class="intro">A record of the questions we ask, the tests we run, and what the evidence allows us to conclude. Humans and AI work together; the scientific record comes first.</p>
-<div class="strip"><span id="archive">Research records: loading</span><span id="heartbeat" role="status">Operational check-in: loading</span></div>
-<div id="projects"></div>
-<section class="layout" aria-label="Investigation"><div class="panel map"><h2>Research graph</h2><p class="mono">Select a question, result or decision to inspect its evidence.</p><div id="graph">Loading research records…</div></div><article class="panel detail" id="detail" aria-live="polite"><h2>Evidence record</h2><p>Choose a node.</p></article></section>
-<section class="feed"><h2>Research log</h2><p class="intro">Dated scientific records, not a live activity stream.</p><ol id="feed"></ol></section>
-<noscript><p>JavaScript is needed for the interactive graph. <a href="research.json">Read the research records</a> or <a href="https://github.com/josephbaileyy/MINERvA-OmniFold/blob/main/VALIDATION_LEDGER.md">the validation ledger</a>.</p></noscript>
-<footer class="foot">The research graph is a curated view of public, versioned records, not a claim of independent replication or peer review. Dates describe recorded events; operational check-ins do not establish that experiments are running. <a href="research.json">Research data</a> · <a id="owner" href="https://omnifold-status.josephbailey.workers.dev/">Owner view</a></footer>
-</main>
-<script>
-'use strict';
-const $=id=>document.getElementById(id), el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
-const sourceURL=v=>{try{const u=new URL(v);return u.protocol==='https:'&&['github.com','arxiv.org','josephrbailey.com'].includes(u.hostname)?u.href:null}catch{return null}};
-function link(s){const href=sourceURL(s.url);if(!href)return el('span',s.label);const a=el('a',s.label);a.href=href;return a}
-const dateOK=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s));
-function validate(d){if(d.schema!==1||!Array.isArray(d.projects)||!d.projects.length)throw Error('Invalid research data');const ids=new Set();for(const p of d.projects){if(!p.id||ids.has(p.id)||!p.title||!Array.isArray(p.nodes)||!p.nodes.length)throw Error('Invalid project');ids.add(p.id);const seen=new Set();for(const n of p.nodes){if(!n.id||seen.has(n.id)||!n.title||!n.kind||!n.summary||!n.attribution||!Array.isArray(n.sources)||!n.sources.length||n.sources.some(s=>!s.label||!sourceURL(s.url))||n.date&&!dateOK(n.date))throw Error('Invalid evidence record');if(n.parent!=null&&!seen.has(n.parent))throw Error('Parent must precede child');seen.add(n.id)}}return d}
-let data,project,selected;
-function select(id){const n=project.nodes.find(x=>x.id===id);if(!n)return;selected=id;document.querySelectorAll('.node').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===id)));const d=$('detail');d.replaceChildren(el('div',n.kind+(n.date?' / '+n.date:''),'kind '+n.state),el('h3',n.title),el('p',n.summary));for(const m of n.metrics||[]){const box=el('div',null,'metric');box.append(el('strong',m.value),el('span',m.label));d.append(box)}if(n.limit){const box=el('div',null,'limits');box.append(el('div','Limits','eyebrow'),el('p',n.limit));d.append(box)}d.append(el('div','Attribution','eyebrow'),el('p',n.attribution),el('div','Source records','eyebrow'));for(const s of n.sources){const p=el('p');p.append(link(s));d.append(p)}}
-function showProject(p){project=p;const graph=$('graph');graph.replaceChildren();function branch(parent){const ul=el('ul',null,parent===null?'tree':'');for(const n of p.nodes.filter(n=>(n.parent??null)===parent)){const li=el('li'),b=el('button',null,'node');b.type='button';b.dataset.id=n.id;b.setAttribute('aria-pressed','false');b.append(el('span',n.kind,'kind '+n.state),el('b',n.title));b.setAttribute('aria-controls','detail');b.onclick=()=>{select(n.id);if(matchMedia('(max-width:720px)').matches)$('detail').scrollIntoView({block:'start'})};li.append(b);if(p.nodes.some(x=>x.parent===n.id))li.append(branch(n.id));ul.append(li)}return ul}graph.append(branch(null));const log=$('feed');log.replaceChildren();for(const n of p.nodes.filter(n=>n.date).sort((a,b)=>b.date.localeCompare(a.date))){const li=el('li'),body=el('div'),b=el('button',n.title);b.type='button';b.onclick=()=>{select(n.id);const node=[...document.querySelectorAll('.node')].find(x=>x.dataset.id===n.id);node?.focus();if(matchMedia('(max-width:720px)').matches)$('detail').scrollIntoView({block:'start'})};body.append(b,el('p',n.summary),link(n.sources[0]));li.append(el('time',n.date,'mono'),body);log.append(li)}select(p.nodes.find(n=>n.metrics?.length&&n.kind.startsWith('Evidence'))?.id||p.nodes[0].id)}
-async function loadResearch(){try{const r=await fetch('research.json',{cache:'no-cache'});if(!r.ok)throw Error('Unavailable');data=validate(await r.json());const dates=data.projects.flatMap(p=>p.nodes.map(n=>n.date).filter(Boolean)).sort();$('archive').textContent='Latest displayed record: '+(dates.at(-1)||'undated');const host=$('projects');if(data.projects.length>1){const label=el('label','Investigation '),s=el('select');s.setAttribute('aria-label','Investigation');for(const p of data.projects){const o=el('option',p.title);o.value=p.id;s.append(o)}s.onchange=()=>showProject(data.projects.find(p=>p.id===s.value));label.append(s);host.append(label)}else host.append(el('p',data.projects[0].title,'eyebrow'));showProject(data.projects[0])}catch{$('archive').textContent='Research records unavailable';$('graph').textContent='The research data could not be loaded. The source ledger remains available.';const a=el('a',' Read source ledger');a.href='https://github.com/josephbaileyy/MINERvA-OmniFold/blob/main/VALIDATION_LEDGER.md';$('graph').append(a)}}
-async function checkHeartbeat(){try{const r=await fetch('status.json',{cache:'no-store'});if(!r.ok)throw Error();const j=await r.json(),t=Date.parse(j.heartbeat_utc),interval=Number(j.heartbeat_interval_min),age=Date.now()-t;if(!Number.isFinite(t)||!Number.isFinite(interval)||interval<=0||age< -300000)throw Error();$('heartbeat').textContent='Operational check-in: '+(age>2*interval*60000?'stale · ':'received · ')+new Date(t).toISOString().slice(0,16).replace('T',' ')+' UTC'}catch{$('heartbeat').textContent='Operational check-in: unavailable'}}
-loadResearch();checkHeartbeat();setInterval(checkHeartbeat,120000);
-</script></body></html>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Research Observatory · MINERvA OmniFold | Joseph Bailey</title>
+  <link rel="stylesheet" href="sky.css" />
+  <header>
+    <a href="/" class="brand"
+      ><svg
+        viewBox="0 0 40 40"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+      >
+        <ellipse cx="20" cy="20" rx="19" ry="7" transform="rotate(-40 20 20)" />
+        <ellipse cx="20" cy="20" rx="19" ry="7" transform="rotate(40 20 20)" />
+        <circle cx="20" cy="20" r="3" fill="currentColor" /></svg
+      >Joseph Bailey</a
+    >
+    <nav>
+      <button id="network" aria-pressed="true">
+        <i data-icon="net"></i>Agent map</button
+      ><button id="stories"><i data-icon="book"></i>Investigations</button>
+    </nav>
+    <button id="help"><i data-icon="help"></i>Guide</button>
+  </header>
+  <main>
+    <div class="intro">
+      <div class="eyebrow">Research observatory</div>
+      <h1>MINERvA OmniFold</h1>
+      <p>
+        How AI agents help reconstruct neutrino interactions from detector
+        traces.
+      </p>
+    </div>
+    <div id="map">
+      <section id="space" aria-label="Agent map">
+        <div id="world">
+          <svg id="sky" viewBox="0 0 1000 600" aria-hidden="true"></svg>
+          <div id="nodes"></div>
+        </div>
+      </section>
+      <div class="controls">
+        <button id="plus" aria-label="Zoom in">+</button
+        ><button id="minus" aria-label="Zoom out">−</button
+        ><button id="fit" aria-label="Fit map"><i data-icon="fit"></i></button>
+      </div>
+      <button id="motion" aria-label="Pause motion">
+        <i data-icon="pause"></i>
+      </button>
+      <aside id="inspector"><p>Reading public check-ins…</p></aside>
+      <div id="rail">
+        <button id="play" aria-label="Replay check-ins">
+          <i data-icon="play"></i>
+        </button>
+        <div id="stamp" aria-live="polite"></div>
+        <div id="totals"></div>
+        <div id="track">
+          <div id="bars"></div>
+          <input
+            aria-label="Recorded check-in"
+            type="range"
+            id="range"
+            min="0"
+            step="1"
+          />
+        </div>
+        <button id="latest">Latest <i data-icon="end"></i></button>
+      </div>
+    </div>
+    <section id="cases" hidden>
+      <div id="steps"></div>
+      <article id="paper"></article>
+    </section>
+    <noscript><a href="research.json">Read the research records</a></noscript>
+  </main>
+  <dialog>
+    <button id="close" aria-label="Close">×</button>
+    <h2>Reading the observatory</h2>
+    <p>
+      Neutrinos leave clues in the particles they produce. OmniFold adjusts
+      simulated collisions until their detector traces resemble the data, then
+      looks back at the interactions behind them.
+    </p>
+    <h3>Agent map</h3>
+    <p>
+      Each satellite is a tracked AI work session. The map includes sessions
+      with reviewed public role descriptions. Larger circles coordinate teams.
+      Solid lines show who directs whom. Dotted paths group sessions around the
+      project. Positions are arranged for readability.
+    </p>
+    <p>
+      Light travels along running assignments. Check-ins report session status
+      and can be delayed. It illustrates the relationship, without counting
+      messages or implying that a calculation is running. Hollow nodes are
+      paused. Closed sessions leave the map.
+    </p>
+    <p>
+      Drag to move, scroll or pinch to zoom, and select a node for its role.
+      Play steps through selected public check-ins at equal intervals. Bar
+      height counts sessions marked running. Times are UTC.
+    </p>
+    <h3>Investigations</h3>
+    <p>
+      Follow historical decisions through reports, corrections and limits. Roles
+      refer to the cited records. The December map does not identify who did the
+      October work.
+    </p>
+    <a href="research.json">Evidence data ↗</a> ·
+    <a href="https://omnifold-status.josephbailey.workers.dev/">Owner view ↗</a>
+  </dialog>
+  <script type="module" src="sky.js"></script>
+</html>

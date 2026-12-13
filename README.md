@@ -6,4 +6,26 @@ The page is "stale" when the last check-in is older than two heartbeat intervals
 
 ## Public research observatory
 
-`research.html` is a dependency-free public renderer; `research.json` is the curated evidence graph (schema 1). Each project has ordered nodes with unique IDs; a child references an earlier parent. Records include a kind, plain-language title and summary, attribution, and public source links pinned to commits where possible. Dated nodes appear in the research log. Optional metrics and limits are displayed in the evidence panel. Add projects to the same array rather than creating new pages. Historical claims must not be silently relabeled as current; append new dated records with source links. No private notes, credentials, host details, or unapproved research should be added. The existing `status.json` heartbeat is read only for its timestamp and interval; it does not drive scientific status. Existing owner mode and its publisher remain unchanged. The public `index.html` redirects only on the portfolio hostname in public mode.
+The portfolio's public redirect opens `research.html`. Owner mode, the status
+publisher and the heartbeat schema are unchanged. Serve the directory over HTTP
+for local testing. The module, CSS and Inter font are local. No build is needed.
+
+- `sky.js` maps reviewed session names to human-readable responsibilities and
+  two stable layouts. Add the role and both positions together. The browser
+  reads the existing public status feed every two minutes. Only known running
+  and paused roles appear. Lines use the controller field. The dotted project
+  links and flowing lights illustrate structure, never message counts.
+- `history.json` holds selected public snapshots, each pinned by commit.
+  Append a dated frame with reviewed role names mapped to [controller, state],
+  a focus role and a short description of the change. Compare to the source
+  status.json at that commit. Keep operational blurbs, hosts, account details,
+  private messages and unpublished work out of these files.
+- `research.json` holds one project's ordered historical records. Each parent
+  precedes its children. Append dated, attributed evidence with pinned public
+  sources and explicit limits. Optional handoff pairs summarize the documented
+  workflow. Percent plots supply a caption, scale maximum and [label, value]
+  pairs. Add a short navigation label in sky.js. Check the source record before
+  changing a number or assigning a role.
+- Before pushing, test the public redirect, motion controls, replay and latest
+  snapshot, touch layout, the investigations and source links. Check offline
+  behavior by blocking status.json. Only push public files to main.
