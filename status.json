@@ -1,11 +1,11 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-13T00:38:14Z",
+  "heartbeat_utc": "2026-12-13T04:45:49Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
     "state": "slipping",
-    "sentence": "Lanes are working; laptop checks run one at a time, second readers are routed around a busy account, and tonight's computing-center steps keep their order."
+    "sentence": "Lanes are back after an overnight account limit; laptop checks resume one at a time and computing-center steps are re-dated, all still inside today's deadline."
   },
   "running": [],
   "milestones": [
