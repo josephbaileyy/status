@@ -1,3 +1,4 @@
+import { createTimeline, taskMap } from './timeline.js'
 const $ = (id) => document.getElementById(id)
 const paths = {
   human: 'M8 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0M4 21v-2a8 6 0 0 1 16 0v2',
@@ -180,7 +181,8 @@ const roles = {
     'Provides additional reviews of work products.',
   ],
 }
-roles.director = roles['compute-director']
+roles.director = [...roles['compute-director']]
+roles.director[2] = 'Director'
 roles['director-note'] = roles['note-director']
 const narrow = matchMedia('(max-width:660px)')
 const vertical = {
@@ -231,7 +233,69 @@ const time = (f) =>
 const channels = () => Object.keys(current.agents)
 const label = (id) => roles[id][2]
 const idle = (id) => current.agents[id]?.[1] === 'paused'
+function roleHistory(box, id, frames) {
+  const steps = []
+  let last = ''
+  for (const f of frames) {
+    const task = f.tasks
+      ?.filter(([, owners]) => owners.includes(id))
+      .map(([name, , state]) => name + ' · ' + state)
+      .join(', ')
+    const a = f.agents[id]
+    const desc =
+      task ||
+      (a
+        ? a[1] +
+          (f.agents[a[0]]
+            ? ' · ' + label(a[0])
+            : a[0] === 'Joseph'
+              ? ' · Joseph Bailey'
+              : '')
+        : f.closed?.includes(id)
+          ? 'closed'
+          : '')
+    if (desc && desc !== last) steps.push([f, desc])
+    last = desc
+  }
+  if (!steps.length) return
+  const list = el('details')
+  list.append(
+    el('summary', 'Follow ' + id + ' · ' + steps.length + ' entries'),
+    el(
+      'p',
+      'First appearance and changes under the same role name. Different sessions may hold the role.',
+    ),
+  )
+  for (const [f, desc] of steps) {
+    list.append(
+      button(
+        f.time.slice(5, 16).replace('T', ' ') + ' · ' + desc,
+        () => {
+          stop()
+          if (inTimeline) sessions(f.rev)
+          else show(frames.indexOf(f))
+          if (f.agents[id]) select(id)
+        },
+        'roleStep',
+      ),
+    )
+  }
+  box.append(list)
+}
 function inspector() {
+  if (current.tasks) {
+    taskMap(current, {
+      el,
+      button,
+      backdrop,
+      viewport,
+      motion,
+      stop,
+      roleHistory,
+      frames,
+    })
+    return
+  }
   const box = $('inspector'),
     id = selected,
     c = colors(id)
@@ -253,8 +317,11 @@ function inspector() {
       ),
     )
   box.replaceChildren(top, el('h2', label(id)), el('p', roles[id][3]))
+  if (current.closed?.length && project)
+    box.append(el('p', current.closed.length + ' closed sessions omitted.'))
   if (current.note) box.prepend(el('div', current.note, 'change'))
   if (!hub) box.append(el('h3', 'Session'), el('p', id))
+  if (!project) roleHistory(box, id, frames)
   function row(k) {
     const b = button(label(k), () => select(k), 'row', 'next')
     b.style.setProperty('--c', colors(k))
@@ -308,6 +375,7 @@ function inspector() {
 }
 function select(id) {
   stop()
+  if (inTimeline) sessions(current.rev)
   selected = id
   draw()
   inspector()
@@ -405,6 +473,7 @@ function backdrop(hubs) {
   return { svg, circle, ring }
 }
 function draw() {
+  if (current.tasks) return
   const [w, h] = viewport()
   const ids = ['project', ...channels()]
   const hubs = ids
@@ -505,15 +574,20 @@ function draw() {
     nodes.append(n)
   }
   if (focus)
-    nodes.querySelector('[aria-pressed=true]').focus({ preventScroll: true })
+    nodes.querySelector('[aria-pressed=true]')?.focus({ preventScroll: true })
   $('sky').innerHTML = svg
   $('sky').setCurrentTime(0)
   motion()
 }
 function show(index) {
-  if (storyMode) return
+  if (storyMode || inTimeline) return
   current = frames[index]
   const slider = $('range')
+  history.replaceState(
+    null,
+    '',
+    current.rev ? '#check-' + current.rev : '#sessions',
+  )
   slider.max = frames.length - 1
   slider.value = index
   slider.setAttribute('aria-valuetext', time(current))
@@ -532,11 +606,12 @@ function show(index) {
         ? 'Offline · archive'
         : 'History replay',
   )
-  $('totals').textContent =
-    running(current) +
-    ' running · ' +
-    (channels().length - running(current)) +
-    ' paused'
+  $('totals').textContent = current.tasks
+    ? current.tasks.length + ' tasks'
+    : running(current) +
+      ' running · ' +
+      (channels().length - running(current)) +
+      ' paused'
   if (current.rev) {
     const link = el('a', ' ↗')
     link.href =
@@ -550,10 +625,16 @@ function show(index) {
   $('bars').replaceChildren(
     ...frames.map((f, i) => {
       const bar = el('i', null, i <= index ? 'past' : '')
-      bar.style.height = running(f) * 2.6 + 'px'
+      bar.style.height =
+        (f.tasks
+          ? f.tasks.filter((t) => t[2] === 'running').length
+          : running(f)) *
+          2.6 +
+        'px'
       return bar
     }),
   )
+  if (current.tasks) selected = 'project'
   if (current.focus) selected = current.focus
   else if (current === latest && $('stamp').dataset.archive === 'true')
     selected = 'compute-director'
@@ -562,18 +643,33 @@ function show(index) {
     selected = channels().find((k) => roles[k] === roles[selected]) || 'project'
   draw()
   inspector()
+  const stampLink = button(
+    'View this day',
+    () => timeline.open(current.time.slice(0, 10)),
+    'row',
+    'arrow',
+  )
+  $('inspector').append(stampLink)
 }
 function stop() {
-  clearInterval(timer)
+  clearTimeout(timer)
   timer = null
   $('play').innerHTML = '<i>' + icon('play') + '</i>'
   $('play').setAttribute(
     'aria-label',
-    storyMode ? 'Play investigation' : 'Replay check-ins',
+    inTimeline
+      ? 'Play history'
+      : storyMode
+        ? 'Play investigation'
+        : 'Replay check-ins',
   )
 }
 $('play').onclick = () => {
   if (timer) return stop()
+  if (inTimeline) {
+    timeline.play()
+    return
+  }
   if (storyMode) {
     if (!chapter) return
     if (moment === chapter.events.length - 1 || person) scene(0)
@@ -597,12 +693,14 @@ $('play').onclick = () => {
 }
 $('range').oninput = (e) => {
   stop()
-  if (storyMode && chapter) scene(+e.target.value)
+  if (inTimeline) timeline.scrub(+e.target.value)
+  else if (storyMode && chapter) scene(+e.target.value)
   else if (frames.length) show(+e.target.value)
 }
 $('latest').onclick = () => {
   stop()
-  if (storyMode && chapter) scene((moment + 1) % chapter.events.length)
+  if (inTimeline) timeline.open()
+  else if (storyMode && chapter) scene((moment + 1) % chapter.events.length)
   else if (frames.length) show(frames.length - 1)
 }
 async function refresh() {
@@ -640,17 +738,25 @@ async function refresh() {
       Date.now() - t < j.heartbeat_interval_min * 120000
     )
       return
-    if (latest) frames.pop()
+    if (latest && !latest.rev) frames.pop()
     latest = {
       agents,
       time: j.heartbeat_utc,
       interval: j.heartbeat_interval_min,
     }
-    frames.push(latest)
+    if (
+      frames.at(-1)?.time === latest.time &&
+      JSON.stringify(frames.at(-1).agents) === JSON.stringify(agents)
+    ) {
+      latest = frames.at(-1)
+      latest.interval = j.heartbeat_interval_min
+    } else frames.push(latest)
     offline = false
   } catch {
     offline = true
   }
+  timeline.update(frames, offline)
+  if (inTimeline) return
   if (storyMode) return
   if (!frames.length) {
     $('inspector').replaceChildren(
@@ -747,7 +853,8 @@ space.addEventListener(
 window.addEventListener('resize', () => {
   fit()
 })
-let storyMode = true,
+let inTimeline = true,
+  storyMode = false,
   chapters = [],
   chapter,
   moment = 0,
@@ -770,19 +877,34 @@ const date = (n) =>
         timeZone: 'UTC',
       })
     : 'Overview'
-function sessions() {
-  storyMode = false
-  history.replaceState(null, '', '#sessions')
+function changeView(active) {
+  inTimeline = active === 'timeline'
+  storyMode = active === 'stories'
+  $('timeline').setAttribute('aria-pressed', inTimeline)
+  $('stories').setAttribute('aria-pressed', storyMode)
+  $('network').setAttribute('aria-pressed', active === 'network')
+  $('calendar').hidden = !inTimeline
+  $('topics').hidden = !storyMode
+  $('map').classList.toggle('chronicle', inTimeline)
+  $('map').classList.toggle('story', storyMode)
+  if (!inTimeline) {
+    $('axisLabels').replaceChildren()
+    $('map').classList.remove('team')
+  }
   stop()
-  $('topics').hidden = true
-  $('map').classList.remove('story')
-  $('stories').setAttribute('aria-pressed', false)
-  $('network').setAttribute('aria-pressed', true)
+}
+function sessions(ref) {
+  changeView('network')
+
   $('latest').innerHTML = 'Latest <i>' + icon('end') + '</i>'
   $('range').setAttribute('aria-label', 'Recorded check-in')
-  if (frames.length)
-    show(frames.includes(current) ? frames.indexOf(current) : frames.length - 1)
-  else {
+  if (frames.length) {
+    const i =
+      typeof ref === 'string' && ref.length >= 7
+        ? frames.findIndex((f) => f.rev?.startsWith(ref))
+        : -1
+    show(i >= 0 ? i : frames.length - 1)
+  } else {
     $('nodes').replaceChildren()
     $('sky').replaceChildren()
     $('inspector').textContent = 'Check-ins unavailable.'
@@ -790,18 +912,14 @@ function sessions() {
   fit()
 }
 function openStory(id) {
-  storyMode = true
-  stop()
+  changeView('stories')
   chapter =
     chapters.find((c) => c.events.some((n) => n.id === id)) || chapters[0]
   if (!chapter) {
     sessions()
     return
   }
-  $('topics').hidden = false
-  $('map').classList.add('story')
-  $('network').setAttribute('aria-pressed', false)
-  $('stories').setAttribute('aria-pressed', true)
+
   $('range').setAttribute('aria-label', 'Investigation step')
   for (const [i, b] of [...$('topics').children].entries())
     b.setAttribute('aria-pressed', chapters[i] === chapter)
@@ -1297,39 +1415,90 @@ function probe(n) {
   return fig
 }
 narrow.onchange = () => {
+  if (inTimeline) {
+    timeline.redraw()
+    return
+  }
   if (storyMode && chapter) {
     orbit()
     if (chapter.events[moment].demo === 'flux')
       $('inspector').querySelector('input')?.oninput()
-  } else if (current) draw()
+  } else if (current?.tasks) inspector()
+  else if (current) draw()
 }
-window.onhashchange = () =>
-  location.hash === '#sessions' ? sessions() : openStory(location.hash.slice(1))
-$('network').onclick = sessions
-$('stories').onclick = () => openStory(chapter?.events[moment].id)
-async function load() {
-  const data = await json('research')
-  const { nodes, investigations } = data.projects[0]
-  if (data.schema !== 2 || !investigations.length)
-    throw Error('Unsupported research record')
-  const byId = new Map(nodes.map((n) => [n.id, n]))
-  chapters = investigations.map((c) => ({
-    ...c,
-    events: c.events.map((e) => ({
-      ...byId.get(e.id),
-      ...e,
-    })),
-  }))
-  for (const c of chapters)
-    $('topics').append(button(c.title, () => openStory(c.events[0].id)))
-  if (location.hash === '#sessions') sessions()
-  else if (storyMode) openStory(location.hash.slice(1))
-}
-load().catch(() => {
-  if (storyMode)
-    $('inspector').textContent =
-      'Investigation records unavailable. Try Agent sessions.'
+
+const timeline = createTimeline({
+  el,
+  button,
+  icon,
+  viewport,
+  backdrop,
+  motion,
+  stop,
+  fit,
+  openStory,
+  sessions,
+  showTeam(frame) {
+    current = frame
+    selected = frame.agents['compute-director'] ? 'compute-director' : 'project'
+    if (frame.tasks)
+      taskMap(frame, {
+        el,
+        button,
+        backdrop,
+        viewport,
+        motion,
+        stop,
+        roleHistory,
+        frames,
+      })
+    else draw()
+  },
+  enter: () => changeView('timeline'),
+  schedule: (fn, ms) => {
+    timer = setTimeout(fn, ms)
+  },
 })
-frames = await json('history').catch(() => [])
-await refresh()
-setInterval(refresh, 120000)
+function route() {
+  const id = location.hash.slice(1)
+  if (id === 'sessions' || id.startsWith('check-')) sessions(id.slice(6))
+  else if (chapters.some((c) => c.events.some((n) => n.id === id)))
+    openStory(id)
+  else timeline.open(id)
+}
+async function load() {
+  const [data, archive, snapshots] = await Promise.all([
+    json('research').catch(() => null),
+    json('commits').catch(() => null),
+    json('history').catch(() => []),
+  ])
+  frames = snapshots
+  if (data?.schema === 2) {
+    const { nodes, investigations } = data.projects[0]
+    const byId = new Map(nodes.map((n) => [n.id, n]))
+    chapters = investigations.map((c) => ({
+      ...c,
+      events: c.events.map((e) => ({ ...byId.get(e.id), ...e })),
+    }))
+    for (const c of chapters)
+      $('topics').append(button(c.title, () => openStory(c.events[0].id)))
+  } else $('stories').disabled = true
+  if (archive) timeline.init(archive, frames, chapters)
+  else $('timeline').disabled = true
+  $('network').onclick = () => sessions()
+  $('timeline').onclick = () => timeline.open()
+  $('stories').onclick = () => openStory(chapter?.events[moment].id)
+  if (!archive) {
+    if (chapters.length) openStory()
+    else sessions()
+  } else {
+    route()
+    window.onhashchange = route
+  }
+  await refresh()
+  setInterval(refresh, 120000)
+}
+load().catch((err) => {
+  console.error(err.stack)
+  $('inspector').textContent = 'Could not load the archive. Reload to retry.'
+})
