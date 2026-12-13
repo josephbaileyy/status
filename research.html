@@ -19,9 +19,14 @@
       >Joseph Bailey</a
     >
     <nav>
-      <button id="network" aria-pressed="true">
-        <i data-icon="net"></i>Agent map</button
-      ><button id="stories"><i data-icon="book"></i>Investigations</button>
+      <button id="timeline" aria-pressed="true">
+        <i data-icon="ops"></i>Timeline</button
+      ><button id="stories" aria-pressed="false">
+        <i data-icon="net"></i>Investigations
+      </button>
+      <button id="network" aria-pressed="false">
+        <i data-icon="chip"></i>Sessions
+      </button>
     </nav>
     <button id="help"><i data-icon="help"></i>Guide</button>
   </header>
@@ -30,12 +35,30 @@
       <div class="eyebrow">Research observatory</div>
       <h1>MINERvA OmniFold</h1>
       <p>
-        How AI agents help reconstruct neutrino interactions from detector
-        traces.
+        Joseph Bailey and AI agents study how neutrinos collide with matter,
+        working backward from detector traces.
       </p>
     </div>
+    <div id="calendar">
+      <select id="milestone" aria-label="Jump to milestone">
+        <option value="">Jump to milestone</option>
+      </select>
+      <select id="scale" aria-label="Timeline zoom">
+        <option value="all">All days</option>
+        <option value="month">Month</option>
+        <option value="records">Day records</option>
+        <option value="every">Every record</option>
+        <option hidden value="trail">Session trail</option>
+      </select>
+      <select id="speed" aria-label="Playback speed">
+        <option value="1">1× speed</option>
+        <option value="3">3× speed</option>
+        <option value="0.4">0.4× speed</option>
+      </select>
+    </div>
+    <div id="topics" hidden aria-label="Choose an investigation"></div>
     <div id="map">
-      <section id="space" aria-label="Agent map">
+      <section id="space" aria-label="Interactive research map">
         <div id="world">
           <svg id="sky" viewBox="0 0 1000 600" aria-hidden="true"></svg>
           <div id="nodes"></div>
@@ -49,15 +72,17 @@
       <button id="motion" aria-label="Pause motion">
         <i data-icon="pause"></i>
       </button>
-      <aside id="inspector"><p>Reading public check-ins…</p></aside>
+      <aside id="inspector"><p>Reading the research archive…</p></aside>
       <div id="rail">
         <button id="play" aria-label="Replay check-ins">
           <i data-icon="play"></i>
         </button>
+        <button id="back" aria-label="Previous">‹</button>
         <div id="stamp" aria-live="polite"></div>
         <div id="totals"></div>
         <div id="track">
           <div id="bars"></div>
+          <div id="axisLabels"></div>
           <input
             aria-label="Recorded check-in"
             type="range"
@@ -66,13 +91,10 @@
             step="1"
           />
         </div>
-        <button id="latest">Latest <i data-icon="end"></i></button>
+        <button id="forward" aria-label="Next">›</button
+        ><button id="latest">Latest <i data-icon="end"></i></button>
       </div>
     </div>
-    <section id="cases" hidden>
-      <div id="steps"></div>
-      <article id="paper"></article>
-    </section>
     <noscript><a href="research.json">Read the research records</a></noscript>
   </main>
   <dialog>
@@ -83,12 +105,52 @@
       simulated collisions until their detector traces resemble the data, then
       looks back at the interactions behind them.
     </p>
-    <h3>Agent map</h3>
+    <h3>Timeline</h3>
     <p>
-      Each satellite is a tracked AI work session. The map includes sessions
-      with reviewed public role descriptions. Larger circles coordinate teams.
-      Solid lines show who directs whom. Dotted paths group sessions around the
-      project. Positions are arranged for readability.
+      Play starts at the first record when you’re at the end. The calendar
+      includes quiet days. Playback skips gaps and lingers on milestones. Zoom
+      into a month, step through one day, or choose Every record to replay all
+      revisions in order. Select a topic or session to follow its trail.
+    </p>
+    <p>
+      The center clock runs from midnight UTC, clockwise. Mint ticks are commits
+      and gold ticks are dashboard revisions. Activity on the same second can
+      overlap. Outer nodes group commits by keywords in subjects and paths.
+      Links connect topics changed together. Calendar bars show record counts on
+      a logarithmic scale. Narrow screens group adjacent days by their highest
+      count. Gold markers indicate milestones.
+    </p>
+    <p>
+      Co-author credits come from Git trailers. A numbered session groups
+      commits with the same explicit session reference. Gaps mean missing
+      evidence. Counts describe records, not effort, scientific merit or message
+      volume.
+    </p>
+    <div id="coverage"></div>
+    <h3>Investigations</h3>
+    <p>
+      Choose a numbered moment or press play. Each step summarizes a public
+      record. Larger participants appear in more steps of that investigation.
+      Select one to follow their part.
+    </p>
+    <p>
+      A pulse traces a documented exchange in the selected step. Other lines
+      link contributions to the record. Positions are arranged for readability.
+      Playback follows the story at a steady pace. Neither distance nor
+      animation measures message traffic.
+    </p>
+    <p>
+      When the record does not identify individual contributions, the orbit
+      follows evidence alone. Open “Evidence &amp; limits” for sources and
+      technical details.
+    </p>
+    <h3>Agent sessions</h3>
+    <p>
+      Early check-ins describe tasks and their owners. Later check-ins show
+      tracked AI sessions. The map includes sessions with reviewed public role
+      descriptions. Larger circles coordinate teams. Solid lines show who
+      directs whom. Dotted paths group sessions around the project. Positions
+      are arranged for readability.
     </p>
     <p>
       Light travels along running assignments. Check-ins report session status
@@ -98,15 +160,10 @@
     </p>
     <p>
       Drag to move, scroll or pinch to zoom, and select a node for its role.
-      Play steps through selected public check-ins at equal intervals. Bar
-      height counts sessions marked running. Times are UTC.
+      Play steps through public revisions at equal intervals. Bar height counts
+      sessions marked running. Times are UTC.
     </p>
-    <h3>Investigations</h3>
-    <p>
-      Follow historical decisions through reports, corrections and limits. Roles
-      refer to the cited records. The December map does not identify who did the
-      October work.
-    </p>
+
     <a href="research.json">Evidence data ↗</a> ·
     <a href="https://omnifold-status.josephbailey.workers.dev/">Owner view ↗</a>
   </dialog>
