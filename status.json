@@ -1,11 +1,11 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-13T19:45:08Z",
+  "heartbeat_utc": "2026-12-13T20:42:51Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
     "state": "slipping",
-    "sentence": "Laptop back on power at 19:39Z, so tonight's launches can start; laptop launch windows end by 2:30 PM PT. Lanes start moving to always-on hosts."
+    "sentence": "Page updates pause about 3 PM PT when the laptop leaves, until the always-on host takes over the page. RS5 jobs finished cleanly; fetch next."
   },
   "running": [],
   "milestones": [
