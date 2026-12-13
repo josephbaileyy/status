@@ -1,1 +1,238 @@
-{"schema":1,"projects":[{"id":"minerva","title":"MINERvA / Neutrino scattering","nodes":[{"id":"question","kind":"Question","state":"open","title":"Can machine learning recover the physics hidden by a detector?","summary":"Neutrinos leave indirect traces in detectors. OmniFold reweights simulated events to estimate the underlying interaction distribution, starting with MINERvA's published two-variable measurement and extending it to more observables.","attribution":"Joseph Bailey and collaborators; project description. This graph organizes existing records, not new scientific claims.","sources":[{"label":"Analysis overview","url":"https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/README.md"},{"label":"Published MINERvA reference","url":"https://arxiv.org/abs/2106.16210"}]},{"id":"anchor","parent":"question","kind":"Hypothesis","state":"open","title":"A refined estimate can improve the two-variable reference comparison","summary":"Compare the refined estimator against the published result and the prior estimate, with positive controls for the values being regenerated.","attribution":"Question summarized from the recorded research decision; not a claim of a separate preregistration.","sources":[{"label":"Refined-estimator decision record","url":"https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/DECISION-20261024-joseph-adopt-re2-2d-refined.md"}]},{"id":"decision","parent":"anchor","kind":"Decision","state":"recorded","title":"Refined two-variable estimate adopted","date":"2026-10-24","summary":"The director recommended adopting the refined central value and covariance; Joseph approved the choice. The decision record reports that the bound controls passed.","metrics":[{"value":"86.8%","label":"Bins within 5% of published values (previously 82.9%)"},{"value":"2.27","label":"χ² per degree of freedom using published covariance (previously 2.65)"}],"limit":"Historical adoption, not a statement that this is the latest production estimator. Model-dependence uncertainty is kept separate in the decision record.","attribution":"Director recommendation and recorded report; human adoption by Joseph Bailey. Individual execution attribution is not inferred.","sources":[{"label":"October 24 adoption record","url":"https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/DECISION-20261024-joseph-adopt-re2-2d-refined.md"}]},{"id":"control","parent":"decision","kind":"Limitation","state":"limit","title":"An earlier control no longer reproduces the refined total","date":"2026-10-24","summary":"The full-phase-space study's old reference control reproduces the previous estimator, but not the refined one. The validation ledger explicitly preserves this mismatch.","metrics":[{"value":"−0.14%","label":"Reported refined total relative to earlier control"}],"limit":"The full-phase-space total was not re-derived on the refined estimator; the old equality cannot be carried forward.","attribution":"Validation ledger VL177; individual execution attribution not specified here.","sources":[{"label":"Validation ledger · VL177","url":"https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/VALIDATION_LEDGER.md"}]},{"id":"shape","parent":"question","kind":"Hypothesis","state":"open","title":"Can a five-variable estimate recover a deliberately injected feature?","summary":"A controlled simulation inserts a smooth feature into the invariant mass distribution, then tests whether unfolding recovers it.","attribution":"Research question summarized from the preregistered test and outcome.","sources":[{"label":"Preregistered test","url":"https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/PREREG-20261012-5d-injected-w-closure.md"}]},{"id":"closure","parent":"shape","kind":"Evidence · narrow pass","state":"recorded","title":"Injected feature recovered in one mass bin","date":"2026-10-13","summary":"The corrected signal-only test met its predeclared threshold in the mass projection. It superseded an earlier test that had injected no feature.","metrics":[{"value":"0.180 / 0.20","label":"Residual-to-injected deviation ratio / maximum allowed"},{"value":"23.1% → 4.16%","label":"Injected deviation → residual in the feature bin"}],"limit":"One feature bin, one seed; not evidence of joint five-dimensional recovery, coverage, background robustness or generator mismatch robustness.","attribution":"Preregistered plan and recorded outcome; individual execution attribution not specified here. Paper wording remains a human decision.","sources":[{"label":"October 13 outcome and limitations","url":"https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/OUTCOME-20261013-5d-injected-w-closure-pass.md"},{"label":"Validation ledger · VL176","url":"https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/VALIDATION_LEDGER.md"}]},{"id":"coverage","parent":"shape","kind":"Open question","state":"open","title":"How reliably do uncertainty intervals cover the truth?","summary":"Method coverage in two and five dimensions is a distinct validation problem. The public work register lists separate investigations; the narrow feature test does not answer it.","limit":"Open in the cited register snapshot; no current execution or outcome is inferred.","attribution":"Public research work register, OI-200 and OI-201; graph summary.","sources":[{"label":"Work register snapshot","url":"https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/CURRENT_WORK.md"}]}]}]}
+{
+  "schema": 1,
+  "projects": [
+    {
+      "id": "minerva",
+      "title": "MINERvA / Neutrino scattering",
+      "nodes": [
+        {
+          "id": "question",
+          "kind": "Question",
+          "state": "open",
+          "title": "Can machine learning recover the physics hidden by a detector?",
+          "summary": "Neutrinos leave indirect traces in detectors. OmniFold reweights simulated events to estimate the underlying interaction distribution, starting with MINERvA's published two-variable measurement and extending it to more observables.",
+          "attribution": "Joseph Bailey and collaborators. The following investigations summarize selected public records from October 2026.",
+          "sources": [
+            {
+              "label": "Analysis overview",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/README.md"
+            },
+            {
+              "label": "Published MINERvA reference",
+              "url": "https://arxiv.org/abs/2106.16210"
+            }
+          ]
+        },
+        {
+          "id": "anchor",
+          "parent": "question",
+          "kind": "Hypothesis",
+          "state": "open",
+          "title": "Does a refined estimate agree better with published data?",
+          "summary": "First reproduce the old numbers. Then compare the revised measurement with MINERvA’s published data, one region of muon momentum at a time.",
+          "attribution": "Question summarized from the recorded research decision; not a claim of a separate preregistration.",
+          "sources": [
+            {
+              "label": "Refined-estimator decision record",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/DECISION-20261024-joseph-adopt-re2-2d-refined.md"
+            }
+          ]
+        },
+        {
+          "id": "stop",
+          "parent": "anchor",
+          "state": "recorded",
+          "date": "2026-10-24",
+          "kind": "Stop",
+          "title": "One missing number stops the run",
+          "summary": "After 35 successful steps, the analysis agent could not reproduce a background contribution. Its test data had included a field missing from the real output. The agent stopped and reported the gap to the director.",
+          "attribution": "The re-1 agent recorded the stop and proposed a repair.",
+          "sources": [
+            {
+              "label": "Stop report · §1–2",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/state/2d-closeout/stageF/methods/re2/RE2-PARTC-STOP.md"
+            }
+          ],
+          "handoff": ["Analysis agent", "Director"]
+        },
+        {
+          "id": "repair",
+          "parent": "stop",
+          "state": "recorded",
+          "date": "2026-10-24",
+          "kind": "Amendment",
+          "title": "The director changes the test",
+          "summary": "The missing number went on a separate list for review. The replacement test used the structure of 18 real output files. The director also required a comparison between the original run and its repeat.",
+          "attribution": "The paper-tighten agent acted as director for this decision.",
+          "sources": [
+            {
+              "label": "First amendment",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/state/2d-closeout/stageF/methods/re2/RE2-BINDING-C-AMENDMENT-1.md"
+            }
+          ],
+          "handoff": ["Director", "Analysis agent"]
+        },
+        {
+          "id": "diff",
+          "parent": "repair",
+          "state": "recorded",
+          "date": "2026-10-24",
+          "kind": "Second stop",
+          "title": "Six files still disagree",
+          "summary": "The repeat finished all 36 steps. Six files failed comparison. Their numbers agreed, but file fingerprints had changed with timestamps and storage paths. The director recorded that the first review had missed this flaw.",
+          "attribution": "The re-1 agent traced the differences. The director documented the oversight and authorized a revised comparison.",
+          "sources": [
+            {
+              "label": "Second amendment",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/state/2d-closeout/stageF/methods/re2/RE2-BINDING-C-AMENDMENT-2.md"
+            }
+          ],
+          "handoff": ["Analysis agent", "Director"]
+        },
+        {
+          "id": "report",
+          "parent": "diff",
+          "state": "recorded",
+          "date": "2026-10-24",
+          "kind": "Report",
+          "title": "All 66 comparisons pass under the revised rules",
+          "summary": "The revised check accepted changed fingerprints only with evidence that the underlying files matched under declared rules. All 66 comparisons passed. The report supplied the comparison the director used to make a recommendation.",
+          "attribution": "The re-1 report covers reproducibility. It cannot establish how often uncertainty intervals contain the truth.",
+          "sources": [
+            {
+              "label": "Analysis report",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/state/2d-closeout/stageF/methods/re2/RE2-PARTC-REPORT.md"
+            },
+            {
+              "label": "October 24 adoption record",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/DECISION-20261024-joseph-adopt-re2-2d-refined.md"
+            }
+          ],
+          "handoff": ["Analysis report", "Director review"]
+        },
+        {
+          "id": "decision",
+          "parent": "report",
+          "kind": "Decision",
+          "state": "recorded",
+          "title": "Joseph adopts the refined estimate",
+          "date": "2026-10-24",
+          "summary": "The director recommended the revised estimate of how often neutrinos interact, measured across two components of muon momentum. Joseph Bailey approved the estimate and its uncertainty matrix.",
+          "metrics": [
+            {
+              "value": "2.27",
+              "label": "χ² per degree of freedom using published covariance (previously 2.65)"
+            }
+          ],
+          "limit": "This is the October 24 decision. The model-dependence uncertainty was kept separate. Later production choices may differ.",
+          "attribution": "The paper-tighten agent recorded the recommendation and Joseph Bailey’s decision.",
+          "sources": [
+            {
+              "label": "October 24 adoption record",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/DECISION-20261024-joseph-adopt-re2-2d-refined.md"
+            }
+          ],
+          "handoff": ["Director", "Joseph Bailey"],
+          "plot": {
+            "caption": "Share of bins within 5% of published values",
+            "maximum": 100,
+            "bars": [
+              ["Earlier", 82.9],
+              ["Refined", 86.8]
+            ]
+          }
+        },
+        {
+          "id": "control",
+          "parent": "decision",
+          "kind": "Limitation",
+          "state": "limit",
+          "title": "An older cross-check no longer matches",
+          "date": "2026-10-24",
+          "summary": "The full-phase-space study's old reference control reproduces the previous estimator, but not the refined one. The validation ledger explicitly preserves this mismatch.",
+          "metrics": [
+            {
+              "value": "−0.14%",
+              "label": "Reported refined total relative to earlier control"
+            }
+          ],
+          "limit": "The full-phase-space total was not re-derived on the refined estimator; the old equality cannot be carried forward.",
+          "attribution": "Validation ledger VL177; individual execution attribution not specified here.",
+          "sources": [
+            {
+              "label": "Validation ledger · VL177",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/VALIDATION_LEDGER.md"
+            }
+          ]
+        },
+        {
+          "id": "shape",
+          "parent": "question",
+          "kind": "Hypothesis",
+          "state": "open",
+          "title": "Could the analysis recover a signal hidden in simulated data?",
+          "summary": "An earlier test placed a bump at 0.3 GeV, below the physical mass range. It passed without changing the signal. The new plan moved the bump to 1.23 GeV and set the passing threshold before the run.",
+          "attribution": "Joseph Bailey authorized the corrected test. The plan was committed before submission.",
+          "sources": [
+            {
+              "label": "Preregistered test",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/PREREG-20261012-5d-injected-w-closure.md"
+            }
+          ],
+          "date": "2026-10-12"
+        },
+        {
+          "id": "closure",
+          "parent": "shape",
+          "kind": "Evidence · narrow pass",
+          "state": "recorded",
+          "title": "The bump returns, narrowly",
+          "date": "2026-10-13",
+          "summary": "In the mass range 1.1–1.4 GeV, the remaining error was 18% of the injected change. That cleared the 20% cutoff. Splitting the same region by available energy revealed cells up to 9.4% low.",
+          "metrics": [
+            {
+              "value": "0.180 / 0.20",
+              "label": "Residual-to-injected deviation ratio / maximum allowed"
+            }
+          ],
+          "limit": "The test used simulated signal alone, one random seed and one mass bin. It cannot show that the full five-dimensional distribution is recovered or that uncertainty intervals are reliable.",
+          "attribution": "Preregistered plan and recorded outcome; individual execution attribution not specified here. Paper wording remains a human decision.",
+          "sources": [
+            {
+              "label": "October 13 outcome and limitations",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/OUTCOME-20261013-5d-injected-w-closure-pass.md"
+            },
+            {
+              "label": "Validation ledger · VL176",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/VALIDATION_LEDGER.md"
+            }
+          ],
+          "plot": {
+            "caption": "Deviation in the feature bin · magnitude",
+            "maximum": 25,
+            "bars": [
+              ["Injected", 23.1],
+              ["Remaining", 4.16]
+            ]
+          }
+        },
+        {
+          "id": "coverage",
+          "parent": "shape",
+          "kind": "Open question",
+          "state": "open",
+          "title": "How reliably do uncertainty intervals cover the truth?",
+          "summary": "Method coverage in two and five dimensions is a distinct validation problem. The public work register lists separate investigations; the narrow feature test does not answer it.",
+          "limit": "Open in the cited register snapshot; no current execution or outcome is inferred.",
+          "attribution": "Public research work register, OI-200 and OI-201; graph summary.",
+          "sources": [
+            {
+              "label": "Work register snapshot",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/CURRENT_WORK.md"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
