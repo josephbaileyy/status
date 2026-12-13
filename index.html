@@ -272,7 +272,8 @@ footer { margin-top: 18px; color: var(--muted); font-size: .74rem; }
   function renderNeeds() {
     var s = $("needs-s"), box = $("needs"); box.textContent = "";
     s.hidden = !priv; if (!priv) return;
-    var items = (priv.needs_you || []).slice().sort(function (a, b) { return Date.parse(a.deadline_utc) - Date.parse(b.deadline_utc); });
+    var key = function (n) { var t = Date.parse(n.deadline_utc); return isNaN(t) ? Infinity : t; };  /* no deadline sorts last */
+    var items = (priv.needs_you || []).slice().sort(function (a, b) { var x = key(a), y = key(b); return x === y ? 0 : (x < y ? -1 : 1); });
     box.className = "card need" + (items.length ? "" : " none");
     if (!items.length) {
       var nx = priv.next_for_you || {};
@@ -284,7 +285,7 @@ footer { margin-top: 18px; color: var(--muted); font-size: .74rem; }
     items.forEach(function (n) {
       var li = el("li"); li.appendChild(el("div", "what", str(n.what)));
       var w = when(n.deadline_utc), left = w ? (w.end - Date.now()) / 3600000 : null;
-      li.appendChild(el("div", "by", "By " + show(w) + (left != null ? (left > 0 ? " (in " + dur(left) + ")" : " (passed)") : "")));
+      li.appendChild(el("div", "by", w ? "By " + show(w) + (left > 0 ? " (in " + dur(left) + ")" : " (passed)") : "By: whenever you choose"));
       li.appendChild(el("div", "else", "If not: " + str(n.if_no_answer)));
       ul.appendChild(li);
     });
