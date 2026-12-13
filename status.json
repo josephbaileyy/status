@@ -1,11 +1,11 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-13T05:12:54Z",
+  "heartbeat_utc": "2026-12-13T09:24:20Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
     "state": "slipping",
-    "sentence": "Lanes are back after an overnight account limit; laptop checks resume one at a time and computing-center steps are re-dated, all still inside today's deadline."
+    "sentence": "A second overnight account limit (05:40-09:20Z) paused most lanes; the firm v2 date now follows the RS5 run, by Monday 00:00Z."
   },
   "running": [],
   "milestones": [
