@@ -1,11 +1,11 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-14T20:44:34Z",
+ "heartbeat_utc": "2026-12-14T21:44:19Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
   "state": "slipping",
-  "sentence": "The third school usage limit today ended at 12:20 PM PT, and every lane resumed on its own. v2 is estimated Fri 18 Dec."
+  "sentence": "School usage is near its fourth limit today (projected about 2:40 PM PT until 5:20 PM PT); queued test runs continue through it. v2 is estimated Fri 18 Dec."
  },
  "running": [],
  "milestones": [
