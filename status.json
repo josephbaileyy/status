@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-14T05:44:30Z",
+ "heartbeat_utc": "2026-12-14T06:05:15Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -12,32 +12,32 @@
   {
    "label": "Estimator fix study: declaration to first results",
    "original_utc": "2026-12-11",
-   "estimate_utc": "",
-   "estimate_note": "after v2; asap",
+   "estimate_utc": "2026-12-17",
+   "estimate_note": "after v2; provisional, director to firm",
    "done_utc": "",
    "joseph": false
   },
   {
    "label": "Pilot of the one-measurement ensemble",
    "original_utc": "2026-12-08T20:00Z",
-   "estimate_utc": "",
-   "estimate_note": "re-pilot after smoke; 12-08 run failed",
+   "estimate_utc": "2026-12-15",
+   "estimate_note": "LL5D prod. after RS5 bind; provisional",
    "done_utc": "",
    "joseph": false
   },
   {
    "label": "Estimator choice decided",
    "original_utc": "2026-12-11",
-   "estimate_utc": "2026-12-11",
-   "estimate_note": "",
+   "estimate_utc": "2026-12-18",
+   "estimate_note": "after the fix study; provisional",
    "done_utc": "",
    "joseph": true
   },
   {
    "label": "Version 2 product + tests on main",
    "original_utc": "2026-12-13",
-   "estimate_utc": "2026-12-13",
-   "estimate_note": "Dec 11-13; the 13th is a ceiling",
+   "estimate_utc": "2026-12-15T00:00Z",
+   "estimate_note": "provisional v2 window, director",
    "done_utc": "",
    "joseph": false
   },
