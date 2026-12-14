@@ -1,252 +1,270 @@
 {
-  "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-13T20:42:51Z",
-  "heartbeat_interval_min": 60,
-  "private_url": "https://omnifold-status.josephbailey.workers.dev",
-  "top_line": {
-    "state": "slipping",
-    "sentence": "Page updates pause about 3 PM PT when the laptop leaves, until the always-on host takes over the page. RS5 jobs finished cleanly; fetch next."
+ "schema": "omnifold-status/3",
+ "heartbeat_utc": "2026-12-14T05:25:03Z",
+ "heartbeat_interval_min": 60,
+ "private_url": "https://omnifold-status.josephbailey.workers.dev",
+ "top_line": {
+  "state": "slipping",
+  "sentence": "Every lane now runs on the always-on host, and the page publishes from there again. RS5 is bound; first computing window from there about 1 AM PT."
+ },
+ "running": [],
+ "milestones": [
+  {
+   "label": "Estimator fix study: declaration to first results",
+   "original_utc": "2026-12-11",
+   "estimate_utc": "",
+   "estimate_note": "after v2; asap",
+   "done_utc": "",
+   "joseph": false
   },
-  "running": [],
-  "milestones": [
-    {
-      "label": "Estimator fix study: declaration to first results",
-      "original_utc": "2026-12-11",
-      "estimate_utc": "",
-      "estimate_note": "after v2; asap",
-      "done_utc": "",
-      "joseph": false
-    },
-    {
-      "label": "Pilot of the one-measurement ensemble",
-      "original_utc": "2026-12-08T20:00Z",
-      "estimate_utc": "",
-      "estimate_note": "re-pilot after smoke; 12-08 run failed",
-      "done_utc": "",
-      "joseph": false
-    },
-    {
-      "label": "Estimator choice decided",
-      "original_utc": "2026-12-11",
-      "estimate_utc": "2026-12-11",
-      "estimate_note": "",
-      "done_utc": "",
-      "joseph": true
-    },
-    {
-      "label": "Version 2 product + tests on main",
-      "original_utc": "2026-12-13",
-      "estimate_utc": "2026-12-13",
-      "estimate_note": "Dec 11-13; the 13th is a ceiling",
-      "done_utc": "",
-      "joseph": false
-    },
-    {
-      "label": "Allocation year ends",
-      "original_utc": "2027-01-19",
-      "estimate_utc": "2027-01-19",
-      "estimate_note": "",
-      "done_utc": "",
-      "joseph": false
-    },
-    {
-      "label": "Two/three-director rule (#1925) confirmed",
-      "original_utc": "2026-12-10",
-      "estimate_utc": "",
-      "estimate_note": "",
-      "done_utc": "2026-12-09T20:21:01Z",
-      "joseph": true
-    }
-  ],
-  "hierarchy": [
-    {
-      "name": "compute-director",
-      "role": "director",
-      "host": "laptop",
-      "controlled_by": "-",
-      "state": "running",
-      "area": "compute, NERSC, science lanes, merge approvals",
-      "doing": "Pilot-c smoke has its go; re-pilot readout tonight; merge approvals."
-    },
-    {
-      "name": "ops-director",
-      "role": "director",
-      "host": "laptop",
-      "controlled_by": "-",
-      "state": "running",
-      "area": "status page, quota, idle lanes",
-      "doing": "Hourly status, quota, disk and idle-lane checks (fresh session on bailey since 20:50Z)."
-    },
-    {
-      "name": "note-director",
-      "role": "director",
-      "host": "hub-vm",
-      "controlled_by": "-",
-      "state": "running",
-      "area": "note and paper",
-      "doing": "Note posting-readiness list sent; corrections round tonight."
-    },
-    {
-      "name": "cov2d",
-      "role": "lane",
-      "host": "laptop",
-      "controlled_by": "compute-director",
-      "state": "running",
-      "area": "NERSC windows, fences, tape archives",
-      "doing": "Guard fixed for arrays."
-    },
-    {
-      "name": "tier3-design",
-      "role": "lane",
-      "host": "laptop",
-      "controlled_by": "compute-director",
-      "state": "running",
-      "area": "declarations and amendments",
-      "doing": "Fix-validation modes."
-    },
-    {
-      "name": "tune-generator",
-      "role": "lane",
-      "host": "laptop",
-      "controlled_by": "compute-director",
-      "state": "closed",
-      "area": "generator tunes",
-      "doing": ""
-    },
-    {
-      "name": "limitation-resolver",
-      "role": "lane",
-      "host": "laptop",
-      "controlled_by": "compute-director",
-      "state": "running",
-      "area": "rerun wrappers and launch packages",
-      "doing": "Order 3 done."
-    },
-    {
-      "name": "ibu-chi",
-      "role": "lane",
-      "host": "laptop",
-      "controlled_by": "compute-director",
-      "state": "running",
-      "area": "one-measurement ensemble declaration",
-      "doing": "KI-113 fix tests."
-    },
-    {
-      "name": "minerva-lib",
-      "role": "lane",
-      "host": "laptop",
-      "controlled_by": "compute-director",
-      "state": "closed",
-      "area": "library",
-      "doing": ""
-    },
-    {
-      "name": "journal-editor",
-      "role": "lane",
-      "host": "hub-vm",
-      "controlled_by": "note-director",
-      "state": "paused",
-      "area": "note editing",
-      "doing": "Open but idle: no task since its 12-07 gap fix."
-    },
-    {
-      "name": "rewrite-helper",
-      "role": "lane",
-      "host": "hub-vm",
-      "controlled_by": "note-director",
-      "state": "paused",
-      "area": "note rewriting",
-      "doing": "Idle: runner-portability task done (#1947, #1956 merged); back to note-director."
-    },
-    {
-      "name": "rc12-rewrite",
-      "role": "lane",
-      "host": "laptop",
-      "controlled_by": "compute-director",
-      "state": "closed",
-      "area": "deposit notation respin (RC12)",
-      "doing": ""
-    },
-    {
-      "name": "infra",
-      "role": "lane",
-      "host": "hub-vm",
-      "controlled_by": "compute-director",
-      "state": "closed",
-      "area": "hub VM setup",
-      "doing": ""
-    },
-    {
-      "name": "desk",
-      "role": "desk",
-      "host": "laptop",
-      "controlled_by": "Joseph",
-      "state": "running",
-      "area": "Joseph's front door",
-      "doing": "Joseph's own channel to both directors; takes instructions only from him."
-    },
-    {
-      "name": "infra-readers",
-      "role": "lane",
-      "host": "hub-vm",
-      "controlled_by": "compute-director",
-      "state": "closed",
-      "area": "second readers on the VM",
-      "doing": "Closed; VM second reads run from a plain shell."
-    },
-    {
-      "name": "eav139",
-      "role": "lane",
-      "host": "laptop",
-      "controlled_by": "compute-director",
-      "state": "running",
-      "area": "139.57 MeV input rebuild",
-      "doing": "P rev 3 at NERSC."
-    },
-    {
-      "name": "ens-build",
-      "role": "lane",
-      "host": "laptop",
-      "controlled_by": "compute-director",
-      "state": "running",
-      "area": "ensemble support packages",
-      "doing": "LL5D re-pin next."
-    },
-    {
-      "name": "codex-ops",
-      "role": "lane",
-      "host": "laptop",
-      "controlled_by": "ops-director",
-      "state": "paused",
-      "area": "account meters and ops rules",
-      "doing": "Capped until 11:42 PM PT; ops-director restores it then and routes the ops feed to it."
-    },
-    {
-      "name": "codex-b",
-      "role": "lane",
-      "host": "laptop",
-      "controlled_by": "independent (audit)",
-      "state": "paused",
-      "area": "code audits",
-      "doing": "Independent audits; reports go to desk and the director concerned. Parked until Codex quota frees."
-    },
-    {
-      "name": "note-exec",
-      "role": "lane",
-      "host": "hub-vm",
-      "controlled_by": "note-director",
-      "state": "running",
-      "area": "note edits",
-      "doing": "VM, under director-note: two note PRs (#1980, #1992) open."
-    },
-    {
-      "name": "fs4-readout",
-      "role": "lane",
-      "host": "laptop",
-      "controlled_by": "compute-director",
-      "state": "running",
-      "area": "step (iv) readout",
-      "doing": "Stage-0 fetch."
-    }
-  ]
+  {
+   "label": "Pilot of the one-measurement ensemble",
+   "original_utc": "2026-12-08T20:00Z",
+   "estimate_utc": "",
+   "estimate_note": "re-pilot after smoke; 12-08 run failed",
+   "done_utc": "",
+   "joseph": false
+  },
+  {
+   "label": "Estimator choice decided",
+   "original_utc": "2026-12-11",
+   "estimate_utc": "2026-12-11",
+   "estimate_note": "",
+   "done_utc": "",
+   "joseph": true
+  },
+  {
+   "label": "Version 2 product + tests on main",
+   "original_utc": "2026-12-13",
+   "estimate_utc": "2026-12-13",
+   "estimate_note": "Dec 11-13; the 13th is a ceiling",
+   "done_utc": "",
+   "joseph": false
+  },
+  {
+   "label": "Allocation year ends",
+   "original_utc": "2027-01-19",
+   "estimate_utc": "2027-01-19",
+   "estimate_note": "",
+   "done_utc": "",
+   "joseph": false
+  },
+  {
+   "label": "Two/three-director rule (#1925) confirmed",
+   "original_utc": "2026-12-10",
+   "estimate_utc": "",
+   "estimate_note": "",
+   "done_utc": "2026-12-09T20:21:01Z",
+   "joseph": true
+  }
+ ],
+ "hierarchy": [
+  {
+   "name": "compute-director",
+   "role": "director",
+   "host": "omni-fleet",
+   "controlled_by": "-",
+   "state": "running",
+   "area": "compute, NERSC, science lanes, merge approvals",
+   "doing": "Runs every lane from the always-on host since tonight; merge approvals."
+  },
+  {
+   "name": "ops-director",
+   "role": "director",
+   "host": "omni-fleet",
+   "controlled_by": "-",
+   "state": "running",
+   "area": "status page, quota, idle lanes",
+   "doing": "Hourly status, quota, disk and idle-lane checks, from the always-on host."
+  },
+  {
+   "name": "note-director",
+   "role": "director",
+   "host": "hub-vm",
+   "controlled_by": "-",
+   "state": "running",
+   "area": "note and paper",
+   "doing": "Note posting-readiness list sent; corrections round tonight."
+  },
+  {
+   "name": "cov2d",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "compute-director",
+   "state": "running",
+   "area": "NERSC windows, fences, tape archives",
+   "doing": "Rebuilding its guard on the always-on host; first computing window about 1 AM PT Mon."
+  },
+  {
+   "name": "tier3-design",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "compute-director",
+   "state": "running",
+   "area": "declarations and amendments",
+   "doing": "Launch-test checks on Linux (35 of 40 suites pass); the rest wait on the portability PR."
+  },
+  {
+   "name": "tune-generator",
+   "role": "lane",
+   "host": "laptop",
+   "controlled_by": "compute-director",
+   "state": "closed",
+   "area": "generator tunes",
+   "doing": ""
+  },
+  {
+   "name": "limitation-resolver",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "compute-director",
+   "state": "running",
+   "area": "rerun wrappers and launch packages",
+   "doing": "Order-3 connect checks on Linux: 68 of 69 mutants caught; PR next."
+  },
+  {
+   "name": "ibu-chi",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "compute-director",
+   "state": "running",
+   "area": "one-measurement ensemble declaration",
+   "doing": "At a usage limit until about 10:38 PM PT; resumes automatically."
+  },
+  {
+   "name": "minerva-lib",
+   "role": "lane",
+   "host": "laptop",
+   "controlled_by": "compute-director",
+   "state": "closed",
+   "area": "library",
+   "doing": ""
+  },
+  {
+   "name": "journal-editor",
+   "role": "lane",
+   "host": "hub-vm",
+   "controlled_by": "note-director",
+   "state": "paused",
+   "area": "note editing",
+   "doing": "Open but idle: no task since its 12-07 gap fix."
+  },
+  {
+   "name": "rewrite-helper",
+   "role": "lane",
+   "host": "hub-vm",
+   "controlled_by": "note-director",
+   "state": "paused",
+   "area": "note rewriting",
+   "doing": "Idle: runner-portability task done (#1947, #1956 merged); back to note-director."
+  },
+  {
+   "name": "rc12-rewrite",
+   "role": "lane",
+   "host": "laptop",
+   "controlled_by": "compute-director",
+   "state": "closed",
+   "area": "deposit notation respin (RC12)",
+   "doing": ""
+  },
+  {
+   "name": "infra",
+   "role": "lane",
+   "host": "hub-vm",
+   "controlled_by": "compute-director",
+   "state": "closed",
+   "area": "hub VM setup",
+   "doing": ""
+  },
+  {
+   "name": "desk",
+   "role": "desk",
+   "host": "omni-fleet",
+   "controlled_by": "Joseph",
+   "state": "running",
+   "area": "Joseph's front door",
+   "doing": "Joseph's own channel to both directors; takes instructions only from him."
+  },
+  {
+   "name": "infra-readers",
+   "role": "lane",
+   "host": "hub-vm",
+   "controlled_by": "compute-director",
+   "state": "closed",
+   "area": "second readers on the VM",
+   "doing": "Closed; VM second reads run from a plain shell."
+  },
+  {
+   "name": "eav139",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "compute-director",
+   "state": "running",
+   "area": "139.57 MeV input rebuild",
+   "doing": "Pricing scope note merged; F0 launch driver next."
+  },
+  {
+   "name": "ens-build",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "compute-director",
+   "state": "running",
+   "area": "ensemble support packages",
+   "doing": "RS5 binding merged; the copy-tool fix (s7.3) is next."
+  },
+  {
+   "name": "codex-ops",
+   "role": "lane",
+   "host": "laptop",
+   "controlled_by": "ops-director",
+   "state": "paused",
+   "area": "account meters and ops rules",
+   "doing": "On the laptop, which is asleep; the ops feed to it is paused until it moves."
+  },
+  {
+   "name": "codex-b",
+   "role": "lane",
+   "host": "laptop",
+   "controlled_by": "independent (audit)",
+   "state": "paused",
+   "area": "code audits",
+   "doing": "Independent audits; reports go to desk and the director concerned. Parked until Codex quota frees."
+  },
+  {
+   "name": "note-exec",
+   "role": "lane",
+   "host": "hub-vm",
+   "controlled_by": "note-director",
+   "state": "running",
+   "area": "note edits",
+   "doing": "VM, under director-note: two note PRs (#1980, #1992) open."
+  },
+  {
+   "name": "fs4-readout",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "compute-director",
+   "state": "running",
+   "area": "step (iv) readout",
+   "doing": "At a usage limit until about 10:38 PM PT; mutant runs follow the portability PR."
+  },
+  {
+   "name": "power-predicate",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "compute-director",
+   "state": "running",
+   "area": "Linux portability of launch packages",
+   "doing": "Linux portability PR for the launch packages."
+  },
+  {
+   "name": "infra-247",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "compute-director",
+   "state": "running",
+   "area": "always-on hosts, watchdogs, moves",
+   "doing": "Runs the always-on hosts; moved every lane there tonight."
+  }
+ ]
 }
