@@ -1,11 +1,11 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-14T10:45:04Z",
+ "heartbeat_utc": "2026-12-14T15:27:01Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
   "state": "slipping",
-  "sentence": "All lanes run on the always-on host; a school usage cap paused them 5-10 AM UTC, now resumed. v2 estimated Fri 18 Dec (director)."
+  "sentence": "A second school usage cap paused most lanes 11-15 UTC; resumed 15:26. Usage meters now live from the fleet. v2 estimated Fri 18 Dec."
  },
  "running": [],
  "milestones": [
