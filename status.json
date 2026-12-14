@@ -1,11 +1,11 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-14T15:47:06Z",
+ "heartbeat_utc": "2026-12-14T20:27:06Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
   "state": "slipping",
-  "sentence": "School usage caps again ~8 AM PT until 12:20 PM PT (third today); running jobs continue, sessions pause. v2 estimated Fri 18 Dec."
+  "sentence": "The third school usage limit today ended at 12:20 PM PT, and every lane resumed on its own. v2 is estimated Fri 18 Dec."
  },
  "running": [],
  "milestones": [
@@ -66,7 +66,7 @@
    "controlled_by": "-",
    "state": "running",
    "area": "compute, NERSC, science lanes, merge approvals",
-   "doing": "Runs every lane from the always-on host since tonight; merge approvals."
+   "doing": "Runs every lane from the always-on host; merge approvals. v2 estimate Fri 18 Dec."
   },
   {
    "name": "ops-director",
@@ -75,7 +75,7 @@
    "controlled_by": "-",
    "state": "running",
    "area": "status page, quota, idle lanes",
-   "doing": "Hourly status, quota, disk and idle-lane checks, from the always-on host."
+   "doing": "Hourly page, meters, disk and sign-in checks; runs the shared test-slot queue on the always-on host."
   },
   {
    "name": "note-director",
@@ -93,7 +93,7 @@
    "controlled_by": "compute-director",
    "state": "running",
    "area": "NERSC windows, fences, tape archives",
-   "doing": "Rebuilding its guard on the always-on host; first computing window about 1 AM PT Mon."
+   "doing": "Guard restore install held for review fixes; next step about 3 PM PT Mon."
   },
   {
    "name": "tier3-design",
@@ -102,7 +102,7 @@
    "controlled_by": "compute-director",
    "state": "running",
    "area": "declarations and amendments",
-   "doing": "Launch-test checks on Linux (35 of 40 suites pass); the rest wait on the portability PR."
+   "doing": "Launch-test mutant checks done today: 13 of 13 caught."
   },
   {
    "name": "tune-generator",
@@ -120,7 +120,7 @@
    "controlled_by": "compute-director",
    "state": "running",
    "area": "rerun wrappers and launch packages",
-   "doing": "Order-3 connect checks on Linux: all 69 mutants caught; PR next."
+   "doing": "Order-3 work merged; back after the usage limit."
   },
   {
    "name": "ibu-chi",
@@ -129,7 +129,7 @@
    "controlled_by": "compute-director",
    "state": "running",
    "area": "one-measurement ensemble declaration",
-   "doing": "C_resp 139-mode checks on the always-on host; PR due 5 AM PT."
+   "doing": "Response-matrix checks; set-A PR next, about 4 PM PT Mon."
   },
   {
    "name": "minerva-lib",
@@ -201,7 +201,7 @@
    "controlled_by": "compute-director",
    "state": "running",
    "area": "139.57 MeV input rebuild",
-   "doing": "Pricing scope note merged; F0 launch driver next."
+   "doing": "F0 package: resolving the last test-mutant survivors."
   },
   {
    "name": "ens-build",
@@ -210,7 +210,7 @@
    "controlled_by": "compute-director",
    "state": "running",
    "area": "ensemble support packages",
-   "doing": "RS5 binding merged; LL5D plan-fields PR next (2 AM PT), then the copy-tool fix."
+   "doing": "Copy-tool fix: resolving test-mutant survivors; LL5D debug pass about 3:30 PM PT Mon."
   },
   {
    "name": "codex-ops",
@@ -246,7 +246,7 @@
    "controlled_by": "compute-director",
    "state": "running",
    "area": "step (iv) readout",
-   "doing": "Working again after its usage reset; mutant runs follow the portability PR."
+   "doing": "Stage-0 fetch PR test run in progress on the shared slot."
   },
   {
    "name": "power-predicate",
@@ -255,7 +255,7 @@
    "controlled_by": "compute-director",
    "state": "running",
    "area": "Linux portability of launch packages",
-   "doing": "Linux portability PR for the launch packages."
+   "doing": "Mutant-runner repo fix merged today."
   },
   {
    "name": "infra-247",
@@ -264,7 +264,7 @@
    "controlled_by": "compute-director",
    "state": "running",
    "area": "always-on hosts, watchdogs, moves",
-   "doing": "Checking every mutant runner's baseline on the always-on host (due 2 AM PT)."
+   "doing": "Always-on host upkeep; covered the test slots during the usage limit."
   }
  ]
 }
