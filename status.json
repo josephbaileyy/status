@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-14T05:27:28Z",
+ "heartbeat_utc": "2026-12-14T05:44:30Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -120,7 +120,7 @@
    "controlled_by": "compute-director",
    "state": "running",
    "area": "rerun wrappers and launch packages",
-   "doing": "Order-3 connect checks on Linux: 68 of 69 mutants caught; PR next."
+   "doing": "Order-3 connect checks on Linux: all 69 mutants caught; PR next."
   },
   {
    "name": "ibu-chi",
@@ -129,7 +129,7 @@
    "controlled_by": "compute-director",
    "state": "running",
    "area": "one-measurement ensemble declaration",
-   "doing": "At a usage limit until about 10:38 PM PT; resumes automatically."
+   "doing": "C_resp 139-mode checks on the always-on host; PR due 5 AM PT."
   },
   {
    "name": "minerva-lib",
@@ -210,7 +210,7 @@
    "controlled_by": "compute-director",
    "state": "running",
    "area": "ensemble support packages",
-   "doing": "RS5 binding merged; the copy-tool fix (s7.3) is next."
+   "doing": "RS5 binding merged; LL5D plan-fields PR next (2 AM PT), then the copy-tool fix."
   },
   {
    "name": "codex-ops",
@@ -246,7 +246,7 @@
    "controlled_by": "compute-director",
    "state": "running",
    "area": "step (iv) readout",
-   "doing": "At a usage limit until about 10:38 PM PT; mutant runs follow the portability PR."
+   "doing": "Working again after its usage reset; mutant runs follow the portability PR."
   },
   {
    "name": "power-predicate",
@@ -264,7 +264,7 @@
    "controlled_by": "compute-director",
    "state": "running",
    "area": "always-on hosts, watchdogs, moves",
-   "doing": "Runs the always-on hosts; moved every lane there tonight."
+   "doing": "Checking every mutant runner's baseline on the always-on host (due 2 AM PT)."
   }
  ]
 }
