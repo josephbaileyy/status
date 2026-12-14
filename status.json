@@ -1,11 +1,11 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-14T06:07:38Z",
+ "heartbeat_utc": "2026-12-14T10:25:54Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
   "state": "slipping",
-  "sentence": "Every lane runs on the always-on host. The one-measurement pilot is done; v2 is now estimated for Fri 18 Dec (director)."
+  "sentence": "All lanes run on the always-on host; a school usage cap paused them 5-10 AM UTC, now resumed. v2 estimated Fri 18 Dec (director)."
  },
  "running": [],
  "milestones": [
