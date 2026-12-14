@@ -1,43 +1,43 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-14T06:05:15Z",
+ "heartbeat_utc": "2026-12-14T06:07:38Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
   "state": "slipping",
-  "sentence": "Every lane now runs on the always-on host, and the page publishes from there again. RS5 is bound; first computing window from there about 1 AM PT."
+  "sentence": "Every lane runs on the always-on host. The one-measurement pilot is done; v2 is now estimated for Fri 18 Dec (director)."
  },
  "running": [],
  "milestones": [
   {
    "label": "Estimator fix study: declaration to first results",
    "original_utc": "2026-12-11",
-   "estimate_utc": "2026-12-17",
-   "estimate_note": "after v2; provisional, director to firm",
+   "estimate_utc": "2026-12-19T12:00Z",
+   "estimate_note": "after v2 (director)",
    "done_utc": "",
    "joseph": false
   },
   {
    "label": "Pilot of the one-measurement ensemble",
    "original_utc": "2026-12-08T20:00Z",
-   "estimate_utc": "2026-12-15",
-   "estimate_note": "LL5D prod. after RS5 bind; provisional",
-   "done_utc": "",
+   "estimate_utc": "",
+   "estimate_note": "",
+   "done_utc": "2026-12-14T01:33:23Z",
    "joseph": false
   },
   {
    "label": "Estimator choice decided",
    "original_utc": "2026-12-11",
-   "estimate_utc": "2026-12-18",
-   "estimate_note": "after the fix study; provisional",
+   "estimate_utc": "2026-12-20T12:00Z",
+   "estimate_note": "v2 uses current one; fix goes to v2.1",
    "done_utc": "",
    "joseph": true
   },
   {
    "label": "Version 2 product + tests on main",
    "original_utc": "2026-12-13",
-   "estimate_utc": "2026-12-15T00:00Z",
-   "estimate_note": "provisional v2 window, director",
+   "estimate_utc": "2026-12-18T12:00Z",
+   "estimate_note": "director estimate; may move",
    "done_utc": "",
    "joseph": false
   },
