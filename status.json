@@ -1,11 +1,11 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-15T02:44:39Z",
+ "heartbeat_utc": "2026-12-15T06:24:25Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
   "state": "slipping",
-  "sentence": "Lanes are back after today's fourth school usage limit. The NERSC key is renewed, so launches can resume. v2 is estimated Fri 18 Dec."
+  "sentence": "Lanes are back after the fifth school usage limit. The NERSC key is renewed. v2 is estimated Fri 18 Dec."
  },
  "running": [],
  "milestones": [
