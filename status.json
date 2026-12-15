@@ -1,11 +1,11 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-15T07:44:19Z",
+ "heartbeat_utc": "2026-12-15T11:25:54Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
   "state": "slipping",
-  "sentence": "NERSC CPU hours are below the safety floor, so windows wait on a guard fix or a top-up. v2 is estimated Fri 18 Dec."
+  "sentence": "The guard fix is installed, so GPU windows can open. CPU steps still wait on a top-up. v2 is estimated Fri 18 Dec."
  },
  "running": [],
  "milestones": [
