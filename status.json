@@ -1,11 +1,11 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-16T12:22:11Z",
+ "heartbeat_utc": "2026-12-16T12:24:31Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
   "state": "slipping",
-  "sentence": "NERSC work moved to Perlmutter GPU nodes; Perlmutter is down for maintenance Wed 6 AM-10 PM PT. v2 estimated Fri 18 Dec, at risk."
+  "sentence": "NERSC work moved to Perlmutter GPU nodes; Perlmutter is down for maintenance Wed 6 AM-10 PM PT. v2 estimated Sat 19 Dec (Fri 18 is a stretch)."
  },
  "running": [],
  "milestones": [
