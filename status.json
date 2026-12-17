@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-17T19:44:30Z",
+ "heartbeat_utc": "2026-12-17T23:35:06Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -84,7 +84,7 @@
    "controlled_by": "-",
    "state": "running",
    "area": "note and paper",
-   "doing": "Note posting-readiness list sent; corrections round tonight."
+   "doing": "Note figure pass; resumed tonight after a weekly usage limit."
   },
   {
    "name": "cov2d",
