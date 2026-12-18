@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-18T01:44:51Z",
+ "heartbeat_utc": "2026-12-18T04:27:29Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -102,7 +102,7 @@
    "controlled_by": "compute-director",
    "state": "running",
    "area": "declarations and amendments",
-   "doing": "F1 copy test mutants all caught (87 of 87)."
+   "doing": "S3 tune step 3 running on the two real inputs (records PR #2294)."
   },
   {
    "name": "tune-generator",
@@ -120,7 +120,7 @@
    "controlled_by": "compute-director",
    "state": "running",
    "area": "rerun wrappers and launch packages",
-   "doing": "GPU re-bind test mutants all caught (15 of 15); GPU job due by Wed 5:30 AM PT."
+   "doing": "GPU connect test mutants: 31 of 33 caught; two old survivors under review."
   },
   {
    "name": "ibu-chi",
@@ -129,7 +129,7 @@
    "controlled_by": "compute-director",
    "state": "running",
    "area": "one-measurement ensemble declaration",
-   "doing": "Response-matrix checks; set-A PR next, about 4 PM PT Mon."
+   "doing": "Period-139 test mutants all caught (84 of 84); seeds package next."
   },
   {
    "name": "minerva-lib",
@@ -201,7 +201,7 @@
    "controlled_by": "compute-director",
    "state": "running",
    "area": "139.57 MeV input rebuild",
-   "doing": "F0 package: resolving the last test-mutant survivors."
+   "doing": "F0 package: test-mutant runs at the PR head (gates, launch, connect)."
   },
   {
    "name": "ens-build",
@@ -210,7 +210,7 @@
    "controlled_by": "compute-director",
    "state": "running",
    "area": "ensemble support packages",
-   "doing": "Copy-tool fix: resolving test-mutant survivors; LL5D debug pass about 3:30 PM PT Mon."
+   "doing": "LL5D new-set binding (#2285) passed checks; post-v2 test items next."
   },
   {
    "name": "codex-ops",
@@ -262,7 +262,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "always-on hosts, watchdogs, moves",
    "doing": "Always-on host upkeep; covered the test slots during the usage limit."
   }
