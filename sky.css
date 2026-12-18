@@ -1363,6 +1363,12 @@ output {
   font-size: 16px;
   font-weight: 560;
 }
+#digest h2 + ol {
+  margin-top: 12px;
+}
+#changes li.record {
+  grid-template-columns: 1fr;
+}
 #digest .note {
   font-size: 13px;
   color: var(--dim);
