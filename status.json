@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-18T09:34:43Z",
+ "heartbeat_utc": "2026-12-18T09:53:13Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -75,7 +75,7 @@
    "controlled_by": "-",
    "state": "running",
    "area": "status page, quota, idle lanes",
-   "doing": "Hourly page, meters and checks; runs the test-slot queue; scratch cleanup runs 09:30-11:30 UTC."
+   "doing": "Hourly page and checks; test-slot queue; scratch cleanup round 4 ready for its run."
   },
   {
    "name": "note-director",
@@ -255,14 +255,14 @@
    "controlled_by": "compute-director",
    "state": "paused",
    "area": "Linux portability of launch packages",
-   "doing": "Parked: T0 full request drafted (PR #2308), waits on the E witness."
+   "doing": "Re-opened briefly for one director check on the T0 full request; parks after."
   },
   {
    "name": "infra-247",
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "paused",
+   "state": "closed",
    "area": "always-on hosts, watchdogs, moves",
    "doing": "Parked to save usage; re-opens when there is host work."
   }
