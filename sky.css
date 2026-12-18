@@ -1293,3 +1293,136 @@ output {
 .chronicle .row {
   min-height: 32px;
 }
+
+/* Live strip and digest for the Sessions view */
+#pulse:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 13px;
+  color: #bdd1df;
+}
+#pulse > span {
+  border: 1px solid #2a3c4f;
+  background: #0b1622d9;
+  border-radius: 999px;
+  padding: 4px 11px;
+}
+#pulse .live {
+  color: var(--cyan);
+  border-color: #2f6d68;
+}
+#pulse .live::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 0 currentColor;
+  animation: beat 2s infinite;
+}
+#pulse .live.off {
+  color: #ffbc73;
+  border-color: #6b5130;
+}
+#pulse .live.off::before {
+  animation: none;
+}
+#pulse .ask {
+  color: #ffd29b;
+  border-color: #6b5130;
+  background: #1a130ad9;
+}
+@keyframes beat {
+  70% {
+    box-shadow: 0 0 0 7px transparent;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #pulse .live::before {
+    animation: none;
+  }
+}
+#digest:not([hidden]) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  padding: 26px 3% 40px;
+  border-top: 1px solid var(--line);
+}
+#digest > div {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 20px;
+  background: #0a1420;
+}
+#digest h2 {
+  font-size: 16px;
+  font-weight: 560;
+}
+#digest .note {
+  font-size: 13px;
+  color: var(--dim);
+  margin: 2px 0 12px;
+}
+#digest ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+#digest li {
+  display: grid;
+  gap: 1px;
+  font-size: 14px;
+}
+#digest li small {
+  color: var(--dim);
+}
+#digest li button {
+  justify-self: start;
+  color: #e6eef7;
+  text-decoration: underline;
+  text-decoration-color: #3a5168;
+  text-underline-offset: 3px;
+}
+#digest li button:hover {
+  color: var(--cyan);
+}
+#changes li {
+  grid-template-columns: auto 1fr;
+  column-gap: 6px;
+}
+#changes li small {
+  grid-column: 1 / -1;
+}
+#changes .started,
+#changes .resumed {
+  color: var(--cyan);
+}
+#changes .paused,
+#changes .closed {
+  color: var(--dim);
+}
+#miles li {
+  border-left: 2px solid #31475c;
+  padding-left: 12px;
+}
+#miles li.done {
+  border-color: var(--cyan);
+}
+#miles li.mine {
+  border-color: #ffbc73;
+}
+#miles li.mine small {
+  color: #ffd29b;
+}
+@media (max-width: 760px) {
+  #digest:not([hidden]) {
+    grid-template-columns: 1fr;
+  }
+}

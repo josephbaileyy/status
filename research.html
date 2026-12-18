@@ -38,6 +38,7 @@
         Joseph Bailey and AI agents study how neutrinos collide with matter,
         working backward from detector traces.
       </p>
+      <div id="pulse" hidden></div>
     </div>
     <div id="calendar">
       <select id="milestone" aria-label="Jump to milestone">
@@ -97,6 +98,18 @@
     </div>
     <noscript><a href="research.json">Read the research records</a></noscript>
   </main>
+  <section id="digest" hidden aria-label="Recent changes and milestones">
+    <div>
+      <h2>What changed</h2>
+      <p class="note">Sessions starting, pausing and closing, from public check-ins.</p>
+      <ol id="changes"></ol>
+    </div>
+    <div>
+      <h2>Milestones</h2>
+      <p class="note">Estimates come from the compute director and can move.</p>
+      <ol id="miles"></ol>
+    </div>
+  </section>
   <dialog>
     <button id="close" aria-label="Close">×</button>
     <h2>Reading the observatory</h2>
