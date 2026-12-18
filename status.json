@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-18T13:44:26Z",
+ "heartbeat_utc": "2026-12-18T14:38:22Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -36,8 +36,8 @@
   {
    "label": "Version 2 product + tests on main",
    "original_utc": "2026-12-13",
-   "estimate_utc": "2026-12-18T12:00Z",
-   "estimate_note": "director estimate; may move",
+   "estimate_utc": "2026-12-19T20:00Z",
+   "estimate_note": "Director estimate, at risk; firm 12-16",
    "done_utc": "",
    "joseph": false
   },
@@ -145,18 +145,18 @@
    "role": "lane",
    "host": "hub-vm",
    "controlled_by": "note-director",
-   "state": "paused",
+   "state": "closed",
    "area": "note editing",
-   "doing": "Open but idle: no task since its 12-07 gap fix."
+   "doing": "Retired 12-18 before the VM stop."
   },
   {
    "name": "rewrite-helper",
    "role": "lane",
    "host": "hub-vm",
    "controlled_by": "note-director",
-   "state": "paused",
+   "state": "closed",
    "area": "note rewriting",
-   "doing": "Idle: runner-portability task done (#1947, #1956 merged); back to note-director."
+   "doing": "Retired 12-18 before the VM stop."
   },
   {
    "name": "rc12-rewrite",
