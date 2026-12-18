@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-18T11:46:09Z",
+ "heartbeat_utc": "2026-12-18T12:57:43Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -253,9 +253,9 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "paused",
+   "state": "closed",
    "area": "Linux portability of launch packages",
-   "doing": "Re-opened briefly for one director check on the T0 full request; parks after."
+   "doing": "Parked 12-18 after the director's T0 check (PR #2308); owes a freshness check by 12-19."
   },
   {
    "name": "infra-247",
