@@ -8,6 +8,7 @@ from datetime import datetime
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parents[1]
+SLUG = re.compile(r"[a-z0-9][a-z0-9-]{1,39}")  # a lane name the page can show with default copy
 ROLES = {
     "director",
     "director-note",
@@ -30,6 +31,8 @@ ROLES = {
     "rc12-rewrite",
     "infra-readers",
     "tune-generator",
+    "power-predicate",
+    "infra-247",
     "minerva-lib",
     "infra",
 }
@@ -175,12 +178,13 @@ def snapshots(head):
                 assert data["schema"] in ("omnifold-status/2", "omnifold-status/3")
                 for a in data.get("hierarchy", data.get("sessions")):
                     parent = a["controlled_by"]
-                    assert a["name"] in ROLES and parent in ROLES | {
+                    # a lane not named in ROLES yet is exported if its name is a plain slug (the page gives it default copy)
+                    assert (a["name"] in ROLES or SLUG.fullmatch(a["name"])) and (parent in ROLES or SLUG.fullmatch(parent) or parent in {
                         "Joseph",
                         "-",
                         "top",
                         "independent (audit)",
-                    }
+                    })
                     assert a["state"] in ("running", "paused", "closed")
                     if a["state"] == "closed":
                         frame.setdefault("closed", []).append(a["name"])

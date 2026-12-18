@@ -180,6 +180,18 @@ const roles = {
     'Second readers',
     'Provides additional reviews of work products.',
   ],
+  'power-predicate': [
+    640,
+    225,
+    'Launch guard',
+    'Checks that the always-on server and the NERSC login are healthy before any supercomputer job starts.',
+  ],
+  'infra-247': [
+    655,
+    375,
+    'Infrastructure',
+    'Keeps the always-on servers, logins and usage meters running around the clock.',
+  ],
 }
 roles.director = [...roles['compute-director']]
 roles.director[2] = 'Director'
@@ -207,6 +219,30 @@ const vertical = {
   'codex-ops': [484, 615],
   'rc12-rewrite': [350, 250],
   'infra-readers': [250, 286],
+  'power-predicate': [185, 115],
+  'infra-247': [390, 425],
+}
+// A lane the tables above do not name yet still gets a place: a default label, description and a free slot, so lanes
+// are added and removed from the live list without breaking the views. Hand-written entries above always win.
+const SPARE = [
+  [[640, 560], [200, 600]], [[95, 560], [520, 440]], [[960, 380], [160, 420]], [[700, 40], [400, 110]],
+  [[860, 575], [560, 560]], [[60, 440], [45, 470]], [[965, 120], [575, 230]], [[200, 230], [210, 200]],
+]
+function ensureRole(id) {
+  if (typeof id !== 'string' || Object.hasOwn(roles, id)) return Object.hasOwn(roles, id)
+  if (!/^[a-z0-9][a-z0-9-]{1,39}$/.test(id) || ['Joseph', 'top', '-'].includes(id)) return false
+  const used = Object.keys(roles).filter((k) => roles[k].auto).length
+  let x, y, vx, vy
+  if (used < SPARE.length) [[x, y], [vx, vy]] = SPARE[used]
+  else {
+    const a = (used * 2.39996) % (2 * Math.PI)
+    ;[x, y, vx, vy] = [555 + 420 * Math.cos(a), 300 + 260 * Math.sin(a), 300 + 250 * Math.cos(a), 347 + 300 * Math.sin(a)]
+  }
+  const name = id.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase())
+  roles[id] = [Math.round(x), Math.round(y), name, 'An agent lane on the project; its description has not been written yet.']
+  roles[id].auto = true
+  vertical[id] = [Math.round(vx), Math.round(vy)]
+  return true
 }
 function position(id) {
   return narrow.matches ? vertical[id] : roles[id]
@@ -718,7 +754,7 @@ async function refresh() {
     const agents = {}
     for (const a of j.hierarchy) {
       if (
-        Object.hasOwn(roles, a.name) &&
+        ensureRole(a.name) &&
         a.name !== 'project' &&
         ['running', 'paused'].includes(a.state)
       )
@@ -1473,6 +1509,7 @@ async function load() {
     json('history').catch(() => []),
   ])
   frames = snapshots
+  for (const f of frames) for (const id of Object.keys(f.agents || {})) ensureRole(id)
   if (data?.schema === 2) {
     const { nodes, investigations } = data.projects[0]
     const byId = new Map(nodes.map((n) => [n.id, n]))
