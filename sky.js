@@ -918,7 +918,7 @@ space.addEventListener(
 window.addEventListener('resize', () => {
   fit()
 })
-let inTimeline = true,
+let inTimeline = false,
   storyMode = false,
   chapters = [],
   chapter,
