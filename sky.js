@@ -365,7 +365,7 @@ function inspector() {
     : desk
       ? channels().filter(topLevel)
       : channels().filter((k) => current.agents[k][0] === id)
-  if (pop()) return bubbleView(box, id, parent, children)
+  return bubbleView(box, id, parent, children)
   top.append(
     el(
       'div',
@@ -1138,7 +1138,7 @@ function summary() {
   const parts = [
     live,
     el('span', 'Checked in ' + now.time.slice(11, 16) + ' UTC', 'now'),
-    el('span', count + ' running · ' + (Object.keys(now.agents).length - count) + ' paused', 'now'),
+    el('span', count + ' running · ' + (Object.keys(now.agents).length - count) + ' paused', 'now count'),
   ]
   const ask = milestones.find((m) => m.joseph && !m.done)
   if (ask)
@@ -1270,6 +1270,13 @@ function commitStrip(rows) {
     return b
   })
   $('days').replaceChildren(...bars)
+  const strip = $('days')
+  strip.onpointermove = (e) => {
+    if (e.pointerType !== 'mouse' && !e.buttons) return
+    const r = strip.getBoundingClientRect(),
+      i = Math.min(days.length - 1, Math.max(0, Math.floor(((e.clientX - r.left) / r.width) * days.length)))
+    if (bars[i] !== chosen) pick(days[i], bars[i])
+  }
   $('months').replaceChildren(
     ...days.flatMap((k, i) =>
       k.endsWith('-01')
@@ -1859,6 +1866,7 @@ function route() {
   else sessions()
 }
 async function load() {
+  document.body.classList.add('booting')
   const [data, archive, snapshots] = await Promise.all([
     json('research').catch(() => null),
     json('commits').catch(() => null),
@@ -1890,9 +1898,11 @@ async function load() {
     window.onhashchange = route
   }
   await refresh()
+  document.body.classList.remove('booting')
   setInterval(refresh, 120000)
 }
 load().catch((err) => {
+  document.body.classList.remove('booting')
   console.error(err.stack)
   $('inspector').textContent = 'Could not load the archive. Reload to retry.'
 })

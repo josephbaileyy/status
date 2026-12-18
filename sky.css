@@ -1976,3 +1976,37 @@ aside .tasks li.now::before {
 aside .tasks li.next::before {
   border-style: dashed;
 }
+
+/* UX laws pass */
+.bhead h2 {
+  margin: 0;
+  font-size: 20px;
+}
+@media (min-width: 961px) {
+  #pulse .count {
+    display: none;
+  }
+}
+.booting #pulse,
+.booting #stamp,
+.booting #totals,
+.booting #changes {
+  visibility: hidden;
+}
+#days {
+  touch-action: pan-y;
+}
+#days button.marked::before,
+#strip h2 .key i {
+  background: #b99bff;
+}
+@media (max-width: 960px) {
+  #legend,
+  .story #legend {
+    position: relative;
+    inset: auto;
+    align-self: flex-start;
+    margin: 10px 5% 0;
+    height: 36px;
+  }
+}
