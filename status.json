@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-18T10:13:20Z",
+ "heartbeat_utc": "2026-12-18T10:18:26Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -226,9 +226,9 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "independent (audit)",
-   "state": "running",
+   "state": "paused",
    "area": "code audits",
-   "doing": "Revived 12-18 on the fleet (Codex kit); first audit task waits on a filter ruling."
+   "doing": "Fleet Codex kit lane; first task (review of a status-page tool) being packed."
   },
   {
    "name": "note-exec",
