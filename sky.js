@@ -57,9 +57,9 @@ const roles = {
   project: [
     555,
     294,
-    'OmniFold',
-    'The project uses machine learning to work backwards from detector traces to the distribution of neutrino interactions.',
-    'atom',
+    'Joseph Bailey',
+    'Leads the research and directs the agent sessions. The project uses machine learning to work backwards from detector traces to the distribution of neutrino interactions.',
+    'human',
     '#e2f3ff',
   ],
   'compute-director': [
@@ -91,7 +91,7 @@ const roles = {
     74,
     'Research desk',
     'Routes requests from Joseph Bailey into the project.',
-    null,
+    'net',
     '#8ebdff',
   ],
   'codex-b': [
@@ -244,7 +244,14 @@ function ensureRole(id) {
   vertical[id] = [Math.round(vx), Math.round(vy)]
   return true
 }
+// When the research desk is open it sits at the center, with Joseph Bailey above it.
+const deskHub = () => !!current?.agents?.desk && !current.tasks
+const hubId = () => (deskHub() ? 'desk' : 'project')
 function position(id) {
+  if (deskHub() && (id === 'desk' || id === 'project')) {
+    if (narrow.matches) return id === 'desk' ? vertical.project : vertical.desk
+    return id === 'desk' ? roles.project.slice(0, 2) : [555, 89]
+  }
   return narrow.matches ? vertical[id] : roles[id]
 }
 const colors = (id) =>
@@ -254,7 +261,8 @@ let frames = [],
   selected = 'compute-director',
   timer,
   latest,
-  offline = false
+  offline = false,
+  milestones = []
 const running = (f) =>
   Object.values(f.agents).filter((a) => a[1] === 'running').length
 const time = (f) =>
@@ -337,13 +345,26 @@ function inspector() {
     c = colors(id)
   box.style.setProperty('--c', c)
   const top = el('div', null, 'line'),
-    hub = roles[id][4],
-    project = id === 'project'
+    project = id === 'project',
+    desk = id === 'desk',
+    hub = roles[id][4] && !desk
   const parent = current.agents[id]?.[0]
+  const topLevel = (k) =>
+    !current.agents[current.agents[k][0]] && current.agents[k][0] !== 'Joseph'
   const children = project
-    ? channels().filter((k) => !current.agents[current.agents[k][0]])
-    : channels().filter((k) => current.agents[k][0] === id)
-  top.append(el('div', project ? 'Project' : hub ? 'Director' : 'Agent', 'tag'))
+    ? channels().filter((k) =>
+        deskHub() ? current.agents[k][0] === 'Joseph' : topLevel(k),
+      )
+    : desk
+      ? channels().filter(topLevel)
+      : channels().filter((k) => current.agents[k][0] === id)
+  top.append(
+    el(
+      'div',
+      project ? 'Lead' : desk ? 'Front door' : hub ? 'Director' : 'Agent',
+      'tag',
+    ),
+  )
   if (!project)
     top.append(
       el(
@@ -369,7 +390,7 @@ function inspector() {
     box.append(
       el(
         'h3',
-        (project ? 'Project roles' : 'Assigned agents') +
+        (project ? 'Directs' : desk ? 'Reaches' : 'Assigned agents') +
           ' · ' +
           children.length,
       ),
@@ -387,7 +408,7 @@ function inspector() {
             : 'Independent review',
       ),
     )
-    row(current.agents[parent] ? parent : 'project')
+    row(current.agents[parent] ? parent : parent === 'Joseph' ? 'project' : hubId())
   }
   if (project)
     box.append(
@@ -513,15 +534,15 @@ function draw() {
   const [w, h] = viewport()
   const ids = ['project', ...channels()]
   const hubs = ids
-    .filter((id) => roles[id][4])
+    .filter((id) => roles[id][4] && !(id === 'project' && deskHub()))
     .map((id) => [
       id,
       ...position(id).slice(0, 2),
       colors(id),
       narrow.matches
         ? 153
-        : id === 'project'
-          ? 338
+        : id === hubId()
+          ? deskHub() ? 300 : 338
           : id.includes('ops')
             ? 155
             : id.includes('note')
@@ -531,8 +552,11 @@ function draw() {
   let { svg, circle, ring } = backdrop(hubs)
   for (const [i, id] of channels().entries()) {
     const parent = current.agents[id][0],
-      direct = !!current.agents[parent]
-    const [x, y] = position(direct ? parent : 'project'),
+      lead = parent === 'Joseph' && deskHub(),
+      direct = !!current.agents[parent] || lead
+    const [x, y] = position(
+      current.agents[parent] ? parent : lead ? 'project' : hubId(),
+    ),
       [a, b] = position(id),
       c = colors(id)
     const bend = a > x ? 0.19 : -0.19
@@ -549,7 +573,7 @@ function draw() {
       a +
       ' ' +
       b
-    const active = direct && !idle(id) && !idle(parent)
+    const active = direct && !idle(id) && (lead || !idle(parent))
     svg +=
       '<path fill="none" d="' +
       path +
@@ -751,6 +775,16 @@ async function refresh() {
       !Array.isArray(j.hierarchy)
     )
       throw Error()
+    const iso = (v) => (Number.isFinite(Date.parse(v)) ? v : null)
+    milestones = (Array.isArray(j.milestones) ? j.milestones : [])
+      .filter((m) => m && typeof m.label === 'string' && m.label.length < 120)
+      .map((m) => ({
+        label: m.label,
+        planned: iso(m.original_utc),
+        estimate: iso(m.estimate_utc),
+        done: iso(m.done_utc),
+        joseph: m.joseph === true,
+      }))
     const agents = {}
     for (const a of j.hierarchy) {
       if (
@@ -792,6 +826,7 @@ async function refresh() {
     offline = true
   }
   timeline.update(frames, offline)
+  summary()
   if (inTimeline) return
   if (storyMode) return
   if (!frames.length) {
@@ -921,6 +956,7 @@ function changeView(active) {
   $('network').setAttribute('aria-pressed', active === 'network')
   $('calendar').hidden = !inTimeline
   $('topics').hidden = !storyMode
+  $('pulse').hidden = $('digest').hidden = active !== 'network'
   $('map').classList.toggle('chronicle', inTimeline)
   $('map').classList.toggle('story', storyMode)
   if (!inTimeline) {
@@ -929,8 +965,85 @@ function changeView(active) {
   }
   stop()
 }
+const day = (v) =>
+  new Date(v).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    timeZone: 'UTC',
+  })
+// The live strip, recent session changes and milestones under the map. They describe
+// the newest check-in, whatever revision the map is replaying.
+function summary() {
+  const now = latest || frames.at(-1)
+  if (!now || now.tasks) return
+  const stale = !offline && Date.now() - Date.parse(now.time) > now.interval * 120000
+  const live = el('span', offline ? 'Offline' : stale ? 'Stale' : 'Live', 'live' + (offline || stale ? ' off' : ''))
+  const count = Object.values(now.agents).filter((a) => a[1] === 'running').length
+  const parts = [
+    live,
+    el('span', 'Last check-in ' + now.time.slice(11, 16) + ' UTC'),
+    el('span', count + ' running · ' + (Object.keys(now.agents).length - count) + ' paused'),
+  ]
+  const ask = milestones.find((m) => m.joseph && !m.done)
+  if (ask)
+    parts.push(
+      el(
+        'span',
+        'Waiting on Joseph: ' + ask.label + (ask.estimate ? ' · est. ' + day(ask.estimate) : ''),
+        'ask',
+      ),
+    )
+  $('pulse').replaceChildren(...parts)
+  const events = []
+  let prev
+  for (const f of frames) {
+    if (!f.agents || f.tasks) {
+      prev = null
+      continue
+    }
+    if (prev)
+      for (const id of new Set([...Object.keys(prev.agents), ...Object.keys(f.agents)])) {
+        const a = prev.agents[id]?.[1],
+          b = f.agents[id]?.[1]
+        if (a === b) continue
+        const what = !a ? 'started' : !b ? 'closed' : b === 'paused' ? 'paused' : 'resumed'
+        events.push([f, id, what])
+      }
+    prev = f
+  }
+  $('changes').replaceChildren(
+    ...events
+      .slice(-6)
+      .reverse()
+      .map(([f, id, what]) => {
+        const li = el('li')
+        const b = button(roles[id]?.[2] || id, () => {
+          sessions(f.rev)
+          if (current.agents[id]) select(id)
+        })
+        li.append(el('small', day(f.time) + ' · ' + f.time.slice(11, 16)), b, el('span', ' ' + what, what))
+        return li
+      }),
+  )
+  const when = (m) => m.done || m.estimate || m.planned
+  const list = milestones.filter(when).sort((x, y) => Date.parse(when(x)) - Date.parse(when(y)))
+  const done = list.filter((m) => m.done).slice(-2)
+  const next = list.filter((m) => !m.done).slice(0, 4)
+  $('miles').replaceChildren(
+    ...[...done, ...next].map((m) => {
+      const li = el('li', null, m.done ? 'done' : m.joseph ? 'mine' : '')
+      const moved = m.planned && day(m.planned) !== day(when(m)) ? ' · planned ' + day(m.planned) : ''
+      li.append(
+        el('small', (m.done ? 'Done ' : 'Est. ') + day(when(m)) + moved + (m.joseph ? ' · Joseph' : '')),
+        el('span', m.label),
+      )
+      return li
+    }),
+  )
+}
 function sessions(ref) {
   changeView('network')
+  summary()
 
   $('latest').innerHTML = 'Latest <i>' + icon('end') + '</i>'
   $('range').setAttribute('aria-label', 'Recorded check-in')
