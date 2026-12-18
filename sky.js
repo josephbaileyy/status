@@ -262,6 +262,7 @@ let frames = [],
   timer,
   latest,
   offline = false,
+  following = false,
   milestones = []
 const running = (f) =>
   Object.values(f.agents).filter((a) => a[1] === 'running').length
@@ -804,6 +805,8 @@ async function refresh() {
       Date.now() - t < j.heartbeat_interval_min * 120000
     )
       return
+    // Follow the newest check-in when the map was showing the newest frame.
+    following = !current || current === latest || current === frames.at(-1)
     if (latest && !latest.rev) frames.pop()
     latest = {
       agents,
@@ -835,10 +838,12 @@ async function refresh() {
   if (
     !current ||
     !frames.includes(current) ||
+    following ||
     current === latest ||
     current === frames.at(-1)
   )
     show(frames.length - 1)
+  following = false
 }
 let scale = 1,
   dx = 0,
