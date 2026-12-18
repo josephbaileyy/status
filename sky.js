@@ -1011,20 +1011,31 @@ function summary() {
       }
     prev = f
   }
-  $('changes').replaceChildren(
-    ...events
-      .slice(-6)
-      .reverse()
-      .map(([f, id, what]) => {
-        const li = el('li')
-        const b = button(roles[id]?.[2] || id, () => {
-          sessions(f.rev)
-          if (current.agents[id]) select(id)
-        })
-        li.append(el('small', day(f.time) + ' · ' + f.time.slice(11, 16)), b, el('span', ' ' + what, what))
+  // Research records join the feed by title and date only.
+  const records = new Map()
+  for (const c of chapters)
+    for (const e of c.events)
+      if (e.date && e.title && Number.isFinite(Date.parse(e.date))) records.set(e.id, e)
+  const feed = [
+    ...events.slice(-5).map(([f, id, what]) => [Date.parse(f.time), () => {
+      const li = el('li')
+      const b = button(roles[id]?.[2] || id, () => {
+        sessions(f.rev)
+        if (current.agents[id]) select(id)
+      })
+      li.append(el('small', day(f.time) + ' · ' + f.time.slice(11, 16)), b, el('span', ' ' + what, what))
+      return li
+    }]),
+    ...[...records.values()]
+      .sort((x, y) => Date.parse(x.date) - Date.parse(y.date))
+      .slice(-3)
+      .map((e) => [Date.parse(e.date), () => {
+        const li = el('li', null, 'record')
+        li.append(el('small', day(e.date) + ' · record'), button(e.title, () => openStory(e.id)))
         return li
-      }),
-  )
+      }]),
+  ]
+  $('changes').replaceChildren(...feed.sort((x, y) => y[0] - x[0]).map(([, make]) => make()))
   const when = (m) => m.done || m.estimate || m.planned
   const list = milestones.filter(when).sort((x, y) => Date.parse(when(x)) - Date.parse(when(y)))
   const done = list.filter((m) => m.done).slice(-2)
