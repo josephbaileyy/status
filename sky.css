@@ -1432,3 +1432,70 @@ output {
     grid-template-columns: 1fr;
   }
 }
+
+#strip {
+  grid-column: 1 / -1;
+}
+#strip h2 small {
+  margin-left: 8px;
+  color: var(--dim);
+  text-transform: none;
+  letter-spacing: 0;
+  font: 13px Inter, sans-serif;
+}
+#days {
+  display: flex;
+  align-items: flex-end;
+  gap: 1px;
+  height: 64px;
+  margin-top: 14px;
+  border-bottom: 1px solid #355062;
+}
+#days button {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+}
+#days button::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: var(--h);
+  min-height: 0;
+  background: #3f7f86;
+  border-radius: 2px 2px 0 0;
+}
+#days button.marked::before {
+  background: #ffbe7d;
+}
+#days button:hover::before,
+#days button[aria-pressed="true"]::before {
+  background: var(--cyan);
+}
+#months {
+  position: relative;
+  height: 18px;
+  font: 10px monospace;
+  color: #a5b6c9;
+}
+#months span {
+  position: absolute;
+  top: 3px;
+}
+#dayinfo {
+  font-size: 14px;
+  margin-top: 6px;
+}
+#dayinfo b {
+  color: #e6eef7;
+  font-weight: 560;
+}
+#dayinfo a,
+#dayinfo button {
+  color: var(--cyan);
+}
+#dayinfo button:hover {
+  text-decoration: underline;
+}

@@ -98,6 +98,12 @@
     <noscript><a href="research.json">Read the research records</a></noscript>
   </main>
   <section id="digest" hidden aria-label="Recent changes and milestones">
+    <div id="strip">
+      <h2>Commits per day <small id="stripTotal"></small></h2>
+      <div id="days" role="group" aria-label="Commits per day"></div>
+      <div id="months" aria-hidden="true"></div>
+      <p id="dayinfo" aria-live="polite"></p>
+    </div>
     <div>
       <h2>What changed</h2>
       <ol id="changes"></ol>

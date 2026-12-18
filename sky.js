@@ -1046,6 +1046,81 @@ function summary() {
     }),
   )
 }
+// Every commit since the first one, counted per UTC day. Days with check-ins open that day's last check-in.
+function commitStrip(rows) {
+  const count = new Map()
+  for (const r of rows) {
+    const k = new Date(r[0] * 1000).toISOString().slice(0, 10)
+    count.set(k, (count.get(k) || 0) + 1)
+  }
+  const keys = [...count.keys()].sort()
+  const days = []
+  for (let t = Date.parse(keys[0]); t <= Date.parse(keys.at(-1)); t += 86400000)
+    days.push(new Date(t).toISOString().slice(0, 10))
+  const most = Math.max(...count.values())
+  const marked = new Set()
+  for (const c of chapters) for (const e of c.events) if (e.date) marked.add(e.date)
+  $('stripTotal').textContent =
+    rows.length.toLocaleString('en-US') + ' since ' + day(keys[0])
+  let chosen
+  const pick = (k, b) => {
+    chosen?.setAttribute('aria-pressed', 'false')
+    chosen = b
+    b.setAttribute('aria-pressed', 'true')
+    const n = count.get(k) || 0
+    const info = $('dayinfo')
+    info.replaceChildren(
+      el('b', day(k)),
+      ' · ' + n.toLocaleString('en-US') + (n === 1 ? ' commit' : ' commits'),
+    )
+    if (n) {
+      const a = el('a', 'See them on GitHub ↗')
+      a.href =
+        'https://github.com/josephbaileyy/MINERvA-OmniFold/commits/main?since=' +
+        k +
+        '&until=' +
+        k
+      a.target = '_blank'
+      a.rel = 'noopener'
+      info.append(' · ', a)
+    }
+    const last = frames.filter((f) => f.time.slice(0, 10) === k).at(-1)
+    if (last)
+      info.append(
+        ' · ',
+        button('Show the agents that day', () => {
+          sessions(last.rev)
+          $('map').scrollIntoView({ block: 'start' })
+        }),
+      )
+    for (const c of chapters)
+      for (const e of c.events)
+        if (e.date === k)
+          info.append(' · ', button(e.title, () => openStory(e.id)))
+  }
+  const bars = days.map((k) => {
+    const n = count.get(k) || 0
+    const b = button(null, () => pick(k, b), marked.has(k) ? 'marked' : '')
+    b.style.setProperty('--h', n ? 8 + (92 * Math.log1p(n)) / Math.log1p(most) + '%' : '0%')
+    b.setAttribute('aria-label', day(k) + ', ' + n + ' commits')
+    b.setAttribute('aria-pressed', 'false')
+    return b
+  })
+  $('days').replaceChildren(...bars)
+  $('months').replaceChildren(
+    ...days.flatMap((k, i) =>
+      k.endsWith('-01')
+        ? [
+            Object.assign(
+              el('span', new Date(k).toLocaleString('en', { month: 'short', timeZone: 'UTC' })),
+              { style: 'left:' + (i * 100) / days.length + '%' },
+            ),
+          ]
+        : [],
+    ),
+  )
+  pick(days.at(-1), bars.at(-1))
+}
 function sessions(ref) {
   changeView('network')
   summary()
@@ -1638,6 +1713,7 @@ async function load() {
     for (const c of chapters)
       $('topics').append(button(c.title, () => openStory(c.events[0].id)))
   } else $('stories').disabled = true
+  if (archive?.rows?.length) commitStrip(archive.rows)
   if (archive) timeline.init(archive, frames, chapters)
   else $('timeline').disabled = true
   $('network').onclick = () => sessions()
