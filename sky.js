@@ -700,6 +700,7 @@ function show(index) {
     selected = channels().find((k) => roles[k] === roles[selected]) || 'project'
   draw()
   inspector()
+  markTime()
 }
 function stop() {
   clearTimeout(timer)
@@ -942,6 +943,24 @@ const date = (n) =>
         timeZone: 'UTC',
       })
     : 'Overview'
+const ledes = {
+  network: 'Joseph Bailey and AI agents study how neutrinos collide with matter. This map shows who is working now.',
+  stories: 'Five questions Joseph and the agents worked through, one step at a time.',
+  timeline: 'Every change to the research code since April.',
+}
+// Says plainly whether the map shows the newest check-in or an older one.
+function markTime() {
+  const chip = $('pulse').querySelector('.live'),
+    now = latest || frames.at(-1),
+    past = !storyMode && !inTimeline && current && now && !current.tasks && current.time !== now.time
+  $('map').classList.toggle('past', !!past)
+  if (!chip) return
+  chip.dataset.label ??= chip.textContent
+  chip.classList.toggle('past', !!past)
+  chip.textContent = past
+    ? 'Replay · ' + day(current.time) + ' ' + current.time.slice(11, 16) + ' UTC'
+    : chip.dataset.label
+}
 function changeView(active) {
   inTimeline = active === 'timeline'
   storyMode = active === 'stories'
@@ -951,6 +970,7 @@ function changeView(active) {
   $('calendar').hidden = !inTimeline
   $('topics').hidden = !storyMode
   $('pulse').hidden = $('digest').hidden = active !== 'network'
+  $('lede').textContent = ledes[active] || ledes.network
   $('map').classList.toggle('chronicle', inTimeline)
   $('map').classList.toggle('story', storyMode)
   if (!inTimeline) {
@@ -958,6 +978,7 @@ function changeView(active) {
     $('map').classList.remove('team')
   }
   stop()
+  markTime()
 }
 const day = (v) =>
   new Date(v).toLocaleDateString('en-GB', {
@@ -975,7 +996,7 @@ function summary() {
   const count = Object.values(now.agents).filter((a) => a[1] === 'running').length
   const parts = [
     live,
-    el('span', 'Last check-in ' + now.time.slice(11, 16) + ' UTC'),
+    el('span', 'Checked in ' + now.time.slice(11, 16) + ' UTC'),
     el('span', count + ' running · ' + (Object.keys(now.agents).length - count) + ' paused'),
   ]
   const ask = milestones.find((m) => m.joseph && !m.done)
@@ -988,6 +1009,7 @@ function summary() {
       ),
     )
   $('pulse').replaceChildren(...parts)
+  markTime()
   const events = []
   let prev
   for (const f of frames) {
@@ -1025,7 +1047,7 @@ function summary() {
       .slice(-3)
       .map((e) => [Date.parse(e.date), () => {
         const li = el('li', null, 'record')
-        li.append(el('small', day(e.date) + ' · record'), button(e.title, () => openStory(e.id)))
+        li.append(el('small', day(e.date) + ' · research'), button(e.title, () => openStory(e.id)))
         return li
       }]),
   ]
@@ -1037,9 +1059,9 @@ function summary() {
   $('miles').replaceChildren(
     ...[...done, ...next].map((m) => {
       const li = el('li', null, m.done ? 'done' : m.joseph ? 'mine' : '')
-      const moved = m.planned && day(m.planned) !== day(when(m)) ? ' · planned ' + day(m.planned) : ''
+      const moved = m.planned && day(m.planned) !== day(when(m)) ? ' · was ' + day(m.planned) : ''
       li.append(
-        el('small', (m.done ? 'Done ' : 'Est. ') + day(when(m)) + moved + (m.joseph ? ' · Joseph' : '')),
+        el('small', (m.done ? 'Done ' : m.joseph ? "Joseph's call · " : 'Next · ') + day(when(m)) + moved),
         el('span', m.label),
       )
       return li

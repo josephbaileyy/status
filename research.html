@@ -33,9 +33,8 @@
     <div class="intro">
       <div class="eyebrow">Research observatory</div>
       <h1>MINERvA OmniFold</h1>
-      <p>
-        Joseph Bailey and AI agents study how neutrinos collide with matter,
-        working backward from detector traces.
+      <p id="lede">
+        Joseph Bailey and AI agents study how neutrinos collide with matter.
       </p>
       <div id="pulse" hidden></div>
     </div>
@@ -72,6 +71,15 @@
       <button id="motion" aria-label="Pause motion">
         <i data-icon="pause"></i>
       </button>
+      <div id="legend" aria-hidden="true">
+        <span class="k-now"><i class="k-dot"></i>Running</span
+        ><span class="k-now"><i class="k-dot off"></i>Paused</span
+        ><span class="k-now"><i class="k-line"></i>Reports to</span
+        ><span class="k-story"><i class="k-step">1</i>Step</span
+        ><span class="k-story"><i class="k-dot big"></i>Person</span
+        ><span class="k-story"><i class="k-arrow"></i>Hand-off</span
+        ><span class="k-hint">Tap any node</span>
+      </div>
       <aside id="inspector"><p>Reading the research archive…</p></aside>
       <div id="rail">
         <button id="play" aria-label="Replay check-ins">
@@ -98,12 +106,6 @@
     <noscript><a href="research.json">Read the research records</a></noscript>
   </main>
   <section id="digest" hidden aria-label="Recent changes and milestones">
-    <div id="strip">
-      <h2>Commits per day <small id="stripTotal"></small></h2>
-      <div id="days" role="group" aria-label="Commits per day"></div>
-      <div id="months" aria-hidden="true"></div>
-      <p id="dayinfo" aria-live="polite"></p>
-    </div>
     <div>
       <h2>What changed</h2>
       <ol id="changes"></ol>
@@ -111,6 +113,13 @@
     <div>
       <h2>Milestones</h2>
       <ol id="miles"></ol>
+    </div>
+    <div id="strip">
+      <h2>Code commits per day <small id="stripTotal"></small
+        ><small class="key"><i></i>Day with a research record</small></h2>
+      <div id="days" role="group" aria-label="Commits per day"></div>
+      <div id="months" aria-hidden="true"></div>
+      <p id="dayinfo" aria-live="polite"></p>
     </div>
   </section>
   <dialog>
