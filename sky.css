@@ -1499,3 +1499,7 @@ output {
 #dayinfo button:hover {
   text-decoration: underline;
 }
+
+nav button[hidden] {
+  display: none;
+}
