@@ -1843,3 +1843,134 @@ aside .work ul {
   margin: 0;
   padding-left: 16px;
 }
+
+/* Simplified agent bubble */
+.bhead {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-right: 30px;
+}
+.bhead .dot {
+  flex: none;
+}
+#map.pop aside .bhead h2 {
+  margin: 0;
+  font-size: 18px;
+}
+.bstate {
+  margin-left: auto;
+  font-size: 12px;
+  color: #a9b9ca;
+}
+aside .brole {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #9fb0c2;
+}
+aside .bnow {
+  margin-top: 10px;
+  padding: 9px 11px;
+  border-left: 2px solid var(--c);
+  background: color-mix(in srgb, var(--c) 7%, transparent);
+  border-radius: 0 8px 8px 0;
+  font-size: 13.5px;
+  color: #e3ecf5;
+}
+aside h4 {
+  font-size: 12px;
+  font-weight: 560;
+  color: #c4d2df;
+  margin: 12px 0 3px;
+}
+aside .blist {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 13px;
+  color: #c9d6e3;
+}
+.bpeople {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+.bpeople small {
+  color: var(--dim);
+  margin-right: 2px;
+}
+.chip {
+  gap: 6px;
+  font-size: 12px;
+  padding: 4px 9px;
+  border: 1px solid #2a3c4f;
+  border-radius: 999px;
+  color: #cbd7e3;
+}
+.chip:hover {
+  color: var(--c);
+  border-color: var(--c);
+}
+.chip .dot {
+  width: 6px;
+  height: 6px;
+}
+
+/* Agent task list: done struck through, now highlighted, next hollow */
+aside .tasks {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+aside .tasks li {
+  position: relative;
+  padding-left: 22px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #c9d6e3;
+}
+aside .tasks li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 3px;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  border: 1.5px solid #5d7389;
+}
+aside .tasks li.done {
+  color: #7f92a5;
+  text-decoration: line-through;
+  text-decoration-color: #7f92a5aa;
+}
+aside .tasks li.done::before {
+  border-color: var(--c);
+  background: var(--c);
+  -webkit-mask: none;
+}
+aside .tasks li.done::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 4.5px;
+  width: 3px;
+  height: 6px;
+  border: solid #0b1724;
+  border-width: 0 1.6px 1.6px 0;
+  transform: rotate(45deg);
+}
+aside .tasks li.now {
+  color: #eef4fa;
+  font-weight: 520;
+}
+aside .tasks li.now::before {
+  border-color: var(--c);
+  box-shadow: inset 0 0 0 2.5px #0b1724, inset 0 0 0 6px var(--c);
+}
+aside .tasks li.next::before {
+  border-style: dashed;
+}
