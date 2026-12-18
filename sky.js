@@ -197,6 +197,12 @@ roles.director = [...roles['compute-director']]
 roles.director[2] = 'Director'
 roles['director-note'] = roles['note-director']
 const narrow = matchMedia('(max-width:660px)')
+// On a wide screen the Now view fits one screen: the digest takes the side column
+// and an agent's details open in a bubble beside its node.
+const wide = matchMedia('(min-width:1101px) and (min-height:700px)')
+let bubble = false,
+  work = {}
+const pop = () => wide.matches && !storyMode && !inTimeline
 const vertical = {
   project: [300, 347],
   desk: [108, 365],
@@ -338,6 +344,7 @@ function inspector() {
       roleHistory,
       frames,
     })
+    place()
     return
   }
   const box = $('inspector'),
@@ -374,6 +381,19 @@ function inspector() {
       ),
     )
   box.replaceChildren(top, el('h2', label(id)), el('p', roles[id][3]))
+  // Live work, shown only for the newest check-in.
+  const w = current === latest && work[id]
+  if (w && (w.now || w.done.length || w.next.length)) {
+    const card = el('div', null, 'work')
+    if (w.now) card.append(el('h4', 'Now'), el('p', w.now))
+    for (const [head, items] of [['Just finished', w.done], ['Next up', w.next]])
+      if (items.length) {
+        const ul = el('ul')
+        ul.append(...items.map((t) => el('li', t)))
+        card.append(el('h4', head), ul)
+      }
+    box.append(card)
+  }
   if (current.note) box.prepend(el('div', current.note, 'change'))
   if (!project) roleHistory(box, id, frames)
   function row(k) {
@@ -426,11 +446,57 @@ function inspector() {
     ),
   )
   box.scrollTop = 0
+  place()
 }
+// Puts the details bubble beside the chosen node, on whichever side has room.
+function place() {
+  const box = $('inspector'),
+    tasks = !!current?.tasks,
+    on = pop() && (bubble || tasks)
+  box.classList.toggle('open', on)
+  $('map').classList.toggle('pop', pop())
+  if (!on) return box.style.removeProperty('left'), box.style.removeProperty('top')
+  if (tasks) {
+    // Early check-ins list tasks, not agents: dock the list at the map's right edge.
+    const room = $('space').getBoundingClientRect()
+    const edge = $('digest').hidden ? room.width : $('digest').getBoundingClientRect().left - room.left
+    box.style.left = edge - box.offsetWidth - 12 + 'px'
+    box.style.top = '12px'
+    return
+  }
+  if (!box.querySelector('.shut')) {
+    const x = button('×', shut, 'shut')
+    x.setAttribute('aria-label', 'Close details')
+    box.prepend(x)
+  }
+  const node = $('nodes').querySelector('[data-id="' + selected + '"]')
+  if (!node) return
+  const m = $('map').getBoundingClientRect(),
+    n = node.getBoundingClientRect(),
+    room = $('space').getBoundingClientRect(),
+    w = box.offsetWidth,
+    h = box.offsetHeight
+  const edge = ($('digest').hidden ? room.right : $('digest').getBoundingClientRect().left) - m.left
+  let left = n.right - m.left + 18
+  if (left + w > edge - 12) left = n.left - m.left - 18 - w
+  const top = Math.min(Math.max(n.top - m.top - 34, 12), room.bottom - m.top - h - 12)
+  box.style.left = Math.max(12, left) + 'px'
+  box.style.top = Math.max(12, top) + 'px'
+}
+function shut() {
+  bubble = false
+  draw()
+  place()
+}
+addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && bubble && pop()) shut()
+})
 function select(id) {
   stop()
   if (inTimeline) sessions(current.rev)
+  if (pop() && bubble && selected === id) return shut()
   selected = id
+  bubble = true
   draw()
   inspector()
   if (innerWidth <= 960) $('inspector').scrollIntoView({ block: 'nearest' })
@@ -503,7 +569,7 @@ function backdrop(hubs) {
       '" stop-opacity="0"/></radialGradient></defs>'
     svg += circle(x, y, size, 'url(#g' + id + ')', 0.5)
     svg +=
-      '<g transform="translate(' + x + ' ' + y + ') rotate(-27) scale(1 .71)">'
+      '<g transform="translate(' + x + ' ' + y + ') scale(.6)">'
     for (const [r, o, d] of [
       [size, 0.2, ''],
       [size + 7, 0.3, '1 8'],
@@ -607,7 +673,7 @@ function draw() {
       r = hub ? 27 : 8
     svg += circle(x, y, r + 14, c, 0.055) + ring(x, y, r + 6, c, 0.5)
     if (hub) svg += ring(x, y, 43, c, 0.55, '1 4') + ring(x, y, 53, c, 0.25)
-    if (id === selected)
+    if (id === selected && (bubble || !pop()))
       svg += ring(x, y, r + 11, c, 1) + ring(x, y, r + 16, c, 0.85, '12 15')
     svg +=
       circle(x, y, r + 1, c) +
@@ -626,6 +692,8 @@ function draw() {
       ((hub ? 48 : 20) * 100) / w +
       'cqw'
     n.append(el('span', name))
+    n.dataset.id = id
+    if (roles[id][3]) n.dataset.tip = roles[id][3]
     if (idle(id)) n.dataset.paused = ''
     n.setAttribute('aria-pressed', id === selected)
     nodes.append(n)
@@ -776,7 +844,14 @@ async function refresh() {
         done: iso(m.done_utc),
         joseph: m.joseph === true,
       }))
-    const agents = {}
+    const agents = {},
+      text = (v) => (typeof v === 'string' && v.trim() && v.length < 300 ? v.trim() : null),
+      list = (v) => (Array.isArray(v) ? v : [v]).map(text).filter(Boolean).slice(0, 3)
+    // Each agent's own status line, plus optional finished and next items.
+    work = {}
+    for (const a of j.hierarchy)
+      if (a && typeof a.name === 'string')
+        work[a.name] = { now: text(a.doing), done: list(a.done), next: list(a.next) }
     for (const a of j.hierarchy) {
       if (
         ensureRole(a.name) &&
@@ -857,6 +932,7 @@ function transform() {
     'px) scale(' +
     scale +
     ')'
+  if (bubble) place()
 }
 function fit() {
   scale = Math.min(1, space.clientWidth / world.offsetWidth)
@@ -909,6 +985,9 @@ space.onpointermove = (e) => {
   }
 }
 space.onpointerup = space.onpointercancel = (e) => pointers.delete(e.pointerId)
+space.addEventListener('click', (e) => {
+  if (bubble && pop() && moved <= 4 && !e.target.closest('.node')) shut()
+})
 space.addEventListener(
   'click',
   (e) => {
@@ -918,7 +997,12 @@ space.addEventListener(
 )
 window.addEventListener('resize', () => {
   fit()
+  place()
 })
+wide.onchange = () => {
+  document.body.classList.toggle('wide-now', pop() && !$('digest').hidden)
+  if (!storyMode && !inTimeline && current) draw(), inspector()
+}
 let inTimeline = false,
   storyMode = false,
   chapters = [],
@@ -980,6 +1064,8 @@ function changeView(active) {
   }
   stop()
   markTime()
+  document.body.classList.toggle('wide-now', pop() && active === 'network')
+  place()
 }
 const day = (v) =>
   new Date(v).toLocaleDateString('en-GB', {

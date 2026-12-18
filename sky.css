@@ -1687,3 +1687,157 @@ nav button[hidden] {
 #miles li:not(.done):not(.mine) small {
   color: #b9c8d6;
 }
+
+/* Wide screens: the Now view fits one screen. The digest is the side column,
+   and an agent's details open in a bubble beside its node. */
+@media (min-width: 1101px) and (min-height: 700px) {
+  body.wide-now #digest:not([hidden]) {
+    position: absolute;
+    top: 94px;
+    right: 3%;
+    width: calc(var(--side) - 3%);
+    height: calc(max(670px, 100svh - 70px) - 48px);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 0;
+    border: 0;
+    overflow: auto;
+    scrollbar-width: thin;
+    z-index: 2;
+  }
+  body.wide-now #digest > div {
+    padding: 14px 16px;
+    flex: none;
+  }
+  body.wide-now #digest h2 {
+    font-size: 14px;
+  }
+  body.wide-now #digest h2 + ol {
+    margin-top: 9px;
+  }
+  body.wide-now #digest ol {
+    gap: 7px;
+  }
+  body.wide-now #digest li {
+    font-size: 13px;
+  }
+  body.wide-now #changes li:nth-child(n + 6) {
+    display: none;
+  }
+  body.wide-now #days {
+    height: 40px;
+    margin-top: 10px;
+  }
+  body.wide-now #dayinfo {
+    font-size: 12.5px;
+  }
+  body.wide-now #strip h2 .key {
+    margin-left: 0;
+    width: 100%;
+    margin-top: 4px;
+  }
+  body.wide-now #rail {
+    right: calc(var(--side) + 14px);
+  }
+  #map.pop aside {
+    display: none;
+    width: 320px;
+    right: auto;
+    transform: none;
+    padding: 18px 20px;
+    max-height: min(62%, 460px);
+    z-index: 4;
+    box-shadow: 0 18px 50px #000a;
+  }
+  #map.pop aside.open {
+    display: block;
+  }
+  #map.pop aside h2 {
+    font-size: 20px;
+    margin: 8px 0 6px;
+  }
+  #map.pop aside h3 {
+    margin: 14px 0 4px;
+    padding-top: 12px;
+  }
+  #map.pop aside .row {
+    height: 28px;
+  }
+  #map.pop aside .cta {
+    display: none;
+  }
+  #map.pop .node[data-tip]:not([aria-pressed="true"]):hover::after {
+    content: attr(data-tip);
+    position: absolute;
+    left: calc(50% + 16px);
+    bottom: calc(50% + 12px);
+    width: 230px;
+    padding: 9px 11px;
+    font-size: 12.5px;
+    line-height: 1.45;
+    text-align: left;
+    color: #c9d6e3;
+    background: #0d1622f5;
+    border: 1px solid #293949;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px #0008;
+    pointer-events: none;
+    z-index: 5;
+  }
+}
+aside .shut {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  font-size: 20px;
+  color: #8fa3b6;
+  border-radius: 8px;
+}
+aside .shut:hover {
+  color: #fff;
+  background: #ffffff10;
+}
+#map.pop aside .line {
+  padding-right: 30px;
+}
+
+@media (min-width: 961px) {
+  .story #legend {
+    bottom: auto;
+    top: 24px;
+    left: auto;
+    right: 3%;
+  }
+}
+
+/* An agent's live work: what it is doing, finished items and next items */
+aside .work {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--c) 7%, #0a1420);
+  border: 1px solid color-mix(in srgb, var(--c) 22%, transparent);
+}
+aside .work h4 {
+  font: 10.5px/1.5 "SFMono-Regular", Consolas, monospace;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--c);
+  margin: 0 0 3px;
+}
+aside .work h4 ~ h4 {
+  margin-top: 10px;
+}
+aside .work p,
+aside .work li {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #d3dee9;
+}
+aside .work ul {
+  margin: 0;
+  padding-left: 16px;
+}
