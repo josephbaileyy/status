@@ -1944,8 +1944,6 @@ aside .tasks li::before {
 }
 aside .tasks li.done {
   color: #7f92a5;
-  text-decoration: line-through;
-  text-decoration-color: #7f92a5aa;
 }
 aside .tasks li.done::before {
   border-color: var(--c);
