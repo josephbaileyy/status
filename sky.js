@@ -1102,7 +1102,7 @@ function commitStrip(rows) {
     const n = count.get(k) || 0
     const b = button(null, () => pick(k, b), marked.has(k) ? 'marked' : '')
     b.style.setProperty('--h', n ? 8 + (92 * Math.log1p(n)) / Math.log1p(most) + '%' : '0%')
-    b.setAttribute('aria-label', day(k) + ', ' + n + ' commits')
+    b.setAttribute('aria-label', day(k) + ', ' + n + (n === 1 ? ' commit' : ' commits'))
     b.setAttribute('aria-pressed', 'false')
     return b
   })

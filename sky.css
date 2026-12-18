@@ -1503,3 +1503,7 @@ output {
 nav button[hidden] {
   display: none;
 }
+#dayinfo button {
+  display: inline;
+  text-align: left;
+}
