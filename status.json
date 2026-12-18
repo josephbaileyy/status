@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-18T09:27:02Z",
+ "heartbeat_utc": "2026-12-18T09:29:17Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -264,7 +264,7 @@
    "controlled_by": "compute-director",
    "state": "paused",
    "area": "always-on hosts, watchdogs, moves",
-   "doing": "Always-on host upkeep; fixed the usage-meter sampler (all six accounts read again)."
+   "doing": "Parked to save usage; re-opens when there is host work."
   }
  ]
 }
