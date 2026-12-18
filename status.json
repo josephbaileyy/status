@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-18T21:44:21Z",
+ "heartbeat_utc": "2026-12-18T21:51:17Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -12,8 +12,8 @@
   {
    "label": "Estimator fix study: declaration to first results",
    "original_utc": "2026-12-11",
-   "estimate_utc": "2026-12-19T12:00Z",
-   "estimate_note": "after v2 (director)",
+   "estimate_utc": "2026-12-19T18:00Z",
+   "estimate_note": "first results; verdict 20 Dec 00Z",
    "done_utc": "",
    "joseph": false
   },
@@ -28,8 +28,8 @@
   {
    "label": "Estimator choice decided",
    "original_utc": "2026-12-11",
-   "estimate_utc": "2026-12-20T12:00Z",
-   "estimate_note": "v2 uses current one; fix goes to v2.1",
+   "estimate_utc": "2026-12-21T00:00Z",
+   "estimate_note": "Not yet: yours after the 20 Dec verdict",
    "done_utc": "",
    "joseph": true
   },
@@ -183,7 +183,7 @@
    "controlled_by": "Joseph",
    "state": "running",
    "area": "Joseph's front door",
-   "doing": "Joseph's own channel to both directors; takes instructions only from him."
+   "doing": "Joseph's own channel to both directors; takes instructions from Joseph and the directors."
   },
   {
    "name": "infra-readers",
