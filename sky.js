@@ -262,6 +262,7 @@ let frames = [],
   timer,
   latest,
   offline = false,
+  following = false,
   milestones = []
 const running = (f) =>
   Object.values(f.agents).filter((a) => a[1] === 'running').length
@@ -418,7 +419,7 @@ function inspector() {
     )
   box.append(
     button(
-      id === 'eav139' ? 'Trace the pion decision' : 'Explore investigations',
+      id === 'eav139' ? 'Trace the pion decision' : 'See the research',
       () => openStory(id === 'eav139' ? 'pilot' : 'pion'),
       'cta',
       'arrow',
@@ -699,13 +700,7 @@ function show(index) {
     selected = channels().find((k) => roles[k] === roles[selected]) || 'project'
   draw()
   inspector()
-  const stampLink = button(
-    'View this day',
-    () => timeline.open(current.time.slice(0, 10)),
-    'row',
-    'arrow',
-  )
-  $('inspector').append(stampLink)
+  markTime()
 }
 function stop() {
   clearTimeout(timer)
@@ -804,6 +799,8 @@ async function refresh() {
       Date.now() - t < j.heartbeat_interval_min * 120000
     )
       return
+    // Follow the newest check-in when the map was showing the newest frame.
+    following = !current || current === latest || current === frames.at(-1)
     if (latest && !latest.rev) frames.pop()
     latest = {
       agents,
@@ -835,10 +832,12 @@ async function refresh() {
   if (
     !current ||
     !frames.includes(current) ||
+    following ||
     current === latest ||
     current === frames.at(-1)
   )
     show(frames.length - 1)
+  following = false
 }
 let scale = 1,
   dx = 0,
@@ -920,7 +919,7 @@ space.addEventListener(
 window.addEventListener('resize', () => {
   fit()
 })
-let inTimeline = true,
+let inTimeline = false,
   storyMode = false,
   chapters = [],
   chapter,
@@ -944,6 +943,25 @@ const date = (n) =>
         timeZone: 'UTC',
       })
     : 'Overview'
+const ledes = {
+  network: 'Joseph Bailey and AI agents study how neutrinos collide with matter. This map shows who is working now.',
+  stories: 'Five questions Joseph and the agents worked through, one step at a time.',
+  timeline: 'Every change to the research code since April.',
+}
+// Says plainly whether the map shows the newest check-in or an older one.
+function markTime() {
+  const chip = $('pulse').querySelector('.live'),
+    now = latest || frames.at(-1),
+    past = !storyMode && !inTimeline && current && now && !current.tasks && current.time !== now.time
+  $('map').classList.toggle('past', !!past)
+  $('pulse').classList.toggle('past', !!past)
+  if (!chip) return
+  chip.dataset.label ??= chip.textContent
+  chip.classList.toggle('past', !!past)
+  chip.textContent = past
+    ? 'Replay · ' + day(current.time) + ' ' + current.time.slice(11, 16) + ' UTC'
+    : chip.dataset.label
+}
 function changeView(active) {
   inTimeline = active === 'timeline'
   storyMode = active === 'stories'
@@ -953,6 +971,7 @@ function changeView(active) {
   $('calendar').hidden = !inTimeline
   $('topics').hidden = !storyMode
   $('pulse').hidden = $('digest').hidden = active !== 'network'
+  $('lede').textContent = ledes[active] || ledes.network
   $('map').classList.toggle('chronicle', inTimeline)
   $('map').classList.toggle('story', storyMode)
   if (!inTimeline) {
@@ -960,6 +979,7 @@ function changeView(active) {
     $('map').classList.remove('team')
   }
   stop()
+  markTime()
 }
 const day = (v) =>
   new Date(v).toLocaleDateString('en-GB', {
@@ -977,8 +997,8 @@ function summary() {
   const count = Object.values(now.agents).filter((a) => a[1] === 'running').length
   const parts = [
     live,
-    el('span', 'Last check-in ' + now.time.slice(11, 16) + ' UTC'),
-    el('span', count + ' running · ' + (Object.keys(now.agents).length - count) + ' paused'),
+    el('span', 'Checked in ' + now.time.slice(11, 16) + ' UTC', 'now'),
+    el('span', count + ' running · ' + (Object.keys(now.agents).length - count) + ' paused', 'now'),
   ]
   const ask = milestones.find((m) => m.joseph && !m.done)
   if (ask)
@@ -990,6 +1010,7 @@ function summary() {
       ),
     )
   $('pulse').replaceChildren(...parts)
+  markTime()
   const events = []
   let prev
   for (const f of frames) {
@@ -1027,7 +1048,7 @@ function summary() {
       .slice(-3)
       .map((e) => [Date.parse(e.date), () => {
         const li = el('li', null, 'record')
-        li.append(el('small', day(e.date) + ' · record'), button(e.title, () => openStory(e.id)))
+        li.append(el('small', day(e.date) + ' · research'), button(e.title, () => openStory(e.id)))
         return li
       }]),
   ]
@@ -1039,14 +1060,89 @@ function summary() {
   $('miles').replaceChildren(
     ...[...done, ...next].map((m) => {
       const li = el('li', null, m.done ? 'done' : m.joseph ? 'mine' : '')
-      const moved = m.planned && day(m.planned) !== day(when(m)) ? ' · planned ' + day(m.planned) : ''
+      const moved = m.planned && day(m.planned) !== day(when(m)) ? ' · was ' + day(m.planned) : ''
       li.append(
-        el('small', (m.done ? 'Done ' : 'Est. ') + day(when(m)) + moved + (m.joseph ? ' · Joseph' : '')),
+        el('small', (m.done ? 'Done ' : m.joseph ? "Joseph's call · " : 'Next · ') + day(when(m)) + moved),
         el('span', m.label),
       )
       return li
     }),
   )
+}
+// Every commit since the first one, counted per UTC day. Days with check-ins open that day's last check-in.
+function commitStrip(rows) {
+  const count = new Map()
+  for (const r of rows) {
+    const k = new Date(r[0] * 1000).toISOString().slice(0, 10)
+    count.set(k, (count.get(k) || 0) + 1)
+  }
+  const keys = [...count.keys()].sort()
+  const days = []
+  for (let t = Date.parse(keys[0]); t <= Date.parse(keys.at(-1)); t += 86400000)
+    days.push(new Date(t).toISOString().slice(0, 10))
+  const most = Math.max(...count.values())
+  const marked = new Set()
+  for (const c of chapters) for (const e of c.events) if (e.date) marked.add(e.date)
+  $('stripTotal').textContent =
+    rows.length.toLocaleString('en-US') + ' since ' + day(keys[0])
+  let chosen
+  const pick = (k, b) => {
+    chosen?.setAttribute('aria-pressed', 'false')
+    chosen = b
+    b.setAttribute('aria-pressed', 'true')
+    const n = count.get(k) || 0
+    const info = $('dayinfo')
+    info.replaceChildren(
+      el('b', day(k)),
+      ' · ' + n.toLocaleString('en-US') + (n === 1 ? ' commit' : ' commits'),
+    )
+    if (n) {
+      const a = el('a', 'See them on GitHub ↗')
+      a.href =
+        'https://github.com/josephbaileyy/MINERvA-OmniFold/commits/main?since=' +
+        k +
+        '&until=' +
+        k
+      a.target = '_blank'
+      a.rel = 'noopener'
+      info.append(' · ', a)
+    }
+    const last = frames.filter((f) => f.time.slice(0, 10) === k).at(-1)
+    if (last)
+      info.append(
+        ' · ',
+        button('Show the agents that day', () => {
+          sessions(last.rev)
+          $('map').scrollIntoView({ block: 'start' })
+        }),
+      )
+    for (const c of chapters)
+      for (const e of c.events)
+        if (e.date === k)
+          info.append(' · ', button(e.title, () => openStory(e.id)))
+  }
+  const bars = days.map((k) => {
+    const n = count.get(k) || 0
+    const b = button(null, () => pick(k, b), marked.has(k) ? 'marked' : '')
+    b.style.setProperty('--h', n ? 8 + (92 * Math.log1p(n)) / Math.log1p(most) + '%' : '0%')
+    b.setAttribute('aria-label', day(k) + ', ' + n + (n === 1 ? ' commit' : ' commits'))
+    b.setAttribute('aria-pressed', 'false')
+    return b
+  })
+  $('days').replaceChildren(...bars)
+  $('months').replaceChildren(
+    ...days.flatMap((k, i) =>
+      k.endsWith('-01')
+        ? [
+            Object.assign(
+              el('span', new Date(k).toLocaleString('en', { month: 'short', timeZone: 'UTC' })),
+              { style: 'left:' + (i * 100) / days.length + '%' },
+            ),
+          ]
+        : [],
+    ),
+  )
+  pick(days.at(-1), bars.at(-1))
 }
 function sessions(ref) {
   changeView('network')
@@ -1620,7 +1716,7 @@ function route() {
   if (id === 'sessions' || id.startsWith('check-')) sessions(id.slice(6))
   else if (chapters.some((c) => c.events.some((n) => n.id === id)))
     openStory(id)
-  else timeline.open(id)
+  else sessions()
 }
 async function load() {
   const [data, archive, snapshots] = await Promise.all([
@@ -1640,6 +1736,7 @@ async function load() {
     for (const c of chapters)
       $('topics').append(button(c.title, () => openStory(c.events[0].id)))
   } else $('stories').disabled = true
+  if (archive?.rows?.length) commitStrip(archive.rows)
   if (archive) timeline.init(archive, frames, chapters)
   else $('timeline').disabled = true
   $('network').onclick = () => sessions()
