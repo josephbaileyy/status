@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-18T07:46:22Z",
+ "heartbeat_utc": "2026-12-18T09:27:02Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -129,7 +129,7 @@
    "controlled_by": "compute-director",
    "state": "running",
    "area": "one-measurement ensemble declaration",
-   "doing": "Period-139 test mutants all caught (84 of 84); seeds package next."
+   "doing": "Seeds package test mutants running (162, four shards); package due 18:00 UTC."
   },
   {
    "name": "minerva-lib",
@@ -201,7 +201,7 @@
    "controlled_by": "compute-director",
    "state": "running",
    "area": "139.57 MeV input rebuild",
-   "doing": "F0 package: connect test mutants all caught (59 of 59); launch mutants still running."
+   "doing": "F0 package: launch mutants stopped at their time cap; follow-up run queued."
   },
   {
    "name": "ens-build",
