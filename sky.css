@@ -1692,6 +1692,7 @@ nav button[hidden] {
    and an agent's details open in a bubble beside its node. */
 @media (min-width: 1101px) and (min-height: 700px) {
   body.wide-now #digest:not([hidden]) {
+    --side: clamp(350px, 27vw, 430px);
     position: absolute;
     top: 94px;
     right: 3%;
@@ -1722,7 +1723,8 @@ nav button[hidden] {
   body.wide-now #digest li {
     font-size: 13px;
   }
-  body.wide-now #changes li:nth-child(n + 6) {
+  body.wide-now #changes li:nth-child(n + 5),
+  body.wide-now #miles li.done:first-child:has(+ li.done) {
     display: none;
   }
   body.wide-now #days {
