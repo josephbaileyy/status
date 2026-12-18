@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-18T12:58:08Z",
+ "heartbeat_utc": "2026-12-18T13:44:26Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -226,7 +226,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "independent (audit)",
-   "state": "running",
+   "state": "paused",
    "area": "code audits",
    "doing": "Fleet Codex kit lane; first review done (13 findings, all fixed). State now read from its runner."
   },
