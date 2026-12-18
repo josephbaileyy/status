@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-18T09:53:13Z",
+ "heartbeat_utc": "2026-12-18T10:13:20Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -217,18 +217,18 @@
    "role": "lane",
    "host": "laptop",
    "controlled_by": "ops-director",
-   "state": "paused",
+   "state": "closed",
    "area": "account meters and ops rules",
-   "doing": "On the laptop, which is asleep; the ops feed to it is paused until it moves."
+   "doing": "Retired 12-18: its meter and feed work now runs in the ops lane on the fleet."
   },
   {
    "name": "codex-b",
    "role": "lane",
-   "host": "laptop",
+   "host": "omni-fleet",
    "controlled_by": "independent (audit)",
-   "state": "paused",
+   "state": "running",
    "area": "code audits",
-   "doing": "Independent audits; reports go to desk and the director concerned. Parked until Codex quota frees."
+   "doing": "Revived 12-18 on the fleet (Codex kit); first audit task waits on a filter ruling."
   },
   {
    "name": "note-exec",
