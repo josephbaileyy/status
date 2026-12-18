@@ -304,10 +304,9 @@ function roleHistory(box, id, frames) {
   if (!steps.length) return
   const list = el('details')
   list.append(
-    el('summary', 'Follow ' + id + ' · ' + steps.length + ' entries'),
     el(
-      'p',
-      'First appearance and changes under the same role name. Different sessions may hold the role.',
+      'summary',
+      'History · ' + steps.length + (steps.length === 1 ? ' change' : ' changes'),
     ),
   )
   for (const [f, desc] of steps) {
@@ -374,10 +373,7 @@ function inspector() {
       ),
     )
   box.replaceChildren(top, el('h2', label(id)), el('p', roles[id][3]))
-  if (current.closed?.length && project)
-    box.append(el('p', current.closed.length + ' closed sessions omitted.'))
   if (current.note) box.prepend(el('div', current.note, 'change'))
-  if (!hub) box.append(el('h3', 'Session'), el('p', id))
   if (!project) roleHistory(box, id, frames)
   function row(k) {
     const b = button(label(k), () => select(k), 'row', 'next')
