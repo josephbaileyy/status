@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-18T09:29:17Z",
+ "heartbeat_utc": "2026-12-18T09:34:43Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -253,9 +253,9 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "Linux portability of launch packages",
-   "doing": "T0 full-shape test mutants: all 152 caught; results PR next."
+   "doing": "Parked: T0 full request drafted (PR #2308), waits on the E witness."
   },
   {
    "name": "infra-247",
