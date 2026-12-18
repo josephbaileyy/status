@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-18T20:44:17Z",
+ "heartbeat_utc": "2026-12-18T21:44:21Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -181,7 +181,7 @@
    "role": "desk",
    "host": "omni-fleet",
    "controlled_by": "Joseph",
-   "state": "paused",
+   "state": "running",
    "area": "Joseph's front door",
    "doing": "Joseph's own channel to both directors; takes instructions only from him."
   },
