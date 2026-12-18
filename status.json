@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-18T07:44:51Z",
+ "heartbeat_utc": "2026-12-18T07:46:22Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -246,7 +246,7 @@
    "controlled_by": "compute-director",
    "state": "running",
    "area": "step (iv) readout",
-   "doing": "Stage-0 fetch PR test run in progress on the shared slot."
+   "doing": "Run 3 closed (fetch 5/5). KI 134 closed #2292; KI 142 closed #2295: T0 smoke readout PASS 16/16."
   },
   {
    "name": "power-predicate",
