@@ -419,7 +419,7 @@ function inspector() {
     )
   box.append(
     button(
-      id === 'eav139' ? 'Trace the pion decision' : 'Explore investigations',
+      id === 'eav139' ? 'Trace the pion decision' : 'See the research',
       () => openStory(id === 'eav139' ? 'pilot' : 'pion'),
       'cta',
       'arrow',
@@ -700,13 +700,6 @@ function show(index) {
     selected = channels().find((k) => roles[k] === roles[selected]) || 'project'
   draw()
   inspector()
-  const stampLink = button(
-    'View this day',
-    () => timeline.open(current.time.slice(0, 10)),
-    'row',
-    'arrow',
-  )
-  $('inspector').append(stampLink)
 }
 function stop() {
   clearTimeout(timer)
@@ -1625,7 +1618,7 @@ function route() {
   if (id === 'sessions' || id.startsWith('check-')) sessions(id.slice(6))
   else if (chapters.some((c) => c.events.some((n) => n.id === id)))
     openStory(id)
-  else timeline.open(id)
+  else sessions()
 }
 async function load() {
   const [data, archive, snapshots] = await Promise.all([

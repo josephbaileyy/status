@@ -19,13 +19,12 @@
       >Joseph Bailey</a
     >
     <nav>
-      <button id="timeline" aria-pressed="true">
-        <i data-icon="ops"></i>Timeline</button
-      ><button id="stories" aria-pressed="false">
-        <i data-icon="net"></i>Investigations
-      </button>
       <button id="network" aria-pressed="false">
-        <i data-icon="chip"></i>Sessions
+        <i data-icon="chip"></i>Now</button
+      ><button id="stories" aria-pressed="false">
+        <i data-icon="net"></i>Research</button
+      ><button id="timeline" aria-pressed="true" hidden>
+        <i data-icon="ops"></i>Timeline
       </button>
     </nav>
     <button id="help"><i data-icon="help"></i>Guide</button>
@@ -116,24 +115,18 @@
       simulated collisions until their detector traces resemble the data, then
       looks back at the interactions behind them.
     </p>
-    <h3>Timeline</h3>
+    <h3>Now</h3>
     <p>
-      Press play to replay the research from April, or zoom into a month or a
-      day. Mint ticks are commits and gold ticks are dashboard revisions. Gold
-      markers are milestones.
+      The live map of AI sessions working on the project. Solid lines show who
+      directs whom, and hollow nodes are paused. Press play to replay every
+      check-in since December 1. Times are UTC.
     </p>
-    <div id="coverage"></div>
-    <h3>Investigations</h3>
+    <h3>Research</h3>
     <p>
       Step through a question from start to finish. Select a participant to
       follow their part, or open “Evidence &amp; limits” for sources.
     </p>
-    <h3>Sessions</h3>
-    <p>
-      The live map of AI sessions working on the project. Solid lines show who
-      directs whom, and hollow nodes are paused. Select a node for its role.
-      Times are UTC.
-    </p>
+    <div id="coverage"></div>
 
     <a href="research.json">Evidence data ↗</a> ·
     <a href="https://omnifold-status.josephbailey.workers.dev/">Owner view ↗</a>
