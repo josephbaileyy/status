@@ -954,6 +954,7 @@ function markTime() {
     now = latest || frames.at(-1),
     past = !storyMode && !inTimeline && current && now && !current.tasks && current.time !== now.time
   $('map').classList.toggle('past', !!past)
+  $('pulse').classList.toggle('past', !!past)
   if (!chip) return
   chip.dataset.label ??= chip.textContent
   chip.classList.toggle('past', !!past)
@@ -996,8 +997,8 @@ function summary() {
   const count = Object.values(now.agents).filter((a) => a[1] === 'running').length
   const parts = [
     live,
-    el('span', 'Checked in ' + now.time.slice(11, 16) + ' UTC'),
-    el('span', count + ' running · ' + (Object.keys(now.agents).length - count) + ' paused'),
+    el('span', 'Checked in ' + now.time.slice(11, 16) + ' UTC', 'now'),
+    el('span', count + ' running · ' + (Object.keys(now.agents).length - count) + ' paused', 'now'),
   ]
   const ask = milestones.find((m) => m.joseph && !m.done)
   if (ask)
