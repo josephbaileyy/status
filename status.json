@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-18T04:58:16Z",
+ "heartbeat_utc": "2026-12-18T05:44:23Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -75,7 +75,7 @@
    "controlled_by": "-",
    "state": "running",
    "area": "status page, quota, idle lanes",
-   "doing": "Hourly page, meters and sign-in checks; runs the test-slot queue; first Codex lane passed."
+   "doing": "Hourly page, meters and sign-in checks; runs the test-slot queue; scratch cleanup package ready."
   },
   {
    "name": "note-director",
@@ -201,7 +201,7 @@
    "controlled_by": "compute-director",
    "state": "running",
    "area": "139.57 MeV input rebuild",
-   "doing": "F0 package: test-mutant runs at the PR head (gates, launch, connect)."
+   "doing": "F0 package: connect test mutants all caught (59 of 59); launch mutants still running."
   },
   {
    "name": "ens-build",
