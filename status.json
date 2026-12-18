@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-18T14:44:37Z",
+ "heartbeat_utc": "2026-12-18T14:52:26Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -233,7 +233,7 @@
   {
    "name": "note-exec",
    "role": "lane",
-   "host": "hub-vm",
+   "host": "omni-fleet",
    "controlled_by": "note-director",
    "state": "running",
    "area": "note edits",
