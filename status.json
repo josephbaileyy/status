@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-18T05:44:23Z",
+ "heartbeat_utc": "2026-12-18T06:44:30Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -255,7 +255,7 @@
    "controlled_by": "compute-director",
    "state": "running",
    "area": "Linux portability of launch packages",
-   "doing": "Mutant-runner repo fix merged today."
+   "doing": "T0 full-shape test mutants running (152); ends about 7:40 UTC."
   },
   {
    "name": "infra-247",
