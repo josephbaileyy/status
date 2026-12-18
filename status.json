@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-18T07:27:08Z",
+ "heartbeat_utc": "2026-12-18T07:44:51Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -75,7 +75,7 @@
    "controlled_by": "-",
    "state": "running",
    "area": "status page, quota, idle lanes",
-   "doing": "Hourly page, meters and sign-in checks; runs the test-slot queue; scratch cleanup package ready."
+   "doing": "Hourly page, meters and checks; runs the test-slot queue; scratch cleanup runs 09:30-11:30 UTC."
   },
   {
    "name": "note-director",
@@ -84,7 +84,7 @@
    "controlled_by": "-",
    "state": "running",
    "area": "note and paper",
-   "doing": "Note figure pass; resumed tonight after a weekly usage limit."
+   "doing": "Note figure pass: Fig. 7 redraw brief sent to a laptop lane."
   },
   {
    "name": "cov2d",
@@ -102,7 +102,7 @@
    "controlled_by": "compute-director",
    "state": "running",
    "area": "declarations and amendments",
-   "doing": "S3 tune step 3 running on the two real inputs (records PR #2294)."
+   "doing": "S3 tune step-3 re-run on the two real inputs committed (records PR #2294)."
   },
   {
    "name": "tune-generator",
@@ -255,7 +255,7 @@
    "controlled_by": "compute-director",
    "state": "running",
    "area": "Linux portability of launch packages",
-   "doing": "T0 full-shape test mutants running (152); ends about 7:40 UTC."
+   "doing": "T0 full-shape test mutants: all 152 caught; results PR next."
   },
   {
    "name": "infra-247",
@@ -264,7 +264,7 @@
    "controlled_by": "compute-director",
    "state": "paused",
    "area": "always-on hosts, watchdogs, moves",
-   "doing": "Always-on host upkeep; covered the test slots during the usage limit."
+   "doing": "Always-on host upkeep; fixed the usage-meter sampler (all six accounts read again)."
   }
  ]
 }
