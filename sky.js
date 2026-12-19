@@ -1168,30 +1168,16 @@ function summary() {
       }
     prev = f
   }
-  // Research records join the feed by title and date only.
-  const records = new Map()
-  for (const c of chapters)
-    for (const e of c.events)
-      if (e.date && e.title && Number.isFinite(Date.parse(e.date))) records.set(e.id, e)
-  const feed = [
-    ...events.slice(-5).map(([f, id, what]) => [Date.parse(f.time), () => {
-      const li = el('li')
-      const b = button(roles[id]?.[2] || id, () => {
-        sessions(f.rev)
-        if (current.agents[id]) select(id)
-      })
-      li.append(el('small', day(f.time) + ' · ' + f.time.slice(11, 16)), b, el('span', ' ' + what, what))
-      return li
-    }]),
-    ...[...records.values()]
-      .sort((x, y) => Date.parse(x.date) - Date.parse(y.date))
-      .slice(-3)
-      .map((e) => [Date.parse(e.date), () => {
-        const li = el('li', null, 'record')
-        li.append(el('small', day(e.date) + ' · research'), button(e.title, () => openStory(e.id)))
-        return li
-      }]),
-  ]
+  // Only agent changes: a session that started, paused, resumed or closed between check-ins.
+  const feed = events.slice(-5).map(([f, id, what]) => [Date.parse(f.time), () => {
+    const li = el('li')
+    const b = button(roles[id]?.[2] || id, () => {
+      sessions(f.rev)
+      if (current.agents[id]) select(id)
+    })
+    li.append(el('small', day(f.time) + ' · ' + f.time.slice(11, 16)), b, el('span', ' ' + what, what))
+    return li
+  }])
   $('changes').replaceChildren(...feed.sort((x, y) => y[0] - x[0]).map(([, make]) => make()))
   const when = (m) => m.done || m.estimate || m.planned
   const list = milestones.filter(when).sort((x, y) => Date.parse(when(x)) - Date.parse(when(y)))
@@ -1388,130 +1374,83 @@ function orbit() {
   const { events, people } = chapter,
     n = events[moment],
     count = events.length
-  const participants = people.map((name, i) => {
-    const coords =
-      people.length > 4
-        ? mobile
-          ? [
-              [185, 209],
-              [274, 330],
-              [407, 454],
-              [405, 207],
-              [191, 435],
-              [423, 313],
-            ]
-          : [
-              [265, 254],
-              [481, 295],
-              [720, 318],
-              [549, 160],
-              [389, 425],
-              [616, 426],
-            ]
+  // Swimlanes: one lane per participant, steps in order along the lanes. On a wide
+  // screen lanes are rows and time runs left to right; on a phone lanes are columns
+  // and time runs down.
+  const lanes = Math.max(1, people.length),
+    lane = (k) =>
+      lanes === 1
+        ? mobile ? w / 2 : h / 2
         : mobile
-          ? [
-              [187, 268],
-              [382, 328],
-              [229, 432],
-              [355, 198],
-            ]
-          : [
-              [263, 293],
-              [513, 253],
-              [639, 416],
-              [722, 194],
-            ]
+          ? 90 + (k * (w - 180)) / (lanes - 1)
+          : 120 + (k * (h - 230)) / (lanes - 1),
+    start = mobile ? 150 : 230,
+    stop = mobile ? h - 50 : w - 50,
+    along = (i) => (count === 1 ? (start + stop) / 2 : start + (i * (stop - start)) / (count - 1)),
+    at = (t, k) => (mobile ? [lane(k), t] : [t, lane(k)])
+  const participants = people.map((name, i) => {
     const total = events.filter((e) => e.roles.includes(name)).length
     return {
       name,
-      xy: coords[i],
-      r: 16 + 6 * Math.sqrt(total),
+      xy: mobile ? [lane(i), 62] : [92, lane(i)],
+      r: 14 + 3 * Math.sqrt(total),
       total,
       c: hue(name),
     }
   })
-  const center = [w / 2, h / 2 - 8],
-    rx = w * 0.41,
-    ry = h * 0.39
-  const spots = events.map((e, i) => {
-    const angle = (i / count - 0.405) * Math.PI * 2
-    return [center[0] + rx * Math.cos(angle), center[1] + ry * Math.sin(angle)]
-  })
-  const hubs = participants.map(({ xy, c, r }, j) => [
-    'role' + j,
-    ...xy,
-    c,
-    (mobile ? 4 : 5.2) * r,
-  ])
-  if (!hubs.length)
-    hubs.push(['focus', ...center, '#67ecde', mobile ? 210 : 310])
+  const laneOf = (name) => Math.max(0, people.indexOf(name))
+  const spots = events.map((e, i) =>
+    people.length ? at(along(i), laneOf(e.roles[0])) : mobile ? [60, along(i)] : [along(i), h - 70],
+  )
+  const hubs = participants.map(({ xy, c, r }, j) => ['role' + j, ...xy, c, 2.4 * r])
+  if (!hubs.length) hubs.push(['focus', w / 2, h / 2 - 40, '#67ecde', mobile ? 210 : 260])
   let { svg, circle, ring } = backdrop(hubs)
   const nodes = $('nodes'),
     focused = nodes.contains(document.activeElement)
   nodes.replaceChildren()
-  for (const delta of [0, 7, -18]) {
+  // Lane lines.
+  for (const [k, p] of participants.entries()) {
+    const on = person ? p.name === person : n.roles.includes(p.name)
+    const [a, b] = at(start - 40, k),
+      [c, d] = at(stop + 20, k)
     svg +=
-      '<ellipse cx="' +
-      center[0] +
-      '" cy="' +
-      center[1] +
-      '" rx="' +
-      (rx + delta) +
-      '" ry="' +
-      (ry + delta) +
-      '" stroke="#8bcde3" stroke-opacity="' +
-      (delta ? 0.22 : 0.44) +
-      '" stroke-dasharray="' +
-      (delta ? '2 7' : 'none') +
-      '" fill="none"/>'
+      '<line x1="' + a + '" y1="' + b + '" x2="' + c + '" y2="' + d +
+      '" stroke="' + p.c + '" stroke-opacity="' + (on ? 0.4 : 0.14) + '" stroke-dasharray="2 6"/>'
   }
-  // Each link is backed by a named contribution. Only directed two-party records carry a pulse.
+  // The order of steps, brighter up to the current one.
+  for (let i = 1; i < count; i++) {
+    const [a, b] = spots[i - 1],
+      [c, d] = spots[i]
+    svg +=
+      '<path d="M' + [a, b] + ' C' + (mobile ? [a, (b + d) / 2] : [(a + c) / 2, b]) + ' ' +
+      (mobile ? [c, (b + d) / 2] : [(a + c) / 2, d]) + ' ' + [c, d] +
+      '" fill="none" stroke="#8bcde3" stroke-opacity="' + (i <= moment ? 0.6 : 0.22) +
+      '" stroke-width="' + (i <= moment ? 1.6 : 1.1) + '"/>'
+  }
+  // Who took part in each step: a short line across the lanes involved.
   for (const [i, e] of events.entries()) {
-    for (const [j, role] of e.roles.entries()) {
-      const [x, y] = participants.find((a) => a.name === role).xy,
-        [a, b] = spots[i]
-      const active = person ? role === person : i === moment
-      const mid = [(x + a) / 2 + (y - b) * 0.15, (y + b) / 2 + (a - x) * 0.15]
-      const path = 'M' + [x, y] + ' Q' + mid + ' ' + [a, b]
-      const c = hue(role)
+    if (e.roles.length < 2 || !people.length) continue
+    const active = person ? e.roles.includes(person) : i === moment
+    const t = along(i),
+      ks = e.roles.map(laneOf),
+      [a, b] = at(t, Math.min(...ks)),
+      [c, d] = at(t, Math.max(...ks))
+    svg +=
+      '<line x1="' + a + '" y1="' + b + '" x2="' + c + '" y2="' + d + '" stroke="' +
+      hue(e.roles[1]) + '" stroke-opacity="' + (active ? 0.9 : 0.25) + '" stroke-width="' +
+      (active ? 2 : 1.2) + '"/>'
+    for (const k of ks.slice(1)) {
+      const [x, y] = at(t, k)
+      svg += circle(x, y, active ? 5 : 3.5, hue(people[k]), active ? 1 : 0.5)
+    }
+    if (active && !person && e.exchange) {
+      const [x0, y0] = at(t, ks[0]),
+        [x1, y1] = at(t, ks[1])
+      const angle = (Math.atan2(y1 - y0, x1 - x0) * 180) / Math.PI
       svg +=
-        '<path d="' +
-        path +
-        '" stroke="' +
-        c +
-        '" stroke-opacity="' +
-        (active ? 0.96 : 0.2) +
-        '" stroke-width="' +
-        (active ? 2.1 : 1.2) +
-        '" fill="none"/>'
-      if (active && !person && e.exchange) {
-        const route = j === 0 ? path : 'M' + [a, b] + ' Q' + mid + ' ' + [x, y]
-        const angle = (Math.atan2(b - y, a - x) * 180) / Math.PI + (j ? 180 : 0)
-        const mx = (x + 2 * mid[0] + a) / 4,
-          my = (y + 2 * mid[1] + b) / 4
-        svg +=
-          '<path d="M-6,-5 L3,0 -6,5" stroke="' +
-          c +
-          '" fill="none" stroke-width="2.4" transform="translate(' +
-          mx +
-          ' ' +
-          my +
-          ') rotate(' +
-          angle +
-          ')"/>'
-        svg +=
-          '<g opacity="0">' +
-          circle(0, 0, 13, c, 0.13) +
-          circle(0, 0, 6, c, 0.58) +
-          circle(0, 0, 3, 'white') +
-          '<animateMotion path="' +
-          route +
-          '" dur="5s" keyPoints="0;1;1" keyTimes="0;0.5;1" calcMode="linear" begin="' +
-          (j ? '-2.5' : '0') +
-          's" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.04;0.46;0.5;1" dur="5s" begin="' +
-          (j ? '-2.5' : '0') +
-          's" repeatCount="indefinite"/></g>'
-      }
+        '<path d="M-6,-5 L3,0 -6,5" stroke="' + hue(e.roles[1]) +
+        '" fill="none" stroke-width="2.4" transform="translate(' + (x0 + x1) / 2 + ' ' +
+        (y0 + y1) / 2 + ') rotate(' + angle + ')"/>'
     }
   }
   function mark([x, y], c, gap, title, action, active, iconName) {
@@ -1556,6 +1495,7 @@ function orbit() {
       active,
     )
     if (mobile && spots[i][0] > 528) b.classList.add('edge')
+    if (!mobile && i % 2) b.classList.add('up')
     b.prepend(el('b', String(i + 1).padStart(2, '0')))
     b.setAttribute('aria-label', i + 1 + ' · ' + e.label)
   }

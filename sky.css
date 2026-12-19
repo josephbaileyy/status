@@ -2010,3 +2010,15 @@ aside .tasks li.next::before {
     height: 36px;
   }
 }
+
+/* Research swimlanes: alternate step labels above and below so neighbours never touch */
+.story .event.up span {
+  top: auto;
+  bottom: calc(50% + var(--gap));
+}
+
+@media (min-width: 961px) {
+  .story #latest {
+    display: none;
+  }
+}
