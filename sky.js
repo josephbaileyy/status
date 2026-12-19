@@ -767,6 +767,10 @@ function draw() {
     n.dataset.id = id
     if (roles[id][3]) n.dataset.tip = roles[id][3]
     if (idle(id)) n.dataset.paused = ''
+    n.setAttribute(
+      'aria-label',
+      roles[id][4] === 'human' ? name : name + (idle(id) ? ', paused' : ', running'),
+    )
     n.setAttribute('aria-pressed', id === selected)
     nodes.append(n)
   }
@@ -1859,10 +1863,22 @@ function route() {
 }
 async function load() {
   document.body.classList.add('booting')
+  const researchP = json('research').catch(() => null),
+    archiveP = json('commits').catch(() => null),
+    historyP = json('history').catch(() => [])
+  // The live map needs only the small status feed, so on the plain Now view it
+  // is drawn first; the replay history and commit archive fill in when they land.
+  const hash = location.hash.slice(1)
+  const early = !hash || hash === 'sessions'
+  if (early) {
+    await refresh()
+    // The check-in counts and change list stay hidden until the history lands.
+    if (frames.length) sessions()
+  }
   const [data, archive, snapshots] = await Promise.all([
-    json('research').catch(() => null),
-    json('commits').catch(() => null),
-    json('history').catch(() => []),
+    researchP,
+    archiveP,
+    historyP,
   ])
   frames = snapshots
   for (const f of frames) for (const id of Object.keys(f.agents || {})) ensureRole(id)
@@ -1882,14 +1898,21 @@ async function load() {
   $('network').onclick = () => sessions()
   $('timeline').onclick = () => timeline.open()
   $('stories').onclick = () => openStory(chapter?.events[moment].id)
-  if (!archive) {
+  // The early check-in is folded into the full history by refreshing again.
+  latest = null
+  if (early && current && !storyMode && !inTimeline) {
+    current = null
+    await refresh()
+    window.onhashchange = route
+  } else if (!archive) {
     if (chapters.length) openStory()
     else sessions()
+    await refresh()
   } else {
     route()
     window.onhashchange = route
+    await refresh()
   }
-  await refresh()
   document.body.classList.remove('booting')
   setInterval(refresh, 120000)
 }

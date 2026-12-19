@@ -2302,9 +2302,10 @@ figure span {
   background: linear-gradient(90deg, transparent, #7db3e830, transparent);
   animation: scan 8s linear infinite;
 }
+/* The sweep stays inside the map box, behind the nodes */
 @keyframes scan {
   to {
-    transform: translateY(100vh);
+    top: 100%;
   }
 }
 #sky .orbit {
@@ -2354,4 +2355,41 @@ dialog::before {
 dialog::after {
   bottom: 0;
   right: 0;
+}
+
+/* Phone Research view: the step card and its controls sit above the map */
+@media (max-width: 960px) {
+  #map.story:not([hidden]) {
+    display: grid;
+    grid-template-columns: 100%;
+  }
+  .story aside {
+    grid-row: 1;
+    margin-top: 6px;
+  }
+  .story #rail {
+    grid-row: 2;
+  }
+  .story #space {
+    grid-row: 3;
+    margin-top: 8px;
+  }
+  .story .controls,
+  .story #motion {
+    grid-row: 3;
+    position: relative;
+    top: auto;
+    left: auto;
+    bottom: auto;
+    align-self: end;
+    justify-self: start;
+    margin: 0 0 12px 5%;
+    z-index: 2;
+  }
+  .story #motion {
+    margin-left: calc(5% + 134px);
+  }
+  .story #legend {
+    grid-row: 4;
+  }
 }
