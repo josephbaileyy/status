@@ -2126,3 +2126,80 @@ aside,
 #digest h2 small {
   letter-spacing: 0;
 }
+
+/* ===== Whole-page theme previews (?theme=...) ===== */
+#bars .past { background: var(--cyan); }
+
+/* Mission control: glass panels over a deep navy field */
+.t-control aside, .t-control #rail, .t-control .controls, .t-control #motion, .t-control #legend, .t-control #digest > div {
+  background: #0b1a2acc;
+  backdrop-filter: blur(10px);
+}
+.t-control h1 { font-weight: 300; letter-spacing: -0.02em; }
+
+/* Lab instrument: light paper, black hairlines, one orange accent */
+.t-lab { --line: #1b1b1b33; --dim: #5d5a53; --bg: #f1eee7; color: #141414; color-scheme: light; }
+.t-lab body, .t-lab main, .t-lab header { background: #f1eee7; color: #141414; }
+.t-lab header { border-bottom: 1px solid #141414; }
+.t-lab #map { background-image: none; }
+.t-lab p, .t-lab #lede { color: #3e3c37; }
+.t-lab h1 { font-family: "Iowan Old Style", Georgia, serif; font-weight: 400; letter-spacing: -0.02em; font-size: clamp(34px, 3.2vw, 52px); }
+.t-lab .eyebrow, .t-lab small, .t-lab #stamp, .t-lab .tag { color: #e4572e; }
+.t-lab aside, .t-lab #rail, .t-lab .controls, .t-lab #motion, .t-lab #legend, .t-lab #digest > div, .t-lab #topics:not([hidden]) {
+  background: #faf8f3; border: 1px solid #141414; border-radius: 0; box-shadow: 4px 4px 0 #14141422; color: #141414;
+}
+.t-lab #digest h2 { color: #141414; }
+.t-lab #digest li button, .t-lab .brand, .t-lab #totals, .t-lab #stamp b { color: #141414; }
+.t-lab .controls button, .t-lab #motion, .t-lab #legend { color: #141414; }
+.t-lab nav button[aria-pressed="true"] { color: #e4572e; }
+.t-lab .node span { color: #141414 !important; text-shadow: 0 0 4px #f1eee7, 0 0 8px #f1eee7; }
+.t-lab #map:not(.story):not(.chronicle) #space::after { opacity: 0.35; background-blend-mode: multiply; }
+.t-lab #pulse .ask { background: #fff3e0; color: #9a4a00; }
+.t-lab #bars i { background: #c9c4b8; }
+.t-lab #play { background: #141414; color: #f1eee7; }
+
+/* Blueprint: technical drawing, white lines on drafting blue, monospace everywhere */
+.t-blueprint { --line: #d6ebff40; --dim: #b8d4f2; --bg: #0d3c74; }
+.t-blueprint body, .t-blueprint main, .t-blueprint header { background: #0d3c74; color: #eef6ff; font-family: "SFMono-Regular", Consolas, monospace; }
+.t-blueprint * { font-family: "SFMono-Regular", Consolas, monospace !important; }
+.t-blueprint #map { background-image: none; }
+.t-blueprint p { color: #cfe3fa; }
+.t-blueprint h1 { font-weight: 400; letter-spacing: 0.02em; text-transform: uppercase; font-size: clamp(26px, 2.3vw, 38px); }
+.t-blueprint aside, .t-blueprint #rail, .t-blueprint .controls, .t-blueprint #motion, .t-blueprint #legend, .t-blueprint #digest > div, .t-blueprint #topics:not([hidden]) {
+  background: #0d3c74; border: 1px dashed #d6ebffaa; border-radius: 0; box-shadow: none;
+}
+.t-blueprint .eyebrow, .t-blueprint small, .t-blueprint #digest h2 { color: #ffd98a; }
+.t-blueprint .node span { color: #ffffff !important; text-shadow: none; }
+.t-blueprint #map:not(.story):not(.chronicle) #space::after { opacity: 0.25; }
+.t-blueprint #pulse .ask { background: transparent; color: #ffd98a; border-color: #ffd98a; }
+
+/* CRT terminal: black glass, phosphor green text that glows */
+.t-crt { --line: #39ff6a40; --dim: #39ff6aa0; --bg: #000; }
+.t-crt body, .t-crt main, .t-crt header { background: #000; color: #39ff6a; }
+.t-crt * { font-family: "SFMono-Regular", Consolas, monospace !important; }
+.t-crt #map { background-image: none; }
+.t-crt p, .t-crt h1, .t-crt #digest li, .t-crt #digest li button, .t-crt .brand, .t-crt #stamp b, .t-crt #totals { color: #39ff6a; text-shadow: 0 0 6px #39ff6a88; }
+.t-crt h1 { font-weight: 500; letter-spacing: 0; }
+.t-crt h1::before { content: "> "; opacity: 0.6; }
+.t-crt aside, .t-crt #rail, .t-crt .controls, .t-crt #motion, .t-crt #legend, .t-crt #digest > div, .t-crt #topics:not([hidden]) {
+  background: #000; border: 1px solid #39ff6a; border-radius: 0; box-shadow: 0 0 12px #39ff6a33, inset 0 0 18px #39ff6a14;
+}
+.t-crt .node span { color: #39ff6a !important; text-shadow: 0 0 6px #39ff6aaa; text-transform: uppercase; }
+.t-crt #map:not(.story):not(.chronicle) #space::after { opacity: 1; background-size: auto, auto, auto, auto, auto, auto, auto, auto, 100% 3px; }
+.t-crt #pulse .ask { background: #000; color: #ffb000; border-color: #ffb000; text-shadow: 0 0 6px #ffb00088; }
+.t-crt #play { background: #39ff6a; color: #000; }
+
+/* Neon: deep violet, clipped corners, magenta glow */
+.t-neon { --line: #ff3df240; --dim: #c5a8e8; --bg: #0a0614; }
+.t-neon body, .t-neon main, .t-neon header { background: #0a0614; }
+.t-neon main { background: radial-gradient(ellipse at 40% 45%, #2a0f44, #0a0614 65%); }
+.t-neon #map { background-image: none; }
+.t-neon h1 { font-weight: 800; letter-spacing: -0.03em; background: linear-gradient(90deg, #00f0ff, #ff3df2); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.t-neon aside, .t-neon #rail, .t-neon #digest > div {
+  background: #140a26e6; border: 1px solid #ff3df2; border-radius: 0;
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+  box-shadow: none;
+}
+.t-neon .controls, .t-neon #motion, .t-neon #legend { background: #140a26; border-color: #ff3df266; border-radius: 0; }
+.t-neon #digest h2 { color: #00f0ff; text-shadow: 0 0 10px #00f0ff88; }
+.t-neon .node span { text-shadow: 0 0 8px #0a0614, 0 0 12px #ff3df255; }

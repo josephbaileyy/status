@@ -263,13 +263,30 @@ function position(id) {
 // Preview looks: ?shape=hex|chip|blip and ?pal=cyan|amber|phosphor|neon|ice pick a style and colour scheme.
 const LOOK = (() => {
   const q = new URLSearchParams(location.search)
-  return { shape: q.get('shape') || 'hex', pal: q.get('pal') || 'cyan' }
+  // A whole-page theme sets the map's shape and colours too, unless shape or pal is given.
+  const themes = {
+    control: ['hex', 'cyan'],
+    lab: ['chip', 'lab'],
+    blueprint: ['blip', 'blueprint'],
+    crt: ['chip', 'crt'],
+    neon: ['hex', 'neon'],
+  }
+  const theme = themes[q.get('theme')] ? q.get('theme') : ''
+  if (theme) document.documentElement.classList.add('t-' + theme)
+  return {
+    theme,
+    shape: q.get('shape') || (theme ? themes[theme][0] : 'hex'),
+    pal: q.get('pal') || (theme ? themes[theme][1] : 'cyan'),
+  }
 })()
 const PALETTES = {
   cyan: { grid: '#6fe7dc', bg: '#070d16', map: {} },
   amber: { grid: '#ffb347', bg: '#0c0804', map: { '#e2f3ff': '#fff0d6', '#59e7db': '#ffb347', '#bd9bff': '#ff8a3d', '#ffbc73': '#ffd166', '#8ebdff': '#ffcf8a' } },
   phosphor: { grid: '#3dff8f', bg: '#020a06', map: { '#e2f3ff': '#e3ffee', '#59e7db': '#3dff8f', '#bd9bff': '#a4ffbf', '#ffbc73': '#d4ff4d', '#8ebdff': '#5affd0' } },
   neon: { grid: '#ff3df2', bg: '#0a0614', map: { '#e2f3ff': '#f6eeff', '#59e7db': '#00f0ff', '#bd9bff': '#ff3df2', '#ffbc73': '#ffe14d', '#8ebdff': '#9d8cff' } },
+  lab: { grid: '#1b1b1b', bg: '#f1eee7', map: { '#e2f3ff': '#141414', '#59e7db': '#e4572e', '#bd9bff': '#2f6db5', '#ffbc73': '#2a8f52', '#8ebdff': '#141414' } },
+  blueprint: { grid: '#d6ebff', bg: '#0d3c74', map: { '#e2f3ff': '#ffffff', '#59e7db': '#ffffff', '#bd9bff': '#a8d4ff', '#ffbc73': '#ffd98a', '#8ebdff': '#e3f1ff' } },
+  crt: { grid: '#39ff6a', bg: '#000000', map: { '#e2f3ff': '#c8ffd6', '#59e7db': '#39ff6a', '#bd9bff': '#39ff6a', '#ffbc73': '#ffb000', '#8ebdff': '#8dffaa' } },
   ice: { grid: '#a9dcff', bg: '#02050a', map: { '#e2f3ff': '#ffffff', '#59e7db': '#7fd4ff', '#bd9bff': '#d6ecff', '#ffbc73': '#ff7a59', '#8ebdff': '#a8c8ff' } },
 }
 const PAL = PALETTES[LOOK.pal] || PALETTES.cyan
