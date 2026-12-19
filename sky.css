@@ -2076,14 +2076,14 @@ aside .tasks li.next::before {
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(#6fe7dc, #6fe7dc) left 12px top 12px / 18px 1.5px,
-    linear-gradient(#6fe7dc, #6fe7dc) left 12px top 12px / 1.5px 18px,
-    linear-gradient(#6fe7dc, #6fe7dc) right 12px top 12px / 18px 1.5px,
-    linear-gradient(#6fe7dc, #6fe7dc) right 12px top 12px / 1.5px 18px,
-    linear-gradient(#6fe7dc, #6fe7dc) left 12px bottom 12px / 18px 1.5px,
-    linear-gradient(#6fe7dc, #6fe7dc) left 12px bottom 12px / 1.5px 18px,
-    linear-gradient(#6fe7dc, #6fe7dc) right 12px bottom 12px / 18px 1.5px,
-    linear-gradient(#6fe7dc, #6fe7dc) right 12px bottom 12px / 1.5px 18px,
+    linear-gradient(var(--hud, #6fe7dc), var(--hud, #6fe7dc)) left 12px top 12px / 18px 1.5px,
+    linear-gradient(var(--hud, #6fe7dc), var(--hud, #6fe7dc)) left 12px top 12px / 1.5px 18px,
+    linear-gradient(var(--hud, #6fe7dc), var(--hud, #6fe7dc)) right 12px top 12px / 18px 1.5px,
+    linear-gradient(var(--hud, #6fe7dc), var(--hud, #6fe7dc)) right 12px top 12px / 1.5px 18px,
+    linear-gradient(var(--hud, #6fe7dc), var(--hud, #6fe7dc)) left 12px bottom 12px / 18px 1.5px,
+    linear-gradient(var(--hud, #6fe7dc), var(--hud, #6fe7dc)) left 12px bottom 12px / 1.5px 18px,
+    linear-gradient(var(--hud, #6fe7dc), var(--hud, #6fe7dc)) right 12px bottom 12px / 18px 1.5px,
+    linear-gradient(var(--hud, #6fe7dc), var(--hud, #6fe7dc)) right 12px bottom 12px / 1.5px 18px,
     repeating-linear-gradient(0deg, #ffffff06 0 1px, transparent 1px 3px);
   background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat;
   opacity: 0.7;
@@ -2112,7 +2112,7 @@ aside,
 aside,
 #rail,
 #digest > div {
-  border-color: #1d4249;
+  border-color: color-mix(in srgb, var(--hud, #6fe7dc) 28%, #0d1622);
   box-shadow: inset 0 1px 0 #6fe7dc1f, 0 14px 45px #0003;
 }
 #digest h2 {
@@ -2121,7 +2121,7 @@ aside,
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  color: #8fe9e0;
+  color: var(--hud, #8fe9e0);
 }
 #digest h2 small {
   letter-spacing: 0;

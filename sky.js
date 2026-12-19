@@ -260,8 +260,27 @@ function position(id) {
   }
   return narrow.matches ? vertical[id] : roles[id]
 }
-const colors = (id) =>
+// Preview looks: ?shape=hex|chip|blip and ?pal=cyan|amber|phosphor|neon|ice pick a style and colour scheme.
+const LOOK = (() => {
+  const q = new URLSearchParams(location.search)
+  return { shape: q.get('shape') || 'hex', pal: q.get('pal') || 'cyan' }
+})()
+const PALETTES = {
+  cyan: { grid: '#6fe7dc', bg: '#070d16', map: {} },
+  amber: { grid: '#ffb347', bg: '#0c0804', map: { '#e2f3ff': '#fff0d6', '#59e7db': '#ffb347', '#bd9bff': '#ff8a3d', '#ffbc73': '#ffd166', '#8ebdff': '#ffcf8a' } },
+  phosphor: { grid: '#3dff8f', bg: '#020a06', map: { '#e2f3ff': '#e3ffee', '#59e7db': '#3dff8f', '#bd9bff': '#a4ffbf', '#ffbc73': '#d4ff4d', '#8ebdff': '#5affd0' } },
+  neon: { grid: '#ff3df2', bg: '#0a0614', map: { '#e2f3ff': '#f6eeff', '#59e7db': '#00f0ff', '#bd9bff': '#ff3df2', '#ffbc73': '#ffe14d', '#8ebdff': '#9d8cff' } },
+  ice: { grid: '#a9dcff', bg: '#02050a', map: { '#e2f3ff': '#ffffff', '#59e7db': '#7fd4ff', '#bd9bff': '#d6ecff', '#ffbc73': '#ff7a59', '#8ebdff': '#a8c8ff' } },
+}
+const PAL = PALETTES[LOOK.pal] || PALETTES.cyan
+document.documentElement.style.setProperty('--hud', PAL.grid)
+if (PAL !== PALETTES.cyan) {
+  document.documentElement.style.setProperty('--cyan', PAL.grid)
+  document.documentElement.style.setProperty('--bg', PAL.bg)
+}
+const baseColors = (id) =>
   roles[id][5] || roles[current.agents[id]?.[0]]?.[5] || '#8ebdff'
+const colors = (id) => { const c = baseColors(id); return PAL.map[c] || c }
 let frames = [],
   current,
   selected = 'compute-director',
@@ -649,10 +668,10 @@ function backdrop(hubs) {
 function hud(hubs, w, h) {
   const { circle, ring } = backdrop([])
   let svg =
-    '<defs><pattern id="gridS" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#6fe7dc" stroke-opacity=".05"/></pattern>' +
-    '<pattern id="gridL" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0V100" fill="none" stroke="#6fe7dc" stroke-opacity=".1"/></pattern>' +
-    '<radialGradient id="fade"><stop offset=".55" stop-color="#050a12" stop-opacity="0"/><stop offset="1" stop-color="#050a12" stop-opacity=".9"/></radialGradient>' +
-    '<linearGradient id="sweep" x1="0" x2="1"><stop stop-color="#6fe7dc" stop-opacity="0"/><stop offset="1" stop-color="#6fe7dc" stop-opacity=".16"/></linearGradient></defs>' +
+    '<defs><pattern id="gridS" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="' + PAL.grid + '" stroke-opacity=".05"/></pattern>' +
+    '<pattern id="gridL" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0V100" fill="none" stroke="' + PAL.grid + '" stroke-opacity=".1"/></pattern>' +
+    '<radialGradient id="fade"><stop offset=".55" stop-color="' + PAL.bg + '" stop-opacity="0"/><stop offset="1" stop-color="' + PAL.bg + '" stop-opacity=".9"/></radialGradient>' +
+    '<linearGradient id="sweep" x1="0" x2="1"><stop stop-color="' + PAL.grid + '" stop-opacity="0"/><stop offset="1" stop-color="' + PAL.grid + '" stop-opacity=".16"/></linearGradient></defs>' +
     '<rect x="-200" y="-200" width="' + (w + 400) + '" height="' + (h + 400) + '" fill="url(#gridS)"/>' +
     '<rect x="-200" y="-200" width="' + (w + 400) + '" height="' + (h + 400) + '" fill="url(#gridL)"/>'
   for (const [id, x, y, c] of hubs)
@@ -663,18 +682,18 @@ function hud(hubs, w, h) {
   if (main) {
     const [, x, y] = main,
       R = narrow.matches ? 230 : 300
-    for (const f of [0.45, 0.75, 1]) svg += ring(x, y, R * f, '#6fe7dc', 0.1, f === 1 ? '' : '2 6')
+    for (const f of [0.45, 0.75, 1]) svg += ring(x, y, R * f, PAL.grid, 0.1, f === 1 ? '' : '2 6')
     for (let d = 0; d < 360; d += 15) {
       const t = (d * Math.PI) / 180,
         m = d % 90 ? 5 : 12
       svg +=
         '<line x1="' + (x + R * Math.cos(t)) + '" y1="' + (y + R * Math.sin(t)) + '" x2="' + (x + (R - m) * Math.cos(t)) +
-        '" y2="' + (y + (R - m) * Math.sin(t)) + '" stroke="#6fe7dc" stroke-opacity=".3"/>'
+        '" y2="' + (y + (R - m) * Math.sin(t)) + '" stroke="' + PAL.grid + '" stroke-opacity=".3"/>'
     }
     svg +=
       '<g><path d="M' + x + ' ' + y + ' L' + (x + R) + ' ' + y + ' A' + R + ' ' + R + ' 0 0 0 ' +
       (x + R * Math.cos(-0.5)) + ' ' + (y + R * Math.sin(-0.5)) + 'Z" fill="url(#sweep)"/>' +
-      '<line x1="' + x + '" y1="' + y + '" x2="' + (x + R) + '" y2="' + y + '" stroke="#6fe7dc" stroke-opacity=".35"/>' +
+      '<line x1="' + x + '" y1="' + y + '" x2="' + (x + R) + '" y2="' + y + '" stroke="' + PAL.grid + '" stroke-opacity=".35"/>' +
       '<animateTransform attributeName="transform" type="rotate" from="0 ' + x + ' ' + y + '" to="360 ' + x + ' ' + y +
       '" dur="9s" repeatCount="indefinite"/></g>'
   }
@@ -709,6 +728,13 @@ function draw() {
       .map((d) => [x + r * Math.cos((d * Math.PI) / 180), y + r * Math.sin((d * Math.PI) / 180)].map((v) => v.toFixed(1)).join(','))
       .join(' ') +
     '" ' + attrs + '/>'
+  // The agent's outline in the chosen style: hexagon, chip (rounded square) or radar blip (circle).
+  const shape = (x, y, r, attrs) =>
+    LOOK.shape === 'chip'
+      ? '<rect x="' + (x - r * 0.9) + '" y="' + (y - r * 0.9) + '" width="' + r * 1.8 + '" height="' + r * 1.8 + '" rx="3" ' + attrs + '/>'
+      : LOOK.shape === 'blip'
+        ? '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" ' + attrs + '/>'
+        : hex(x, y, r, attrs)
   for (const [i, id] of channels().entries()) {
     const parent = current.agents[id][0],
       lead = parent === 'Joseph' && deskHub(),
@@ -719,12 +745,17 @@ function draw() {
       [a, b] = position(id),
       c = colors(id)
     // Circuit-board traces: straight runs joined by 45 degree turns.
+    // Chips use right-angle traces and blips straight beams.
     const dx = a - x,
       dy = b - y,
       k =
-        Math.abs(dx) > Math.abs(dy)
-          ? [a - Math.sign(dx) * Math.abs(dy), y]
-          : [x, b - Math.sign(dy) * Math.abs(dx)]
+        LOOK.shape === 'chip'
+          ? Math.abs(dx) > Math.abs(dy) ? [a, y] : [x, b]
+          : LOOK.shape === 'blip'
+            ? [(x + a) / 2, (y + b) / 2]
+            : Math.abs(dx) > Math.abs(dy)
+              ? [a - Math.sign(dx) * Math.abs(dy), y]
+              : [x, b - Math.sign(dy) * Math.abs(dx)]
     const path = 'M' + x + ' ' + y + ' L' + k[0] + ' ' + k[1] + ' L' + a + ' ' + b
     const active = direct && !idle(id) && (lead || !idle(parent))
     if (active)
@@ -732,7 +763,8 @@ function draw() {
     svg +=
       '<path fill="none" d="' + path + '" stroke="' + c + '" stroke-opacity="' + (active ? 0.85 : 0.35) +
       '" stroke-width="' + (active ? 1.3 : 1) + '" stroke-linejoin="round" stroke-dasharray="' + (direct ? '' : '3 5') + '"/>'
-    svg += '<rect x="' + (k[0] - 2) + '" y="' + (k[1] - 2) + '" width="4" height="4" fill="' + c + '" opacity="' + (active ? 0.8 : 0.3) + '"/>'
+    if (LOOK.shape !== 'blip')
+      svg += '<rect x="' + (k[0] - 2) + '" y="' + (k[1] - 2) + '" width="4" height="4" fill="' + c + '" opacity="' + (active ? 0.8 : 0.3) + '"/>'
     if (active)
       svg +=
         '<g><rect x="-5" y="-1.5" width="10" height="3" rx="1.5" fill="' + c + '"/><rect x="-2" y="-1" width="4" height="2" fill="#fff"/>' +
@@ -749,16 +781,32 @@ function draw() {
       r = hub ? 27 : 9
     if (hub) {
       svg +=
-        hex(x, y, r + 14, 'fill="none" stroke="' + c + '" stroke-opacity=".35" stroke-dasharray="2 4"') +
-        hex(x, y, r + 5, 'fill="#08121d" stroke="' + c + '" stroke-opacity=".9" stroke-width="1.4"') +
-        hex(x, y, r - 1, 'fill="' + c + '" fill-opacity=".12" stroke="' + c + '" stroke-opacity=".35"')
-      // Tick marks at the three-o'clock and nine-o'clock points, like a gauge.
-      for (const s of [-1, 1])
-        svg += '<line x1="' + (x + s * (r + 18)) + '" y1="' + y + '" x2="' + (x + s * (r + 26)) + '" y2="' + y + '" stroke="' + c + '" stroke-opacity=".7"/>'
+        shape(x, y, r + 14, 'fill="none" stroke="' + c + '" stroke-opacity=".35" stroke-dasharray="2 4"') +
+        shape(x, y, r + 5, 'fill="' + PAL.bg + '" stroke="' + c + '" stroke-opacity=".9" stroke-width="1.4"') +
+        shape(x, y, r - 1, 'fill="' + c + '" fill-opacity=".12" stroke="' + c + '" stroke-opacity=".35"')
+      if (LOOK.shape === 'chip')
+        // Pins on every side, like a processor.
+        for (const o of [-12, 0, 12])
+          for (const [ux, uy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+            const e = (r + 5) * 0.9,
+              px = x + ux * e + (uy ? o : 0),
+              py = y + uy * e + (ux ? o : 0)
+            svg += '<line x1="' + px + '" y1="' + py + '" x2="' + (px + ux * 6) + '" y2="' + (py + uy * 6) + '" stroke="' + c + '" stroke-opacity=".8" stroke-width="1.6"/>'
+          }
+      else if (LOOK.shape === 'blip')
+        // Crosshair through the target.
+        for (const [ux, uy] of [[1, 0], [-1, 0], [0, 1], [0, -1]])
+          svg += '<line x1="' + (x + ux * (r + 8)) + '" y1="' + (y + uy * (r + 8)) + '" x2="' + (x + ux * (r + 22)) + '" y2="' + (y + uy * (r + 22)) + '" stroke="' + c + '" stroke-opacity=".75"/>'
+      else
+        // Tick marks at the three-o'clock and nine-o'clock points, like a gauge.
+        for (const s of [-1, 1])
+          svg += '<line x1="' + (x + s * (r + 18)) + '" y1="' + y + '" x2="' + (x + s * (r + 26)) + '" y2="' + y + '" stroke="' + c + '" stroke-opacity=".7"/>'
     } else {
       svg +=
-        hex(x, y, r + 5, 'fill="#08121d" stroke="' + c + '" stroke-opacity="' + (idle(id) ? 0.45 : 0.9) + '" stroke-width="1.2"' + (idle(id) ? ' stroke-dasharray="2 3"' : '')) +
-        (idle(id) ? '' : hex(x, y, r - 3, 'fill="' + c + '" fill-opacity=".85"'))
+        shape(x, y, r + 5, 'fill="' + PAL.bg + '" stroke="' + c + '" stroke-opacity="' + (idle(id) ? 0.45 : 0.9) + '" stroke-width="1.2"' + (idle(id) ? ' stroke-dasharray="2 3"' : '')) +
+        (idle(id) ? '' : shape(x, y, r - 3, 'fill="' + c + '" fill-opacity=".85"'))
+      if (LOOK.shape === 'blip' && !idle(id))
+        svg += '<circle cx="' + x + '" cy="' + y + '" r="' + (r + 5) + '" fill="none" stroke="' + c + '" stroke-opacity=".6"><animate attributeName="r" values="' + (r + 5) + ';' + (r + 16) + '" dur="2.4s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values=".6;0" dur="2.4s" repeatCount="indefinite"/></circle>'
     }
     if (id === selected && (bubble || !pop())) {
       // Target lock: four corner brackets around the chosen agent.
