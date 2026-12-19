@@ -531,8 +531,12 @@ function place() {
     w = box.offsetWidth,
     h = box.offsetHeight
   const edge = ($('digest').hidden ? room.right : $('digest').getBoundingClientRect().left) - m.left
-  let left = n.right - m.left + 18
-  if (left + w > edge - 12) left = n.left - m.left - 18 - w
+  // Measure the node with its label, so the bubble never covers the name it belongs to.
+  const t = node.querySelector('span')?.getBoundingClientRect() || n,
+    right = Math.max(n.right, t.right),
+    leftEdge = Math.min(n.left, t.left)
+  let left = right - m.left + 14
+  if (left + w > edge - 12) left = leftEdge - m.left - 14 - w
   const top = Math.min(Math.max(n.top - m.top - 34, 12), room.bottom - m.top - h - 12)
   box.style.left = Math.max(12, left) + 'px'
   box.style.top = Math.max(12, top) + 'px'
@@ -1169,16 +1173,32 @@ function summary() {
     prev = f
   }
   // Only agent changes: a session that started, paused, resumed or closed between check-ins.
-  const feed = events.slice(-5).map(([f, id, what]) => [Date.parse(f.time), () => {
-    const li = el('li')
-    const b = button(roles[id]?.[2] || id, () => {
-      sessions(f.rev)
-      if (current.agents[id]) select(id)
-    })
-    li.append(el('small', day(f.time) + ' · ' + f.time.slice(11, 16)), b, el('span', ' ' + what, what))
-    return li
-  }])
-  $('changes').replaceChildren(...feed.sort((x, y) => y[0] - x[0]).map(([, make]) => make()))
+  // Changes from one check-in share one time stamp, one line per kind of change.
+  const groups = []
+  for (const [f, id, what] of events.slice(-6)) {
+    let g = groups.find((g) => g.f === f && g.what === what)
+    if (!g) groups.push((g = { f, what, ids: [] }))
+    g.ids.push(id)
+  }
+  // A closed agent is no longer on the map at that check-in, so open the last check-in that still shows it.
+  const open = (f, id) => {
+    const at = f.agents[id] ? f : frames.slice(0, frames.indexOf(f)).findLast((g) => g.agents?.[id] && !g.tasks)
+    sessions((at || f).rev)
+    if (current.agents[id]) select(id)
+  }
+  groups.reverse()
+  $('changes').replaceChildren(
+    ...groups.map(({ f, what, ids }, i) => {
+      const li = el('li', null, 'group')
+      if (groups[i - 1]?.f !== f) li.append(el('small', day(f.time) + ' · ' + f.time.slice(11, 16)))
+      ids.forEach((id, j) => {
+        if (j) li.append(', ')
+        li.append(button(roles[id]?.[2] || id, () => open(f, id)))
+      })
+      li.append(el('span', ' ' + what, what))
+      return li
+    }),
+  )
   const when = (m) => m.done || m.estimate || m.planned
   const list = milestones.filter(when).sort((x, y) => Date.parse(when(x)) - Date.parse(when(y)))
   const done = list.filter((m) => m.done).slice(-2)
