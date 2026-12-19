@@ -1310,16 +1310,10 @@ output {
 #pulse > span {
   padding: 4px 0;
 }
-#pulse > span:not(.ask) + span:not(.ask)::before {
+#pulse > span + span::before {
   content: "·";
   margin: 0 9px;
   color: #56697d;
-}
-#pulse .ask {
-  margin-left: 14px;
-  border: 1px solid #6b5130;
-  border-radius: 999px;
-  padding: 4px 11px;
 }
 #pulse .live {
   color: var(--cyan);
@@ -1355,11 +1349,6 @@ output {
 }
 #pulse .live.off::before {
   animation: none;
-}
-#pulse .ask {
-  color: #ffd29b;
-  border-color: #6b5130;
-  background: #1a130ad9;
 }
 @keyframes beat {
   70% {
@@ -1451,6 +1440,21 @@ output {
 }
 #miles li.mine small {
   color: #ffd29b;
+}
+#milesMore[hidden] {
+  display: none;
+}
+#milesMore {
+  margin-top: 12px;
+  padding: 0;
+  font-size: 13px;
+  color: #b9c8d6;
+  text-decoration: underline;
+  text-decoration-color: #3a5168;
+  text-underline-offset: 3px;
+}
+#milesMore:hover {
+  color: var(--cyan);
 }
 @media (max-width: 760px) {
   #digest:not([hidden]) {
@@ -1723,8 +1727,7 @@ nav button[hidden] {
   body.wide-now #digest li {
     font-size: 13px;
   }
-  body.wide-now #changes li:nth-child(n + 5),
-  body.wide-now #miles li.done:first-child:has(+ li.done) {
+  body.wide-now #changes li:nth-child(n + 5) {
     display: none;
   }
   body.wide-now #days {
@@ -2249,14 +2252,6 @@ aside::after {
 #pulse .live.off {
   color: var(--alert);
   border-color: #6b3a37;
-}
-#pulse .ask {
-  color: var(--waiting);
-  border-color: #6b5130;
-  background: #1a130ad9;
-  box-shadow:
-    0 0 14px #f2b84b40,
-    inset 0 0 10px #f2b84b1f;
 }
 #topics button {
   border-color: var(--line);

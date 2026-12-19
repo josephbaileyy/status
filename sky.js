@@ -1145,6 +1145,7 @@ const day = (v) =>
   })
 // The live strip, recent session changes and milestones under the map. They describe
 // the newest check-in, whatever revision the map is replaying.
+let milesOpen = false
 function summary() {
   const now = latest || frames.at(-1)
   if (!now || now.tasks) return
@@ -1156,15 +1157,6 @@ function summary() {
     el('span', 'Checked in ' + now.time.slice(11, 16) + ' UTC', 'now'),
     el('span', count + ' running · ' + (Object.keys(now.agents).length - count) + ' paused', 'now count'),
   ]
-  const ask = milestones.find((m) => m.joseph && !m.done)
-  if (ask)
-    parts.push(
-      el(
-        'span',
-        'Waiting on Joseph: ' + ask.label + (ask.estimate ? ' · est. ' + day(ask.estimate) : ''),
-        'ask',
-      ),
-    )
   $('pulse').replaceChildren(...parts)
   markTime()
   const events = []
@@ -1213,10 +1205,23 @@ function summary() {
   )
   const when = (m) => m.done || m.estimate || m.planned
   const list = milestones.filter(when).sort((x, y) => Date.parse(when(x)) - Date.parse(when(y)))
-  const done = list.filter((m) => m.done).slice(-2)
-  const next = list.filter((m) => !m.done).slice(0, 4)
+  // Short list: the last finished item, the next three and any open call of Joseph's.
+  // Show all opens every dated milestone in place, finished ones first.
+  const short = new Set([
+    ...list.filter((m) => m.done).slice(-1),
+    ...list.filter((m) => !m.done).slice(0, 3),
+    ...list.filter((m) => m.joseph && !m.done),
+  ])
+  const more = $('milesMore')
+  more.hidden = short.size === list.length
+  more.textContent = milesOpen ? 'Show less' : 'Show all'
+  more.setAttribute('aria-expanded', milesOpen)
+  more.onclick = () => {
+    milesOpen = !milesOpen
+    summary()
+  }
   $('miles').replaceChildren(
-    ...[...done, ...next].map((m) => {
+    ...list.filter((m) => milesOpen || short.has(m)).map((m) => {
       const li = el('li', null, m.done ? 'done' : m.joseph ? 'mine' : '')
       const moved = m.planned && day(m.planned) !== day(when(m)) ? ' · was ' + day(m.planned) : ''
       li.append(
