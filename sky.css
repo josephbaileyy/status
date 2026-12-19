@@ -2057,3 +2057,14 @@ aside .tasks li.next::before {
     right: auto;
   }
 }
+
+/* Calmer type in the side column: dates in plain sentence case, not monospace capitals */
+#digest li small,
+#digest h2 small {
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.5;
+  text-transform: none;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}

@@ -608,7 +608,7 @@ function backdrop(hubs) {
     '" stroke-dasharray="' +
     d +
     '"/>'
-  for (let i = 0; i < 480; i++)
+  for (let i = 0; i < 160; i++)
     svg += circle(
       rand() * 1300 - 120,
       rand() * 780 - 120,
@@ -628,14 +628,9 @@ function backdrop(hubs) {
     svg += circle(x, y, size, 'url(#g' + id + ')', 0.5)
     svg +=
       '<g transform="translate(' + x + ' ' + y + ') scale(.6)">'
-    for (const [r, o, d] of [
-      [size, 0.2, ''],
-      [size + 7, 0.3, '1 8'],
-      [size * 0.81, 0.14, ''],
-      [size * 1.33, 0.12, '3 9'],
-    ])
+    for (const [r, o, d] of [[size, 0.16, '']])
       svg += ring(0, 0, r, c, o, d)
-    for (let j = 0; j < 285; j++) {
+    for (let j = 0; j < 70; j++) {
       const angle = rand() * 6.283,
         r = size + (rand() - 0.5) * rand() * 80
       svg += circle(
@@ -730,7 +725,7 @@ function draw() {
       c = colors(id),
       r = hub ? 27 : 8
     svg += circle(x, y, r + 14, c, 0.055) + ring(x, y, r + 6, c, 0.5)
-    if (hub) svg += ring(x, y, 43, c, 0.55, '1 4') + ring(x, y, 53, c, 0.25)
+    if (hub) svg += ring(x, y, 43, c, 0.4, '1 5')
     if (id === selected && (bubble || !pop()))
       svg += ring(x, y, r + 11, c, 1) + ring(x, y, r + 16, c, 0.85, '12 15')
     svg +=
