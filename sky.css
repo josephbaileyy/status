@@ -2402,3 +2402,12 @@ dialog::after {
     top: min(calc(115vw + 14px), 556px);
   }
 }
+
+/* Research lanes with five or more people: smaller person marks and names */
+.story .node.big.tight i svg {
+  width: 2.1cqw;
+  height: 2.1cqw;
+}
+.story .node.big.tight span {
+  font-size: clamp(11px, 1.3cqw, 15px);
+}
