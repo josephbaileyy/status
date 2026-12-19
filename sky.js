@@ -1768,7 +1768,7 @@ function probe(n) {
       el(
         'figcaption',
         cells
-          ? 'Orange · original     /     Mint · refined'
+          ? 'Gray · original     /     Blue · refined'
           : 'Select a bar to inspect the change',
       ),
     )
