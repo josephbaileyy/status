@@ -139,7 +139,7 @@ function deck(a, t, w, h) {
   const P = tile('project', 300, 32, 300, 42, 18, 'cmd')
   const hubTile = desk ? tile(t.hub, 300, 88, 280, 38, 17, 'cmd') : P
   if (desk) wire('M300 53V69', t.hub, a.colors(t.hub))
-  const rows = groups.reduce((s, g) => s + 1 + Math.ceil(t.down(g).length / 3), 0) + t.solos.length
+  const rows = groups.reduce((s, g) => s + 1 + Math.ceil(t.down(g).length / 2), 0) + t.solos.length
   const unit = Math.min(48, (h - 150) / Math.max(1, rows + groups.length * 0.4))
   let y = 126 + unit / 2
   const trunk = 14
@@ -148,21 +148,21 @@ function deck(a, t, w, h) {
   for (const g of groups) {
     const kidsOf = t.down(g)
     const sectionTop = y - unit / 2 + 2,
-      sectionRows = 1 + Math.ceil(kidsOf.length / 3)
+      sectionRows = 1 + Math.ceil(kidsOf.length / 2)
     out.svg += `<rect x="26" y="${f1(sectionTop)}" width="${w - 30}" height="${f1(sectionRows * unit + 2)}" rx="6" class="band" style="stroke:${a.colors(g)}"/>`
     tile(g, 316, y, 540, unit - 10, 17, 'dir', short(g))
     stub(y, g, 46)
     y += unit
     kidsOf.forEach((k, i) => {
-      const col = i % 3,
-        kx = 40 + col * 184 + 88
-      tile(k, kx, y, 172, unit - 12, 15.5)
-      if (col === 2 || i === kidsOf.length - 1) y += unit
+      const col = i % 2,
+        kx = 40 + col * 276 + 132
+      tile(k, kx, y, 264, unit - 12, 18)
+      if (col === 1 || i === kidsOf.length - 1) y += unit
     })
     y += unit * 0.4
   }
   for (const s of t.solos) {
-    tile(s, 128, y, 172, unit - 12, 15.5)
+    tile(s, 172, y, 264, unit - 12, 18)
     stub(y, s, 42)
     y += unit
   }
@@ -419,8 +419,8 @@ function flow(a, t, w, h) {
   }
   const yHub = desk ? 108 : 36
   solos.forEach((s, i) => {
-    const x = 470 + i * 60
-    line(`M324 ${yHub}H${x}`, s, a.colors(s))
+    const x = 150 - i * 90
+    line(`M276 ${yHub}H${x}`, s, a.colors(s))
     station(s, x, yHub, '')
   })
   const weight = (id) => (t.down(id).length > 4 ? 1.55 : 1)

@@ -26,7 +26,6 @@
   background: var(--bg);
 }
 [data-skin="deck"] header {
-  height: 56px;
   background: #040608;
   border-color: #17212c;
 }
@@ -384,7 +383,6 @@
 [data-skin="console"] header {
   background: #050706;
   border-color: #18211c;
-  height: 52px;
 }
 [data-skin="console"] .brand,
 [data-skin="console"] nav button,
@@ -481,5 +479,13 @@
   [data-skin="orbit"] aside,
   [data-skin="flow"] aside {
     width: 320px;
+  }
+}
+@media (min-width: 961px) {
+  [data-skin="deck"] header {
+    height: 56px;
+  }
+  [data-skin="console"] header {
+    height: 52px;
   }
 }
