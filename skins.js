@@ -211,8 +211,8 @@ function fitOrbit(base, w, h) {
     for (const id in base) {
       const [X, Y, Z] = rot(base[id], (i / 24) * 2 * Math.PI),
         k = DIST / (DIST + Z)
-      x0 = Math.min(x0, X * k - 70)
-      x1 = Math.max(x1, X * k + 70)
+      x0 = Math.min(x0, X * k - (w < 800 ? 130 : 80))
+      x1 = Math.max(x1, X * k + (w < 800 ? 130 : 80))
       y0 = Math.min(y0, -Y * k - 40)
       y1 = Math.max(y1, -Y * k + 40)
     }
@@ -276,7 +276,7 @@ function orbit(a, t, w, h) {
       svg += `<path d="${d}" class="lvl"/>`
       const [X, Y, Z] = rot([r, y, 0], 0),
         k = DIST / (DIST + Z)
-      svg += text(fit.cx + X * k * fit.sc + 10, fit.cy - Y * k * fit.sc + 4, name.toUpperCase(), 'tier')
+      svg += text(fit.cx + X * k * fit.sc - 12, fit.cy - Y * k * fit.sc - 8, name.toUpperCase(), 'tier', 'end')
     }
     // Spokes on the floor, from the centre to each agent: where its team sits.
     const axisTop = P.project,
