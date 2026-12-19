@@ -2411,3 +2411,13 @@ dialog::after {
 .story .node.big.tight span {
   font-size: clamp(11px, 1.3cqw, 15px);
 }
+@media (max-width: 660px) {
+  .story .node.big.tight i svg {
+    width: 3.6cqw;
+    height: 3.6cqw;
+  }
+  .story .node.big.tight.up span {
+    top: auto;
+    bottom: calc(50% + var(--gap));
+  }
+}
