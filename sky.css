@@ -2214,3 +2214,58 @@ aside,
 .t-lab #latest { color: #141414; }
 .t-lab #miles li:not(.done):not(.mine) small { color: #4a463e; }
 .t-lab #miles li.mine small { color: #b5521f; }
+
+/* Holo table: the map lies on a glowing table in 3D; agents stand up on it */
+.t-holo body, .t-holo main, .t-holo header { background: #02060b; }
+.t-holo main { background: radial-gradient(ellipse 60% 45% at 35% 62%, #0b2a33, #02060b 70%); }
+.t-holo #map { background-image: none; }
+.t-holo #space, .t-glass #space { perspective: 1500px; perspective-origin: 50% 20%; }
+.t-holo #world, .t-glass #world { transform-style: preserve-3d; }
+.t-holo #nodes, .t-glass #nodes { position: absolute; inset: 0; transform-style: preserve-3d; }
+.t-holo #sky, .t-holo #nodes { transform: translateY(4%) rotateX(54deg) scale(1.12); transform-origin: 50% 50%; }
+.t-holo .node { transform: translate(-50%, -50%) rotateX(-54deg); transform-origin: 50% 50%; }
+.t-holo #sky { filter: drop-shadow(0 0 6px #59e7db55); }
+.t-holo #map:not(.story):not(.chronicle) #space::after { opacity: 0.7; }
+.t-holo h1 { text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; font-size: clamp(24px, 2.2vw, 36px); text-shadow: 0 0 18px #59e7db66; }
+.t-holo .node span { text-transform: uppercase; letter-spacing: 0.06em; font-size: clamp(10px, 1.15cqw, 14px) !important; }
+.t-holo aside, .t-holo #rail, .t-holo .controls, .t-holo #motion, .t-holo #legend, .t-holo #digest > div {
+  background: #04121acc; border: 1px solid #59e7db55; border-radius: 2px; box-shadow: 0 0 24px #59e7db1a, inset 0 0 30px #59e7db0d;
+}
+
+/* Glass: deep space, a gentler 3D tilt, frosted panels, ice blue */
+.t-glass body, .t-glass header { background: #02040a; }
+.t-glass main { background: radial-gradient(ellipse at 30% 40%, #13233f, #02040a 60%), #02040a; }
+.t-glass #map { background-image: radial-gradient(#ffffff22 0.7px, transparent 1px); background-size: 34px 34px; }
+.t-glass #sky, .t-glass #nodes { transform: rotateX(34deg) rotateZ(-6deg) scale(1.05); transform-origin: 50% 55%; }
+.t-glass .node { transform: translate(-50%, -50%) rotateZ(6deg) rotateX(-34deg); }
+.t-glass #map:not(.story):not(.chronicle) #space::after { opacity: 0; }
+.t-glass h1 { font-weight: 300; letter-spacing: -0.02em; font-size: clamp(32px, 3vw, 50px); }
+.t-glass aside, .t-glass #rail, .t-glass .controls, .t-glass #motion, .t-glass #legend, .t-glass #digest > div {
+  background: #ffffff0d; border: 1px solid #ffffff26; border-radius: 18px; backdrop-filter: blur(14px) saturate(140%); box-shadow: 0 20px 60px #0008, inset 0 1px 0 #ffffff22;
+}
+.t-glass #digest h2 { font-family: inherit; text-transform: none; letter-spacing: -0.01em; font-size: 15px; color: #fff; }
+
+/* Deck: amber mission control, panels moved to the left, map on the right */
+.t-deck body, .t-deck main, .t-deck header { background: #0a0704; }
+.t-deck main { background: linear-gradient(90deg, #120c05 0, #0a0704 40%); }
+.t-deck #map { background-image: linear-gradient(#ffb34714 1px, transparent 1px), linear-gradient(90deg, #ffb34714 1px, transparent 1px); background-size: 40px 40px; }
+.t-deck * { font-family: "SFMono-Regular", Consolas, monospace !important; }
+.t-deck h1 { text-transform: uppercase; letter-spacing: 0.12em; font-weight: 700; font-size: clamp(20px, 1.7vw, 28px); color: #ffd9a0; }
+.t-deck p { color: #c9a77a; }
+.t-deck .node span { color: #ffe2b8 !important; text-transform: uppercase; letter-spacing: 0.05em; font-size: clamp(10px, 1.1cqw, 13px) !important; }
+.t-deck aside, .t-deck #rail, .t-deck .controls, .t-deck #motion, .t-deck #legend, .t-deck #digest > div {
+  background: #140d06f2; border: 1px solid #ffb34766; border-left: 3px solid #ffb347; border-radius: 0; box-shadow: none;
+}
+.t-deck #digest h2 { color: #ffb347; }
+.t-deck #pulse .ask { background: #2a1704; color: #ffd166; border-color: #ffb347; }
+@media (min-width: 1101px) and (min-height: 700px) {
+  .t-deck body { --side: clamp(350px, 27vw, 430px); }
+  .t-deck body.wide-now #digest:not([hidden]) { right: auto; left: 2%; }
+  .t-deck body.wide-now .intro { padding-left: calc(var(--side) + 2%); }
+  .t-deck body.wide-now #world { left: calc(var(--side) + (100% - var(--side)) / 2); }
+  .t-deck body.wide-now #rail { left: calc(var(--side) + 1%); right: 2%; }
+  .t-deck body.wide-now .controls { left: calc(var(--side) + 1%); }
+  .t-deck body.wide-now #motion { left: calc(var(--side) + 1%); }
+  .t-deck body.wide-now #legend { left: calc(var(--side) + 1% + 196px); }
+  .t-deck body.wide-now #map:not(.story):not(.chronicle) #space::after { left: var(--side); }
+}

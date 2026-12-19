@@ -270,6 +270,9 @@ const LOOK = (() => {
     blueprint: ['blip', 'blueprint'],
     crt: ['chip', 'crt'],
     neon: ['hex', 'neon'],
+    holo: ['hex', 'cyan'],
+    deck: ['chip', 'amber'],
+    glass: ['blip', 'ice'],
   }
   const theme = themes[q.get('theme')] ? q.get('theme') : ''
   if (theme) document.documentElement.classList.add('t-' + theme)
