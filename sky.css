@@ -2022,3 +2022,38 @@ aside .tasks li.next::before {
     display: none;
   }
 }
+
+/* Agent changes: one time stamp per check-in, names grouped by what happened */
+#changes li.group {
+  display: block;
+  line-height: 1.5;
+}
+#changes li.group small {
+  display: block;
+}
+#changes li.group:not(:has(small)) {
+  margin-top: -6px;
+}
+#changes li.group button {
+  display: inline;
+}
+/* Research swimlanes need no zoom or motion controls; the step card follows the map */
+.story .controls,
+.story #motion {
+  display: none;
+}
+@media (max-width: 960px) {
+  .story #legend .k-hint {
+    display: flex;
+    padding-left: 10px;
+  }
+}
+/* With the zoom controls gone, the Research key takes their place, clear of the step card */
+@media (min-width: 961px) {
+  .story #legend {
+    top: auto;
+    bottom: 130px;
+    left: 3%;
+    right: auto;
+  }
+}
