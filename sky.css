@@ -2185,7 +2185,7 @@ aside,
   background: #000; border: 1px solid #39ff6a; border-radius: 0; box-shadow: 0 0 12px #39ff6a33, inset 0 0 18px #39ff6a14;
 }
 .t-crt .node span { color: #39ff6a !important; text-shadow: 0 0 6px #39ff6aaa; text-transform: uppercase; }
-.t-crt #map:not(.story):not(.chronicle) #space::after { opacity: 1; background-size: auto, auto, auto, auto, auto, auto, auto, auto, 100% 3px; }
+.t-crt #map:not(.story):not(.chronicle) #space::after { opacity: 0.8; }
 .t-crt #pulse .ask { background: #000; color: #ffb000; border-color: #ffb000; text-shadow: 0 0 6px #ffb00088; }
 .t-crt #play { background: #39ff6a; color: #000; }
 
@@ -2203,3 +2203,12 @@ aside,
 .t-neon .controls, .t-neon #motion, .t-neon #legend { background: #140a26; border-color: #ff3df266; border-radius: 0; }
 .t-neon #digest h2 { color: #00f0ff; text-shadow: 0 0 10px #00f0ff88; }
 .t-neon .node span { text-shadow: 0 0 8px #0a0614, 0 0 12px #ff3df255; }
+/* Lab: dark ink for the small grey text and the teal accents */
+.t-lab #pulse .now, .t-lab #pulse, .t-lab #digest li small, .t-lab #digest h2 small, .t-lab #miles li small, .t-lab #dayinfo, .t-lab #dayinfo b, .t-lab #months span, .t-lab .key, .t-lab #legend { color: #4a463e; }
+.t-lab #dayinfo a, .t-lab #dayinfo button, .t-lab #digest li button { color: #141414; text-decoration-color: #14141455; }
+.t-lab #days button::before { background: #8a857a; }
+.t-lab #days button.marked::before { background: #2f6db5; }
+.t-lab #days button:hover::before, .t-lab #days button[aria-pressed="true"]::before { background: #e4572e; }
+.t-lab #bars .past { background: #141414; }
+.t-lab #range::-webkit-slider-thumb { background: #141414; box-shadow: 0 0 0 4px #14141422; }
+.t-lab #latest { color: #141414; }
