@@ -2068,3 +2068,33 @@ aside .tasks li.next::before {
   letter-spacing: 0;
   font-variant-numeric: tabular-nums;
 }
+
+/* Agent controller look for the Now map: scan lines, frame corners, technical labels */
+#map:not(.story):not(.chronicle) #space::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(#6fe7dc, #6fe7dc) left 12px top 12px / 18px 1.5px,
+    linear-gradient(#6fe7dc, #6fe7dc) left 12px top 12px / 1.5px 18px,
+    linear-gradient(#6fe7dc, #6fe7dc) right 12px top 12px / 18px 1.5px,
+    linear-gradient(#6fe7dc, #6fe7dc) right 12px top 12px / 1.5px 18px,
+    linear-gradient(#6fe7dc, #6fe7dc) left 12px bottom 12px / 18px 1.5px,
+    linear-gradient(#6fe7dc, #6fe7dc) left 12px bottom 12px / 1.5px 18px,
+    linear-gradient(#6fe7dc, #6fe7dc) right 12px bottom 12px / 18px 1.5px,
+    linear-gradient(#6fe7dc, #6fe7dc) right 12px bottom 12px / 1.5px 18px,
+    repeating-linear-gradient(0deg, #ffffff06 0 1px, transparent 1px 3px);
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+  opacity: 0.7;
+}
+#map:not(.story):not(.chronicle) .node.big span {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: clamp(11px, 1.25cqw, 15px);
+}
+#map:not(.story):not(.chronicle) .node:not(.big) span {
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: clamp(10px, 1.15cqw, 13px);
+  letter-spacing: 0.02em;
+}

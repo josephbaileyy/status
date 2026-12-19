@@ -645,6 +645,42 @@ function backdrop(hubs) {
   }
   return { svg, circle, ring }
 }
+// The controller backdrop: a fine grid, faint range rings on the hub and a slow scan sweep.
+function hud(hubs, w, h) {
+  const { circle, ring } = backdrop([])
+  let svg =
+    '<defs><pattern id="gridS" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#6fe7dc" stroke-opacity=".05"/></pattern>' +
+    '<pattern id="gridL" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0V100" fill="none" stroke="#6fe7dc" stroke-opacity=".1"/></pattern>' +
+    '<radialGradient id="fade"><stop offset=".55" stop-color="#050a12" stop-opacity="0"/><stop offset="1" stop-color="#050a12" stop-opacity=".9"/></radialGradient>' +
+    '<linearGradient id="sweep" x1="0" x2="1"><stop stop-color="#6fe7dc" stop-opacity="0"/><stop offset="1" stop-color="#6fe7dc" stop-opacity=".16"/></linearGradient></defs>' +
+    '<rect x="-200" y="-200" width="' + (w + 400) + '" height="' + (h + 400) + '" fill="url(#gridS)"/>' +
+    '<rect x="-200" y="-200" width="' + (w + 400) + '" height="' + (h + 400) + '" fill="url(#gridL)"/>'
+  for (const [id, x, y, c] of hubs)
+    svg +=
+      '<defs><radialGradient id="g' + id + '"><stop stop-color="' + c + '" stop-opacity=".22"/><stop offset="1" stop-color="' + c + '" stop-opacity="0"/></radialGradient></defs>' +
+      circle(x, y, 95, 'url(#g' + id + ')')
+  const main = hubs.find(([id]) => id === hubId()) || hubs[0]
+  if (main) {
+    const [, x, y] = main,
+      R = narrow.matches ? 230 : 300
+    for (const f of [0.45, 0.75, 1]) svg += ring(x, y, R * f, '#6fe7dc', 0.1, f === 1 ? '' : '2 6')
+    for (let d = 0; d < 360; d += 15) {
+      const t = (d * Math.PI) / 180,
+        m = d % 90 ? 5 : 12
+      svg +=
+        '<line x1="' + (x + R * Math.cos(t)) + '" y1="' + (y + R * Math.sin(t)) + '" x2="' + (x + (R - m) * Math.cos(t)) +
+        '" y2="' + (y + (R - m) * Math.sin(t)) + '" stroke="#6fe7dc" stroke-opacity=".3"/>'
+    }
+    svg +=
+      '<g><path d="M' + x + ' ' + y + ' L' + (x + R) + ' ' + y + ' A' + R + ' ' + R + ' 0 0 0 ' +
+      (x + R * Math.cos(-0.5)) + ' ' + (y + R * Math.sin(-0.5)) + 'Z" fill="url(#sweep)"/>' +
+      '<line x1="' + x + '" y1="' + y + '" x2="' + (x + R) + '" y2="' + y + '" stroke="#6fe7dc" stroke-opacity=".35"/>' +
+      '<animateTransform attributeName="transform" type="rotate" from="0 ' + x + ' ' + y + '" to="360 ' + x + ' ' + y +
+      '" dur="9s" repeatCount="indefinite"/></g>'
+  }
+  svg += '<rect x="-200" y="-200" width="' + (w + 400) + '" height="' + (h + 400) + '" fill="url(#fade)"/>'
+  return { svg, circle, ring }
+}
 function draw() {
   if (current.tasks) return
   const [w, h] = viewport()
@@ -665,7 +701,14 @@ function draw() {
               ? 174
               : 224,
     ])
-  let { svg, circle, ring } = backdrop(hubs)
+  let { svg, circle, ring } = hud(hubs, w, h)
+  // Hexagon outline, flat on top: the shape of every agent on the controller map.
+  const hex = (x, y, r, attrs) =>
+    '<polygon points="' +
+    [0, 60, 120, 180, 240, 300]
+      .map((d) => [x + r * Math.cos((d * Math.PI) / 180), y + r * Math.sin((d * Math.PI) / 180)].map((v) => v.toFixed(1)).join(','))
+      .join(' ') +
+    '" ' + attrs + '/>'
   for (const [i, id] of channels().entries()) {
     const parent = current.agents[id][0],
       lead = parent === 'Joseph' && deskHub(),
@@ -675,45 +718,25 @@ function draw() {
     ),
       [a, b] = position(id),
       c = colors(id)
-    const bend = a > x ? 0.19 : -0.19
-    const path =
-      'M' +
-      x +
-      ' ' +
-      y +
-      ' Q' +
-      ((x + a) / 2 - (b - y) * bend) +
-      ' ' +
-      ((y + b) / 2 + (a - x) * bend) +
-      ' ' +
-      a +
-      ' ' +
-      b
+    // Circuit-board traces: straight runs joined by 45 degree turns.
+    const dx = a - x,
+      dy = b - y,
+      k =
+        Math.abs(dx) > Math.abs(dy)
+          ? [a - Math.sign(dx) * Math.abs(dy), y]
+          : [x, b - Math.sign(dy) * Math.abs(dx)]
+    const path = 'M' + x + ' ' + y + ' L' + k[0] + ' ' + k[1] + ' L' + a + ' ' + b
     const active = direct && !idle(id) && (lead || !idle(parent))
+    if (active)
+      svg += '<path fill="none" d="' + path + '" stroke="' + c + '" stroke-opacity=".16" stroke-width="5" stroke-linejoin="round"/>'
     svg +=
-      '<path fill="none" d="' +
-      path +
-      '" stroke="' +
-      c +
-      '" stroke-opacity="' +
-      (active ? 0.64 : 0.38) +
-      '" stroke-width="' +
-      (active ? 1.55 : 1.3) +
-      '" stroke-dasharray="' +
-      (direct ? '' : '3 6') +
-      '"/>'
+      '<path fill="none" d="' + path + '" stroke="' + c + '" stroke-opacity="' + (active ? 0.85 : 0.35) +
+      '" stroke-width="' + (active ? 1.3 : 1) + '" stroke-linejoin="round" stroke-dasharray="' + (direct ? '' : '3 5') + '"/>'
+    svg += '<rect x="' + (k[0] - 2) + '" y="' + (k[1] - 2) + '" width="4" height="4" fill="' + c + '" opacity="' + (active ? 0.8 : 0.3) + '"/>'
     if (active)
       svg +=
-        '<g>' +
-        circle(0, 0, 8, c, 0.11) +
-        circle(0, 0, 4, c, 0.37) +
-        circle(0, 0, 2, 'white') +
-        '<animateMotion path="' +
-        path +
-        '" dur="' +
-        (4 + (i % 4)) +
-        's" begin="-' +
-        i * 0.77 +
+        '<g><rect x="-5" y="-1.5" width="10" height="3" rx="1.5" fill="' + c + '"/><rect x="-2" y="-1" width="4" height="2" fill="#fff"/>' +
+        '<animateMotion path="' + path + '" rotate="auto" dur="' + (3 + (i % 3)) + 's" begin="-' + i * 0.61 +
         's" repeatCount="indefinite"/></g>'
   }
   const nodes = $('nodes'),
@@ -723,16 +746,29 @@ function draw() {
     const [x, y] = position(id),
       [, , name, , hub] = roles[id],
       c = colors(id),
-      r = hub ? 27 : 8
-    svg += circle(x, y, r + 14, c, 0.055) + ring(x, y, r + 6, c, 0.5)
-    if (hub) svg += ring(x, y, 43, c, 0.4, '1 5')
-    if (id === selected && (bubble || !pop()))
-      svg += ring(x, y, r + 11, c, 1) + ring(x, y, r + 16, c, 0.85, '12 15')
-    svg +=
-      circle(x, y, r + 1, c) +
-      circle(x, y, r, '#0b1724') +
-      circle(x, y, r - 1, c, hub ? 0.17 : idle(id) ? 0 : 0.35)
-    if (!hub && !idle(id)) svg += circle(x, y, 5, c) + circle(x, y, 2.5, '#fff')
+      r = hub ? 27 : 9
+    if (hub) {
+      svg +=
+        hex(x, y, r + 14, 'fill="none" stroke="' + c + '" stroke-opacity=".35" stroke-dasharray="2 4"') +
+        hex(x, y, r + 5, 'fill="#08121d" stroke="' + c + '" stroke-opacity=".9" stroke-width="1.4"') +
+        hex(x, y, r - 1, 'fill="' + c + '" fill-opacity=".12" stroke="' + c + '" stroke-opacity=".35"')
+      // Tick marks at the three-o'clock and nine-o'clock points, like a gauge.
+      for (const s of [-1, 1])
+        svg += '<line x1="' + (x + s * (r + 18)) + '" y1="' + y + '" x2="' + (x + s * (r + 26)) + '" y2="' + y + '" stroke="' + c + '" stroke-opacity=".7"/>'
+    } else {
+      svg +=
+        hex(x, y, r + 5, 'fill="#08121d" stroke="' + c + '" stroke-opacity="' + (idle(id) ? 0.45 : 0.9) + '" stroke-width="1.2"' + (idle(id) ? ' stroke-dasharray="2 3"' : '')) +
+        (idle(id) ? '' : hex(x, y, r - 3, 'fill="' + c + '" fill-opacity=".85"'))
+    }
+    if (id === selected && (bubble || !pop())) {
+      // Target lock: four corner brackets around the chosen agent.
+      const q = r + (hub ? 22 : 14),
+        l = hub ? 10 : 7
+      for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]])
+        svg +=
+          '<path d="M' + (x + sx * q) + ' ' + (y + sy * (q - l)) + ' V' + (y + sy * q) + ' H' + (x + sx * (q - l)) +
+          '" fill="none" stroke="' + c + '" stroke-width="1.8"/>'
+    }
     const n = button(null, () => select(id), 'node' + (hub ? ' big' : ''), hub)
     n.style.cssText =
       'left:' +
