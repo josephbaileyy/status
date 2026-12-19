@@ -1310,16 +1310,10 @@ output {
 #pulse > span {
   padding: 4px 0;
 }
-#pulse > span:not(.ask) + span:not(.ask)::before {
+#pulse > span + span::before {
   content: "·";
   margin: 0 9px;
   color: #56697d;
-}
-#pulse .ask {
-  margin-left: 14px;
-  border: 1px solid #6b5130;
-  border-radius: 999px;
-  padding: 4px 11px;
 }
 #pulse .live {
   color: var(--cyan);
@@ -1355,11 +1349,6 @@ output {
 }
 #pulse .live.off::before {
   animation: none;
-}
-#pulse .ask {
-  color: #ffd29b;
-  border-color: #6b5130;
-  background: #1a130ad9;
 }
 @keyframes beat {
   70% {
@@ -1451,6 +1440,21 @@ output {
 }
 #miles li.mine small {
   color: #ffd29b;
+}
+#milesMore[hidden] {
+  display: none;
+}
+#milesMore {
+  margin-top: 12px;
+  padding: 0;
+  font-size: 13px;
+  color: #b9c8d6;
+  text-decoration: underline;
+  text-decoration-color: #3a5168;
+  text-underline-offset: 3px;
+}
+#milesMore:hover {
+  color: var(--cyan);
 }
 @media (max-width: 760px) {
   #digest:not([hidden]) {
@@ -1723,8 +1727,7 @@ nav button[hidden] {
   body.wide-now #digest li {
     font-size: 13px;
   }
-  body.wide-now #changes li:nth-child(n + 5),
-  body.wide-now #miles li.done:first-child:has(+ li.done) {
+  body.wide-now #changes li:nth-child(n + 5) {
     display: none;
   }
   body.wide-now #days {
@@ -2250,14 +2253,6 @@ aside::after {
   color: var(--alert);
   border-color: #6b3a37;
 }
-#pulse .ask {
-  color: var(--waiting);
-  border-color: #6b5130;
-  background: #1a130ad9;
-  box-shadow:
-    0 0 14px #f2b84b40,
-    inset 0 0 10px #f2b84b1f;
-}
 #topics button {
   border-color: var(--line);
   background: #0c1118;
@@ -2307,9 +2302,10 @@ figure span {
   background: linear-gradient(90deg, transparent, #7db3e830, transparent);
   animation: scan 8s linear infinite;
 }
+/* The sweep stays inside the map box, behind the nodes */
 @keyframes scan {
   to {
-    transform: translateY(100vh);
+    top: 100%;
   }
 }
 #sky .orbit {
@@ -2349,4 +2345,79 @@ blockquote {
 .story p.caution {
   border-left-color: var(--dim);
   color: #c9d4df;
+}
+/* The dialog scrolls, so its corner brackets sit just inside its edge
+   instead of 1px past it, which had added scrollbars. */
+dialog::before {
+  top: 0;
+  left: 0;
+}
+dialog::after {
+  bottom: 0;
+  right: 0;
+}
+
+/* Phone Research view: the step card and its controls sit above the map */
+@media (max-width: 960px) {
+  #map.story:not([hidden]) {
+    display: grid;
+    grid-template-columns: 100%;
+  }
+  .story aside {
+    grid-row: 1;
+    margin-top: 6px;
+  }
+  .story #rail {
+    grid-row: 2;
+  }
+  .story #space {
+    grid-row: 3;
+    margin-top: 8px;
+  }
+  .story .controls,
+  .story #motion {
+    grid-row: 3;
+    position: relative;
+    top: auto;
+    left: auto;
+    bottom: auto;
+    align-self: end;
+    justify-self: start;
+    margin: 0 0 12px 5%;
+    z-index: 2;
+  }
+  .story #motion {
+    margin-left: calc(5% + 134px);
+  }
+  .story #legend {
+    grid-row: 4;
+  }
+}
+
+/* Phone Now view: the map box is capped at 610px tall, so the zoom buttons
+   stay inside it rather than running into the map key below. */
+@media (max-width: 660px) {
+  .controls,
+  #motion {
+    top: min(calc(115vw + 14px), 556px);
+  }
+}
+
+/* Research lanes with five or more people: smaller person marks and names */
+.story .node.big.tight i svg {
+  width: 2.1cqw;
+  height: 2.1cqw;
+}
+.story .node.big.tight span {
+  font-size: clamp(11px, 1.3cqw, 15px);
+}
+@media (max-width: 660px) {
+  .story .node.big.tight i svg {
+    width: 3.6cqw;
+    height: 3.6cqw;
+  }
+  .story .node.big.tight.up span {
+    top: auto;
+    bottom: calc(50% + var(--gap));
+  }
 }

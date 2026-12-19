@@ -767,6 +767,10 @@ function draw() {
     n.dataset.id = id
     if (roles[id][3]) n.dataset.tip = roles[id][3]
     if (idle(id)) n.dataset.paused = ''
+    n.setAttribute(
+      'aria-label',
+      roles[id][4] === 'human' ? name : name + (idle(id) ? ', paused' : ', running'),
+    )
     n.setAttribute('aria-pressed', id === selected)
     nodes.append(n)
   }
@@ -1145,6 +1149,7 @@ const day = (v) =>
   })
 // The live strip, recent session changes and milestones under the map. They describe
 // the newest check-in, whatever revision the map is replaying.
+let milesOpen = false
 function summary() {
   const now = latest || frames.at(-1)
   if (!now || now.tasks) return
@@ -1156,15 +1161,6 @@ function summary() {
     el('span', 'Checked in ' + now.time.slice(11, 16) + ' UTC', 'now'),
     el('span', count + ' running · ' + (Object.keys(now.agents).length - count) + ' paused', 'now count'),
   ]
-  const ask = milestones.find((m) => m.joseph && !m.done)
-  if (ask)
-    parts.push(
-      el(
-        'span',
-        'Waiting on Joseph: ' + ask.label + (ask.estimate ? ' · est. ' + day(ask.estimate) : ''),
-        'ask',
-      ),
-    )
   $('pulse').replaceChildren(...parts)
   markTime()
   const events = []
@@ -1213,10 +1209,23 @@ function summary() {
   )
   const when = (m) => m.done || m.estimate || m.planned
   const list = milestones.filter(when).sort((x, y) => Date.parse(when(x)) - Date.parse(when(y)))
-  const done = list.filter((m) => m.done).slice(-2)
-  const next = list.filter((m) => !m.done).slice(0, 4)
+  // Short list: the last finished item, the next three and any open call of Joseph's.
+  // Show all opens every dated milestone in place, finished ones first.
+  const short = new Set([
+    ...list.filter((m) => m.done).slice(-1),
+    ...list.filter((m) => !m.done).slice(0, 3),
+    ...list.filter((m) => m.joseph && !m.done),
+  ])
+  const more = $('milesMore')
+  more.hidden = short.size === list.length
+  more.textContent = milesOpen ? 'Show less' : 'Show all'
+  more.setAttribute('aria-expanded', milesOpen)
+  more.onclick = () => {
+    milesOpen = !milesOpen
+    summary()
+  }
   $('miles').replaceChildren(
-    ...[...done, ...next].map((m) => {
+    ...list.filter((m) => milesOpen || short.has(m)).map((m) => {
       const li = el('li', null, m.done ? 'done' : m.joseph ? 'mine' : '')
       const moved = m.planned && day(m.planned) !== day(when(m)) ? ' · was ' + day(m.planned) : ''
       li.append(
@@ -1246,8 +1255,10 @@ function commitStrip(rows) {
   let chosen
   const pick = (k, b) => {
     chosen?.setAttribute('aria-pressed', 'false')
+    if (chosen) chosen.tabIndex = -1
     chosen = b
     b.setAttribute('aria-pressed', 'true')
+    b.tabIndex = 0
     const n = count.get(k) || 0
     const info = $('dayinfo')
     info.replaceChildren(
@@ -1285,10 +1296,21 @@ function commitStrip(rows) {
     b.style.setProperty('--h', n ? 8 + (92 * Math.log1p(n)) / Math.log1p(most) + '%' : '0%')
     b.setAttribute('aria-label', day(k) + ', ' + n + (n === 1 ? ' commit' : ' commits'))
     b.setAttribute('aria-pressed', 'false')
+    b.tabIndex = -1
     return b
   })
   $('days').replaceChildren(...bars)
   const strip = $('days')
+  // One tab stop for the whole strip; arrow keys move between days.
+  strip.onkeydown = (e) => {
+    const i = bars.indexOf(chosen),
+      j = { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: bars.length - 1 }[e.key]
+    if (j == null) return
+    e.preventDefault()
+    const k = Math.min(bars.length - 1, Math.max(0, j))
+    pick(days[k], bars[k])
+    bars[k].focus()
+  }
   strip.onpointermove = (e) => {
     if (e.pointerType !== 'mouse' && !e.buttons) return
     const r = strip.getBoundingClientRect(),
@@ -1417,7 +1439,8 @@ function orbit() {
           ? 90 + (k * (w - 180)) / (lanes - 1)
           : 120 + (k * (h - 230)) / (lanes - 1),
     start = mobile ? 150 : 230,
-    stop = mobile ? h - 50 : w - 50,
+    // The last step keeps room for its label before the step card.
+    stop = mobile ? h - 50 : w - 80,
     laneOf = (name) => Math.max(0, people.indexOf(name)),
     // On a phone a step's label sits below it, so a step that stays in the same lane
     // as the one before gets extra room to keep the label clear of the next node.
@@ -1445,7 +1468,7 @@ function orbit() {
     }
   })
   const spots = events.map((e, i) =>
-    people.length ? at(along(i), laneOf(e.roles[0])) : mobile ? [60, along(i)] : [along(i), h - 70],
+    people.length ? at(along(i), laneOf(e.roles[0])) : mobile ? [60, along(i)] : [along(i), h - 110],
   )
   const hubs = participants.map(({ xy, c, r }, j) => ['role' + j, ...xy, c, 2.4 * r])
   if (!hubs.length) hubs.push(['focus', w / 2, h / 2 - 40, '#2b5fa0', mobile ? 210 : 260])
@@ -1546,16 +1569,21 @@ function orbit() {
     b.prepend(el('b', String(i + 1).padStart(2, '0')))
     b.setAttribute('aria-label', i + 1 + ' · ' + e.label)
   }
-  for (const [j, { name, xy, c, r, total }] of participants.entries()) {
+  // With five or more lanes, the people shrink so each name clears its
+  // neighbours. On a phone, where the lanes are columns, every other name
+  // also sits above its mark.
+  const tight = lanes > 4
+  for (const [j, { name, xy, c, r: size, total }] of participants.entries()) {
     const [x, y] = xy,
+      r = tight ? Math.min(size, 11) : size,
       active = person ? name === person : n.roles.includes(name)
     svg +=
-      ring(x, y, r + 16, c, active ? 0.86 : 0.35, '1 4') +
+      (tight ? '' : ring(x, y, r + 16, c, active ? 0.86 : 0.35, '1 4')) +
       ring(x, y, r + 8, c, active ? 0.85 : 0.35) +
       circle(x, y, r + 1, c) +
       circle(x, y, r, '#0b1624') +
       circle(x, y, r - 1, c, active ? 0.25 : 0.09)
-    if (active) svg += ring(x, y, r + 21, c, 0.6, '15 24')
+    if (active) svg += ring(x, y, r + (tight ? 12 : 21), c, 0.6, '15 24')
     const glyph =
       name === 'Joseph Bailey'
         ? 'human'
@@ -1567,12 +1595,14 @@ function orbit() {
     const b = mark(
       xy,
       c,
-      r + 17,
+      r + (tight ? 11 : 17),
       name,
       () => follow(name),
       name === person,
       glyph,
     )
+    if (tight) b.classList.add('tight')
+    if (tight && mobile && j % 2) b.classList.add('up')
     b.title = name + ' · ' + total + ' steps'
   }
   if (!participants.length) {
@@ -1746,7 +1776,7 @@ function probe(n) {
       el(
         'figcaption',
         cells
-          ? 'Orange · original     /     Mint · refined'
+          ? 'Gray · original     /     Blue · refined'
           : 'Select a bar to inspect the change',
       ),
     )
@@ -1854,10 +1884,22 @@ function route() {
 }
 async function load() {
   document.body.classList.add('booting')
+  const researchP = json('research').catch(() => null),
+    archiveP = json('commits').catch(() => null),
+    historyP = json('history').catch(() => [])
+  // The live map needs only the small status feed, so on the plain Now view it
+  // is drawn first; the replay history and commit archive fill in when they land.
+  const hash = location.hash.slice(1)
+  const early = !hash || hash === 'sessions'
+  if (early) {
+    await refresh()
+    // The check-in counts and change list stay hidden until the history lands.
+    if (frames.length) sessions()
+  }
   const [data, archive, snapshots] = await Promise.all([
-    json('research').catch(() => null),
-    json('commits').catch(() => null),
-    json('history').catch(() => []),
+    researchP,
+    archiveP,
+    historyP,
   ])
   frames = snapshots
   for (const f of frames) for (const id of Object.keys(f.agents || {})) ensureRole(id)
@@ -1877,14 +1919,21 @@ async function load() {
   $('network').onclick = () => sessions()
   $('timeline').onclick = () => timeline.open()
   $('stories').onclick = () => openStory(chapter?.events[moment].id)
-  if (!archive) {
+  // The early check-in is folded into the full history by refreshing again.
+  latest = null
+  if (early && current && !storyMode && !inTimeline) {
+    current = null
+    await refresh()
+    window.onhashchange = route
+  } else if (!archive) {
     if (chapters.length) openStory()
     else sessions()
+    await refresh()
   } else {
     route()
     window.onhashchange = route
+    await refresh()
   }
-  await refresh()
   document.body.classList.remove('booting')
   setInterval(refresh, 120000)
 }
