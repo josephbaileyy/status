@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-19T00:44:16Z",
+ "heartbeat_utc": "2026-12-19T01:00:50Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -80,11 +80,11 @@
   {
    "name": "note-director",
    "role": "director",
-   "host": "hub-vm",
+   "host": "omni-fleet",
    "controlled_by": "-",
    "state": "running",
    "area": "note and paper",
-   "doing": "Note figure pass: Fig. 7 redraw brief sent to a laptop lane."
+   "doing": "Moved off the VM to the fleet on 12-19; the Overleaf sync finished on 12-18."
   },
   {
    "name": "cov2d",
@@ -237,7 +237,7 @@
    "controlled_by": "note-director",
    "state": "running",
    "area": "note edits",
-   "doing": "VM, under director-note: two note PRs (#1980, #1992) open."
+   "doing": "First-pass triage of the note review reports, for the note director."
   },
   {
    "name": "fs4-readout",
