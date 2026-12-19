@@ -1255,8 +1255,10 @@ function commitStrip(rows) {
   let chosen
   const pick = (k, b) => {
     chosen?.setAttribute('aria-pressed', 'false')
+    if (chosen) chosen.tabIndex = -1
     chosen = b
     b.setAttribute('aria-pressed', 'true')
+    b.tabIndex = 0
     const n = count.get(k) || 0
     const info = $('dayinfo')
     info.replaceChildren(
@@ -1294,10 +1296,21 @@ function commitStrip(rows) {
     b.style.setProperty('--h', n ? 8 + (92 * Math.log1p(n)) / Math.log1p(most) + '%' : '0%')
     b.setAttribute('aria-label', day(k) + ', ' + n + (n === 1 ? ' commit' : ' commits'))
     b.setAttribute('aria-pressed', 'false')
+    b.tabIndex = -1
     return b
   })
   $('days').replaceChildren(...bars)
   const strip = $('days')
+  // One tab stop for the whole strip; arrow keys move between days.
+  strip.onkeydown = (e) => {
+    const i = bars.indexOf(chosen),
+      j = { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: bars.length - 1 }[e.key]
+    if (j == null) return
+    e.preventDefault()
+    const k = Math.min(bars.length - 1, Math.max(0, j))
+    pick(days[k], bars[k])
+    bars[k].focus()
+  }
   strip.onpointermove = (e) => {
     if (e.pointerType !== 'mouse' && !e.buttons) return
     const r = strip.getBoundingClientRect(),
