@@ -2052,7 +2052,7 @@ aside .tasks li.next::before {
 @media (min-width: 961px) {
   .story #legend {
     top: auto;
-    bottom: 130px;
+    bottom: 112px;
     left: 3%;
     right: auto;
   }
