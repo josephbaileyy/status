@@ -512,8 +512,14 @@ export function skinDraw(a) {
   if (!SKIN) return false
   if (SKIN !== 'orbit') S.token++
   const [w, h] = a.viewport()
-  const t = tree(a)
-  const out = DRAW[SKIN](a, t, w, h)
+  let t, out
+  try {
+    t = tree(a)
+    out = DRAW[SKIN](a, t, w, h)
+  } catch (e) {
+    document.title = 'ERR ' + e.message + ' ' + (e.stack || '').split('\n').slice(0, 3).join(' | ')
+    throw e
+  }
   const nodes = document.getElementById('nodes'),
     focus = nodes.contains(document.activeElement)
   nodes.replaceChildren(...out.nodes)
