@@ -216,8 +216,10 @@ function fitOrbit(base, w, h) {
       y0 = Math.min(y0, -Y * k - 40)
       y1 = Math.max(y1, -Y * k + 40)
     }
-  const sc = Math.min(w / (x1 - x0), (h - 20) / (y1 - y0))
-  return { sc, cx: w / 2 - ((x0 + x1) / 2) * sc, cy: h / 2 - ((y0 + y1) / 2) * sc + 6 }
+  const top = 12,
+    bottom = h - (w < 800 ? 24 : 92),
+    sc = Math.min(w / (x1 - x0), (bottom - top) / (y1 - y0))
+  return { sc, cx: w / 2 - ((x0 + x1) / 2) * sc, cy: (top + bottom) / 2 - ((y0 + y1) / 2) * sc }
 }
 function orbit(a, t, w, h) {
   const base = orbitBase(t),
@@ -227,8 +229,8 @@ function orbit(a, t, w, h) {
     els = []
   for (const id of t.ids) {
     const axis = id === 'project' || id === t.hub
-    const n = makeNode(a, id, 0, 0, w, h, (a.roles[id][4] ? '' : 'leaf') + (axis ? ' lab-r' : ''), {
-      gap: ((axis ? 40 : a.roles[id][4] ? 44 : 18) * 100) / w + 'cqw',
+    const n = makeNode(a, id, 0, 0, w, h, (a.roles[id][4] ? '' : 'leaf') + (axis ? ' lab-r' : a.roles[id][4] ? ' lab-a' : ''), {
+      gap: ((axis ? 40 : a.roles[id][4] ? 38 : 18) * 100) / w + 'cqw',
     })
     nodes[id] = n
     els.push(n)

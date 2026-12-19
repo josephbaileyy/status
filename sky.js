@@ -504,9 +504,11 @@ function tasks(w) {
   return sorted.sort((x, y) => rank[x[0]] - rank[y[0]])
 }
 // The digest column counts as an edge only when it sits beside the map, not below it.
-function beside(room) {
+function beside(room, side = 'right') {
   const d = $('digest')
-  return !d.hidden && d.getBoundingClientRect().top < room.bottom - 40
+  if (d.hidden) return false
+  const r = d.getBoundingClientRect()
+  return r.top < room.bottom - 40 && (side === 'right' ? r.left > room.left + room.width / 2 : r.right < room.left + room.width / 2)
 }
 // Puts the details bubble beside the chosen node, on whichever side has room.
 function place() {
@@ -544,7 +546,9 @@ function place() {
   let left = right - m.left + 14
   if (left + w > edge - 12) left = leftEdge - m.left - 14 - w
   const top = Math.min(Math.max(n.top - m.top - 34, 12), room.bottom - m.top - h - 12)
-  box.style.left = Math.max(12, left) + 'px'
+  const floor = beside(room, 'left') ? $('digest').getBoundingClientRect().right - m.left + 12 : 12
+  if (left < floor) left = Math.min(right - m.left + 14, edge - 12 - w)
+  box.style.left = Math.max(floor, left) + 'px'
   box.style.top = Math.max(12, top) + 'px'
 }
 function shut() {
