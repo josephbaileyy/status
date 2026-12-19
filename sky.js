@@ -1386,7 +1386,21 @@ function orbit() {
           : 120 + (k * (h - 230)) / (lanes - 1),
     start = mobile ? 150 : 230,
     stop = mobile ? h - 50 : w - 50,
-    along = (i) => (count === 1 ? (start + stop) / 2 : start + (i * (stop - start)) / (count - 1)),
+    laneOf = (name) => Math.max(0, people.indexOf(name)),
+    // On a phone a step's label sits below it, so a step that stays in the same lane
+    // as the one before gets extra room to keep the label clear of the next node.
+    steps = events.reduce(
+      (acc, e, i) => {
+        if (i)
+          acc.push(
+            acc[i - 1] +
+              (mobile && people.length && laneOf(e.roles[0]) === laneOf(events[i - 1].roles[0]) ? 1.6 : 1),
+          )
+        return acc
+      },
+      [0],
+    ),
+    along = (i) => (count === 1 ? (start + stop) / 2 : start + (steps[i] * (stop - start)) / steps[count - 1]),
     at = (t, k) => (mobile ? [lane(k), t] : [t, lane(k)])
   const participants = people.map((name, i) => {
     const total = events.filter((e) => e.roles.includes(name)).length
@@ -1398,7 +1412,6 @@ function orbit() {
       c: hue(name),
     }
   })
-  const laneOf = (name) => Math.max(0, people.indexOf(name))
   const spots = events.map((e, i) =>
     people.length ? at(along(i), laneOf(e.roles[0])) : mobile ? [60, along(i)] : [along(i), h - 70],
   )
