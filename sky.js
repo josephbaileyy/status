@@ -684,7 +684,7 @@ function backdrop(hubs) {
   }
   return { svg, circle, ring }
 }
-// The controller backdrop: a fine grid, faint range rings on the hub and a slow scan sweep.
+// The controller backdrop: a fine grid and soft team glows.
 function hud(hubs, w, h) {
   const { circle, ring } = backdrop([])
   let svg =
@@ -698,25 +698,6 @@ function hud(hubs, w, h) {
     svg +=
       '<defs><radialGradient id="g' + id + '"><stop stop-color="' + c + '" stop-opacity=".22"/><stop offset="1" stop-color="' + c + '" stop-opacity="0"/></radialGradient></defs>' +
       circle(x, y, 95, 'url(#g' + id + ')')
-  const main = hubs.find(([id]) => id === hubId()) || hubs[0]
-  if (main) {
-    const [, x, y] = main,
-      R = narrow.matches ? 230 : 300
-    for (const f of [0.45, 0.75, 1]) svg += ring(x, y, R * f, PAL.grid, 0.1, f === 1 ? '' : '2 6')
-    for (let d = 0; d < 360; d += 15) {
-      const t = (d * Math.PI) / 180,
-        m = d % 90 ? 5 : 12
-      svg +=
-        '<line x1="' + (x + R * Math.cos(t)) + '" y1="' + (y + R * Math.sin(t)) + '" x2="' + (x + (R - m) * Math.cos(t)) +
-        '" y2="' + (y + (R - m) * Math.sin(t)) + '" stroke="' + PAL.grid + '" stroke-opacity=".3"/>'
-    }
-    svg +=
-      '<g><path d="M' + x + ' ' + y + ' L' + (x + R) + ' ' + y + ' A' + R + ' ' + R + ' 0 0 0 ' +
-      (x + R * Math.cos(-0.5)) + ' ' + (y + R * Math.sin(-0.5)) + 'Z" fill="url(#sweep)"/>' +
-      '<line x1="' + x + '" y1="' + y + '" x2="' + (x + R) + '" y2="' + y + '" stroke="' + PAL.grid + '" stroke-opacity=".35"/>' +
-      '<animateTransform attributeName="transform" type="rotate" from="0 ' + x + ' ' + y + '" to="360 ' + x + ' ' + y +
-      '" dur="9s" repeatCount="indefinite"/></g>'
-  }
   svg += '<rect x="-200" y="-200" width="' + (w + 400) + '" height="' + (h + 400) + '" fill="url(#fade)"/>'
   return { svg, circle, ring }
 }
