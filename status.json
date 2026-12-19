@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-19T12:45:21Z",
+ "heartbeat_utc": "2026-12-19T15:27:01Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -118,7 +118,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "paused",
+   "state": "running",
    "area": "rerun wrappers and launch packages",
    "doing": "GPU connect test mutants: 31 of 33 caught; two old survivors under review."
   },
@@ -208,7 +208,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "ensemble support packages",
    "doing": "LL5D new-set binding (#2285) passed checks; post-v2 test items next."
   },
