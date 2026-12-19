@@ -2269,3 +2269,5 @@ aside,
   .t-deck body.wide-now #map:not(.story):not(.chronicle) #space::after { left: var(--side); }
 }
 .t-holo #sky, .t-glass #sky { pointer-events: none; }
+.t-holo #nodes, .t-glass #nodes { pointer-events: none; }
+.t-holo .node, .t-glass .node { pointer-events: auto; }
