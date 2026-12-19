@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-19T01:02:28Z",
+ "heartbeat_utc": "2026-12-19T01:03:58Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -201,7 +201,7 @@
    "controlled_by": "compute-director",
    "state": "running",
    "area": "139.57 MeV input rebuild",
-   "doing": "F0 package: launch mutants stopped at their time cap; follow-up run queued."
+   "doing": "F0 production results fetched and merged; waiting on the F0 ruling."
   },
   {
    "name": "ens-build",
@@ -261,10 +261,10 @@
    "name": "infra-247",
    "role": "lane",
    "host": "omni-fleet",
-   "controlled_by": "compute-director",
-   "state": "closed",
+   "controlled_by": "ops-director",
+   "state": "running",
    "area": "always-on hosts, watchdogs, moves",
-   "doing": "Parked to save usage; re-opens when there is host work."
+   "doing": "Back from its park under ops: fixing two checking tools."
   }
  ]
 }
