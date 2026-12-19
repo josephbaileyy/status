@@ -2173,7 +2173,7 @@ aside::after {
   background: #a3afbc73;
 }
 #bars .past {
-  background: var(--accent);
+  background: #7db3e8b3;
 }
 #bars i.marked,
 #bars i.marked:before {
@@ -2218,7 +2218,7 @@ aside::after {
   background: #070b12d9;
   border-color: var(--line);
 }
-.paused,
+.dot.paused,
 .state.idle:before {
   border-style: dashed;
 }
@@ -2304,7 +2304,7 @@ figure span {
   height: 2px;
   pointer-events: none;
   z-index: 0;
-  background: linear-gradient(90deg, transparent, #7db3e873, transparent);
+  background: linear-gradient(90deg, transparent, #7db3e830, transparent);
   animation: scan 8s linear infinite;
 }
 @keyframes scan {
@@ -2333,4 +2333,20 @@ figure span {
   #sky .orbit {
     animation: none;
   }
+}
+/* Labels stay neutral; the node ring carries the status color. */
+.node.big span {
+  color: #e6edf3;
+}
+.node[data-paused] span {
+  color: var(--dim);
+}
+/* Amber is reserved for decisions waiting on Joseph. */
+blockquote {
+  border-left-color: var(--dim);
+  color: #d5dde6;
+}
+.story p.caution {
+  border-left-color: var(--dim);
+  color: #c9d4df;
 }
