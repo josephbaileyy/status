@@ -2098,3 +2098,31 @@ aside .tasks li.next::before {
   font-size: clamp(10px, 1.15cqw, 13px);
   letter-spacing: 0.02em;
 }
+/* Controller panels: squarer corners, cyan hairlines, console-style headings */
+aside,
+#rail,
+.controls,
+#motion,
+#legend,
+#digest > div,
+#topics:not([hidden]),
+#topics button {
+  border-radius: 4px;
+}
+aside,
+#rail,
+#digest > div {
+  border-color: #1d4249;
+  box-shadow: inset 0 1px 0 #6fe7dc1f, 0 14px 45px #0003;
+}
+#digest h2 {
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #8fe9e0;
+}
+#digest h2 small {
+  letter-spacing: 0;
+}
