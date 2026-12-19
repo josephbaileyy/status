@@ -1692,6 +1692,7 @@ nav button[hidden] {
    and an agent's details open in a bubble beside its node. */
 @media (min-width: 1101px) and (min-height: 700px) {
   body.wide-now #digest:not([hidden]) {
+    --side: clamp(350px, 27vw, 430px);
     position: absolute;
     top: 94px;
     right: 3%;
@@ -1722,7 +1723,8 @@ nav button[hidden] {
   body.wide-now #digest li {
     font-size: 13px;
   }
-  body.wide-now #changes li:nth-child(n + 6) {
+  body.wide-now #changes li:nth-child(n + 5),
+  body.wide-now #miles li.done:first-child:has(+ li.done) {
     display: none;
   }
   body.wide-now #days {
@@ -1840,4 +1842,171 @@ aside .work li {
 aside .work ul {
   margin: 0;
   padding-left: 16px;
+}
+
+/* Simplified agent bubble */
+.bhead {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-right: 30px;
+}
+.bhead .dot {
+  flex: none;
+}
+#map.pop aside .bhead h2 {
+  margin: 0;
+  font-size: 18px;
+}
+.bstate {
+  margin-left: auto;
+  font-size: 12px;
+  color: #a9b9ca;
+}
+aside .brole {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #9fb0c2;
+}
+aside .bnow {
+  margin-top: 10px;
+  padding: 9px 11px;
+  border-left: 2px solid var(--c);
+  background: color-mix(in srgb, var(--c) 7%, transparent);
+  border-radius: 0 8px 8px 0;
+  font-size: 13.5px;
+  color: #e3ecf5;
+}
+aside h4 {
+  font-size: 12px;
+  font-weight: 560;
+  color: #c4d2df;
+  margin: 12px 0 3px;
+}
+aside .blist {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 13px;
+  color: #c9d6e3;
+}
+.bpeople {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+.bpeople small {
+  color: var(--dim);
+  margin-right: 2px;
+}
+.chip {
+  gap: 6px;
+  font-size: 12px;
+  padding: 4px 9px;
+  border: 1px solid #2a3c4f;
+  border-radius: 999px;
+  color: #cbd7e3;
+}
+.chip:hover {
+  color: var(--c);
+  border-color: var(--c);
+}
+.chip .dot {
+  width: 6px;
+  height: 6px;
+}
+
+/* Agent task list: done struck through, now highlighted, next hollow */
+aside .tasks {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+aside .tasks li {
+  position: relative;
+  padding-left: 22px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #c9d6e3;
+}
+aside .tasks li::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: 3px;
+  width: 13px;
+  height: 13px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 1.5px solid #6d8297;
+}
+/* Done: filled circle with a check */
+aside .tasks li.done {
+  color: #7f92a5;
+}
+aside .tasks li.done::before {
+  border-color: var(--c);
+  background: var(--c);
+}
+aside .tasks li.done::after {
+  content: "";
+  position: absolute;
+  left: 5.5px;
+  top: 5.5px;
+  width: 3px;
+  height: 6px;
+  border: solid #0b1724;
+  border-width: 0 1.6px 1.6px 0;
+  transform: rotate(45deg);
+}
+/* Now: half-filled circle */
+aside .tasks li.now {
+  color: #eef4fa;
+  font-weight: 520;
+}
+aside .tasks li.now::before {
+  border-color: var(--c);
+  background: conic-gradient(var(--c) 0 180deg, transparent 0);
+  box-shadow: inset 0 0 0 1.5px #0d1622;
+}
+/* Next: empty dashed circle */
+aside .tasks li.next::before {
+  border-style: dashed;
+}
+
+/* UX laws pass */
+.bhead h2 {
+  margin: 0;
+  font-size: 20px;
+}
+@media (min-width: 961px) {
+  #pulse .count {
+    display: none;
+  }
+}
+.booting #pulse,
+.booting #stamp,
+.booting #totals,
+.booting #changes {
+  visibility: hidden;
+}
+#days {
+  touch-action: pan-y;
+}
+#days button.marked::before,
+#strip h2 .key i {
+  background: #b99bff;
+}
+@media (max-width: 960px) {
+  #legend,
+  .story #legend {
+    position: relative;
+    inset: auto;
+    align-self: flex-start;
+    margin: 10px 5% 0;
+    height: 36px;
+  }
 }

@@ -365,6 +365,7 @@ function inspector() {
     : desk
       ? channels().filter(topLevel)
       : channels().filter((k) => current.agents[k][0] === id)
+  return bubbleView(box, id, parent, children)
   top.append(
     el(
       'div',
@@ -447,6 +448,59 @@ function inspector() {
   )
   box.scrollTop = 0
   place()
+}
+// The bubble keeps to three things: who it is, what it is doing now, who it works with.
+function bubbleView(box, id, parent, children) {
+  const head = el('div', null, 'bhead'),
+    project = id === 'project'
+  head.append(el('span', null, 'dot' + (idle(id) ? ' paused' : '')), el('h2', label(id)))
+  if (!project) head.append(el('span', idle(id) ? 'Paused' : 'Running', 'bstate'))
+  box.replaceChildren(head, el('p', roles[id][3], 'brole'))
+  const w = current === latest && work[id]
+  const items = w ? tasks(w) : []
+  if (items.length) {
+    const ul = el('ul', null, 'tasks')
+    ul.append(...items.map(([kind, t]) => el('li', t, kind)))
+    box.append(ul)
+  }
+  const chip = (k) => {
+    const b = button(label(k), () => select(k), 'chip')
+    b.style.setProperty('--c', colors(k))
+    b.prepend(el('span', null, 'dot' + (idle(k) ? ' paused' : '')))
+    return b
+  }
+  const boss = current.agents[parent] ? parent : parent === 'Joseph' ? 'project' : null
+  if (boss) {
+    const row = el('div', null, 'bpeople')
+    row.append(el('small', 'Reports to'), chip(boss))
+    box.append(row)
+  }
+  if (children.length) {
+    const row = el('div', null, 'bpeople')
+    row.append(el('small', (project ? 'Directs' : 'Leads') + ' ' + children.length), ...children.map(chip))
+    box.append(row)
+  }
+  box.scrollTop = 0
+  place()
+}
+// A task list for one agent: done, now and next. Uses the status file's done and next
+// lists when it has them; otherwise splits the one-line status at semicolons and
+// sorts each part by its wording.
+function tasks(w) {
+  const tidy = (t) => (/^[a-z]{2}/.test(t) ? t.charAt(0).toUpperCase() + t.slice(1) : t).replace(/\.$/, '')
+  if (w.done.length || w.next.length)
+    return [
+      ...w.done.map((t) => ['done', tidy(t)]),
+      ...(w.now ? [['now', tidy(w.now)]] : []),
+      ...w.next.map((t) => ['next', tidy(t)]),
+    ]
+  if (!w.now) return []
+  const next = /\b(next|queued|due|owes|planned|estimated|scheduled|pending|waits?|ready for)\b/i,
+    done = /\b(done|passed|closed|committed|caught|fixed|finished|merged|sent|moved|stopped|pass)\b/i
+  const parts = w.now.split(/;\s+|\.\s+(?![0-9])/).map((t) => t.trim()).filter(Boolean)
+  const sorted = parts.map((t) => [next.test(t) ? 'next' : done.test(t) ? 'done' : 'now', tidy(t)])
+  const rank = { done: 0, now: 1, next: 2 }
+  return sorted.sort((x, y) => rank[x[0]] - rank[y[0]])
 }
 // Puts the details bubble beside the chosen node, on whichever side has room.
 function place() {
@@ -1084,7 +1138,7 @@ function summary() {
   const parts = [
     live,
     el('span', 'Checked in ' + now.time.slice(11, 16) + ' UTC', 'now'),
-    el('span', count + ' running · ' + (Object.keys(now.agents).length - count) + ' paused', 'now'),
+    el('span', count + ' running · ' + (Object.keys(now.agents).length - count) + ' paused', 'now count'),
   ]
   const ask = milestones.find((m) => m.joseph && !m.done)
   if (ask)
@@ -1216,6 +1270,13 @@ function commitStrip(rows) {
     return b
   })
   $('days').replaceChildren(...bars)
+  const strip = $('days')
+  strip.onpointermove = (e) => {
+    if (e.pointerType !== 'mouse' && !e.buttons) return
+    const r = strip.getBoundingClientRect(),
+      i = Math.min(days.length - 1, Math.max(0, Math.floor(((e.clientX - r.left) / r.width) * days.length)))
+    if (bars[i] !== chosen) pick(days[i], bars[i])
+  }
   $('months').replaceChildren(
     ...days.flatMap((k, i) =>
       k.endsWith('-01')
@@ -1805,6 +1866,7 @@ function route() {
   else sessions()
 }
 async function load() {
+  document.body.classList.add('booting')
   const [data, archive, snapshots] = await Promise.all([
     json('research').catch(() => null),
     json('commits').catch(() => null),
@@ -1836,9 +1898,11 @@ async function load() {
     window.onhashchange = route
   }
   await refresh()
+  document.body.classList.remove('booting')
   setInterval(refresh, 120000)
 }
 load().catch((err) => {
+  document.body.classList.remove('booting')
   console.error(err.stack)
   $('inspector').textContent = 'Could not load the archive. Reload to retry.'
 })
