@@ -1,4 +1,5 @@
 import { createTimeline, taskMap } from './timeline.js'
+import { SKIN, skinDraw, skinDrag } from './skins.js'
 const $ = (id) => document.getElementById(id)
 const paths = {
   human: 'M8 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0M4 21v-2a8 6 0 0 1 16 0v2',
@@ -202,7 +203,7 @@ const narrow = matchMedia('(max-width:660px)')
 const wide = matchMedia('(min-width:1101px) and (min-height:700px)')
 let bubble = false,
   work = {}
-const pop = () => wide.matches && !storyMode && !inTimeline
+const pop = () => wide.matches && !storyMode && !inTimeline && SKIN !== 'console'
 const vertical = {
   project: [300, 347],
   desk: [108, 365],
@@ -502,6 +503,11 @@ function tasks(w) {
   const rank = { done: 0, now: 1, next: 2 }
   return sorted.sort((x, y) => rank[x[0]] - rank[y[0]])
 }
+// The digest column counts as an edge only when it sits beside the map, not below it.
+function beside(room) {
+  const d = $('digest')
+  return !d.hidden && d.getBoundingClientRect().top < room.bottom - 40
+}
 // Puts the details bubble beside the chosen node, on whichever side has room.
 function place() {
   const box = $('inspector'),
@@ -513,7 +519,7 @@ function place() {
   if (tasks) {
     // Early check-ins list tasks, not agents: dock the list at the map's right edge.
     const room = $('space').getBoundingClientRect()
-    const edge = $('digest').hidden ? room.width : $('digest').getBoundingClientRect().left - room.left
+    const edge = beside(room) ? $('digest').getBoundingClientRect().left - room.left : room.width
     box.style.left = edge - box.offsetWidth - 12 + 'px'
     box.style.top = '12px'
     return
@@ -530,7 +536,7 @@ function place() {
     room = $('space').getBoundingClientRect(),
     w = box.offsetWidth,
     h = box.offsetHeight
-  const edge = ($('digest').hidden ? room.right : $('digest').getBoundingClientRect().left) - m.left
+  const edge = (beside(room) ? $('digest').getBoundingClientRect().left : room.right) - m.left
   // Measure the node with its label, so the bubble never covers the name it belongs to.
   const t = node.querySelector('span')?.getBoundingClientRect() || n,
     right = Math.max(n.right, t.right),
@@ -652,6 +658,7 @@ function backdrop(hubs) {
 }
 function draw() {
   if (current.tasks) return
+  if (SKIN && skinDraw(api)) return
   const [w, h] = viewport()
   const ids = ['project', ...channels()]
   const hubs = ids
@@ -1036,6 +1043,7 @@ space.onpointermove = (e) => {
   if (moved < 4) return
   space.setPointerCapture(e.pointerId)
   if (d) zoom(distance() / d)
+  else if (skinDrag(api, x)) return
   else {
     dx += x
     dy += y
@@ -1799,6 +1807,16 @@ narrow.onchange = () => {
   else if (current) draw()
 }
 
+const api = {
+  get current() { return current },
+  get frames() { return frames },
+  get selected() { return selected },
+  get bubble() { return bubble },
+  get still() { return still },
+  sky: $('sky'),
+  roles, colors, idle, hubId, deskHub, narrow, viewport, button, el, select, pop, motion, place,
+  active: () => !storyMode && !inTimeline,
+}
 const timeline = createTimeline({
   el,
   button,

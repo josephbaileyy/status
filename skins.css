@@ -1,0 +1,476 @@
+/* Preview page styles, switched on by skins.js with ?skin=deck|orbit|flow|console. */
+[data-skin] .node.lab-r span {
+  left: calc(50% + var(--gap));
+  top: 50%;
+  transform: translateY(-50%);
+}
+[data-skin] .node.lab-a span {
+  top: auto;
+  bottom: calc(50% + var(--gap));
+}
+[data-skin] #sky .tier {
+  font: 600 11px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  letter-spacing: 2.2px;
+  fill: #6f8297;
+}
+[data-skin] .node[aria-pressed="true"] span {
+  color: #fff;
+}
+
+/* ---------- 1. Command deck ---------- */
+[data-skin="deck"] {
+  --bg: #040608;
+  --cyan: #7fe9ff;
+  --line: #17212c;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  background: var(--bg);
+}
+[data-skin="deck"] header {
+  height: 56px;
+  background: #040608;
+  border-color: #17212c;
+}
+[data-skin="deck"] .brand {
+  font: 600 13px var(--mono);
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+[data-skin="deck"] nav button,
+[data-skin="deck"] #help {
+  font: 500 12px var(--mono);
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+[data-skin="deck"] main {
+  background: none;
+  min-height: calc(100svh - 56px);
+}
+[data-skin="deck"] #map {
+  background-image:
+    linear-gradient(#0f1822 1px, transparent 1px),
+    linear-gradient(90deg, #0f1822 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+[data-skin="deck"] h1 {
+  font: 600 clamp(22px, 2vw, 30px) / 1.2 var(--mono);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+[data-skin="deck"] aside,
+[data-skin="deck"] dialog,
+[data-skin="deck"] #rail,
+[data-skin="deck"] .controls,
+[data-skin="deck"] #motion,
+[data-skin="deck"] #legend,
+[data-skin="deck"] #digest > div {
+  background: #070b10f2;
+  border: 1px solid #1d2a37;
+  border-radius: 4px;
+  box-shadow: none;
+}
+[data-skin="deck"] #digest h2,
+[data-skin="deck"] aside h2 {
+  font-family: var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  font-size: 12px;
+  color: #9fb4c8;
+}
+[data-skin="deck"] #map.pop aside h2 {
+  font-size: 15px;
+  color: #fff;
+}
+[data-skin="deck"] #play {
+  border-radius: 4px;
+}
+[data-skin="deck"] #sky .band {
+  fill: #0a1017;
+  fill-opacity: 0.55;
+  stroke: #1a2633;
+  stroke-opacity: 0.9;
+}
+[data-skin="deck"] .node.tile {
+  width: calc(var(--u) * var(--w));
+  height: calc(var(--u) * var(--h));
+  border-radius: 5px;
+  justify-content: flex-start;
+  gap: calc(var(--u) * 9);
+  padding: 0 calc(var(--u) * 11);
+  background: #091018;
+  border: 1px solid color-mix(in srgb, var(--c) 42%, transparent);
+  box-shadow: inset 3px 0 0 var(--c);
+  overflow: hidden;
+}
+[data-skin="deck"] .node.tile::before {
+  content: "";
+  flex: none;
+  width: calc(var(--u) * 8);
+  height: calc(var(--u) * 8);
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 calc(var(--u) * 8) var(--c);
+}
+[data-skin="deck"] .node.tile.big::before {
+  display: none;
+}
+[data-skin="deck"] .node.tile i svg {
+  width: calc(var(--u) * 20);
+  height: calc(var(--u) * 20);
+}
+[data-skin="deck"] .node.tile span {
+  position: static;
+  font: 500 calc(var(--u) * var(--fs)) / 1.2 var(--mono);
+  color: #dbe6f0;
+  text-shadow: none;
+  letter-spacing: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+[data-skin="deck"] .node.tile.dir span,
+[data-skin="deck"] .node.tile.cmd span {
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--c);
+}
+[data-skin="deck"] .node.tile.cmd {
+  justify-content: center;
+}
+[data-skin="deck"] .node.tile[data-paused] {
+  background: transparent;
+  border-style: dashed;
+  box-shadow: none;
+}
+[data-skin="deck"] .node.tile[data-paused]::before {
+  background: transparent;
+  border: 1px solid var(--c);
+  box-shadow: none;
+}
+[data-skin="deck"] .node.tile[data-paused] span {
+  color: #8494a6;
+}
+[data-skin="deck"] .node.tile[aria-pressed="true"],
+[data-skin="deck"] .node.tile:hover {
+  background: color-mix(in srgb, var(--c) 15%, #091018);
+  border-color: var(--c);
+  box-shadow:
+    inset 3px 0 0 var(--c),
+    0 0 0 1px var(--c),
+    0 0 22px color-mix(in srgb, var(--c) 30%, transparent);
+}
+/* The digest becomes the left-hand control column; the map sits to its right. */
+@media (min-width: 1101px) and (min-height: 700px) {
+  [data-skin="deck"] body.wide-now {
+    --L: clamp(350px, 27vw, 430px);
+  }
+  [data-skin="deck"] body.wide-now #digest:not([hidden]) {
+    right: auto;
+    left: 3%;
+    top: 78px;
+  }
+  [data-skin="deck"] body.wide-now .intro {
+    margin-left: var(--L);
+    padding-left: 1.5%;
+    max-width: none;
+  }
+  [data-skin="deck"] body.wide-now #world {
+    left: calc(var(--side) + (100% - var(--side)) / 2 - 1.5%);
+  }
+  [data-skin="deck"] body.wide-now .controls,
+  [data-skin="deck"] body.wide-now #motion {
+    left: calc(var(--L) + 1.5%);
+  }
+  [data-skin="deck"] body.wide-now #legend {
+    left: calc(var(--L) + 1.5% + 196px);
+  }
+  [data-skin="deck"] body.wide-now #rail {
+    left: calc(var(--L) + 1.5%);
+    right: 3%;
+  }
+}
+
+/* ---------- 2. Command tower (3D) ---------- */
+[data-skin="orbit"] {
+  --bg: #03040b;
+  --cyan: #8fd3ff;
+  --line: #1a2140;
+  background: radial-gradient(ellipse at 50% 40%, #0b1233, #03040b 70%) fixed;
+}
+[data-skin="orbit"] header {
+  background: #03040bcc;
+  backdrop-filter: blur(12px);
+  border-color: #1a2140;
+}
+[data-skin="orbit"] main {
+  background: none;
+}
+[data-skin="orbit"] #map {
+  background: none;
+  --side: 0px;
+}
+[data-skin="orbit"] h1 {
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+[data-skin="orbit"] .eyebrow {
+  color: #8fd3ff;
+}
+[data-skin="orbit"] aside,
+[data-skin="orbit"] dialog,
+[data-skin="orbit"] #rail,
+[data-skin="orbit"] .controls,
+[data-skin="orbit"] #motion,
+[data-skin="orbit"] #legend,
+[data-skin="orbit"] #digest > div {
+  background: #0d143066;
+  border: 1px solid #2a3766;
+  backdrop-filter: blur(14px);
+  border-radius: 18px;
+}
+[data-skin="orbit"] dialog {
+  background: #0b1130f0;
+}
+[data-skin="orbit"] #play {
+  background: #8fd3ff;
+}
+[data-skin="orbit"] #sky .lvl {
+  fill: none;
+  stroke: #6f9cff;
+  stroke-opacity: 0.35;
+  stroke-dasharray: 2 6;
+}
+[data-skin="orbit"] #sky .axis {
+  stroke: #e2f3ff;
+  stroke-opacity: 0.35;
+  stroke-dasharray: 1 5;
+}
+[data-skin="orbit"] #sky .tier {
+  fill: #7d93c9;
+}
+[data-skin="orbit"] #space {
+  cursor: ew-resize;
+}
+[data-skin="orbit"] .node {
+  transform: translate(-50%, -50%) scale(var(--s, 1));
+}
+[data-skin="orbit"] .node.leaf {
+  width: 30px;
+  height: 30px;
+}
+[data-skin="orbit"] .node span {
+  opacity: max(var(--far, 1), 0.45);
+}
+[data-skin="orbit"] .node[aria-pressed="true"] span {
+  opacity: 1;
+}
+@media (min-width: 1101px) and (min-height: 700px) {
+  [data-skin="orbit"] body.wide-now #digest:not([hidden]) {
+    position: static;
+    width: auto;
+    height: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.3fr;
+    padding: 0 3% 40px;
+    overflow: visible;
+  }
+  [data-skin="orbit"] body.wide-now #strip {
+    grid-column: auto;
+  }
+  [data-skin="orbit"] .intro {
+    max-width: 50%;
+  }
+}
+
+/* ---------- 3. Signal flow ---------- */
+[data-skin="flow"] {
+  --bg: #09090c;
+  --cyan: #5cf2c9;
+  --line: #24242c;
+  background: #09090c;
+}
+[data-skin="flow"] header {
+  background: #09090c;
+  border-color: #24242c;
+}
+[data-skin="flow"] main {
+  background: linear-gradient(180deg, #0e0e13, #09090c 60%);
+}
+[data-skin="flow"] #map {
+  background: none;
+  --side: 0px;
+}
+[data-skin="flow"] h1 {
+  font-weight: 760;
+  letter-spacing: -0.055em;
+  font-size: clamp(34px, 3.4vw, 54px);
+}
+[data-skin="flow"] .eyebrow {
+  color: #f4f4f6;
+  opacity: 0.55;
+}
+[data-skin="flow"] aside,
+[data-skin="flow"] dialog,
+[data-skin="flow"] #rail,
+[data-skin="flow"] .controls,
+[data-skin="flow"] #motion,
+[data-skin="flow"] #legend,
+[data-skin="flow"] #digest > div {
+  background: #111116f2;
+  border: 1px solid #2a2a33;
+  border-radius: 10px;
+  box-shadow: none;
+}
+[data-skin="flow"] #digest h2 {
+  font-weight: 720;
+  letter-spacing: -0.02em;
+}
+[data-skin="flow"] #play {
+  border-radius: 10px;
+}
+[data-skin="flow"] #sky .trunk {
+  fill: none;
+  stroke: #e2e2ea;
+  stroke-opacity: 0.4;
+  stroke-width: 2;
+}
+[data-skin="flow"] #sky .bus {
+  fill: none;
+  stroke-width: 3;
+  stroke-opacity: 0.5;
+  stroke-linecap: round;
+}
+[data-skin="flow"] #sky .wire {
+  stroke-width: 2;
+}
+[data-skin="flow"] .node.leaf {
+  width: 28px;
+  height: 28px;
+}
+[data-skin="flow"] .node span {
+  font-weight: 560;
+  letter-spacing: -0.01em;
+}
+[data-skin="flow"] .node.big span {
+  font-weight: 720;
+  text-transform: none;
+}
+@media (min-width: 1101px) and (min-height: 700px) {
+  [data-skin="flow"] body.wide-now #digest:not([hidden]) {
+    position: static;
+    width: auto;
+    height: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.3fr;
+    padding: 0 3% 40px;
+    overflow: visible;
+  }
+  [data-skin="flow"] body.wide-now #strip {
+    grid-column: auto;
+  }
+}
+
+/* ---------- 4. Fleet console ---------- */
+[data-skin="console"] {
+  --bg: #050706;
+  --cyan: #7dffb2;
+  --line: #18211c;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  background: #050706;
+}
+[data-skin="console"] body {
+  font-family: var(--mono);
+  font-size: 13.5px;
+}
+[data-skin="console"] header {
+  background: #050706;
+  border-color: #18211c;
+  height: 52px;
+}
+[data-skin="console"] .brand,
+[data-skin="console"] nav button,
+[data-skin="console"] #help {
+  font: 500 12.5px var(--mono);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+[data-skin="console"] main {
+  background: none;
+}
+[data-skin="console"] #map {
+  background: none;
+}
+[data-skin="console"] h1 {
+  font: 600 clamp(20px, 1.8vw, 26px) / 1.25 var(--mono);
+}
+[data-skin="console"] .intro p,
+[data-skin="console"] #pulse {
+  font-family: var(--mono);
+  font-size: 12.5px;
+}
+[data-skin="console"] aside,
+[data-skin="console"] dialog,
+[data-skin="console"] #rail,
+[data-skin="console"] .controls,
+[data-skin="console"] #motion,
+[data-skin="console"] #legend,
+[data-skin="console"] #digest > div {
+  background: #07100bf2;
+  border: 1px solid #1d2c23;
+  border-radius: 2px;
+  box-shadow: none;
+}
+[data-skin="console"] aside h2 {
+  font: 650 22px/1.2 var(--mono);
+  letter-spacing: -0.02em;
+}
+[data-skin="console"] #play {
+  border-radius: 2px;
+  background: #7dffb2;
+}
+[data-skin="console"] #bars .past {
+  background: #4fcf8a;
+}
+[data-skin="console"] #sky .tier {
+  fill: #5f7f6c;
+  font-size: 10.5px;
+}
+[data-skin="console"] #sky .rule {
+  stroke: #1f3127;
+}
+[data-skin="console"] #sky .zebra {
+  fill: #0b140f;
+}
+[data-skin="console"] #sky .playhead {
+  stroke: #e9fff2;
+  stroke-opacity: 0.7;
+  stroke-width: 1.2;
+  stroke-dasharray: 2 3;
+}
+[data-skin="console"] .node.row {
+  width: 22px;
+  height: 22px;
+}
+[data-skin="console"] .node span,
+[data-skin="console"] .node.big span {
+  font: 500 clamp(11px, 1.35cqw, 15px) var(--mono);
+  color: #d7e9de;
+  text-shadow: none;
+  letter-spacing: 0;
+}
+[data-skin="console"] .node.big span {
+  color: var(--c);
+  font-weight: 650;
+}
+[data-skin="console"] .node.big i {
+  display: none;
+}
+[data-skin="console"] .controls,
+[data-skin="console"] #motion {
+  display: none;
+}
+@media (max-width: 660px) {
+  [data-skin="console"] .node span,
+  [data-skin="console"] .node.big span {
+    font-size: clamp(9px, 2.6cqw, 13px);
+  }
+}
