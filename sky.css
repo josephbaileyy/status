@@ -2219,11 +2219,10 @@ aside,
 .t-holo body, .t-holo main, .t-holo header { background: #02060b; }
 .t-holo main { background: radial-gradient(ellipse 60% 45% at 35% 62%, #0b2a33, #02060b 70%); }
 .t-holo #map { background-image: none; }
-.t-holo #space, .t-glass #space { perspective: 1500px; perspective-origin: 50% 20%; }
-.t-holo #world, .t-glass #world { transform-style: preserve-3d; }
 .t-holo #nodes, .t-glass #nodes { position: absolute; inset: 0; transform-style: preserve-3d; }
-.t-holo #sky, .t-holo #nodes { transform: translateY(4%) rotateX(54deg) scale(1.12); transform-origin: 50% 50%; }
+.t-holo #sky, .t-holo #nodes { transform: perspective(1500px) translateY(4%) rotateX(54deg) scale(1.12); transform-origin: 50% 50%; }
 .t-holo .node { transform: translate(-50%, -50%) rotateX(-54deg); transform-origin: 50% 50%; }
+.t-holo .intro, .t-glass .intro, .t-deck .intro { z-index: 3; }
 .t-holo #sky { filter: drop-shadow(0 0 6px #59e7db55); }
 .t-holo #map:not(.story):not(.chronicle) #space::after { opacity: 0.7; }
 .t-holo h1 { text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; font-size: clamp(24px, 2.2vw, 36px); text-shadow: 0 0 18px #59e7db66; }
@@ -2236,7 +2235,7 @@ aside,
 .t-glass body, .t-glass header { background: #02040a; }
 .t-glass main { background: radial-gradient(ellipse at 30% 40%, #13233f, #02040a 60%), #02040a; }
 .t-glass #map { background-image: radial-gradient(#ffffff22 0.7px, transparent 1px); background-size: 34px 34px; }
-.t-glass #sky, .t-glass #nodes { transform: rotateX(34deg) rotateZ(-6deg) scale(1.05); transform-origin: 50% 55%; }
+.t-glass #sky, .t-glass #nodes { transform: perspective(1600px) rotateX(34deg) rotateZ(-6deg) scale(1.05); transform-origin: 50% 55%; }
 .t-glass .node { transform: translate(-50%, -50%) rotateZ(6deg) rotateX(-34deg); }
 .t-glass #map:not(.story):not(.chronicle) #space::after { opacity: 0; }
 .t-glass h1 { font-weight: 300; letter-spacing: -0.02em; font-size: clamp(32px, 3vw, 50px); }
