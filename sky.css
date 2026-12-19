@@ -2057,3 +2057,280 @@ aside .tasks li.next::before {
     right: auto;
   }
 }
+
+/* ===== Event display, sci-fi pass (Dec 2026) =====
+   Color means status only: running green, paused gray, waiting-on-Joseph amber.
+   Accent blue is for links, the active tab, focus, hand-offs and controls.
+   Who someone is shows through icon, size and label, never hue. */
+:root {
+  --accent: #7db3e8;
+  --cyan: #7db3e8;
+  --running: #3dd6a3;
+  --paused: #8a96a3;
+  --waiting: #f2b84b;
+  --closed: #5b6673;
+  --alert: #f27a72;
+  --line: #26303c;
+  --dim: #a3afbc;
+  --bg: #05080e;
+  --surface: #0c1118;
+  --nebula: #2b5fa0;
+}
+:focus-visible {
+  outline-color: var(--accent);
+}
+header {
+  background: #070b12;
+}
+.brand svg {
+  filter: drop-shadow(0 0 6px #7db3e8a0);
+}
+nav button[aria-pressed="true"] {
+  box-shadow:
+    inset 0 -2px var(--accent),
+    0 10px 14px -12px var(--accent);
+}
+main {
+  background:
+    radial-gradient(ellipse at 36% 52%, #2b5fa040, transparent 62%),
+    var(--bg);
+}
+#map {
+  background-image:
+    repeating-linear-gradient(90deg, #26303c59 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(0deg, #26303c33 0 1px, transparent 1px 24px);
+  background-size: auto;
+}
+aside,
+dialog,
+#rail,
+.controls,
+#motion {
+  background: #0c1118f2;
+  border-color: var(--line);
+  border-radius: 12px;
+}
+aside,
+dialog,
+#rail,
+#digest > div {
+  --hud: var(--accent);
+}
+aside::before,
+aside::after,
+dialog::before,
+dialog::after,
+#rail::before,
+#rail::after,
+#digest > div::before,
+#digest > div::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+aside::before,
+dialog::before,
+#rail::before,
+#digest > div::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid var(--hud);
+  border-left: 2px solid var(--hud);
+  border-top-left-radius: 12px;
+}
+aside::after,
+dialog::after,
+#rail::after,
+#digest > div::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid var(--hud);
+  border-right: 2px solid var(--hud);
+  border-bottom-right-radius: 12px;
+}
+aside::after {
+  display: none;
+}
+#digest > div {
+  position: relative;
+}
+.cta {
+  background: #12233a;
+  border-color: #2c4a6e;
+  box-shadow:
+    0 0 16px #7db3e840,
+    inset 0 0 12px #7db3e81a;
+}
+#play {
+  color: #05080e;
+  box-shadow:
+    0 0 0 5px #7db3e826,
+    0 0 24px #7db3e88c;
+}
+#bars i {
+  background: #a3afbc73;
+}
+#bars .past {
+  background: var(--accent);
+}
+#bars i.marked,
+#bars i.marked:before {
+  background: var(--accent);
+}
+#range::-webkit-slider-thumb {
+  box-shadow:
+    0 0 0 4px #7db3e83d,
+    0 0 14px var(--accent);
+}
+#range::-moz-range-thumb {
+  box-shadow:
+    0 0 0 4px #7db3e83d,
+    0 0 14px var(--accent);
+}
+.k-dot {
+  border-color: var(--running);
+  background: var(--running);
+  box-shadow: 0 0 8px #3dd6a3a0;
+}
+.k-dot.off {
+  background: none;
+  border: 1.5px dashed var(--paused);
+  box-shadow: none;
+}
+.k-dot.big {
+  background: #0c1118;
+  border-color: #e6edf3;
+  box-shadow: 0 0 8px #e6edf366;
+}
+.k-line {
+  background: var(--dim);
+}
+.k-arrow {
+  background: var(--accent);
+  box-shadow: 0 0 6px #7db3e8a0;
+}
+.k-step {
+  border-color: var(--accent);
+}
+#legend {
+  background: #070b12d9;
+  border-color: var(--line);
+}
+.paused,
+.state.idle:before {
+  border-style: dashed;
+}
+#pulse .live {
+  color: var(--running);
+  border-color: #2a6b55;
+}
+#pulse .live::before {
+  box-shadow: 0 0 8px currentColor;
+  animation-name: beat-glow;
+}
+@keyframes beat-glow {
+  0% {
+    box-shadow: 0 0 0 0 currentColor;
+  }
+  70% {
+    box-shadow: 0 0 0 7px transparent;
+  }
+}
+#pulse .live.past {
+  color: var(--accent);
+}
+#map.past #space {
+  box-shadow:
+    inset 0 0 0 1px #2c4a6e99,
+    inset 0 0 60px #7db3e810;
+}
+#pulse .live.off {
+  color: var(--alert);
+  border-color: #6b3a37;
+}
+#pulse .ask {
+  color: var(--waiting);
+  border-color: #6b5130;
+  background: #1a130ad9;
+  box-shadow:
+    0 0 14px #f2b84b40,
+    inset 0 0 10px #f2b84b1f;
+}
+#topics button {
+  border-color: var(--line);
+  background: #0c1118;
+}
+#topics [aria-pressed="true"] {
+  background: #12233a;
+  color: var(--accent);
+  border-color: #2c4a6e;
+  box-shadow:
+    inset 0 0 0 1px #2c4a6e,
+    0 0 14px #7db3e833;
+}
+#days button::before {
+  background: #a3afbc8c;
+}
+#days button.marked::before,
+#strip h2 .key i {
+  background: var(--accent);
+}
+#days button:hover::before,
+#days button[aria-pressed="true"]::before {
+  background: #e6edf3;
+}
+figure span {
+  background: var(--dim);
+}
+.axis {
+  background: linear-gradient(to right, #3a4656 47%, #2c4a6e 47%);
+}
+.trailDot {
+  border-color: #7db3e888;
+  background: #12233a;
+}
+.trailDot[aria-pressed="true"],
+.trailDot:hover {
+  background: var(--accent);
+  box-shadow: 0 0 12px #7db3e8a0;
+}
+.scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(90deg, transparent, #7db3e873, transparent);
+  animation: scan 8s linear infinite;
+}
+@keyframes scan {
+  to {
+    transform: translateY(100vh);
+  }
+}
+#sky .orbit {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orbit 40s linear infinite;
+}
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.still .scan,
+.still #sky .orbit {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scan {
+    display: none;
+  }
+  #sky .orbit {
+    animation: none;
+  }
+}

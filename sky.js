@@ -260,8 +260,11 @@ function position(id) {
   }
   return narrow.matches ? vertical[id] : roles[id]
 }
+// Color means status only: Joseph is white, running agents green, paused gray.
+// Who an agent is shows through its icon, size and label (roles[id][5] is kept
+// as reference but no longer drawn).
 const colors = (id) =>
-  roles[id][5] || roles[current.agents[id]?.[0]]?.[5] || '#8ebdff'
+  roles[id]?.[4] === 'human' ? '#e6edf3' : idle(id) ? '#8a96a3' : '#3dd6a3'
 let frames = [],
   current,
   selected = 'compute-director',
@@ -566,6 +569,7 @@ function motion() {
   b.setAttribute('aria-label', still ? 'Resume motion' : 'Pause motion')
   if (still) $('sky').pauseAnimations()
   else $('sky').unpauseAnimations()
+  $('map').classList.toggle('still', still)
 }
 $('motion').onclick = () => {
   still = !still
@@ -616,7 +620,10 @@ function backdrop(hubs) {
       '#adceff',
       rand() * 0.54,
     )
-  for (const [id, x, y, c, size] of hubs) {
+  for (const [id, x, y, , size] of hubs) {
+    // Hubs sit in a shared blue nebula; their own status color stays on the node.
+    const c = '#2b5fa0',
+      dust = '#adceff'
     svg +=
       '<defs><radialGradient id="g' +
       id +
@@ -634,16 +641,16 @@ function backdrop(hubs) {
       [size * 0.81, 0.14, ''],
       [size * 1.33, 0.12, '3 9'],
     ])
-      svg += ring(0, 0, r, c, o, d)
-    for (let j = 0; j < 285; j++) {
+      svg += ring(0, 0, r, '#7db3e8', o * 0.6, d)
+    for (let j = 0; j < 140; j++) {
       const angle = rand() * 6.283,
         r = size + (rand() - 0.5) * rand() * 80
       svg += circle(
         Math.cos(angle) * r,
         Math.sin(angle) * r,
         rand() * 1.65,
-        c,
-        rand() * 0.8,
+        dust,
+        rand() * 0.55,
       )
     }
     svg += '</g>'
@@ -699,9 +706,9 @@ function draw() {
       '<path fill="none" d="' +
       path +
       '" stroke="' +
-      c +
+      (idle(id) ? '#8a96a3' : '#a3afbc') +
       '" stroke-opacity="' +
-      (active ? 0.64 : 0.38) +
+      (active ? 0.6 : 0.34) +
       '" stroke-width="' +
       (active ? 1.55 : 1.3) +
       '" stroke-dasharray="' +
@@ -729,14 +736,21 @@ function draw() {
       [, , name, , hub] = roles[id],
       c = colors(id),
       r = hub ? 27 : 8
-    svg += circle(x, y, r + 14, c, 0.055) + ring(x, y, r + 6, c, 0.5)
-    if (hub) svg += ring(x, y, 43, c, 0.55, '1 4') + ring(x, y, 53, c, 0.25)
+    const paused = idle(id) && roles[id][4] !== 'human'
+    svg +=
+      circle(x, y, r + 14, c, paused ? 0.03 : 0.12) +
+      ring(x, y, r + 6, c, paused ? 0.35 : 0.5, paused ? '3 3' : '')
+    if (hub)
+      svg +=
+        ring(x, y, 43, '#7db3e8', 0.45, '2 6').replace('<circle', '<circle class="orbit"') +
+        ring(x, y, 53, '#7db3e8', 0.15)
     if (id === selected && (bubble || !pop()))
       svg += ring(x, y, r + 11, c, 1) + ring(x, y, r + 16, c, 0.85, '12 15')
-    svg +=
-      circle(x, y, r + 1, c) +
-      circle(x, y, r, '#0b1724') +
-      circle(x, y, r - 1, c, hub ? 0.17 : idle(id) ? 0 : 0.35)
+    svg += paused
+      ? circle(x, y, r + 1, '#0b1724') + ring(x, y, r + 0.5, c, 1, '3 2.5')
+      : circle(x, y, r + 1, c) +
+        circle(x, y, r, '#0b1724') +
+        circle(x, y, r - 1, c, hub ? 0.17 : 0.35)
     if (!hub && !idle(id)) svg += circle(x, y, 5, c) + circle(x, y, 2.5, '#fff')
     const n = button(null, () => select(id), 'node' + (hub ? ' big' : ''), hub)
     n.style.cssText =
@@ -1067,15 +1081,13 @@ let inTimeline = false,
   chapter,
   moment = 0,
   person = null
-const colorset = [
-  '#ffc580',
-  '#60f2df',
-  '#bd9bff',
-  '#80beff',
-  '#8fd8ff',
-  '#91afff',
-]
-const hue = (name) => colorset[chapter.people.indexOf(name)] || '#67ecde'
+// Identity is shown by icon and label, not hue: Joseph is white, agents neutral.
+const hue = (name) =>
+  chapter.people.includes(name)
+    ? /joseph/i.test(name)
+      ? '#e6edf3'
+      : '#a3afbc'
+    : '#7db3e8'
 const date = (n) =>
   n.date
     ? new Date(n.date).toLocaleDateString('en-US', {
@@ -1436,7 +1448,7 @@ function orbit() {
     people.length ? at(along(i), laneOf(e.roles[0])) : mobile ? [60, along(i)] : [along(i), h - 70],
   )
   const hubs = participants.map(({ xy, c, r }, j) => ['role' + j, ...xy, c, 2.4 * r])
-  if (!hubs.length) hubs.push(['focus', w / 2, h / 2 - 40, '#67ecde', mobile ? 210 : 260])
+  if (!hubs.length) hubs.push(['focus', w / 2, h / 2 - 40, '#2b5fa0', mobile ? 210 : 260])
   let { svg, circle, ring } = backdrop(hubs)
   const nodes = $('nodes'),
     focused = nodes.contains(document.activeElement)
@@ -1457,7 +1469,7 @@ function orbit() {
     svg +=
       '<path d="M' + [a, b] + ' C' + (mobile ? [a, (b + d) / 2] : [(a + c) / 2, b]) + ' ' +
       (mobile ? [c, (b + d) / 2] : [(a + c) / 2, d]) + ' ' + [c, d] +
-      '" fill="none" stroke="#8bcde3" stroke-opacity="' + (i <= moment ? 0.6 : 0.22) +
+      '" fill="none" stroke="#7db3e8" stroke-opacity="' + (i <= moment ? 0.6 : 0.22) +
       '" stroke-width="' + (i <= moment ? 1.6 : 1.1) + '"/>'
   }
   // Who took part in each step: a short line across the lanes involved.
@@ -1470,7 +1482,7 @@ function orbit() {
       [c, d] = at(t, Math.max(...ks))
     svg +=
       '<line x1="' + a + '" y1="' + b + '" x2="' + c + '" y2="' + d + '" stroke="' +
-      hue(e.roles[1]) + '" stroke-opacity="' + (active ? 0.9 : 0.25) + '" stroke-width="' +
+      (e.exchange ? '#7db3e8' : '#a3afbc') + '" stroke-opacity="' + (active ? 0.9 : 0.25) + '" stroke-width="' +
       (active ? 2 : 1.2) + '"/>'
     for (const k of ks.slice(1)) {
       const [x, y] = at(t, k)
@@ -1481,7 +1493,7 @@ function orbit() {
         [x1, y1] = at(t, ks[1])
       const angle = (Math.atan2(y1 - y0, x1 - x0) * 180) / Math.PI
       svg +=
-        '<path d="M-6,-5 L3,0 -6,5" stroke="' + hue(e.roles[1]) +
+        '<path d="M-6,-5 L3,0 -6,5" stroke="#7db3e8' +
         '" fill="none" stroke-width="2.4" transform="translate(' + (x0 + x1) / 2 + ' ' +
         (y0 + y1) / 2 + ') rotate(' + angle + ')"/>'
     }
@@ -1511,11 +1523,13 @@ function orbit() {
   for (const [i, e] of events.entries()) {
     const [x, y] = spots[i],
       active = person ? e.roles.includes(person) : i === moment
-    const c = active ? '#7bfff0' : i < moment ? '#78c8c7' : '#8fa6bc'
+    const c = active ? '#7db3e8' : i < moment ? '#a3afbc' : '#5b6673'
     if (active)
-      svg += circle(x, y, 38, c, 0.09) + ring(x, y, 29, c, 0.85, '5 4')
+      svg +=
+        circle(x, y, 38, c, 0.14) +
+        ring(x, y, 29, c, 0.85, '5 4').replace('<circle', '<circle class="orbit"')
     svg +=
-      circle(x, y, 19, c) + circle(x, y, 18, active ? '#61e7d5' : '#0e1c2b')
+      circle(x, y, 19, c) + circle(x, y, 18, active ? '#7db3e8' : '#0c1118')
     const b = mark(
       spots[i],
       c,
@@ -1697,7 +1711,7 @@ function probe(n) {
         const h = Math.abs(v) * (cells ? 13 : 46)
         line.style.cssText =
           'top:' + (baseline - (v > 0 ? h : 0)) + '%;height:' + h + '%'
-        line.style.background = (cells ? j : v > 0) ? '#67ecde' : '#ffbc73'
+        line.style.background = (cells ? j : v > 0) ? '#7db3e8' : '#a3afbc'
         b.append(line)
       })
       b.setAttribute('aria-label', cells ? 'Region ' + item[0] : 'Region R' + i)
