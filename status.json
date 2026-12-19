@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-19T06:34:07Z",
+ "heartbeat_utc": "2026-12-19T10:23:28Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -118,7 +118,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "rerun wrappers and launch packages",
    "doing": "GPU connect test mutants: 31 of 33 caught; two old survivors under review."
   },
