@@ -1569,9 +1569,10 @@ function orbit() {
     b.prepend(el('b', String(i + 1).padStart(2, '0')))
     b.setAttribute('aria-label', i + 1 + ' · ' + e.label)
   }
-  // With five or more lanes on a wide screen, the people shrink so each name
-  // clears the next person's rings.
-  const tight = !mobile && lanes > 4
+  // With five or more lanes, the people shrink so each name clears its
+  // neighbours. On a phone, where the lanes are columns, every other name
+  // also sits above its mark.
+  const tight = lanes > 4
   for (const [j, { name, xy, c, r: size, total }] of participants.entries()) {
     const [x, y] = xy,
       r = tight ? Math.min(size, 11) : size,
@@ -1601,6 +1602,7 @@ function orbit() {
       glyph,
     )
     if (tight) b.classList.add('tight')
+    if (tight && mobile && j % 2) b.classList.add('up')
     b.title = name + ' · ' + total + ' steps'
   }
   if (!participants.length) {
