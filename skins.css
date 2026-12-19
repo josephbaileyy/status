@@ -474,3 +474,6 @@
     font-size: clamp(9px, 2.6cqw, 13px);
   }
 }
+[data-skin="console"] #legend {
+  display: none;
+}

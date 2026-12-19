@@ -5,8 +5,6 @@ const NAMES = ['deck', 'orbit', 'flow', 'console']
 const asked = new URLSearchParams(location.search).get('skin')
 export const SKIN = NAMES.includes(asked) ? asked : null
 if (SKIN) document.documentElement.dataset.skin = SKIN
-addEventListener('error', (e) => (document.title = 'ERR ' + e.message + ' @' + e.lineno + ' ' + e.filename))
-addEventListener('unhandledrejection', (e) => (document.title = 'REJ ' + e.reason?.message + ' ' + String(e.reason?.stack || '').split('\n').slice(0, 3).join(' / ')))
 
 const PREFER = ['note-director', 'director-note', 'compute-director', 'director', 'ops-director']
 const PHONE_ORDER = ['compute-director', 'director', 'note-director', 'director-note', 'ops-director']
@@ -78,8 +76,8 @@ function makeNode(a, id, x, y, w, h, cls = '', vars = {}) {
 function deck(a, t, w, h) {
   const out = { svg: '', nodes: [] },
     phone = a.narrow.matches
-  const tile = (id, x, y, tw, th, fs, cls = '') => {
-    out.nodes.push(makeNode(a, id, x, y, w, h, 'tile ' + cls, { w: tw, h: th, fs }))
+  const tile = (id, x, y, tw, th, fs, cls = '', name) => {
+    out.nodes.push(makeNode(a, id, x, y, w, h, 'tile ' + cls, { w: tw, h: th, fs, name }))
     return { id, x, y, tw, th }
   }
   const wire = (d, id, c) => {
@@ -87,43 +85,50 @@ function deck(a, t, w, h) {
     if (active(a, t, id)) out.svg += packet(d, c, 2.6 + (out.svg.length % 7) * 0.3, (out.svg.length % 11) * 0.4)
   }
   const groups = ordered(t.groups, phone ? PHONE_ORDER : PREFER)
+  const short = (id) => a.roles[id][2].replace(/ director$/, '')
   if (!phone) {
+    const desk = t.hub !== 'project'
+    const slots = groups.map((id) => {
+      const n = t.down(id).length
+      return { id, n, cols: Math.max(1, Math.ceil(n / 3)) }
+    })
+    const cols = slots.reduce((s, g) => s + g.cols, 0)
+    const gap = 24,
+      slotW = Math.min(178, (w - 40 - gap * (slots.length - 1)) / Math.max(1, cols)),
+      tw = slotW - 12,
+      fs = Math.min(12.5, tw / 13)
+    const rowsMax = Math.max(1, ...slots.map((g) => Math.min(3, g.n)))
+    const bandEnd = 322 + (rowsMax - 1) * 64 + 42
     const bands = [
-      [14, 150, 'Command'],
-      [164, 262, 'Directors'],
-      [276, 590, 'Agents'],
+      [30, 150, 'Command'],
+      [162, 262, 'Directors'],
+      [274, bandEnd, 'Agents'],
     ]
     for (const [y0, y1, name] of bands)
       out.svg += `<rect x="2" y="${y0}" width="${w - 4}" height="${y1 - y0}" rx="6" class="band"/>` + text(16, y0 + 20, name.toUpperCase(), 'tier')
-    const desk = t.hub !== 'project'
-    const P = tile('project', 500, desk ? 50 : 86, 210, 44, 15, 'cmd')
-    const hubTile = desk ? tile(t.hub, 500, 116, 196, 40, 14, 'cmd') : P
-    if (desk) wire(`M500 72V96`, t.hub, a.colors(t.hub))
-    const slots = [...groups, ...t.solos].map((id) => {
-      const n = t.down(id).length
-      return { id, n, cols: n ? Math.ceil(n / 3) : 1 }
+    const P = tile('project', 500, desk ? 64 : 96, 210, 44, 15, 'cmd')
+    const hubTile = desk ? tile(t.hub, 500, 122, 196, 40, 14, 'cmd') : P
+    if (desk) wire('M500 86V102', t.hub, a.colors(t.hub))
+    t.solos.forEach((id, i) => {
+      const x = 500 + 98 + 60 + tw / 2 + i * (tw + 16)
+      tile(id, x, hubTile.y, tw, 36, fs)
+      wire(`M${500 + hubTile.tw / 2} ${hubTile.y}H${f1(x - tw / 2)}`, id, a.colors(id))
     })
-    const cols = slots.reduce((s, g) => s + g.cols, 0)
-    const gap = 30,
-      slotW = Math.min(150, (w - 40 - gap * (slots.length - 1)) / cols),
-      tw = slotW - 12,
-      fs = Math.min(13, tw / 9.6)
     let x = (w - (cols * slotW + gap * (slots.length - 1))) / 2
     for (const g of slots) {
       const gw = g.cols * slotW,
         cx = x + gw / 2,
-        c = a.colors(g.id),
-        solo = !g.n && !a.roles[g.id][4]
-      const D = tile(g.id, cx, 213, solo ? tw : Math.min(gw - 8, 214), solo ? 38 : 50, solo ? fs : 14, solo ? '' : 'dir')
-      wire(`M${hubTile.x} ${hubTile.y + hubTile.th / 2}V160H${f1(cx)}V${213 - D.th / 2}`, g.id, c)
+        c = a.colors(g.id)
+      const D = tile(g.id, cx, 212, Math.min(gw - 8, 200), 50, 14, 'dir', short(g.id))
+      wire(`M500 ${hubTile.y + hubTile.th / 2}V156H${f1(cx)}V${212 - D.th / 2}`, g.id, c)
       t.down(g.id).forEach((k, i) => {
         const col = Math.floor(i / 3),
           row = i % 3,
           kx = x + col * slotW + slotW / 2,
-          ky = 318 + row * 66
+          ky = 322 + row * 64
         tile(k, kx, ky, tw, 38, fs)
         const spine = kx - tw / 2 - 6
-        wire(`M${f1(cx)} ${213 + D.th / 2}V280H${f1(spine)}V${ky}H${f1(kx - tw / 2)}`, k, a.colors(k))
+        wire(`M${f1(cx)} ${212 + D.th / 2}V284H${f1(spine)}V${ky}H${f1(kx - tw / 2)}`, k, a.colors(k))
       })
       x += gw + gap
     }
@@ -145,7 +150,7 @@ function deck(a, t, w, h) {
     const sectionTop = y - unit / 2 + 2,
       sectionRows = 1 + Math.ceil(kidsOf.length / 3)
     out.svg += `<rect x="26" y="${f1(sectionTop)}" width="${w - 30}" height="${f1(sectionRows * unit + 2)}" rx="6" class="band" style="stroke:${a.colors(g)}"/>`
-    tile(g, 316, y, 540, unit - 10, 17, 'dir')
+    tile(g, 316, y, 540, unit - 10, 17, 'dir', short(g))
     stub(y, g, 46)
     y += unit
     kidsOf.forEach((k, i) => {
@@ -170,8 +175,8 @@ const S = { theta: 0.55, target: null, token: 0, user: 0, last: 0 }
 function orbitBase(t) {
   const base = {},
     desk = t.hub !== 'project'
-  base.project = [0, desk ? 190 : 120, 0]
-  if (desk) base[t.hub] = [0, 110, 0]
+  base.project = [0, desk ? 330 : 220, 0]
+  if (desk) base[t.hub] = [0, 210, 0]
   const ring = [...ordered(t.groups, PREFER), ...t.solos]
   const weight = (id) => 1 + t.down(id).length
   const total = ring.reduce((s, id) => s + weight(id), 0)
@@ -179,18 +184,18 @@ function orbitBase(t) {
   for (const id of ring) {
     const span = (weight(id) / total) * 2 * Math.PI,
       mid = start + span / 2
-    base[id] = [190 * Math.sin(mid), 0, 190 * Math.cos(mid)]
+    base[id] = [200 * Math.sin(mid), 60, 200 * Math.cos(mid)]
     const kids = t.down(id)
     kids.forEach((k, j) => {
       const ang = kids.length === 1 ? mid : start + span * (0.12 + (0.76 * j) / (kids.length - 1))
-      const r = 360 + (j % 2 ? -34 : 0)
-      base[k] = [r * Math.sin(ang), -150, r * Math.cos(ang)]
+      const r = 370 + (j % 2 ? -36 : 0)
+      base[k] = [r * Math.sin(ang), -160, r * Math.cos(ang)]
     })
     start += span
   }
   return base
 }
-const PITCH = 0.5
+const PITCH = 0.42
 function rot(p, th) {
   const [x, y, z] = p,
     c = Math.cos(th),
@@ -221,8 +226,9 @@ function orbit(a, t, w, h) {
     nodes = {},
     els = []
   for (const id of t.ids) {
-    const n = makeNode(a, id, 0, 0, w, h, a.roles[id][4] ? '' : 'leaf', {
-      gap: ((a.roles[id][4] ? 44 : 18) * 100) / w + 'cqw',
+    const axis = id === 'project' || id === t.hub
+    const n = makeNode(a, id, 0, 0, w, h, (a.roles[id][4] ? '' : 'leaf') + (axis ? ' lab-r' : ''), {
+      gap: ((axis ? 40 : a.roles[id][4] ? 44 : 18) * 100) / w + 'cqw',
     })
     nodes[id] = n
     els.push(n)
@@ -242,8 +248,8 @@ function orbit(a, t, w, h) {
     return [fit.cx + X * k * fit.sc, fit.cy - Y * k * fit.sc, k, Z]
   }
   const levels = [
-    [-150, 360, 'Agents'],
-    [0, 190, 'Directors'],
+    [-160, 370, 'Agents'],
+    [60, 200, 'Directors'],
   ]
   const frame = (now) => {
     if (token !== S.token || !a.active() || a.current.tasks) return
@@ -273,7 +279,7 @@ function orbit(a, t, w, h) {
     // Spokes on the floor, from the centre to each agent: where its team sits.
     const axisTop = P.project,
       axisFloor = (() => {
-        const [X, Y, Z] = rot([0, -150, 0], 0),
+        const [X, Y, Z] = rot([0, -160, 0], 0),
           k = DIST / (DIST + Z)
         return [fit.cx + X * k * fit.sc, fit.cy - Y * k * fit.sc]
       })()
@@ -360,13 +366,13 @@ function flow(a, t, w, h) {
   }
   if (!phone) {
     const lanes = [...groups, ...t.solos]
-    const weight = (id) => (t.solos.includes(id) ? 0.75 : t.down(id).length > 4 ? 2.2 : 1.15)
+    const weight = (id) => (t.solos.includes(id) ? 0.6 : t.down(id).length > 4 ? 2 : 1.1)
     const total = lanes.reduce((s, id) => s + weight(id), 0)
-    let acc = 48
+    let acc = 92
     const ys = {}
     for (const id of lanes) {
-      ys[id] = acc + (weight(id) / total) * 540 * 0.5
-      acc += (weight(id) / total) * 540
+      ys[id] = acc + (weight(id) / total) * 420 * 0.5
+      acc += (weight(id) / total) * 420
     }
     const yHub = Math.round((ys[lanes[0]] + ys[lanes.at(-1)]) / 2)
     const trunk = 236
@@ -398,8 +404,8 @@ function flow(a, t, w, h) {
         if (active(a, t, k)) out.svg += packet(`M334 ${f1(y)}H${f1(x)}`, a.colors(k), 1 + (x - 334) / 240, i * 0.5, 2.1)
       })
     })
-    if (desk) hubNode(t.hub, 160, yHub, 'lab-a')
-    hubNode('project', 46, yHub, 'lab-a')
+    if (desk) hubNode(t.hub, 160, yHub)
+    hubNode('project', 46, yHub)
     return out
   }
   // Phone: the same flow turned downward, one column per team.
@@ -462,17 +468,18 @@ function console_(a, t, w, h) {
   rows.push(['project', 0])
   if (t.hub !== 'project') visit(t.hub, 1)
   else for (const k of ordered(t.kids.project, PREFER)) visit(k, 1)
-  const head = phone ? 40 : 46,
+  const head = phone ? 54 : 70,
     rh = Math.min(phone ? 44 : 38, (h - head - 6) / rows.length),
     indent = phone ? 26 : 34,
     x0 = phone ? 22 : 28,
     s0 = phone ? 336 : 470,
     s1 = w - (phone ? 10 : 16)
-  const frames = a.frames.filter((f) => f.agents),
+  const frames = a.frames.filter((f) => f.agents && !f.tasks && Object.keys(f.agents).length),
     bins = Math.min(frames.length, Math.floor((s1 - s0) / (phone ? 3.2 : 4))),
     bw = (s1 - s0) / Math.max(1, bins),
     at = frames.indexOf(a.current)
-  out.svg += text(x0 - 8, 22, 'CHAIN OF COMMAND', 'tier') + text(s0, 22, 'RUNNING, EVERY CHECK-IN SINCE ' + (frames[0] ? new Date(frames[0].time).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }).toUpperCase() : ''), 'tier') + text(s1, 22, 'NOW', 'tier', 'end')
+  const ty = head - 22
+  out.svg += text(x0 - 8, ty, 'CHAIN OF COMMAND', 'tier') + text(s0, ty, (phone ? 'SINCE ' : 'RUNNING AT EACH CHECK-IN SINCE ') + (frames[0] ? new Date(frames[0].time).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }).toUpperCase() : ''), 'tier') + text(s1, ty, 'NOW', 'tier', 'end')
   out.svg += `<path d="M${x0 - 10} ${head - 12}H${s1}" class="rule"/>`
   const ys = {}
   rows.forEach(([id], i) => (ys[id] = head + rh * (i + 0.5)))
@@ -514,14 +521,8 @@ export function skinDraw(a) {
   if (!SKIN) return false
   if (SKIN !== 'orbit') S.token++
   const [w, h] = a.viewport()
-  let t, out
-  try {
-    t = tree(a)
-    out = DRAW[SKIN](a, t, w, h)
-  } catch (e) {
-    document.title = 'ERR ' + e.message + ' ' + (e.stack || '').split('\n').slice(0, 3).join(' | ')
-    throw e
-  }
+  const t = tree(a)
+  const out = DRAW[SKIN](a, t, w, h)
   const nodes = document.getElementById('nodes'),
     focus = nodes.contains(document.activeElement)
   nodes.replaceChildren(...out.nodes)
