@@ -5,6 +5,8 @@ const NAMES = ['deck', 'orbit', 'flow', 'console']
 const asked = new URLSearchParams(location.search).get('skin')
 export const SKIN = NAMES.includes(asked) ? asked : null
 if (SKIN) document.documentElement.dataset.skin = SKIN
+addEventListener('error', (e) => (document.title = 'ERR ' + e.message + ' @' + e.lineno + ' ' + e.filename))
+addEventListener('unhandledrejection', (e) => (document.title = 'REJ ' + e.reason?.message + ' ' + String(e.reason?.stack || '').split('\n').slice(0, 3).join(' / ')))
 
 const PREFER = ['note-director', 'director-note', 'compute-director', 'director', 'ops-director']
 const PHONE_ORDER = ['compute-director', 'director', 'note-director', 'director-note', 'ops-director']
