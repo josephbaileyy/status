@@ -1439,7 +1439,8 @@ function orbit() {
           ? 90 + (k * (w - 180)) / (lanes - 1)
           : 120 + (k * (h - 230)) / (lanes - 1),
     start = mobile ? 150 : 230,
-    stop = mobile ? h - 50 : w - 50,
+    // The last step keeps room for its label before the step card.
+    stop = mobile ? h - 50 : w - 80,
     laneOf = (name) => Math.max(0, people.indexOf(name)),
     // On a phone a step's label sits below it, so a step that stays in the same lane
     // as the one before gets extra room to keep the label clear of the next node.
@@ -1568,16 +1569,20 @@ function orbit() {
     b.prepend(el('b', String(i + 1).padStart(2, '0')))
     b.setAttribute('aria-label', i + 1 + ' · ' + e.label)
   }
-  for (const [j, { name, xy, c, r, total }] of participants.entries()) {
+  // With five or more lanes on a wide screen, the people shrink so each name
+  // clears the next person's rings.
+  const tight = !mobile && lanes > 4
+  for (const [j, { name, xy, c, r: size, total }] of participants.entries()) {
     const [x, y] = xy,
+      r = tight ? Math.min(size, 11) : size,
       active = person ? name === person : n.roles.includes(name)
     svg +=
-      ring(x, y, r + 16, c, active ? 0.86 : 0.35, '1 4') +
+      (tight ? '' : ring(x, y, r + 16, c, active ? 0.86 : 0.35, '1 4')) +
       ring(x, y, r + 8, c, active ? 0.85 : 0.35) +
       circle(x, y, r + 1, c) +
       circle(x, y, r, '#0b1624') +
       circle(x, y, r - 1, c, active ? 0.25 : 0.09)
-    if (active) svg += ring(x, y, r + 21, c, 0.6, '15 24')
+    if (active) svg += ring(x, y, r + (tight ? 12 : 21), c, 0.6, '15 24')
     const glyph =
       name === 'Joseph Bailey'
         ? 'human'
@@ -1589,12 +1594,13 @@ function orbit() {
     const b = mark(
       xy,
       c,
-      r + 17,
+      r + (tight ? 11 : 17),
       name,
       () => follow(name),
       name === person,
       glyph,
     )
+    if (tight) b.classList.add('tight')
     b.title = name + ' · ' + total + ' steps'
   }
   if (!participants.length) {
