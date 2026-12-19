@@ -2268,3 +2268,4 @@ aside,
   .t-deck body.wide-now #legend { left: calc(var(--side) + 1% + 196px); }
   .t-deck body.wide-now #map:not(.story):not(.chronicle) #space::after { left: var(--side); }
 }
+.t-holo #sky, .t-glass #sky { pointer-events: none; }
