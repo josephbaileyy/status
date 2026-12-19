@@ -1454,7 +1454,7 @@ function orbit() {
     }
   })
   const spots = events.map((e, i) =>
-    people.length ? at(along(i), laneOf(e.roles[0])) : mobile ? [60, along(i)] : [along(i), h - 70],
+    people.length ? at(along(i), laneOf(e.roles[0])) : mobile ? [60, along(i)] : [along(i), h - 110],
   )
   const hubs = participants.map(({ xy, c, r }, j) => ['role' + j, ...xy, c, 2.4 * r])
   if (!hubs.length) hubs.push(['focus', w / 2, h / 2 - 40, '#2b5fa0', mobile ? 210 : 260])

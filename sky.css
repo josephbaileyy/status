@@ -2393,3 +2393,12 @@ dialog::after {
     grid-row: 4;
   }
 }
+
+/* Phone Now view: the map box is capped at 610px tall, so the zoom buttons
+   stay inside it rather than running into the map key below. */
+@media (max-width: 660px) {
+  .controls,
+  #motion {
+    top: min(calc(115vw + 14px), 556px);
+  }
+}
