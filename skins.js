@@ -377,37 +377,37 @@ function flow(a, t, w, h) {
       acc += (weight(id) / total) * 420
     }
     const yHub = Math.round((ys[lanes[0]] + ys[lanes.at(-1)]) / 2)
-    const trunk = 236
+    const trunk = 252
     if (desk) {
-      line(`M64 ${yHub}H146`, t.hub, a.colors(t.hub))
-      if (active(a, t, t.hub)) out.svg += packet(`M64 ${yHub}H146`, a.colors(t.hub), 2.2, 0)
+      line(`M60 ${yHub}H152`, t.hub, a.colors(t.hub))
+      if (active(a, t, t.hub)) out.svg += packet(`M60 ${yHub}H152`, a.colors(t.hub), 2.2, 0)
     }
     out.svg += `<path d="M${trunk} ${f1(ys[lanes[0]])}V${f1(ys[lanes.at(-1)])}" class="trunk"/>`
-    out.svg += `<path d="M${desk ? 174 : 74} ${yHub}H${trunk}" class="trunk"/>`
+    out.svg += `<path d="M${desk ? 200 : 60} ${yHub}H${trunk}" class="trunk"/>`
     lanes.forEach((id, li) => {
       const y = ys[id],
         c = a.colors(id),
         solo = t.solos.includes(id)
-      const feed = `M${desk ? 174 : 74} ${yHub}H${trunk}V${f1(y)}H${solo ? 316 : 286}`
-      line(`M${trunk} ${f1(y)}H${solo ? 316 : 286}`, id, c)
+      const feed = `M${desk ? 200 : 60} ${yHub}H${trunk}V${f1(y)}H${solo ? 330 : 300}`
+      line(`M${trunk} ${f1(y)}H${solo ? 330 : 300}`, id, c)
       if (active(a, t, id)) out.svg += packet(feed, c, 2.4, li * 0.6)
-      if (solo) return station(id, 316, y, '')
-      hubNode(id, 310, y, 'lab-a')
+      if (solo) return station(id, 330, y, '')
+      hubNode(id, 324, y, 'lab-a')
       const kids = t.down(id)
       if (!kids.length) return
-      const x0 = 420,
+      const x0 = 440,
         x1 = 950,
         step = kids.length > 1 ? (x1 - x0) / (kids.length - 1) : 0,
         alt = kids.length > 1 && step < 140
-      out.svg += `<path d="M334 ${f1(y)}H${kids.length > 1 ? x1 + 22 : x0 + 40}" stroke="${c}" class="bus"/>`
+      out.svg += `<path d="M348 ${f1(y)}H${kids.length > 1 ? x1 + 22 : x0 + 40}" stroke="${c}" class="bus"/>`
       kids.forEach((k, i) => {
         const x = kids.length > 1 ? x0 + i * step : x0
         station(k, x, y, alt && i % 2 ? 'lab-a' : '')
-        if (active(a, t, k)) out.svg += packet(`M334 ${f1(y)}H${f1(x)}`, a.colors(k), 1 + (x - 334) / 240, i * 0.5, 2.1)
+        if (active(a, t, k)) out.svg += packet(`M348 ${f1(y)}H${f1(x)}`, a.colors(k), 1 + (x - 348) / 240, i * 0.5, 2.1)
       })
     })
-    if (desk) hubNode(t.hub, 160, yHub)
-    hubNode('project', 46, yHub)
+    if (desk) hubNode(t.hub, 176, yHub)
+    hubNode('project', 36, yHub)
     return out
   }
   // Phone: the same flow turned downward, one column per team.

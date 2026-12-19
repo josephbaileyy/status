@@ -477,3 +477,9 @@
 [data-skin="console"] #legend {
   display: none;
 }
+@media (min-width: 961px) {
+  [data-skin="orbit"] aside,
+  [data-skin="flow"] aside {
+    width: 320px;
+  }
+}
