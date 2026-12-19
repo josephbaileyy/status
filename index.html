@@ -400,7 +400,7 @@ footer { margin-top: 18px; color: var(--muted); font-size: .74rem; }
   function renderHealth() {
     var s = $("health-s"), box = $("health"); box.textContent = "";
     s.hidden = !priv; if (!priv) return;
-    var h = priv.health || {}, ea = h.estimate_accuracy || {}, ar = h.account_runway || {}, sl = h.stalled_lanes || {}, dk = h.disk_free_gb || {};
+    var h = priv.health || {}, ea = h.estimate_accuracy || {}, ar = h.account_runway || {}, sl = h.stalled_lanes || {}, dk = h.disk_free_gb || {}, cw = h.cert_watcher || {};
     function tile(v, k, act, na, title) {
       var t = el("div", "tile" + (act ? " act" : "") + (na ? " na" : "")); t.appendChild(el("div", "v", v)); t.appendChild(el("div", "k", k));
       if (title) t.title = title; box.appendChild(t);
@@ -413,6 +413,8 @@ footer { margin-top: 18px; color: var(--muted); font-size: .74rem; }
     tile(String(names.length), names.length ? "stalled (error 3 h+ or idle 90 min+): " + names.join(", ") : "lanes stalled (error 3 h+ or idle 90 min+)", names.length >= ACT.stalled, false, str(sl.basis));
     var g = dk.value;
     tile(g == null ? "—" : Math.round(g) + " GB", "free disk" + (str(dk.where) ? ", " + str(dk.where).split(",")[0] : ""), g != null && g < ACT.disk_gb, g == null, str(dk.where));
+    var c = cw.count;
+    tile(c == null ? "—" : String(c), c ? "cert watcher alerts; last: " + str(cw.value) : "cert watcher alerts (owner ops)", !!c, c == null, str(cw.where));
   }
 
   /* ---------- 6. agents ---------- */
