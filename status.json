@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-19T20:27:30Z",
+ "heartbeat_utc": "2026-12-19T20:30:34Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -12,8 +12,8 @@
   {
    "label": "Version 2 product + tests on main",
    "original_utc": "2026-12-13",
-   "estimate_utc": "2026-12-19T20:00Z",
-   "estimate_note": "About half of v2 steps done; re-dating",
+   "estimate_utc": "2026-12-22T00:00Z",
+   "estimate_note": "Disk cleanup first; firm date Sun 4AM PT",
    "done_utc": "",
    "joseph": false
   },
