@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-19T17:44:13Z",
+ "heartbeat_utc": "2026-12-19T20:27:30Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -10,52 +10,52 @@
  "running": [],
  "milestones": [
   {
-   "label": "Estimator fix study: declaration to first results",
-   "original_utc": "2026-12-11",
-   "estimate_utc": "2026-12-19T18:00Z",
-   "estimate_note": "first results; verdict 20 Dec 00Z",
+   "label": "Version 2 product + tests on main",
+   "original_utc": "2026-12-13",
+   "estimate_utc": "2026-12-19T20:00Z",
+   "estimate_note": "About half of v2 steps done; re-dating",
    "done_utc": "",
    "joseph": false
   },
   {
-   "label": "Pilot of the one-measurement ensemble",
-   "original_utc": "2026-12-08T20:00Z",
-   "estimate_utc": "",
-   "estimate_note": "",
-   "done_utc": "2026-12-14T01:33:23Z",
+   "label": "Estimator fix study verdict",
+   "original_utc": "2026-12-11",
+   "estimate_utc": "2026-12-20T12:00Z",
+   "estimate_note": "First results still pending",
+   "done_utc": "",
    "joseph": false
   },
   {
    "label": "Estimator choice decided",
    "original_utc": "2026-12-11",
    "estimate_utc": "2026-12-21T00:00Z",
-   "estimate_note": "Not yet: yours after the 20 Dec verdict",
+   "estimate_note": "Yours after the 20 Dec verdict",
    "done_utc": "",
    "joseph": true
   },
   {
-   "label": "Version 2 product + tests on main",
-   "original_utc": "2026-12-13",
-   "estimate_utc": "2026-12-19T20:00Z",
-   "estimate_note": "Director estimate, at risk; firm 12-16",
+   "label": "Eavail139: about two thirds of steps done",
+   "original_utc": "2026-12-19",
+   "estimate_utc": "2026-12-20T12:00Z",
+   "estimate_note": "Next: software version check",
    "done_utc": "",
    "joseph": false
   },
   {
-   "label": "Allocation year ends",
-   "original_utc": "2027-01-19",
-   "estimate_utc": "2027-01-19",
-   "estimate_note": "",
+   "label": "NEUT investigation: first technical update",
+   "original_utc": "2026-12-19",
+   "estimate_utc": "2026-12-20T18:00Z",
+   "estimate_note": "Started 19 Dec",
    "done_utc": "",
    "joseph": false
   },
   {
-   "label": "Two/three-director rule (#1925) confirmed",
-   "original_utc": "2026-12-10",
+   "label": "Proton multiplicity scoped for v2.1",
+   "original_utc": "2026-12-20T18:00Z",
    "estimate_utc": "",
    "estimate_note": "",
-   "done_utc": "2026-12-09T20:21:01Z",
-   "joseph": true
+   "done_utc": "2026-12-19T20:17:00Z",
+   "joseph": false
   }
  ],
  "hierarchy": [
@@ -199,7 +199,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "139.57 MeV input rebuild",
    "doing": "F0 production results fetched and merged; waiting on the F0 ruling."
   },
@@ -208,7 +208,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "paused",
+   "state": "running",
    "area": "ensemble support packages",
    "doing": "LL5D new-set binding (#2285) passed checks; post-v2 test items next."
   },
@@ -235,7 +235,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "note-director",
-   "state": "running",
+   "state": "paused",
    "area": "note edits",
    "doing": "First-pass triage of the note review reports, for the note director."
   },
@@ -262,7 +262,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "ops-director",
-   "state": "running",
+   "state": "paused",
    "area": "always-on hosts, watchdogs, moves",
    "doing": "Back from its park under ops: fixing two checking tools."
   }
