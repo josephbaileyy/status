@@ -2350,3 +2350,13 @@ blockquote {
   border-left-color: var(--dim);
   color: #c9d4df;
 }
+/* The dialog scrolls, so its corner brackets sit just inside its edge
+   instead of 1px past it, which had added scrollbars. */
+dialog::before {
+  top: 0;
+  left: 0;
+}
+dialog::after {
+  bottom: 0;
+  right: 0;
+}
