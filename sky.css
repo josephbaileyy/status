@@ -2212,3 +2212,5 @@ aside,
 .t-lab #bars .past { background: #141414; }
 .t-lab #range::-webkit-slider-thumb { background: #141414; box-shadow: 0 0 0 4px #14141422; }
 .t-lab #latest { color: #141414; }
+.t-lab #miles li:not(.done):not(.mine) small { color: #4a463e; }
+.t-lab #miles li.mine small { color: #b5521f; }
