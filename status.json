@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-20T03:45:12Z",
+ "heartbeat_utc": "2026-12-20T04:44:36Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -82,7 +82,7 @@
    "role": "director",
    "host": "omni-fleet",
    "controlled_by": "-",
-   "state": "running",
+   "state": "paused",
    "area": "note and paper",
    "doing": "Moved off the VM to the fleet on 12-19; the Overleaf sync finished on 12-18."
   },
@@ -199,7 +199,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "paused",
+   "state": "running",
    "area": "139.57 MeV input rebuild",
    "doing": "F0 production results fetched and merged; waiting on the F0 ruling."
   },
@@ -235,7 +235,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "note-director",
-   "state": "paused",
+   "state": "running",
    "area": "note edits",
    "doing": "First-pass triage of the note review reports, for the note director."
   },
@@ -262,7 +262,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "ops-director",
-   "state": "paused",
+   "state": "running",
    "area": "always-on hosts, watchdogs, moves",
    "doing": "Back from its park under ops: fixing two checking tools."
   }
