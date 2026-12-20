@@ -1,11 +1,11 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-20T04:53:35Z",
+ "heartbeat_utc": "2026-12-20T06:26:25Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
   "state": "slipping",
-  "sentence": "NERSC work moved to Perlmutter GPU nodes; Perlmutter is back from maintenance since Wed 11 PM PT. v2 estimated Sat 19 Dec (Fri 18 is a stretch)."
+  "sentence": "Version 2 (product + tests on main): the Mon 21 Dec 4 PM PST estimate is being re-checked against the remaining NERSC runs; firm date by Sun 20 Dec 4 AM PST."
  },
  "running": [],
  "milestones": [
@@ -75,14 +75,14 @@
    "controlled_by": "-",
    "state": "running",
    "area": "status page, quota, idle lanes",
-   "doing": "Hourly page and checks; test-slot queue; scratch cleanup round 4 ready for its run."
+   "doing": "Hourly page and checks; test-slot queue; writer-loop limit fix installed."
   },
   {
    "name": "note-director",
    "role": "director",
    "host": "omni-fleet",
    "controlled_by": "-",
-   "state": "paused",
+   "state": "running",
    "area": "note and paper",
    "doing": "Moved off the VM to the fleet on 12-19; the Overleaf sync finished on 12-18."
   },
@@ -235,7 +235,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "note-director",
-   "state": "running",
+   "state": "paused",
    "area": "note edits",
    "doing": "First-pass triage of the note review reports, for the note director."
   },
