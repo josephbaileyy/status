@@ -687,10 +687,10 @@
         },
         {
           "id": "deadsetting",
-          "label": "Training setting bug",
+          "label": "Reporting a worse result",
           "date": "2026-08-09",
           "kind": "Story",
-          "title": "Training setting bug",
+          "title": "Reporting a worse result",
           "summary": "An agent found a training setting that never took effect, fixed it, then took back an overconfident claim.",
           "attribution": "From the agents’ own notes.",
           "sources": [
@@ -729,11 +729,38 @@
               "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/a6acb7ac1ac7bd92d3ce366b986edd267eb50d5c/docs/orchestration/OUTCOME-20261005-2d-fixed-truth-coverage-fail.md"
             }
           ]
+        },
+        {
+          "id": "stopped",
+          "label": "Stopped instead of guessing",
+          "date": "2026-10-22",
+          "kind": "Story",
+          "title": "Stopped instead of guessing",
+          "summary": "An agent flagged a problem for Joseph, a lead agent checked it first, and when a redo hit a number it couldn’t rebuild, the agent stopped and reported it.",
+          "attribution": "From the agents’ own notes.",
+          "sources": [
+            {
+              "label": "The stop report",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/state/2d-closeout/stageF/methods/re2/RE2-PARTC-STOP.md"
+            },
+            {
+              "label": "The lead agent’s recount",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/state/2d-closeout/stageF/methods/re1/RE1-REPORT-2-RULINGS.md"
+            },
+            {
+              "label": "Joseph’s decision",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/DECISION-20261023-joseph-2d-refined-integrate-ci.md"
+            },
+            {
+              "label": "Joseph adopts the redo",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/DECISION-20261024-joseph-adopt-re2-2d-refined.md"
+            }
+          ]
         }
       ],
       "investigations": [
         {
-          "title": "Fixing the June bump test",
+          "title": "A test that couldn’t fail",
           "people": [],
           "events": [
             {
@@ -757,19 +784,19 @@
               "roles": []
             }
           ],
-          "why": "A June test was set up wrong and could never fail. An agent noticed in October, and another agent re-ran it overnight.",
+          "why": "A June test could never fail. An agent noticed in October, and another agent ran a real test overnight.",
           "beats": [
             {
               "at": "Oct 12",
               "from": "note",
               "to": "joseph",
               "verb": "Found a problem",
-              "text": "The June test put its fake bump where there are no events, so nothing was added. It passed anyway.",
+              "text": "A June test hid a fake signal for the method to find, but put it where no data lands. Nothing was really hidden, so the test could never fail.",
               "quote": "needs Joseph’s ruling",
               "visual": {
                 "type": "code",
                 "lines": ["injected mean factor=1.0000"],
-                "label": "June’s log: 1.0000 means no change"
+                "label": "June’s log: 1.0000 means nothing was added"
               },
               "node": "closure"
             },
@@ -778,7 +805,7 @@
               "from": "joseph",
               "to": "note",
               "verb": "Joseph signed off",
-              "text": "Joseph agreed to drop that claim from the paper until there was a real test.",
+              "text": "Joseph agreed to take that claim out of the paper until there was a real test.",
               "quote": "Approved by Joseph 2026-10-12.",
               "node": "closure"
             },
@@ -787,7 +814,7 @@
               "from": "test",
               "to": "hpc",
               "verb": "Wrote the test plan",
-              "text": "Another agent wrote down the pass mark, then started the test two minutes later.",
+              "text": "Another agent set the pass mark before running anything, so nobody could move the goalposts later. Then it started the new test.",
               "quote": "The plan was not edited after submission.",
               "node": "closure"
             },
@@ -796,7 +823,7 @@
               "from": "hpc",
               "to": "test",
               "verb": "Test passed",
-              "text": "It ran for 37 minutes on 52 processors.",
+              "text": "This time the signal was really there, and the method found 82% of it. The pass mark was 80%, so it passed, just.",
               "quote": "so the verdict is PASS",
               "visual": {
                 "type": "meter",
@@ -849,12 +876,11 @@
               "from": "gpu",
               "to": "claude",
               "verb": "Found a mismatch",
-              "text": "It re-ran about 2 million events through the saved model, and the answers didn’t match.",
-              "quote": "Something else is different, and it is the weights.",
+              "text": "The agent re-checked the results with the saved copy of the AI model, and they didn’t match.",
               "visual": {
                 "type": "count",
                 "value": "87%",
-                "label": "biggest miss for one event"
+                "label": "biggest miss for one collision"
               },
               "node": "wrongcopy"
             },
@@ -863,8 +889,7 @@
               "from": "claude",
               "to": "joseph",
               "verb": "Checked its own fix",
-              "text": "The obvious one-line fix would have saved an untrained model. It caught that and asked Joseph which fix to use.",
-              "quote": "Verified before recommending option (1) rather than after.",
+              "text": "The quick fix would have saved a blank, untrained copy. The agent caught that before suggesting it, and asked Joseph which way to go.",
               "node": "wrongcopy"
             },
             {
@@ -872,8 +897,7 @@
               "from": "joseph",
               "to": "claude",
               "verb": "Joseph picked a fix",
-              "text": "Save the model that actually made the results.",
-              "quote": "Option (1) per Joseph: persist the final-epoch weights",
+              "text": "Joseph chose to save the exact model that made the results.",
               "node": "wrongcopy"
             },
             {
@@ -881,13 +905,7 @@
               "from": "claude",
               "to": "gpu",
               "verb": "Started the retrain",
-              "text": "The retrain was queued 29 minutes after the mismatch was found.",
-              "quote": "Re-run 56445883 submitted",
-              "visual": {
-                "type": "count",
-                "value": "29 min",
-                "label": "from finding it to the retrain"
-              },
+              "text": "Half an hour after spotting the problem, the agent had the fix running on the supercomputer.",
               "node": "wrongcopy"
             }
           ],
@@ -913,8 +931,8 @@
           }
         },
         {
-          "title": "Training setting bug",
-          "why": "A training setting looked like it was on but was never used. A Claude agent found it and a Codex agent tested it.",
+          "title": "Reporting a worse result",
+          "why": "A small test looked great. The full run came out worse, and the agent reported it as it was.",
           "people": [],
           "events": [
             {
@@ -928,7 +946,7 @@
               "from": "claude",
               "to": "codex",
               "verb": "Found a bug",
-              "text": "A setting that should slow training down was never used. It wrote the bug up and left the shared code alone for now.",
+              "text": "A training setting looked switched on but was never used. The agent wrote it up for the team instead of quietly changing code others relied on.",
               "quote": "Do not ‘fix’ this silently.",
               "node": "deadsetting"
             },
@@ -937,21 +955,15 @@
               "from": "codex",
               "to": "gpu",
               "verb": "Wrote a test",
-              "text": "Eight minutes later, the Codex agent had a test ready with the setting switched on.",
-              "visual": {
-                "type": "count",
-                "value": "8 min",
-                "label": "from bug report to test"
-              },
+              "text": "A second agent, a different AI, set up a test with the setting really switched on.",
               "node": "deadsetting"
             },
             {
               "at": "+11½ h",
               "from": "gpu",
               "to": "claude",
-              "verb": "Got results",
-              "text": "With the setting on, the test result was off by 1.2% instead of 34%.",
-              "quote": "a 29.4x improvement",
+              "verb": "Small test looked great",
+              "text": "The result had been 34% away from the right answer. With the setting on, the small test was only 1.2% away.",
               "visual": {
                 "type": "compare",
                 "items": [
@@ -965,9 +977,8 @@
               "at": "+31½ h",
               "from": "gpu",
               "to": "claude",
-              "verb": "Full run came back worse",
-              "text": "The full run was off by 3.6%, not 1.2%. It recorded the 3.6% as it was.",
-              "quote": "No averaging, no re-run past it, no band widening, nothing downstream.",
+              "verb": "Took back its claim",
+              "text": "The full-size run came back worse: 3.6% away, not 1.2%. The agent took back its claim and recorded 3.6% as it was, without re-running for a nicer number.",
               "visual": {
                 "type": "compare",
                 "arrow": true,
@@ -1024,12 +1035,7 @@
               "from": "gpu",
               "to": "codex",
               "verb": "Fixed a crash",
-              "text": "The runs crashed. The Codex agent fixed the launcher and restarted them 19 minutes later.",
-              "visual": {
-                "type": "count",
-                "value": "19 min",
-                "label": "from crash to restart"
-              },
+              "text": "The test runs crashed. The agent fixed the script that starts them and had them running again 19 minutes later.",
               "node": "twofixes"
             },
             {
@@ -1037,10 +1043,14 @@
               "from": "gpu",
               "to": "claude",
               "verb": "Read the results",
-              "text": "It started 34% off. Alone, fix 1 left it 22% off and fix 2 left it 14% off. Together, 1,472% off.",
+              "text": "The result started 34% away from the right answer. Each fix alone brought that down, to 22% or 14%. Both together sent it to 1,472%.",
               "visual": {
                 "type": "compare",
-                "items": [["Fix 1", "22%", "good"], ["Fix 2", "14%", "good"], ["Both", "1,472%", "alert"]]
+                "items": [
+                  ["Fix 1", "22%", "good"],
+                  ["Fix 2", "14%", "good"],
+                  ["Both", "1,472%", "alert"]
+                ]
               },
               "node": "twofixes"
             },
@@ -1048,9 +1058,9 @@
               "at": "+14½ h",
               "from": "claude",
               "to": null,
-              "verb": "Added a rule",
-              "text": "Test each fix on its own before combining them.",
-              "quote": "‘Both fixes help, so both fixes help more’ fails here by ~107x",
+              "verb": "Wrote down a rule",
+              "text": "It wrote down a rule for next time: test each fix on its own before combining them.",
+              "quote": "‘Both fixes help, so both fixes help more’ fails here",
               "node": "twofixes"
             }
           ],
@@ -1076,86 +1086,80 @@
           }
         },
         {
-          "title": "Checking the error ranges",
-          "why": "The agents checked whether their own error ranges were too small. They were, so they fixed them.",
+          "title": "Stopped instead of guessing",
+          "why": "An agent hit a number it couldn’t rebuild. It stopped and reported it instead of guessing.",
           "people": [],
           "events": [
             {
-              "id": "ranges",
+              "id": "stopped",
               "roles": []
             }
           ],
-          "beats": [
-            {
-              "at": "Oct 5",
-              "from": "joseph",
-              "to": "study",
-              "verb": "Asked",
-              "text": "Are the error ranges as wide as they should be? The agent wrote the pass mark before running anything.",
-              "quote": "recorded honestly whether it passes or fails",
-              "node": "ranges"
-            },
-            {
-              "at": "+12½ h",
-              "from": "hpc",
-              "to": "study",
-              "verb": "Test failed",
-              "text": "Across 100 fake experiments, ranges that should catch the right answer 95% of the time caught it 91%.",
-              "visual": {
-                "type": "meter",
-                "value": 91,
-                "mark": 95,
-                "note": "caught the answer · target 95%"
-              },
-              "node": "ranges"
-            },
-            {
-              "at": "+12¾ h",
-              "from": "review",
-              "to": "study",
-              "verb": "Second check",
-              "text": "A reviewer agent redid the math with its own code and found two mistakes in the write-up. They were fixed 13 minutes after the result.",
-              "quote": "found no BLOCK and two MAJOR. Both are fixed here",
-              "node": "ranges"
-            },
-            {
-              "at": "+33 h",
-              "from": "study",
-              "to": "joseph",
-              "verb": "Fixed",
-              "text": "The ranges were rebuilt and Joseph adopted them the next morning.",
-              "visual": {
-                "type": "check",
-                "label": "Fix adopted"
-              },
-              "node": "ranges"
-            }
-          ],
           "relay": {
-            "stats": "About 33 hours start to finish",
+            "stats": "About 36 hours start to finish",
             "actors": [
+              {
+                "id": "analysis",
+                "name": "Analysis agent",
+                "icon": "chip"
+              },
+              {
+                "id": "lead",
+                "name": "Lead agent",
+                "icon": "chip"
+              },
               {
                 "id": "joseph",
                 "name": "Joseph",
                 "icon": "human"
-              },
-              {
-                "id": "study",
-                "name": "Study agent",
-                "icon": "chip"
-              },
-              {
-                "id": "hpc",
-                "name": "Supercomputer",
-                "icon": "server"
-              },
-              {
-                "id": "review",
-                "name": "Reviewer agent",
-                "icon": "chip"
               }
             ]
-          }
+          },
+          "beats": [
+            {
+              "at": "Oct 22",
+              "from": "analysis",
+              "to": "lead",
+              "verb": "Spotted a problem",
+              "text": "Two ways of cleaning the data gave the same total. But split into 205 small pieces, 14 of them disagreed. It flagged that for Joseph instead of picking one itself.",
+              "visual": {
+                "type": "count",
+                "value": "14 of 205",
+                "label": "pieces that disagreed"
+              },
+              "node": "stopped"
+            },
+            {
+              "at": "+45 min",
+              "from": "lead",
+              "to": "joseph",
+              "verb": "Checked before asking",
+              "text": "Before going to Joseph, the lead agent recounted all 205 pieces itself. Then it gave him three options, and he chose to switch methods and redo the work.",
+              "quote": "All match the report.",
+              "node": "stopped"
+            },
+            {
+              "at": "+33 h",
+              "from": "analysis",
+              "to": "lead",
+              "verb": "Stopped instead of guessing",
+              "text": "The redo ran 35 steps, then hit one number it couldn’t rebuild. The agent stopped and reported the gap rather than fill it in.",
+              "quote": "nothing was repaired in place",
+              "node": "stopped"
+            },
+            {
+              "at": "+36 h",
+              "from": "lead",
+              "to": "joseph",
+              "verb": "Redo matched",
+              "text": "With the gap fixed, the work was run twice and every file was compared. All 66 matched, and Joseph adopted the new result.",
+              "visual": {
+                "type": "check",
+                "label": "66 of 66 files match"
+              },
+              "node": "stopped"
+            }
+          ]
         }
       ]
     }
