@@ -828,7 +828,8 @@
                 "type": "count",
                 "value": "2M",
                 "label": "events re-run"
-              }
+              },
+              "node": "wrongcopy"
             },
             {
               "who": "Agent",
@@ -839,7 +840,8 @@
                 "type": "count",
                 "value": "87%",
                 "label": "biggest miss for one event"
-              }
+              },
+              "node": "wrongcopy"
             },
             {
               "who": "Agent",
@@ -850,7 +852,8 @@
                 "type": "check",
                 "label": "Saved the wrong round",
                 "bad": true
-              }
+              },
+              "node": "wrongcopy"
             },
             {
               "who": "Agent",
@@ -860,7 +863,8 @@
               "visual": {
                 "type": "check",
                 "label": "Retrain ordered"
-              }
+              },
+              "node": "wrongcopy"
             }
           ]
         },
@@ -884,7 +888,8 @@
                 "type": "check",
                 "label": "Setting did nothing",
                 "bad": true
-              }
+              },
+              "node": "deadsetting"
             },
             {
               "who": "Agent",
@@ -897,7 +902,8 @@
                   ["Before", "34%"],
                   ["After", "3.6%"]
                 ]
-              }
+              },
+              "node": "deadsetting"
             },
             {
               "who": "Agent",
@@ -908,7 +914,8 @@
                 "type": "count",
                 "value": "1%",
                 "label": "one test run"
-              }
+              },
+              "node": "deadsetting"
             },
             {
               "who": "Agent",
@@ -918,7 +925,8 @@
               "visual": {
                 "type": "check",
                 "label": "Claim withdrawn"
-              }
+              },
+              "node": "deadsetting"
             }
           ]
         },
@@ -942,7 +950,8 @@
                 "type": "count",
                 "value": "34%",
                 "label": "miss to fix"
-              }
+              },
+              "node": "twofixes"
             },
             {
               "who": "Agent",
@@ -956,7 +965,8 @@
                   ["Fix 1", 22],
                   ["Fix 2", 14]
                 ]
-              }
+              },
+              "node": "twofixes"
             },
             {
               "who": "Agent",
@@ -967,7 +977,8 @@
                 "type": "count",
                 "value": "1,472%",
                 "label": "miss with both fixes"
-              }
+              },
+              "node": "twofixes"
             },
             {
               "who": "Agent",
@@ -977,7 +988,8 @@
               "visual": {
                 "type": "check",
                 "label": "New rule"
-              }
+              },
+              "node": "twofixes"
             }
           ]
         },
@@ -1001,7 +1013,8 @@
                 "type": "count",
                 "value": "100",
                 "label": "fake experiments"
-              }
+              },
+              "node": "ranges"
             },
             {
               "who": "Agent",
@@ -1013,7 +1026,8 @@
                 "value": 91,
                 "mark": 95,
                 "note": "caught the answer · target 95%"
-              }
+              },
+              "node": "ranges"
             },
             {
               "who": "Agent",
@@ -1024,7 +1038,8 @@
                 "type": "check",
                 "label": "Cause found",
                 "bad": true
-              }
+              },
+              "node": "ranges"
             },
             {
               "who": "Joseph Bailey",
@@ -1034,7 +1049,8 @@
               "visual": {
                 "type": "check",
                 "label": "Fix adopted"
-              }
+              },
+              "node": "ranges"
             }
           ]
         }
