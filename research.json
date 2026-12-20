@@ -669,186 +669,69 @@
           ],
           "limit": "Checked on one beam version.",
           "display": ["Check", "Exact match", "Quick fix vs new code"]
+        },
+        {
+          "id": "wrongcopy",
+          "label": "The wrong copy",
+          "date": "2026-08-07",
+          "kind": "Story",
+          "title": "The wrong copy",
+          "summary": "An agent rebuilt the results from the saved model and found they did not match.",
+          "attribution": "From the agents’ own notes.",
+          "sources": [
+            {
+              "label": "The finding",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/a6acb7ac1ac7bd92d3ce366b986edd267eb50d5c/docs/orchestration/FINDING-20260807-checkpoint-is-not-the-trained-model.md"
+            }
+          ]
+        },
+        {
+          "id": "deadsetting",
+          "label": "A setting that never ran",
+          "date": "2026-08-09",
+          "kind": "Story",
+          "title": "A setting that never ran",
+          "summary": "An agent found a training setting that never took effect, fixed it, then took back an overconfident claim.",
+          "attribution": "From the agents’ own notes.",
+          "sources": [
+            {
+              "label": "The issue",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/a6acb7ac1ac7bd92d3ce366b986edd267eb50d5c/docs/known-issues/ISSUE-38-dead-learning-rate-anneal.md"
+            }
+          ]
+        },
+        {
+          "id": "twofixes",
+          "label": "Two fixes, one blow-up",
+          "date": "2026-08-09",
+          "kind": "Story",
+          "title": "Two fixes, one blow-up",
+          "summary": "Agents tested two fixes alone and together, and wrote a rule from what they saw.",
+          "attribution": "From the agents’ own notes.",
+          "sources": [
+            {
+              "label": "The issue",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/a6acb7ac1ac7bd92d3ce366b986edd267eb50d5c/docs/known-issues/ISSUE-39-cold-model-fresh-split-diverges.md"
+            }
+          ]
+        },
+        {
+          "id": "ranges",
+          "label": "Too-narrow ranges",
+          "date": "2026-10-05",
+          "kind": "Story",
+          "title": "Too-narrow ranges",
+          "summary": "Agents checked how often their uncertainty ranges caught a known answer, reported a fail, and fixed the cause.",
+          "attribution": "From the agents’ own notes.",
+          "sources": [
+            {
+              "label": "The outcome",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/a6acb7ac1ac7bd92d3ce366b986edd267eb50d5c/docs/orchestration/OUTCOME-20261005-2d-fixed-truth-coverage-fail.md"
+            }
+          ]
         }
       ],
       "investigations": [
-        {
-          "title": "A wrong number",
-          "people": [
-            "Joseph Bailey",
-            "AI director",
-            "Audit agent",
-            "AI reviewer"
-          ],
-          "events": [
-            {
-              "id": "pion",
-              "roles": ["Joseph Bailey", "AI director"],
-              "exchange": true
-            },
-            {
-              "id": "sites",
-              "roles": ["Audit agent", "AI director"],
-              "exchange": true
-            },
-            {
-              "id": "count",
-              "roles": ["AI reviewer", "Audit agent", "AI director"],
-              "exchange": true
-            },
-            {
-              "id": "keep",
-              "roles": ["AI director", "Joseph Bailey"],
-              "exchange": true
-            },
-            {
-              "id": "reopen",
-              "roles": ["Joseph Bailey", "AI director"],
-              "exchange": true
-            },
-            {
-              "id": "pilot",
-              "roles": ["AI director"]
-            }
-          ],
-          "why": "An agent found a wrong number hiding in the code.",
-          "beats": [
-            {
-              "who": "Joseph Bailey",
-              "icon": "human",
-              "verb": "Asked",
-              "text": "Is the code using the right particle mass?",
-              "node": "pion",
-              "visual": {
-                "type": "compare",
-                "items": [
-                  ["In the code", "135"],
-                  ["Correct", "139.57"]
-                ]
-              }
-            },
-            {
-              "who": "Audit agent",
-              "icon": "chip",
-              "verb": "Searched",
-              "text": "Found the wrong number in seven places in the code.",
-              "node": "sites",
-              "visual": {
-                "type": "count",
-                "value": "7",
-                "label": "places in the code"
-              }
-            },
-            {
-              "who": "AI reviewer",
-              "icon": "lens",
-              "verb": "Double-checked",
-              "text": "Checked every particle to make sure the fix is safe.",
-              "node": "count",
-              "visual": {
-                "type": "count",
-                "value": "34.9M",
-                "label": "particles checked · 0 problems"
-              }
-            },
-            {
-              "who": "AI director",
-              "icon": "net",
-              "verb": "Fixed",
-              "text": "A test run with the right number passed its checks.",
-              "node": "pilot",
-              "visual": {
-                "type": "check",
-                "label": "Test run passed"
-              }
-            }
-          ]
-        },
-        {
-          "title": "A hidden mistake",
-          "people": ["Joseph Bailey", "AI director", "Analysis agent"],
-          "events": [
-            {
-              "id": "flag",
-              "roles": ["Analysis agent", "AI director"],
-              "exchange": true
-            },
-            {
-              "id": "switch",
-              "roles": ["Joseph Bailey", "AI director"],
-              "exchange": true
-            },
-            {
-              "id": "stop",
-              "roles": ["Analysis agent", "AI director"],
-              "exchange": true
-            },
-            {
-              "id": "report",
-              "roles": ["Analysis agent", "AI director"],
-              "exchange": true
-            },
-            {
-              "id": "decision",
-              "roles": ["AI director", "Joseph Bailey"],
-              "exchange": true
-            }
-          ],
-          "why": "The total looked right. An agent looked closer.",
-          "beats": [
-            {
-              "who": "Analysis agent",
-              "icon": "chip",
-              "verb": "Spotted",
-              "text": "The total matched, but 14 of 205 pieces were off.",
-              "node": "flag",
-              "visual": {
-                "type": "dots",
-                "total": 205,
-                "marked": 14,
-                "label": "Each dot is one piece of the result"
-              }
-            },
-            {
-              "who": "Joseph Bailey",
-              "icon": "human",
-              "verb": "Decided",
-              "text": "Fix the method and redo the result.",
-              "node": "switch",
-              "visual": {
-                "type": "check",
-                "label": "Redo it properly"
-              }
-            },
-            {
-              "who": "Analysis agent",
-              "icon": "chip",
-              "verb": "Stopped",
-              "text": "Hit a missing number and stopped instead of guessing.",
-              "node": "stop",
-              "visual": {
-                "type": "count",
-                "value": "35",
-                "label": "steps done, then a stop"
-              }
-            },
-            {
-              "who": "AI director",
-              "icon": "net",
-              "verb": "Checked",
-              "text": "Reran everything. The new result is closer to the published one.",
-              "node": "decision",
-              "visual": {
-                "type": "bars",
-                "label": "Pieces close to the published result",
-                "rows": [
-                  ["Before", 82.9],
-                  ["After", 86.8]
-                ]
-              }
-            }
-          ]
-        },
         {
           "title": "A planted test",
           "people": [],
@@ -926,158 +809,233 @@
           ]
         },
         {
-          "title": "Testing the tests",
-          "people": [
-            "Gemini agent",
-            "Coordinator",
-            "Review session",
-            "Claude agent",
-            "Codex A",
-            "Codex B"
-          ],
+          "title": "The wrong copy",
+          "why": "The saved model wasn’t the one that made the results.",
+          "people": [],
           "events": [
             {
-              "id": "parallel",
-              "roles": [
-                "Coordinator",
-                "Claude agent",
-                "Codex A",
-                "Codex B",
-                "Gemini agent"
-              ]
-            },
-            {
-              "id": "mutation",
-              "roles": ["Coordinator"]
-            },
-            {
-              "id": "fixture",
-              "roles": ["Coordinator"]
-            },
-            {
-              "id": "refute",
-              "roles": ["Review session"]
+              "id": "wrongcopy",
+              "roles": []
             }
           ],
-          "why": "Agents broke the code on purpose to see if the tests noticed.",
           "beats": [
             {
-              "who": "Four AI agents",
-              "icon": "net",
-              "verb": "Reviewed",
-              "text": "Four agents split up a review of the code.",
-              "node": "parallel",
+              "who": "Agent",
+              "icon": "chip",
+              "verb": "Checked",
+              "text": "Re-ran 2 million events through the saved model to make sure it matched.",
               "visual": {
                 "type": "count",
-                "value": "4",
-                "label": "agents, side by side"
+                "value": "2M",
+                "label": "events re-run"
               }
             },
             {
-              "who": "Coordinator",
+              "who": "Agent",
               "icon": "chip",
-              "verb": "Broke it",
-              "text": "Made six mistakes on purpose. The tests caught only two.",
-              "node": "mutation",
+              "verb": "Caught",
+              "text": "The totals matched, but single answers were off by up to 87%.",
               "visual": {
-                "type": "boxes",
-                "caught": 2,
-                "missed": 4
+                "type": "count",
+                "value": "87%",
+                "label": "biggest miss for one event"
               }
             },
             {
-              "who": "Coordinator",
+              "who": "Agent",
               "icon": "chip",
               "verb": "Found why",
-              "text": "The tests copied their own answer, so they always passed.",
-              "node": "fixture",
+              "text": "Training saved its best round, but the results came from its last round.",
               "visual": {
-                "type": "check",
-                "label": "Blind spot found",
-                "bad": true
+                "type": "compare",
+                "items": [
+                  ["Results used", "last"],
+                  ["File saved", "best"]
+                ]
               }
             },
             {
-              "who": "AI reviewer",
-              "icon": "lens",
-              "verb": "Checked the check",
-              "text": "A reviewer challenged the audit. The records settled it.",
-              "node": "refute",
+              "who": "Agent",
+              "icon": "chip",
+              "verb": "Held the line",
+              "text": "Kept the safety check on and called for a retrain that saves the right model.",
               "visual": {
                 "type": "check",
-                "label": "Audit confirmed"
+                "label": "Retrain ordered"
               }
             }
           ]
         },
         {
-          "title": "Too sure",
+          "title": "A setting that never ran",
+          "why": "A slow-down setting looked switched on, but it never ran.",
           "people": [],
           "events": [
             {
-              "id": "beam",
-              "roles": []
-            },
-            {
-              "id": "denom",
-              "roles": []
-            },
-            {
-              "id": "rescale",
-              "roles": []
-            },
-            {
-              "id": "exact",
+              "id": "deadsetting",
               "roles": []
             }
           ],
-          "why": "The result looked too certain. An agent found out why.",
           "beats": [
             {
               "who": "Agent",
               "icon": "chip",
-              "verb": "Noticed",
-              "text": "The result barely changed when the beam changed. Suspicious.",
-              "node": "beam",
+              "verb": "Found",
+              "text": "A setting meant to slow training down never actually ran.",
               "visual": {
-                "type": "count",
-                "value": "≈ 0",
-                "label": "change in the result"
-              }
-            },
-            {
-              "who": "Agent",
-              "icon": "chip",
-              "verb": "Found the cause",
-              "text": "Every test used the same beam count.",
-              "node": "denom",
-              "visual": {
-                "type": "count",
-                "value": "1",
-                "label": "count used for all 100 tests"
+                "type": "check",
+                "label": "Setting did nothing",
+                "bad": true
               }
             },
             {
               "who": "Agent",
               "icon": "chip",
               "verb": "Fixed",
-              "text": "Rescaled all 100 tests with numbers already saved.",
-              "node": "rescale",
+              "text": "With the setting really on, the result’s miss shrank from 34% to under 4%.",
               "visual": {
-                "type": "count",
-                "value": "100",
-                "label": "tests corrected"
+                "type": "compare",
+                "items": [
+                  ["Before", "34%"],
+                  ["After", "3.6%"]
+                ]
               }
             },
             {
               "who": "Agent",
               "icon": "chip",
-              "verb": "Proved",
-              "text": "Two different ways gave exactly the same answer.",
-              "node": "exact",
+              "verb": "Wondered",
+              "text": "One test run did even better, 1%. Was something different?",
+              "visual": {
+                "type": "count",
+                "value": "1%",
+                "label": "one test run"
+              }
+            },
+            {
+              "who": "Agent",
+              "icon": "chip",
+              "verb": "Took it back",
+              "text": "Two more runs showed the 1% was luck, so it withdrew its own claim.",
               "visual": {
                 "type": "check",
-                "label": "Exact match"
+                "label": "Claim withdrawn"
+              }
+            }
+          ]
+        },
+        {
+          "title": "Two fixes, one blow-up",
+          "why": "Two fixes each helped. Together they blew up.",
+          "people": [],
+          "events": [
+            {
+              "id": "twofixes",
+              "roles": []
+            }
+          ],
+          "beats": [
+            {
+              "who": "Agent",
+              "icon": "chip",
+              "verb": "Tested",
+              "text": "Tried two fixes for a result that missed by 34%.",
+              "visual": {
+                "type": "count",
+                "value": "34%",
+                "label": "miss to fix"
+              }
+            },
+            {
+              "who": "Agent",
+              "icon": "chip",
+              "verb": "Measured",
+              "text": "Each fix helped on its own.",
+              "visual": {
+                "type": "bars",
+                "label": "Miss with one fix",
+                "rows": [
+                  ["Fix 1", 22],
+                  ["Fix 2", 14]
+                ]
+              }
+            },
+            {
+              "who": "Agent",
+              "icon": "chip",
+              "verb": "Combined",
+              "text": "Both together made the miss 1,472%.",
+              "visual": {
+                "type": "count",
+                "value": "1,472%",
+                "label": "miss with both fixes"
+              }
+            },
+            {
+              "who": "Agent",
+              "icon": "chip",
+              "verb": "Wrote a rule",
+              "text": "Test every fix alone before stacking them.",
+              "visual": {
+                "type": "check",
+                "label": "New rule"
+              }
+            }
+          ]
+        },
+        {
+          "title": "Too-narrow ranges",
+          "why": "Agents tested their own error bars and reported a fail.",
+          "people": [],
+          "events": [
+            {
+              "id": "ranges",
+              "roles": []
+            }
+          ],
+          "beats": [
+            {
+              "who": "Agent",
+              "icon": "chip",
+              "verb": "Set the rule",
+              "text": "Wrote the pass mark before running 100 fake experiments with a known answer.",
+              "visual": {
+                "type": "count",
+                "value": "100",
+                "label": "fake experiments"
+              }
+            },
+            {
+              "who": "Agent",
+              "icon": "chip",
+              "verb": "Reported a fail",
+              "text": "Ranges meant to catch the answer 95% of the time caught it 91%.",
+              "visual": {
+                "type": "meter",
+                "value": 91,
+                "mark": 95,
+                "note": "caught the answer · target 95%"
+              }
+            },
+            {
+              "who": "Agent",
+              "icon": "chip",
+              "verb": "Found why",
+              "text": "The ranges were built slightly differently from the main result.",
+              "visual": {
+                "type": "check",
+                "label": "Cause found",
+                "bad": true
+              }
+            },
+            {
+              "who": "Joseph Bailey",
+              "icon": "human",
+              "verb": "Adopted",
+              "text": "Joseph approved the fixed ranges on 6 October.",
+              "visual": {
+                "type": "check",
+                "label": "Fix adopted"
               }
             }
           ]
