@@ -1,11 +1,11 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-20T06:26:25Z",
+ "heartbeat_utc": "2026-12-20T06:34:19Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
   "state": "slipping",
-  "sentence": "Version 2 (product + tests on main): the Mon 21 Dec 4 PM PST estimate is being re-checked against the remaining NERSC runs; firm date by Sun 20 Dec 4 AM PST."
+  "sentence": "Version 2 (product + tests on main): firm Mon 21 Dec 4 PM PST. F0 rows 5–6 move to v2.1; long-term-storage copies follow just after v2."
  },
  "running": [],
  "milestones": [
