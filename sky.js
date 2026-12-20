@@ -770,14 +770,30 @@ function draw() {
       'aria-label',
       roles[id][4] === 'human' ? name : name + (idle(id) ? ', paused' : ', running'),
     )
-    n.setAttribute('aria-pressed', id === selected)
+    // Pressed only while its details show: on a wide screen the bubble can be closed.
+    n.setAttribute('aria-pressed', id === selected && (bubble || !pop()))
     nodes.append(n)
   }
   if (focus)
-    nodes.querySelector('[aria-pressed=true]')?.focus({ preventScroll: true })
+    nodes.querySelector('[data-id="' + selected + '"]')?.focus({ preventScroll: true })
   $('sky').innerHTML = svg
   $('sky').setCurrentTime(0)
   motion()
+}
+// The bars behind the update slider. With more updates than the track has room
+// for, neighbouring updates share one bar (its height is their busiest moment),
+// so the chart never shrinks to nothing on a narrower screen.
+function updateBars(index) {
+  const room = Math.max(1, Math.floor(($('track').clientWidth - 12) / 3)),
+    per = Math.ceil(frames.length / room),
+    load = (f) => (f.tasks ? f.tasks.filter((t) => t[2] === 'running').length : running(f)),
+    bars = []
+  for (let i = 0; i < frames.length; i += per) {
+    const bar = el('i', null, i <= index ? 'past' : '')
+    bar.style.height = Math.max(...frames.slice(i, i + per).map(load)) * 2.6 + 'px'
+    bars.push(bar)
+  }
+  $('bars').replaceChildren(...bars)
 }
 function show(index) {
   if (storyMode || inTimeline) return
@@ -822,18 +838,7 @@ function show(index) {
     stamp.append(link)
   }
   $('stamp').replaceChildren(stamp, time(current))
-  $('bars').replaceChildren(
-    ...frames.map((f, i) => {
-      const bar = el('i', null, i <= index ? 'past' : '')
-      bar.style.height =
-        (f.tasks
-          ? f.tasks.filter((t) => t[2] === 'running').length
-          : running(f)) *
-          2.6 +
-        'px'
-      return bar
-    }),
-  )
+  updateBars(index)
   if (current.tasks) selected = 'project'
   if (current.focus) selected = current.focus
   else if (current === latest && $('stamp').dataset.archive === 'true')
@@ -1074,6 +1079,7 @@ space.addEventListener(
 window.addEventListener('resize', () => {
   fit()
   place()
+  if (!storyMode && !inTimeline && current) updateBars(frames.indexOf(current))
 })
 wide.onchange = () => {
   document.body.classList.toggle('wide-now', pop() && !$('digest').hidden)
@@ -1416,6 +1422,8 @@ function orbit() {
   const { events, people } = chapter,
     n = events[moment],
     count = events.length
+  // The key lists people and hand-offs only when this investigation has them.
+  $('map').classList.toggle('nopeople', !people.length)
   // Swimlanes: one lane per participant, steps in order along the lanes. On a wide
   // screen lanes are rows and time runs left to right; on a phone lanes are columns
   // and time runs down.

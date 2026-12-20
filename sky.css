@@ -1603,6 +1603,10 @@ nav button[hidden] {
 .story #legend .k-story {
   display: flex;
 }
+.story.nopeople #legend .k-story:nth-child(5),
+.story.nopeople #legend .k-story:nth-child(6) {
+  display: none;
+}
 .chronicle #legend {
   display: none;
 }
