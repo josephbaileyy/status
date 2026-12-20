@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-20T13:53:27Z",
+ "heartbeat_utc": "2026-12-20T14:44:48Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -21,8 +21,8 @@
   {
    "label": "Estimator fix study verdict",
    "original_utc": "2026-12-11",
-   "estimate_utc": "2026-12-20T12:00Z",
-   "estimate_note": "First results still pending",
+   "estimate_utc": "2026-12-20T20:00Z",
+   "estimate_note": "Moved from noon to 8 PM (work list date)",
    "done_utc": "",
    "joseph": false,
    "plain": "Verdict on the estimator fix"
@@ -39,8 +39,8 @@
   {
    "label": "Eavail139: about two thirds of steps done",
    "original_utc": "2026-12-19",
-   "estimate_utc": "2026-12-20T12:00Z",
-   "estimate_note": "Next: software version check",
+   "estimate_utc": "2026-12-20T20:00Z",
+   "estimate_note": "Overdue from noon; owner re-estimating",
    "done_utc": "",
    "joseph": false,
    "plain": "Energy result two-thirds done"
