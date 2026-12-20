@@ -827,7 +827,7 @@
               },
               {
                 "id": "hpc",
-                "name": "Perlmutter supercomputer",
+                "name": "Supercomputer",
                 "icon": "server"
               }
             ]
@@ -906,7 +906,7 @@
               },
               {
                 "id": "gpu",
-                "name": "GPU",
+                "name": "Supercomputer",
                 "icon": "server"
               }
             ]
@@ -993,7 +993,7 @@
               },
               {
                 "id": "gpu",
-                "name": "GPUs",
+                "name": "Supercomputer",
                 "icon": "server"
               }
             ]
@@ -1073,7 +1073,7 @@
               },
               {
                 "id": "gpu",
-                "name": "GPUs",
+                "name": "Supercomputer",
                 "icon": "server"
               },
               {
@@ -1155,7 +1155,7 @@
               },
               {
                 "id": "hpc",
-                "name": "Perlmutter supercomputer",
+                "name": "Supercomputer",
                 "icon": "server"
               },
               {

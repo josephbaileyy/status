@@ -1340,6 +1340,11 @@ function openStory(id) {
   $('range').setAttribute('aria-label', 'Investigation step')
   for (const [i, b] of [...$('topics').children].entries())
     b.setAttribute('aria-pressed', chapters[i] === chapter)
+  // On phones the picker scrolls sideways: keep the open story's name in view.
+  const tabs = $('topics'),
+    on = tabs.querySelector('[aria-pressed=true]')
+  if (on && tabs.scrollWidth > tabs.clientWidth)
+    tabs.scrollLeft = on.offsetLeft - (tabs.clientWidth - on.offsetWidth) / 2
   scene(
     Math.max(
       0,
@@ -1365,7 +1370,11 @@ function strips(c) {
       if (c.relay) {
         // Real hand-off: when it happened, who passed it to whom, and their own words.
         const meta = el('div', null, 'meta')
-        meta.append(el('time', b.at))
+        // On phones the story reads as a group chat: the sender's picture starts each message.
+        const av = el('i', null, 'av')
+        av.innerHTML = icon(actors.get(b.from)?.icon || 'chip')
+        card.classList.toggle('me', b.from === 'joseph')
+        meta.append(av, el('time', b.at))
         const route = el('span', null, 'route')
         route.append(el('b', name(b.from)))
         if (b.to && b.to !== b.from) route.append(el('i', '→'), el('b', name(b.to)))
@@ -1788,7 +1797,8 @@ function orbit() {
     if (tight && mobile && j % 2) b.classList.add('up')
     b.title = name + ' · ' + total + ' steps'
   }
-  if (!participants.length) {
+  // Story steps without a headline figure (the hand-off stories) draw no centre card.
+  if (!participants.length && n.display) {
     const card = el('div', null, 'core')
     const [label, value, caption] = n.display
     card.append(el('small', label), el('strong', value), el('p', caption))

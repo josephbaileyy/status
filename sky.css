@@ -2942,3 +2942,102 @@ dialog::after {
     transition: none;
   }
 }
+
+/* Phones: each story reads as a group chat between the agents, Joseph and the computers.
+   Messages arrive one after another; Joseph's sit on the right, like your own texts. */
+.beat .meta .av {
+  display: none;
+}
+@media (max-width: 660px) {
+  #topics:not([hidden]) {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    width: auto;
+    scrollbar-width: none;
+  }
+  #topics button {
+    flex: none;
+  }
+  #relay:not([hidden]) {
+    padding: 10px 5% 0;
+  }
+  #relay .actors {
+    display: none;
+  }
+  #relay .stats {
+    margin-top: 0;
+  }
+  #comic:not([hidden]) {
+    flex-direction: column;
+    overflow: visible;
+    scroll-snap-type: none;
+    gap: 12px;
+    padding: 14px 5% 12px;
+  }
+  .beat {
+    flex: none;
+    align-self: flex-start;
+    width: auto;
+    max-width: 90%;
+    gap: 8px;
+    padding: 12px 14px 14px;
+    border-radius: 4px 18px 18px 18px;
+    animation-delay: calc(var(--i) * 0.9s);
+  }
+  .beat.me {
+    align-self: flex-end;
+    border-radius: 18px 4px 18px 18px;
+    background: #10263d;
+    border-color: #24496d;
+  }
+  .beat.live {
+    border-color: var(--line);
+    box-shadow: none;
+  }
+  .beat.me.live {
+    border-color: #24496d;
+  }
+  .beat .meta {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .beat .meta .av {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid #2e4155;
+    color: var(--running);
+  }
+  .beat .meta .av svg {
+    width: 15px;
+    height: 15px;
+  }
+  .beat .meta time {
+    order: 3;
+    margin-left: auto;
+    white-space: nowrap;
+    font-size: 11.5px;
+  }
+  .beat .route {
+    font-size: 12.5px;
+    line-height: 1.3;
+  }
+  .beat h3 {
+    margin: 2px 0 0;
+    font-size: 17px;
+  }
+  .beat p {
+    font-size: 14.5px;
+  }
+  .vis {
+    min-height: 0;
+    padding: 10px 12px;
+  }
+  .vis > b {
+    font-size: 28px;
+  }
+}
