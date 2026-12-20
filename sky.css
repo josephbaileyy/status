@@ -3137,4 +3137,22 @@ dialog::after {
   #comic:not([hidden]) {
     padding-top: 16px;
   }
+  .beat {
+    gap: 10px;
+  }
+  .beat h3 {
+    margin: 4px 0 0;
+  }
+}
+@media (min-width: 661px) and (max-width: 1400px) {
+  .beat {
+    padding: 18px;
+  }
+  .beat h3 {
+    font-size: 20px;
+  }
+  .beat .meta {
+    font-size: 12px;
+    gap: 4px 8px;
+  }
 }
