@@ -1225,9 +1225,11 @@ function summary() {
       // One date per item; a moved date keeps the old one struck through beside it.
       const meta = el('small', (m.done ? 'Done ' : m.joseph ? "Joseph's call · " : '') + day(when(m)))
       if (m.planned && day(m.planned) !== day(when(m))) {
+        // Screen readers skip a label on <s>, so the struck date is hidden from them
+        // and spelled out in hidden text instead.
         const was = el('s', day(m.planned))
-        was.setAttribute('aria-label', 'planned for ' + day(m.planned))
-        meta.append(' ', was)
+        was.setAttribute('aria-hidden', 'true')
+        meta.append(' ', was, el('span', ', planned for ' + day(m.planned), 'vh'))
       }
       li.append(meta, el('span', m.label))
       return li
@@ -1292,7 +1294,10 @@ function commitStrip(rows) {
     const n = count.get(k) || 0
     const b = button(null, () => pick(k, b), marked.has(k) ? 'marked' : '')
     b.style.setProperty('--h', n ? 8 + (92 * Math.log1p(n)) / Math.log1p(most) + '%' : '0%')
-    b.setAttribute('aria-label', day(k) + ', ' + n + (n === 1 ? ' code change' : ' code changes'))
+    b.setAttribute(
+      'aria-label',
+      day(k) + ', ' + n + (n === 1 ? ' code change' : ' code changes') + (marked.has(k) ? ', research record' : ''),
+    )
     b.setAttribute('aria-pressed', 'false')
     b.tabIndex = -1
     return b
