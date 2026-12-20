@@ -806,7 +806,7 @@ function show(index) {
   history.replaceState(
     null,
     '',
-    current.rev ? '#check-' + current.rev : '#sessions',
+    current.rev && current !== latest ? '#check-' + current.rev : '#sessions',
   )
   slider.max = frames.length - 1
   slider.value = index
