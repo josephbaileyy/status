@@ -2422,3 +2422,17 @@ dialog::after {
   color: #6f8396;
   margin-left: 2px;
 }
+
+/* Wide Research view: when the step card scrolls, its Next button stays in view
+   at the bottom of the card instead of hiding below the fold. */
+@media (min-width: 961px) {
+  .story aside .cta {
+    position: sticky;
+    bottom: 16px;
+    z-index: 1;
+    box-shadow:
+      0 0 16px #7db3e840,
+      inset 0 0 12px #7db3e81a,
+      0 16px 0 16px #0c1118;
+  }
+}

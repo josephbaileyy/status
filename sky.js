@@ -1753,7 +1753,7 @@ function probe(n) {
       const a = data[i]
       buttons.forEach((b, j) => b.setAttribute('aria-pressed', j === i))
       out.textContent = cells
-        ? 'Cell ' +
+        ? 'Region ' +
           a[0] +
           ' · pT ' +
           a[1] +
