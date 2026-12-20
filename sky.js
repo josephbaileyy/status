@@ -1340,6 +1340,11 @@ function openStory(id) {
   $('range').setAttribute('aria-label', 'Investigation step')
   for (const [i, b] of [...$('topics').children].entries())
     b.setAttribute('aria-pressed', chapters[i] === chapter)
+  // On phones the picker scrolls sideways: keep the open story's name in view.
+  const tabs = $('topics'),
+    on = tabs.querySelector('[aria-pressed=true]')
+  if (on && tabs.scrollWidth > tabs.clientWidth)
+    tabs.scrollLeft = on.offsetLeft - (tabs.clientWidth - on.offsetWidth) / 2
   scene(
     Math.max(
       0,
