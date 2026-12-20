@@ -1,4 +1,8 @@
-import { createTimeline, taskMap } from './timeline.js'
+// timeline.js carries the same ?v= version as this file (set in research.html),
+// so a new release never pairs fresh code with a cached old module.
+const { createTimeline, taskMap } = await import(
+  './timeline.js' + new URL(import.meta.url).search
+)
 const $ = (id) => document.getElementById(id)
 const paths = {
   human: 'M8 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0M4 21v-2a8 6 0 0 1 16 0v2',
@@ -1426,7 +1430,8 @@ function orbit() {
         : mobile
           ? 90 + (k * (w - 180)) / (lanes - 1)
           : 120 + (k * (h - 230)) / (lanes - 1),
-    start = mobile ? 150 : 230,
+    // With no lanes there are no people at the top, so on a phone the steps start high.
+    start = mobile ? (people.length ? 150 : 70) : 230,
     // The last step keeps room for its label before the step card.
     stop = mobile ? h - 50 : w - 80,
     laneOf = (name) => Math.max(0, people.indexOf(name)),
@@ -1879,34 +1884,44 @@ async function load() {
   // is drawn first; the replay history and commit archive fill in when they land.
   const hash = location.hash.slice(1)
   const early = !hash || hash === 'sessions'
+  // A link to a Research step shows Research from the first frame, not the Now map,
+  // and opens the step as soon as the small research file lands.
+  let opened = false
+  if (!early && !/^(check-|commit-|latest$|\d{4}-)/.test(hash)) changeView('stories')
+  const researchReady = researchP.then((data) => {
+    if (data?.schema === 2) {
+      const { nodes, investigations } = data.projects[0]
+      const byId = new Map(nodes.map((n) => [n.id, n]))
+      chapters = investigations.map((c) => ({
+        ...c,
+        events: c.events.map((e) => ({ ...byId.get(e.id), ...e })),
+      }))
+      for (const c of chapters)
+        $('topics').append(button(c.title, () => openStory(c.events[0].id)))
+      $('stories').onclick = () => openStory(chapter?.events[moment].id)
+      if (storyMode && chapters.some((c) => c.events.some((n) => n.id === hash))) {
+        openStory(hash)
+        opened = true
+      }
+    } else $('stories').disabled = true
+  })
   if (early) {
     await refresh()
     // The check-in counts and change list stay hidden until the history lands.
     if (frames.length) sessions()
   }
-  const [data, archive, snapshots] = await Promise.all([
-    researchP,
+  const [, archive, snapshots] = await Promise.all([
+    researchReady,
     archiveP,
     historyP,
   ])
   frames = snapshots
   for (const f of frames) for (const id of Object.keys(f.agents || {})) ensureRole(id)
-  if (data?.schema === 2) {
-    const { nodes, investigations } = data.projects[0]
-    const byId = new Map(nodes.map((n) => [n.id, n]))
-    chapters = investigations.map((c) => ({
-      ...c,
-      events: c.events.map((e) => ({ ...byId.get(e.id), ...e })),
-    }))
-    for (const c of chapters)
-      $('topics').append(button(c.title, () => openStory(c.events[0].id)))
-  } else $('stories').disabled = true
   if (archive?.rows?.length) commitStrip(archive.rows)
   if (archive) timeline.init(archive, frames, chapters)
   else $('timeline').disabled = true
   $('network').onclick = () => sessions()
   $('timeline').onclick = () => timeline.open()
-  $('stories').onclick = () => openStory(chapter?.events[moment].id)
   // The early check-in is folded into the full history by refreshing again.
   latest = null
   if (early && current && !storyMode && !inTimeline) {
@@ -1914,11 +1929,13 @@ async function load() {
     await refresh()
     window.onhashchange = route
   } else if (!archive) {
-    if (chapters.length) openStory()
+    if (opened) fit()
+    else if (chapters.length) openStory()
     else sessions()
     await refresh()
   } else {
-    route()
+    // A step opened early stays as the visitor left it.
+    if (!opened) route()
     window.onhashchange = route
     await refresh()
   }
