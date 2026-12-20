@@ -1161,8 +1161,6 @@ function changeView(active) {
   // Research shows each story as a short row of panels, not the lane map.
   $('map').hidden = storyMode
   $('comic').hidden = $('storyRecord').hidden = !storyMode
-  $('relay').hidden = !storyMode || !chapter?.relay
-  if (!storyMode) relayStop()
   $('lede').textContent = ledes[active] || ledes.network
   $('map').classList.toggle('chronicle', inTimeline)
   $('map').classList.toggle('story', storyMode)
@@ -1364,8 +1362,6 @@ $('topics').addEventListener('scroll', topicsEdge, { passive: true })
 // A story as four short panels: who did what, a picture of it, and the record behind it.
 function strips(c) {
   const box = $('comic')
-  relayStop()
-  $('relay').hidden = !c.relay
   if (!c.beats) return box.replaceChildren()
   const nodes = new Map(chapters.flatMap((ch) => ch.events).map((n) => [n.id, n]))
   const actors = new Map((c.relay?.actors || []).map((a) => [a.id, a]))
@@ -1378,7 +1374,7 @@ function strips(c) {
       const card = el('article', null, 'beat')
       card.style.setProperty('--i', i)
       if (c.relay) {
-        // Real hand-off: when it happened, who passed it to whom, and their own words.
+        // When it happened and who acted, named by their job; the computers are places, not people.
         const meta = el('div', null, 'meta')
         // On phones the story reads as a group chat: the sender's picture starts each message.
         const av = el('i', null, 'av')
@@ -1387,7 +1383,6 @@ function strips(c) {
         meta.append(av, el('time', b.at))
         const route = el('span', null, 'route')
         route.append(el('b', name(b.from)))
-        if (b.to && b.to !== b.from) route.append(el('i', '→'), el('b', name(b.to)))
         meta.append(route)
         card.append(meta, el('h3', b.verb))
         if (b.visual) card.append(visual(b.visual))
@@ -1398,7 +1393,6 @@ function strips(c) {
           card.append(q)
         }
         card.append(el('p', b.text))
-        card.addEventListener('click', () => relayStep(i, true))
       } else {
         const who = el('div', null, 'who')
         who.innerHTML = '<i>' + icon(b.icon || 'chip') + '</i>'
@@ -1408,7 +1402,6 @@ function strips(c) {
       return card
     }),
   )
-  if (c.relay) relayDraw(c)
   box.scrollLeft = 0
   // One quiet link per story to the agents' own notes, from the first panel that has one.
   const src = c.beats
@@ -1440,98 +1433,8 @@ function strips(c) {
     line.append(b)
   }
 }
-// The hand-off strip: one circle per agent (or Joseph, or a computer); a glowing packet
-// travels between them, step by step, in the order the record shows.
-let relayTimer = null,
-  relayQuiet = 0,
-  relayAt = 0,
-  relayChapter = null,
-  storiesShown = 0
-function relayStop() {
-  clearInterval(relayTimer)
-  relayTimer = null
-}
-function relayDraw(c) {
-  relayChapter = c
-  const box = $('relay')
-  const row = el('div', null, 'actors')
-  for (const a of c.relay.actors) {
-    const d = el('div', null, 'actor')
-    d.dataset.id = a.id
-    d.innerHTML = '<i>' + icon(a.icon) + '</i>'
-    d.append(el('span', a.name))
-    row.append(d)
-  }
-  const packet = el('span', null, 'packet')
-  row.append(packet)
-  box.replaceChildren(row, el('p', c.relay.stats, 'stats'))
-  relayStep(0)
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
-    setTimeout(() => {
-      if (relayChapter !== c || relayTimer) return
-      // Play the hand-offs once and rest on the last panel, where the story ends.
-      relayTimer = setInterval(() => {
-        if (relayAt >= c.beats.length - 1) return relayStop()
-        relayStep(relayAt + 1)
-      }, 2600)
-    }, 1800)
-}
-function relayStep(i, byHand) {
-  const c = relayChapter
-  if (!c) return
-  if (byHand) relayStop()
-  relayAt = i
-  const b = c.beats[i]
-  const row = $('relay').querySelector('.actors')
-  if (!row) return
-  const cards = [...$('comic').children]
-  cards.forEach((card, k) => card.classList.toggle('live', k === i))
-  // Autoplay on phones brings the live panel into view (without counting as a swipe).
-  const box = $('comic')
-  if (!byHand && box.scrollWidth > box.clientWidth + 4 && cards[i]) {
-    relayQuiet = Date.now() + 900
-    box.scrollTo({ left: cards[i].offsetLeft - (box.clientWidth - cards[i].offsetWidth) / 2, behavior: 'smooth' })
-  }
-  const spot = (id) => row.querySelector('[data-id="' + id + '"]')
-  const from = spot(b.from),
-    to = spot(b.to || b.from)
-  row.querySelectorAll('.actor').forEach((a) => a.classList.toggle('on', a === from || a === to))
-  const packet = row.querySelector('.packet')
-  if (!from || !to) return
-  const base = row.getBoundingClientRect()
-  const at = (a) => {
-    const r = a.querySelector('i').getBoundingClientRect()
-    return [r.left + r.width / 2 - base.left, r.top + r.height / 2 - base.top]
-  }
-  const [x0, y0] = at(from),
-    [x1, y1] = at(to)
-  packet.classList.remove('go')
-  packet.style.transition = 'none'
-  packet.style.transform = 'translate(' + x0 + 'px,' + y0 + 'px)'
-  void packet.offsetWidth
-  packet.style.transition = ''
-  packet.classList.add('go')
-  packet.style.transform = 'translate(' + x1 + 'px,' + y1 + 'px)'
-}
-// On phones the panels swipe sideways: follow the panel in view.
-$('comic').addEventListener(
-  'scroll',
-  () => {
-    const box = $('comic')
-    if (!relayChapter || box.scrollWidth <= box.clientWidth + 4 || Date.now() < relayQuiet) return
-    const cards = [...box.children]
-    const mid = box.scrollLeft + box.clientWidth / 2
-    const k = cards.reduce((best, card, n) =>
-      Math.abs(card.offsetLeft + card.offsetWidth / 2 - mid) <
-      Math.abs(cards[best].offsetLeft + cards[best].offsetWidth / 2 - mid)
-        ? n
-        : best, 0)
-    if (k !== relayAt) relayStep(k, true)
-  },
-  { passive: true },
-)
-for (const kind of ['pointerdown', 'wheel', 'keydown'])
-  $('comic').addEventListener(kind, relayStop, { passive: true })
+// Counts story openings, so panels fade in for the first story only.
+let storiesShown = 0
 function visual(v) {
   const fig = el('figure', null, 'vis')
   if (!v) return fig

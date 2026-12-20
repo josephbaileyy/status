@@ -2787,90 +2787,10 @@ dialog::after {
   }
 }
 
-/* The hand-off strip above a story: who passed the work to whom, replayed in order. */
-#relay:not([hidden]) {
-  display: block;
-  padding: 22px 3% 0;
-}
-#relay .actors {
-  position: relative;
-  display: flex;
-  justify-content: space-between;
-  max-width: 760px;
-}
-#relay .actors::before {
-  content: '';
-  position: absolute;
-  left: 24px;
-  right: 24px;
-  top: 22px;
-  border-top: 1px dashed #2e4155;
-}
-#relay .actor {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 7px;
-  width: 92px;
-  text-align: center;
-  font-size: 12.5px;
-  line-height: 1.25;
-  color: var(--dim);
-  transition: color 0.3s;
-}
-#relay .actor i {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 1px solid #2e4155;
-  background: var(--bg, #05090f);
-  color: var(--dim);
-  transition: border-color 0.3s, color 0.3s, box-shadow 0.3s;
-}
-#relay .actor svg {
-  width: 20px;
-  height: 20px;
-}
-#relay .actor.on {
-  color: #e8eef5;
-}
-#relay .actor.on i {
-  border-color: var(--running);
-  color: var(--running);
-  box-shadow: 0 0 18px #3ee6a033;
-}
-#relay .packet {
-  position: absolute;
-  left: -6px;
-  top: -6px;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 12px var(--accent), 0 0 26px var(--accent);
-  pointer-events: none;
-  z-index: 2;
-}
-#relay .packet.go {
-  transition: transform 1.1s cubic-bezier(0.5, 0, 0.3, 1);
-}
-#relay .stats {
-  margin-top: 12px;
-  font-family: var(--mono, ui-monospace, monospace);
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  color: var(--dim);
-}
+/* Story panels. */
 .beat {
   cursor: default;
   transition: border-color 0.3s, box-shadow 0.3s;
-}
-.beat.live {
-  border-color: #3b6ea0;
-  box-shadow: 0 0 0 1px #3b6ea055, 0 8px 30px #0b2a4a55;
 }
 .beat .meta {
   display: flex;
@@ -2921,29 +2841,8 @@ dialog::after {
 .vis.code {
   justify-content: center;
 }
-@media (max-width: 660px) {
-  #relay:not([hidden]) {
-    padding: 16px 5% 0;
-  }
-  #relay .actor {
-    width: 76px;
-    font-size: 11.5px;
-  }
-  #relay .actor i {
-    width: 38px;
-    height: 38px;
-  }
-  #relay .actors::before {
-    top: 19px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  #relay .packet.go {
-    transition: none;
-  }
-}
 
-/* Phones: each story reads as a group chat between the agents, Joseph and the computers.
+/* Phones: each story reads as a group chat between the agents and Joseph.
    Messages arrive one after another; Joseph's sit on the right, like your own texts. */
 .beat .meta .av {
   display: none;
@@ -2957,15 +2856,6 @@ dialog::after {
   }
   #topics button {
     flex: none;
-  }
-  #relay:not([hidden]) {
-    padding: 10px 5% 0;
-  }
-  #relay .actors {
-    display: none;
-  }
-  #relay .stats {
-    margin-top: 0;
   }
   #comic:not([hidden]) {
     flex-direction: column;
@@ -2988,13 +2878,6 @@ dialog::after {
     align-self: flex-end;
     border-radius: 18px 4px 18px 18px;
     background: #10263d;
-    border-color: #24496d;
-  }
-  .beat.live {
-    border-color: var(--line);
-    box-shadow: none;
-  }
-  .beat.me.live {
     border-color: #24496d;
   }
   .beat .meta {
@@ -3130,9 +3013,6 @@ dialog::after {
 @media (min-width: 661px) {
   #storyRecord .next {
     margin-left: auto;
-  }
-  #relay:not([hidden]) {
-    padding-top: 14px;
   }
   #comic:not([hidden]) {
     padding-top: 16px;
