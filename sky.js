@@ -1420,7 +1420,9 @@ function strips(c) {
   // The next story sits where the reader finishes, so nobody has to go back up to the picker.
   const next = chapters[(chapters.indexOf(c) + 1) % chapters.length]
   if (next && next !== c) {
-    const b = el('button', 'Next story →', 'next')
+    // Say where the button goes; after the last story it starts the set again.
+    const last = chapters.indexOf(next) === 0
+    const b = el('button', (last ? 'Start again: ' : 'Next: ') + next.title + ' →', 'next')
     b.type = 'button'
     b.onclick = () => {
       openStory(next.events[0].id)
@@ -1526,8 +1528,10 @@ function visual(v) {
   fig.classList.add(v.type)
   if (v.type === 'compare') {
     // Items may carry their own tone (side by side, no arrows); otherwise it's before → after.
+    // A pair that keeps its own tones can still read as before → after (arrow: true).
+    if (v.items.length > 2) fig.classList.add('many')
     v.items.forEach(([k, val, tone], i) => {
-      if (i && !tone) fig.append(el('span', '→', 'to'))
+      if (i && (!tone || v.arrow)) fig.append(el('span', '→', 'to'))
       const d = el('div', null, tone || (i ? 'good' : 'bad'))
       d.append(el('b', val), el('small', k))
       fig.append(d)
@@ -1570,6 +1574,8 @@ function visual(v) {
     const mark = el('i')
     mark.style.left = v.mark + '%'
     track.append(fill, mark)
+    // A result that falls short of its mark must not look like a pass.
+    fig.classList.toggle('short', v.value < v.mark)
     fig.append(el('b', v.value + '%'), track, el('small', v.note || v.label + ' · pass mark ' + v.mark + '%'))
   } else if (v.type === 'code') {
     const pre = el('pre')

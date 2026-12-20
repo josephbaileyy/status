@@ -970,9 +970,10 @@
               "quote": "No averaging, no re-run past it, no band widening, nothing downstream.",
               "visual": {
                 "type": "compare",
+                "arrow": true,
                 "items": [
-                  ["Expected", "1.2%"],
-                  ["Real run", "3.6%"]
+                  ["Expected", "1.2%", "plain"],
+                  ["Real run", "3.6%", "alert"]
                 ]
               },
               "node": "deadsetting"
