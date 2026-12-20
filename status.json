@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-20T21:23:15Z",
+ "heartbeat_utc": "2026-12-20T22:25:22Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -21,8 +21,8 @@
   {
    "label": "Estimator fix study verdict",
    "original_utc": "2026-12-11",
-   "estimate_utc": "2026-12-20T20:00Z",
-   "estimate_note": "Moved from noon to 8 PM (work list date)",
+   "estimate_utc": "2026-12-20T23:30Z",
+   "estimate_note": "Verdict given; done when record merges",
    "done_utc": "",
    "joseph": false,
    "plain": "Verdict on the estimator fix"
