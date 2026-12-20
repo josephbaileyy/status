@@ -757,19 +757,19 @@
               "roles": []
             }
           ],
-          "why": "June’s test planted nothing. Agents caught it and ran a real one overnight.",
+          "why": "A June test was set up wrong and could never fail. An agent noticed in October, and another agent re-ran it overnight.",
           "beats": [
             {
               "at": "Oct 12",
               "from": "note",
               "to": "joseph",
-              "verb": "Spotted",
-              "text": "June’s test put its planted bump where no events are, so it planted nothing. It had still passed.",
+              "verb": "Found a problem",
+              "text": "The June test put its fake bump where there are no events, so nothing was added. It passed anyway.",
               "quote": "needs Joseph’s ruling",
               "visual": {
                 "type": "code",
                 "lines": ["injected mean factor=1.0000"],
-                "label": "June’s run log: nothing changed"
+                "label": "June’s log: 1.0000 means no change"
               },
               "node": "closure"
             },
@@ -777,8 +777,8 @@
               "at": "+24 min",
               "from": "joseph",
               "to": "note",
-              "verb": "Approved",
-              "text": "Joseph approved narrowing the paper’s claim until a real test exists.",
+              "verb": "Joseph signed off",
+              "text": "Joseph agreed to drop that claim from the paper until there was a real test.",
               "quote": "Approved by Joseph 2026-10-12.",
               "node": "closure"
             },
@@ -786,8 +786,8 @@
               "at": "+46 min",
               "from": "test",
               "to": "hpc",
-              "verb": "Set the bar first",
-              "text": "A second agent wrote the pass mark, then sent the real test to the supercomputer 2 minutes later.",
+              "verb": "Wrote the test plan",
+              "text": "Another agent wrote down the pass mark, then started the test two minutes later.",
               "quote": "The plan was not edited after submission.",
               "node": "closure"
             },
@@ -795,8 +795,8 @@
               "at": "+12 h",
               "from": "hpc",
               "to": "test",
-              "verb": "Passed",
-              "text": "It ran 37 minutes on 52 processors overnight.",
+              "verb": "Test passed",
+              "text": "It ran for 37 minutes on 52 processors.",
               "quote": "so the verdict is PASS",
               "visual": {
                 "type": "meter",
@@ -808,7 +808,7 @@
             }
           ],
           "relay": {
-            "stats": "12 hours · 2 agents, Joseph and a supercomputer",
+            "stats": "About 12 hours start to finish",
             "actors": [
               {
                 "id": "note",
@@ -835,7 +835,7 @@
         },
         {
           "title": "The wrong copy",
-          "why": "The saved model wasn’t the one that made the results. Fixed in 29 minutes.",
+          "why": "The saved model wasn’t the one that produced the results. The agent and Joseph sorted it out in about half an hour.",
           "people": [],
           "events": [
             {
@@ -848,8 +848,8 @@
               "at": "Aug 7",
               "from": "gpu",
               "to": "claude",
-              "verb": "Checked",
-              "text": "Re-ran about 2 million events through the saved model. The answers didn’t match.",
+              "verb": "Found a mismatch",
+              "text": "It re-ran about 2 million events through the saved model, and the answers didn’t match.",
               "quote": "Something else is different, and it is the weights.",
               "visual": {
                 "type": "count",
@@ -863,7 +863,7 @@
               "from": "claude",
               "to": "joseph",
               "verb": "Checked its own fix",
-              "text": "The obvious one-line fix would have saved an untrained model. It caught that, then asked Joseph.",
+              "text": "The obvious one-line fix would have saved an untrained model. It caught that and asked Joseph which fix to use.",
               "quote": "Verified before recommending option (1) rather than after.",
               "node": "wrongcopy"
             },
@@ -871,8 +871,8 @@
               "at": "+22 min",
               "from": "joseph",
               "to": "claude",
-              "verb": "Decided",
-              "text": "Joseph chose the fix: save the model that actually made the results.",
+              "verb": "Joseph picked a fix",
+              "text": "Save the model that actually made the results.",
               "quote": "Option (1) per Joseph: persist the final-epoch weights",
               "node": "wrongcopy"
             },
@@ -880,19 +880,19 @@
               "at": "+29 min",
               "from": "claude",
               "to": "gpu",
-              "verb": "Re-ran",
-              "text": "The fixed retrain went to the GPU.",
+              "verb": "Started the retrain",
+              "text": "The retrain was queued 29 minutes after the mismatch was found.",
               "quote": "Re-run 56445883 submitted",
               "visual": {
                 "type": "count",
                 "value": "29 min",
-                "label": "problem to fix"
+                "label": "from finding it to the retrain"
               },
               "node": "wrongcopy"
             }
           ],
           "relay": {
-            "stats": "29 minutes from problem to fix · a Claude agent, Joseph and a GPU",
+            "stats": "About 30 minutes start to finish",
             "actors": [
               {
                 "id": "claude",
@@ -914,7 +914,7 @@
         },
         {
           "title": "A setting that never ran",
-          "why": "A training setting looked on but never ran. A Claude agent and a Codex agent tracked it down.",
+          "why": "A training setting looked like it was on but was never used. A Claude agent found it and a Codex agent tested it.",
           "people": [],
           "events": [
             {
@@ -927,8 +927,8 @@
               "at": "Aug 9",
               "from": "claude",
               "to": "codex",
-              "verb": "Found",
-              "text": "A setting meant to slow training down never ran. It logged the bug instead of quietly changing shared code.",
+              "verb": "Found a bug",
+              "text": "A setting that should slow training down was never used. It wrote the bug up and left the shared code alone for now.",
               "quote": "Do not ‘fix’ this silently.",
               "node": "deadsetting"
             },
@@ -936,12 +936,12 @@
               "at": "+8 min",
               "from": "codex",
               "to": "gpu",
-              "verb": "Built a test",
-              "text": "The Codex agent wrote a test run with the setting truly on, ready 8 minutes after the bug report.",
+              "verb": "Wrote a test",
+              "text": "Eight minutes later, the Codex agent had a test ready with the setting switched on.",
               "visual": {
                 "type": "count",
                 "value": "8 min",
-                "label": "bug report to new test"
+                "label": "from bug report to test"
               },
               "node": "deadsetting"
             },
@@ -949,8 +949,8 @@
               "at": "+11½ h",
               "from": "gpu",
               "to": "claude",
-              "verb": "Measured",
-              "text": "In the test, the result’s miss fell from 34% to 1.2%.",
+              "verb": "Got results",
+              "text": "With the setting on, the test result was off by 1.2% instead of 34%.",
               "quote": "a 29.4x improvement",
               "visual": {
                 "type": "compare",
@@ -965,8 +965,8 @@
               "at": "+31½ h",
               "from": "gpu",
               "to": "claude",
-              "verb": "Reported the gap",
-              "text": "The real run missed by 3.6%, not 1.2%. It wrote that down instead of smoothing it over.",
+              "verb": "Full run came back worse",
+              "text": "The full run was off by 3.6%, not 1.2%. It recorded the 3.6% as it was.",
               "quote": "No averaging, no re-run past it, no band widening, nothing downstream.",
               "visual": {
                 "type": "compare",
@@ -979,7 +979,7 @@
             }
           ],
           "relay": {
-            "stats": "31 hours · a Claude agent, a Codex agent and GPUs",
+            "stats": "About 31 hours start to finish",
             "actors": [
               {
                 "id": "claude",
@@ -1001,7 +1001,7 @@
         },
         {
           "title": "Two fixes, one blow-up",
-          "why": "Two fixes each helped. Together they blew up.",
+          "why": "Two fixes each helped on their own. Used together, they broke the result.",
           "people": [],
           "events": [
             {
@@ -1014,12 +1014,12 @@
               "at": "Aug 9",
               "from": "codex",
               "to": "gpu",
-              "verb": "Sent the tests",
-              "text": "Sent three test runs to the GPUs: fix 1, fix 2, and both together. The result to fix missed by 34%.",
+              "verb": "Started three tests",
+              "text": "Fix 1, fix 2, and both together, on a result that was off by 34%.",
               "visual": {
                 "type": "count",
                 "value": "34%",
-                "label": "miss to fix"
+                "label": "off before any fix"
               },
               "node": "twofixes"
             },
@@ -1027,12 +1027,12 @@
               "at": "+4¾ h",
               "from": "gpu",
               "to": "codex",
-              "verb": "Recovered",
-              "text": "The runs crashed. The Codex agent repaired the launcher and resubmitted 19 minutes later.",
+              "verb": "Fixed a crash",
+              "text": "The runs crashed. The Codex agent fixed the launcher and restarted them 19 minutes later.",
               "visual": {
                 "type": "count",
                 "value": "19 min",
-                "label": "crash to relaunch"
+                "label": "from crash to restart"
               },
               "node": "twofixes"
             },
@@ -1041,7 +1041,7 @@
               "from": "gpu",
               "to": "claude",
               "verb": "Read the results",
-              "text": "Each fix alone helped (22% and 14%). Both together made the miss 1,472%.",
+              "text": "Alone, the fixes left it 22% and 14% off. Together, 1,472% off.",
               "visual": {
                 "type": "code",
                 "lines": [
@@ -1049,7 +1049,7 @@
                   "cold_fixed_split   dev -0.1381",
                   "cold_fresh_split   dev +14.7187  (diverges)"
                 ],
-                "label": "the agent’s own readout"
+                "label": "from the agent’s results"
               },
               "node": "twofixes"
             },
@@ -1057,14 +1057,14 @@
               "at": "+14½ h",
               "from": "claude",
               "to": null,
-              "verb": "Wrote a rule",
-              "text": "Test every fix alone before stacking them.",
+              "verb": "Added a rule",
+              "text": "Test each fix on its own before combining them.",
               "quote": "‘Both fixes help, so both fixes help more’ fails here by ~107x",
               "node": "twofixes"
             }
           ],
           "relay": {
-            "stats": "14 hours · a Codex agent ran it, a Claude agent read it",
+            "stats": "About 14 hours start to finish",
             "actors": [
               {
                 "id": "codex",
@@ -1086,7 +1086,7 @@
         },
         {
           "title": "Too-narrow ranges",
-          "why": "Agents tested their own error ranges, reported a fail, and fixed it.",
+          "why": "The agents checked whether their own error ranges were too small. They were, so they fixed them.",
           "people": [],
           "events": [
             {
@@ -1100,7 +1100,7 @@
               "from": "joseph",
               "to": "study",
               "verb": "Asked",
-              "text": "Joseph handed off one question: are the error ranges as wide as they claim? The agent wrote the pass mark before any run.",
+              "text": "Are the error ranges as wide as they should be? The agent wrote the pass mark before running anything.",
               "quote": "recorded honestly whether it passes or fails",
               "node": "ranges"
             },
@@ -1108,8 +1108,8 @@
               "at": "+12½ h",
               "from": "hpc",
               "to": "study",
-              "verb": "Reported a fail",
-              "text": "After 100 fake experiments, ranges meant to catch the answer 95% of the time caught it 91%.",
+              "verb": "Test failed",
+              "text": "Across 100 fake experiments, ranges that should catch the right answer 95% of the time caught it 91%.",
               "visual": {
                 "type": "meter",
                 "value": 91,
@@ -1122,8 +1122,8 @@
               "at": "+12¾ h",
               "from": "review",
               "to": "study",
-              "verb": "Double-checked",
-              "text": "A second agent redid the math with its own code and found two mistakes in the write-up. Both were fixed 13 minutes after the result.",
+              "verb": "Second check",
+              "text": "A reviewer agent redid the math with its own code and found two mistakes in the write-up. They were fixed 13 minutes after the result.",
               "quote": "found no BLOCK and two MAJOR. Both are fixed here",
               "node": "ranges"
             },
@@ -1132,7 +1132,7 @@
               "from": "study",
               "to": "joseph",
               "verb": "Fixed",
-              "text": "Agents rebuilt the ranges the way the main result is built, and Joseph adopted them the next morning.",
+              "text": "The ranges were rebuilt and Joseph adopted them the next morning.",
               "visual": {
                 "type": "check",
                 "label": "Fix adopted"
@@ -1141,7 +1141,7 @@
             }
           ],
           "relay": {
-            "stats": "33 hours · 2 agents, Joseph and a supercomputer",
+            "stats": "About 33 hours start to finish",
             "actors": [
               {
                 "id": "joseph",

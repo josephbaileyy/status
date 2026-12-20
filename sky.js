@@ -1123,7 +1123,7 @@ const date = (n) =>
     : 'Overview'
 const ledes = {
   network: 'Joseph Bailey leads these AI agents on neutrino research, around the clock. Each circle is one agent.',
-  stories: 'Five questions Joseph and the agents worked through, one step at a time.',
+  stories: 'Real examples from the agents’ records.',
   timeline: 'Every change to the research code since April.',
 }
 // Why each Research investigation matters, in one line. It replaces the lede while the
