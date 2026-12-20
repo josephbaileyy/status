@@ -3094,6 +3094,9 @@ dialog::after {
 .vis.meter.short .track span {
   background: var(--alert);
 }
+.vis.compare.many {
+  align-items: flex-start;
+}
 .vis.compare.many b {
   font-size: 24px;
 }
