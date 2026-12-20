@@ -90,7 +90,7 @@ const roles = {
     526,
     74,
     "Joseph's assistant",
-    "Passes Joseph's requests to the other AIs.",
+    "Passes Joseph's requests to the other agents.",
     'net',
     '#8ebdff',
   ],
@@ -810,7 +810,7 @@ function show(index) {
   $('totals').textContent = current.tasks
     ? current.tasks.length + ' tasks'
     : running(current) +
-      ' AIs running · ' +
+      ' agents running · ' +
       (channels().length - running(current)) +
       ' paused'
   if (current.rev) {
@@ -1102,7 +1102,7 @@ const date = (n) =>
       })
     : 'Overview'
 const ledes = {
-  network: 'Joseph Bailey and AI agents study how neutrinos collide with matter. Each circle is one AI, led by Joseph.',
+  network: 'Joseph Bailey and AI agents study how neutrinos collide with matter. Each circle is one agent, led by Joseph.',
   stories: 'Five questions Joseph and the agents worked through, one step at a time.',
   timeline: 'Every change to the research code since April.',
 }
@@ -1159,7 +1159,7 @@ function summary() {
   const parts = [
     live,
     el('span', 'Updated ' + now.time.slice(11, 16) + ' UTC', 'now'),
-    el('span', count + ' AIs running · ' + (Object.keys(now.agents).length - count) + ' paused', 'now count'),
+    el('span', count + ' agents running · ' + (Object.keys(now.agents).length - count) + ' paused', 'now count'),
   ]
   $('pulse').replaceChildren(...parts)
   markTime()
