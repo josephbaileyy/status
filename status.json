@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-20T17:45:38Z",
+ "heartbeat_utc": "2026-12-20T21:23:15Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -50,7 +50,7 @@
    "original_utc": "2026-12-19",
    "estimate_utc": "2026-12-20T18:00Z",
    "estimate_note": "Started 19 Dec",
-   "done_utc": "",
+   "done_utc": "2026-12-20T13:26Z",
    "joseph": false,
    "plain": "First technical update"
   },
@@ -122,7 +122,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "declarations and amendments",
    "doing": "GDNu2001a probe package sha due 12:00Z.",
    "plain": "Package a physics-model probe"
@@ -210,7 +210,7 @@
    "role": "desk",
    "host": "omni-fleet",
    "controlled_by": "Joseph",
-   "state": "running",
+   "state": "paused",
    "area": "Joseph's front door",
    "doing": "Joseph's own channel to both directors; takes instructions from Joseph and the directors."
   },
@@ -228,7 +228,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "139.57 MeV input rebuild",
    "doing": "F0 (B) fetch + KI-163 gate re-run; roster139 mutants after CI.",
    "plain": "Test a new checking script"
@@ -238,7 +238,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "ensemble support packages",
    "doing": "LL5D new-set binding (#2285) passed checks; post-v2 test items next."
   },
@@ -265,7 +265,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "note-director",
-   "state": "running",
+   "state": "paused",
    "area": "note edits",
    "doing": "First-pass triage of the note review reports, for the note director."
   },
