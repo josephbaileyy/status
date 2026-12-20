@@ -672,10 +672,10 @@
         },
         {
           "id": "wrongcopy",
-          "label": "The wrong copy",
+          "label": "Saved model didn’t match",
           "date": "2026-08-07",
           "kind": "Story",
-          "title": "The wrong copy",
+          "title": "Saved model didn’t match",
           "summary": "An agent rebuilt the results from the saved model and found they did not match.",
           "attribution": "From the agents’ own notes.",
           "sources": [
@@ -687,10 +687,10 @@
         },
         {
           "id": "deadsetting",
-          "label": "A setting that never ran",
+          "label": "Training setting bug",
           "date": "2026-08-09",
           "kind": "Story",
-          "title": "A setting that never ran",
+          "title": "Training setting bug",
           "summary": "An agent found a training setting that never took effect, fixed it, then took back an overconfident claim.",
           "attribution": "From the agents’ own notes.",
           "sources": [
@@ -702,10 +702,10 @@
         },
         {
           "id": "twofixes",
-          "label": "Two fixes, one blow-up",
+          "label": "Testing two fixes together",
           "date": "2026-08-09",
           "kind": "Story",
-          "title": "Two fixes, one blow-up",
+          "title": "Testing two fixes together",
           "summary": "Agents tested two fixes alone and together, and wrote a rule from what they saw.",
           "attribution": "From the agents’ own notes.",
           "sources": [
@@ -717,10 +717,10 @@
         },
         {
           "id": "ranges",
-          "label": "Too-narrow ranges",
+          "label": "Checking the error ranges",
           "date": "2026-10-05",
           "kind": "Story",
-          "title": "Too-narrow ranges",
+          "title": "Checking the error ranges",
           "summary": "Agents checked how often their uncertainty ranges caught a known answer, reported a fail, and fixed the cause.",
           "attribution": "From the agents’ own notes.",
           "sources": [
@@ -733,7 +733,7 @@
       ],
       "investigations": [
         {
-          "title": "A planted test",
+          "title": "Fixing the June bump test",
           "people": [],
           "events": [
             {
@@ -834,7 +834,7 @@
           }
         },
         {
-          "title": "The wrong copy",
+          "title": "Saved model didn’t match",
           "why": "The saved model wasn’t the one that produced the results. The agent and Joseph sorted it out in about half an hour.",
           "people": [],
           "events": [
@@ -913,7 +913,7 @@
           }
         },
         {
-          "title": "A setting that never ran",
+          "title": "Training setting bug",
           "why": "A training setting looked like it was on but was never used. A Claude agent found it and a Codex agent tested it.",
           "people": [],
           "events": [
@@ -1000,7 +1000,7 @@
           }
         },
         {
-          "title": "Two fixes, one blow-up",
+          "title": "Testing two fixes together",
           "why": "Two fixes each helped on their own. Used together, they broke the result.",
           "people": [],
           "events": [
@@ -1085,7 +1085,7 @@
           }
         },
         {
-          "title": "Too-narrow ranges",
+          "title": "Checking the error ranges",
           "why": "The agents checked whether their own error ranges were too small. They were, so they fixed them.",
           "people": [],
           "events": [
