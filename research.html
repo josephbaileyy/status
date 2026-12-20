@@ -10,7 +10,7 @@
   <!-- GitHub Pages lets browsers keep files for 10 minutes. Change v in both
        lines below whenever sky.css, sky.js or timeline.js changes, so a reload
        picks up the new files at once. -->
-  <link rel="stylesheet" href="sky.css?v=2026-12-20g" />
+  <link rel="stylesheet" href="sky.css?v=2026-12-20h" />
   <header>
     <a href="/" class="brand"
       ><svg
@@ -113,16 +113,12 @@
   </main>
   <section id="digest" hidden aria-label="Recent changes and milestones">
     <div>
-      <h2>Agent changes</h2>
-      <ol id="changes"></ol>
-    </div>
-    <div>
-      <h2>Milestones</h2>
+      <h2>Next goals</h2>
       <ol id="miles"></ol>
     </div>
     <div id="strip">
-      <h2>Code changes per day <small id="stripTotal"></small
-        ><small class="key" aria-hidden="true"><i></i>Day with a research record</small></h2>
+      <h2><span id="stripTotal">Code changes</span
+        ><small class="key" aria-hidden="true"><i></i>Has a Research story</small></h2>
       <div id="days" role="group" aria-label="Commits per day. Use the arrow keys to move between days."></div>
       <div id="months" aria-hidden="true"></div>
       <p id="dayinfo" aria-live="polite"></p>
@@ -132,25 +128,24 @@
     <button id="close" aria-label="Close">×</button>
     <h2>Reading mission control</h2>
     <p>
-      Neutrinos leave clues in the particles they produce. OmniFold adjusts
-      simulated collisions until their detector traces resemble the data, then
-      looks back at the interactions behind them.
+      A detector only sees the particles a neutrino knocks loose. OmniFold, a
+      machine-learning method, works backwards from those traces to what the
+      neutrino did.
     </p>
     <h3>Now</h3>
     <p>
-      The live map of the agents working on the project. Solid lines show who
-      directs whom, and dashed nodes are paused. Press play to replay every
-      update since December 1. Times are UTC.
+      Lines show who reports to whom. Dashed circles are paused. Press play to
+      replay every update since 1 December. Times are UTC.
     </p>
     <h3>Research</h3>
     <p>
-      Step through a question from start to finish. Select a participant to
-      follow their part, or open “Evidence &amp; limits” for sources.
+      Follow one question from start to finish. “Evidence &amp; limits” lists
+      the sources.
     </p>
     <div id="coverage"></div>
 
     <a href="research.json">Evidence data ↗</a> ·
     <a href="https://omnifold-status.josephbailey.workers.dev/">Owner view ↗</a>
   </dialog>
-  <script type="module" src="sky.js?v=2026-12-20g"></script>
+  <script type="module" src="sky.js?v=2026-12-20h"></script>
 </html>

@@ -62,7 +62,7 @@ const roles = {
     555,
     294,
     'Joseph Bailey',
-    'Sets the goals and makes the final calls. The project uses machine learning to work backwards from detector traces to the distribution of neutrino interactions.',
+    'Sets the goals and makes the final calls.',
     'human',
     '#e2f3ff',
   ],
@@ -70,7 +70,7 @@ const roles = {
     306,
     292,
     'Compute director',
-    'Coordinates the analysis agents, schedules computing time and approves changes to the research code.',
+    'Runs the analysis agents and approves every change to the research code.',
     'chip',
     '#59e7db',
   ],
@@ -78,7 +78,7 @@ const roles = {
     750,
     157,
     'Writing director',
-    'Coordinates the analysis note and manuscript, from technical edits to revisions.',
+    'Runs the writing, from the technical write-up to the paper.',
     'pen',
     '#bd9bff',
   ],
@@ -86,7 +86,7 @@ const roles = {
     743,
     435,
     'Operations director',
-    'Tracks the health of the project, including session availability and status updates.',
+    'Keeps the agents running and posts the updates on this page.',
     'ops',
     '#ffbc73',
   ],
@@ -102,7 +102,7 @@ const roles = {
     557,
     513,
     'Code audit',
-    'Reviews research code. Its reporting relationship changed during the recorded period.',
+    'Reviews the research code for mistakes.',
     null,
     '#8ebdff',
   ],
@@ -110,91 +110,91 @@ const roles = {
     107,
     170,
     '2D uncertainty',
-    'Organizes computing windows and preserves analysis outputs for the two-variable measurement.',
+    'Works out the error bars for the two-variable measurement.',
   ],
   'tier3-design': [
     248,
     74,
     'Study design',
-    'Writes analysis plans and records amendments to the rules for each study.',
+    'Writes the rules for each study before it runs, so results can’t be tuned afterwards.',
   ],
   'limitation-resolver': [
     401,
     138,
     'Rerun tools',
-    'Prepares the code and inputs needed to repeat an analysis.',
+    'Makes sure any analysis can be rerun from scratch.',
   ],
   'ibu-chi': [
     90,
     328,
     'Comparison tests',
-    'Plans how to compare repeated simulated measurements with a single measurement.',
+    'Plans tests that compare many simulated runs with one real measurement.',
   ],
   eav139: [
     161,
     467,
     'Energy inputs',
-    'Rebuilds the available-energy input using the specified 139.57 MeV value.',
+    'Redoes the energy numbers with the correct pion mass.',
   ],
   'ens-build': [
     329,
     514,
     'Ensemble tools',
-    'Builds software for processing groups of repeated analyses.',
+    'Builds tools to run one analysis many times and compare the results.',
   ],
   'fs4-readout': [
     442,
     417,
     'Result readout',
-    'Collects the outputs needed to examine the fourth step of an analysis.',
+    'Gathers the results of one analysis step so they can be checked.',
   ],
   'journal-editor': [
     891,
     78,
     'Journal editing',
-    'Edits the scientific analysis note.',
+    'Edits the technical write-up.',
   ],
   'rewrite-helper': [
     928,
     207,
     'Revisions',
-    'Helps rewrite sections of the note.',
+    'Helps rewrite parts of the write-up.',
   ],
   'note-exec': [
     819,
     296,
     'Note edits',
-    'Applies changes to the analysis note.',
+    'Makes agreed changes to the write-up.',
   ],
   'codex-ops': [
     904,
     502,
     'Usage tracking',
-    'Tracks resource limits and operating rules for agent sessions.',
+    'Tracks how much computing the agents use.',
   ],
   'rc12-rewrite': [
     407,
     553,
     'Notation',
-    'Revises the notation for energy deposits.',
+    'Tidies the math notation in the write-up.',
   ],
   'infra-readers': [
     230,
     385,
     'Second readers',
-    'Provides additional reviews of work products.',
+    'Double-checks other agents’ work.',
   ],
   'power-predicate': [
     640,
     225,
     'Launch guard',
-    'Checks that the always-on server and the NERSC login are healthy before any supercomputer job starts.',
+    'Checks the servers are healthy before any supercomputer job starts.',
   ],
   'infra-247': [
     655,
     375,
     'Infrastructure',
-    'Keeps the always-on servers, logins and usage meters running around the clock.',
+    'Keeps the servers and logins running around the clock.',
   ],
 }
 roles.director = [...roles['compute-director']]
@@ -826,7 +826,10 @@ function show(index) {
     link.title = 'View public snapshot'
     stamp.append(link)
   }
-  $('stamp').replaceChildren(stamp, time(current))
+  if (current === latest && !offline && !stale && frames[0]) {
+    // The update time is already under the title, so the live stamp offers the replay.
+    $('stamp').replaceChildren(el('b', 'Replay'), 'since ' + day(frames[0].time))
+  } else $('stamp').replaceChildren(stamp, time(current))
   updateBars(index)
   if (current.tasks) selected = 'project'
   if (current.focus) selected = current.focus
@@ -1107,9 +1110,18 @@ const date = (n) =>
       })
     : 'Overview'
 const ledes = {
-  network: 'Joseph Bailey and AI agents study how neutrinos collide with matter. Each circle is one agent, led by Joseph.',
+  network: 'Joseph Bailey leads these AI agents on neutrino research, around the clock. Each circle is one agent.',
   stories: 'Five questions Joseph and the agents worked through, one step at a time.',
   timeline: 'Every change to the research code since April.',
+}
+// Why each Research investigation matters, in one line. It replaces the lede while the
+// investigation is open; a title not listed here keeps the general Research lede.
+const whys = {
+  'The pion mass': 'The code used the wrong particle mass. Did it change the result?',
+  'Hidden bias': 'The total looked right, but 14 of 205 pieces didn’t.',
+  'A hidden signal': 'Can the method find a signal hidden on purpose?',
+  'Testing the tests': 'Would the checks notice if the code were broken?',
+  'Beam intensity': 'The result looked too certain. A missing factor was why.',
 }
 // Says plainly whether the map shows the newest check-in or an older one.
 function markTime() {
@@ -1167,50 +1179,6 @@ function summary() {
   ]
   $('pulse').replaceChildren(...parts)
   markTime()
-  const events = []
-  let prev
-  for (const f of frames) {
-    if (!f.agents || f.tasks) {
-      prev = null
-      continue
-    }
-    if (prev)
-      for (const id of new Set([...Object.keys(prev.agents), ...Object.keys(f.agents)])) {
-        const a = prev.agents[id]?.[1],
-          b = f.agents[id]?.[1]
-        if (a === b) continue
-        const what = !a ? 'started' : !b ? 'finished' : b === 'paused' ? 'paused' : 'resumed'
-        events.push([f, id, what])
-      }
-    prev = f
-  }
-  // Only agent changes: a session that started, paused, resumed or closed between check-ins.
-  // Changes from one check-in share one time stamp, one line per kind of change.
-  const groups = []
-  for (const [f, id, what] of events.slice(-6)) {
-    let g = groups.find((g) => g.f === f && g.what === what)
-    if (!g) groups.push((g = { f, what, ids: [] }))
-    g.ids.push(id)
-  }
-  // A closed agent is no longer on the map at that check-in, so open the last check-in that still shows it.
-  const open = (f, id) => {
-    const at = f.agents[id] ? f : frames.slice(0, frames.indexOf(f)).findLast((g) => g.agents?.[id] && !g.tasks)
-    sessions((at || f).rev)
-    if (current.agents[id]) select(id)
-  }
-  groups.reverse()
-  $('changes').replaceChildren(
-    ...groups.map(({ f, what, ids }, i) => {
-      const li = el('li', null, 'group')
-      if (groups[i - 1]?.f !== f) li.append(el('small', day(f.time) + ' · ' + f.time.slice(11, 16)))
-      ids.forEach((id, j) => {
-        if (j) li.append(', ')
-        li.append(button(roles[id]?.[2] || id, () => open(f, id)))
-      })
-      li.append(el('span', ' ' + what, what))
-      return li
-    }),
-  )
   const when = (m) => m.done || m.estimate || m.planned
   const list = milestones.filter(when).sort((x, y) => Date.parse(when(x)) - Date.parse(when(y)))
   // Every dated milestone, in date order; the side column scrolls if the list grows.
@@ -1219,13 +1187,6 @@ function summary() {
       const li = el('li', null, m.done ? 'done' : m.joseph ? 'mine' : '')
       // One date per item; a moved date keeps the old one struck through beside it.
       const meta = el('small', (m.done ? 'Done ' : m.joseph ? "Joseph's call · " : '') + day(when(m)))
-      if (m.planned && day(m.planned) !== day(when(m))) {
-        // Screen readers skip a label on <s>, so the struck date is hidden from them
-        // and spelled out in hidden text instead.
-        const was = el('s', day(m.planned))
-        was.setAttribute('aria-hidden', 'true')
-        meta.append(' ', was, el('span', ', planned for ' + day(m.planned), 'vh'))
-      }
       li.append(meta, el('span', m.label))
       return li
     }),
@@ -1246,7 +1207,7 @@ function commitStrip(rows) {
   const marked = new Set()
   for (const c of chapters) for (const e of c.events) if (e.date) marked.add(e.date)
   $('stripTotal').textContent =
-    rows.length.toLocaleString('en-US') + ' since ' + day(keys[0])
+    rows.length.toLocaleString('en-US') + ' code changes since ' + day(keys[0])
   let chosen
   const pick = (k, b) => {
     chosen?.setAttribute('aria-pressed', 'false')
@@ -1357,6 +1318,7 @@ function openStory(id) {
     return
   }
 
+  $('lede').textContent = whys[chapter.title] || ledes.stories
   $('range').setAttribute('aria-label', 'Investigation step')
   for (const [i, b] of [...$('topics').children].entries())
     b.setAttribute('aria-pressed', chapters[i] === chapter)

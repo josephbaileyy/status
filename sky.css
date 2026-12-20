@@ -1362,7 +1362,7 @@ output {
 }
 #digest:not([hidden]) {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 18px;
   padding: 26px 3% 40px;
   border-top: 1px solid var(--line);
