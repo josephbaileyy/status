@@ -4,6 +4,27 @@ Public status page for the MINERvA OmniFold agent lanes, served at https://josep
 `index.html` renders `status.json`. The director session updates `status.json` (later, the hub VM pushes it hourly).
 The page is "stale" when the last check-in is older than two heartbeat intervals.
 
+## Writing the public lines
+
+Mission control shows visitors only the fields below, never `doing`, `area`
+or `estimate_note`. Write them for someone who knows AI only from chatbots
+and movies, and rewrite them in every hourly update so they match `doing`.
+
+- Agent to-dos: `plain` (what it is doing now), plus `plain_done` and
+  `plain_next` (lists, up to three each). Each item is a short command, like
+  a to-do: "Book supercomputer time", "Fix two checking tools". Under 40
+  characters. The page already shows each agent's duty above them.
+- Milestone title: `plain`, a short noun phrase under 35 characters, like
+  "Version 2 of the results".
+- A new agent the page doesn't describe yet: `plain_name` (two or three
+  words) and `plain_role` (its duty in one sentence, like "Books
+  supercomputer time for the other agents.").
+- Everyday words only: no code names, PR or issue numbers, machine names or
+  abbreviations. Say "supercomputer", not NERSC, and "agent", not lane.
+  Progress numbers are fine, like "31 of 33".
+- Leave a field out rather than guess. An agent without to-dos shows only
+  its duty; a milestone without `plain` shows its `label`.
+
 ## Public research observatory
 
 The portfolio's public redirect opens `research.html`. Owner mode, the status
