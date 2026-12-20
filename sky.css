@@ -3041,3 +3041,47 @@ dialog::after {
     font-size: 28px;
   }
 }
+
+/* Story review fixes: a side-by-side result can mark the one that went wrong; the next
+   story waits where the reader finishes; the phone picker fades only where names hide. */
+.vis.compare .alert b {
+  color: var(--alert);
+}
+#storyRecord {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+}
+#storyRecord .next {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid #3b6ea0;
+  border-radius: 999px;
+  background: #10263d;
+  color: #dbe8f5;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+#storyRecord .next:hover {
+  background: #163250;
+}
+@media (max-width: 660px) {
+  #storyRecord .next {
+    order: -1;
+    flex: 1 1 100%;
+  }
+  #topics.more-right {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+  }
+  #topics.more-left {
+    -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent);
+    mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent);
+  }
+  #topics.more-left.more-right {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+  }
+}

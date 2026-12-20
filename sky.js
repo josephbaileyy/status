@@ -1345,6 +1345,7 @@ function openStory(id) {
     on = tabs.querySelector('[aria-pressed=true]')
   if (on && tabs.scrollWidth > tabs.clientWidth)
     tabs.scrollLeft = on.offsetLeft - (tabs.clientWidth - on.offsetWidth) / 2
+  topicsEdge()
   scene(
     Math.max(
       0,
@@ -1353,6 +1354,13 @@ function openStory(id) {
   )
   fit()
 }
+// On phones the picker fades at an edge only while more story names sit past it.
+function topicsEdge() {
+  const t = $('topics')
+  t.classList.toggle('more-right', t.scrollLeft + t.clientWidth < t.scrollWidth - 4)
+  t.classList.toggle('more-left', t.scrollLeft > 4)
+}
+$('topics').addEventListener('scroll', topicsEdge, { passive: true })
 // A story as four short panels: who did what, a picture of it, and the record behind it.
 function strips(c) {
   const box = $('comic')
@@ -1409,6 +1417,17 @@ function strips(c) {
     a.rel = 'noopener'
     line.append(a)
   }
+  // The next story sits where the reader finishes, so nobody has to go back up to the picker.
+  const next = chapters[(chapters.indexOf(c) + 1) % chapters.length]
+  if (next && next !== c) {
+    const b = el('button', 'Next story →', 'next')
+    b.type = 'button'
+    b.onclick = () => {
+      openStory(next.events[0].id)
+      scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+    }
+    line.append(b)
+  }
 }
 // The hand-off strip: one circle per agent (or Joseph, or a computer); a glowing packet
 // travels between them, step by step, in the order the record shows.
@@ -1438,7 +1457,11 @@ function relayDraw(c) {
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
     setTimeout(() => {
       if (relayChapter !== c || relayTimer) return
-      relayTimer = setInterval(() => relayStep((relayAt + 1) % c.beats.length), 2600)
+      // Play the hand-offs once and rest on the last panel, where the story ends.
+      relayTimer = setInterval(() => {
+        if (relayAt >= c.beats.length - 1) return relayStop()
+        relayStep(relayAt + 1)
+      }, 2600)
     }, 1800)
 }
 function relayStep(i, byHand) {
@@ -1502,9 +1525,10 @@ function visual(v) {
   if (!v) return fig
   fig.classList.add(v.type)
   if (v.type === 'compare') {
-    v.items.forEach(([k, val], i) => {
-      if (i) fig.append(el('span', '→', 'to'))
-      const d = el('div', null, i ? 'good' : 'bad')
+    // Items may carry their own tone (side by side, no arrows); otherwise it's before → after.
+    v.items.forEach(([k, val, tone], i) => {
+      if (i && !tone) fig.append(el('span', '→', 'to'))
+      const d = el('div', null, tone || (i ? 'good' : 'bad'))
       d.append(el('b', val), el('small', k))
       fig.append(d)
     })

@@ -1016,11 +1016,6 @@
               "to": "gpu",
               "verb": "Started three tests",
               "text": "Fix 1, fix 2, and both together, on a result that was off by 34%.",
-              "visual": {
-                "type": "count",
-                "value": "34%",
-                "label": "off before any fix"
-              },
               "node": "twofixes"
             },
             {
@@ -1043,13 +1038,8 @@
               "verb": "Read the results",
               "text": "Alone, the fixes left it 22% and 14% off. Together, 1,472% off.",
               "visual": {
-                "type": "code",
-                "lines": [
-                  "warm_fresh_split   dev -0.2232",
-                  "cold_fixed_split   dev -0.1381",
-                  "cold_fresh_split   dev +14.7187  (diverges)"
-                ],
-                "label": "from the agent’s results"
+                "type": "compare",
+                "items": [["One fix", "22%", "good"], ["Other fix", "14%", "good"], ["Both", "1,472%", "alert"]]
               },
               "node": "twofixes"
             },
