@@ -3108,3 +3108,51 @@ dialog::after {
     max-width: none;
   }
 }
+
+/* UX laws review, round 2 (Dec 20): panels fade in for the first story only, a quote on
+   Joseph's panels says it comes from the agent's notes, long result labels read in
+   sentence case, and on desktop the next story waits on the right, above the fold. */
+#comic.settled .beat {
+  animation: none;
+}
+.beat blockquote cite {
+  display: block;
+  margin-top: 4px;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 11.5px;
+  font-style: normal;
+  color: var(--dim);
+}
+.vis > small {
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+@media (min-width: 661px) {
+  #storyRecord .next {
+    margin-left: auto;
+  }
+  #relay:not([hidden]) {
+    padding-top: 14px;
+  }
+  #comic:not([hidden]) {
+    padding-top: 16px;
+  }
+  .beat {
+    gap: 10px;
+  }
+  .beat h3 {
+    margin: 4px 0 0;
+  }
+}
+@media (min-width: 661px) and (max-width: 1400px) {
+  .beat {
+    padding: 18px;
+  }
+  .beat h3 {
+    font-size: 20px;
+  }
+  .beat .meta {
+    font-size: 12px;
+    gap: 4px 8px;
+  }
+}
