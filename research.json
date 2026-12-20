@@ -796,7 +796,7 @@
               "from": "hpc",
               "to": "test",
               "verb": "Passed",
-              "text": "It ran 37 minutes on 52 processors. 82% of the bump came back; the bar was 80%.",
+              "text": "It ran 37 minutes on 52 processors overnight.",
               "quote": "so the verdict is PASS",
               "visual": {
                 "type": "meter",
@@ -849,7 +849,7 @@
               "from": "gpu",
               "to": "claude",
               "verb": "Checked",
-              "text": "Re-ran about 2 million events through the saved model. Single answers were off by up to 87%.",
+              "text": "Re-ran about 2 million events through the saved model. The answers didn’t match.",
               "quote": "Something else is different, and it is the weights.",
               "visual": {
                 "type": "count",
@@ -881,7 +881,7 @@
               "from": "claude",
               "to": "gpu",
               "verb": "Re-ran",
-              "text": "The retrain was on the GPU queue 29 minutes after the problem was found.",
+              "text": "The fixed retrain went to the GPU.",
               "quote": "Re-run 56445883 submitted",
               "visual": {
                 "type": "count",
