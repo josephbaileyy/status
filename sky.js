@@ -58,7 +58,7 @@ const roles = {
     555,
     294,
     'Joseph Bailey',
-    'Leads the research and directs the agent sessions. The project uses machine learning to work backwards from detector traces to the distribution of neutrino interactions.',
+    'Sets the goals and makes the final calls. The project uses machine learning to work backwards from detector traces to the distribution of neutrino interactions.',
     'human',
     '#e2f3ff',
   ],
@@ -89,8 +89,8 @@ const roles = {
   desk: [
     526,
     74,
-    'Research desk',
-    'Routes requests from Joseph Bailey into the project.',
+    "Joseph's assistant",
+    "Passes Joseph's requests to the other AIs.",
     'net',
     '#8ebdff',
   ],
@@ -800,8 +800,8 @@ function show(index) {
       ? offline
         ? 'Offline · cached'
         : stale
-          ? 'Stale check-in'
-          : 'Latest check-in'
+          ? 'Old update'
+          : 'Latest update'
       : offline && index === frames.length - 1
         ? 'Offline · archive'
         : 'History replay',
@@ -809,7 +809,7 @@ function show(index) {
   $('totals').textContent = current.tasks
     ? current.tasks.length + ' tasks'
     : running(current) +
-      ' running · ' +
+      ' AIs running · ' +
       (channels().length - running(current)) +
       ' paused'
   if (current.rev) {
@@ -855,7 +855,7 @@ function stop() {
       ? 'Play history'
       : storyMode
         ? 'Play investigation'
-        : 'Replay check-ins',
+        : 'Replay updates',
   )
 }
 $('play').onclick = () => {
@@ -1102,7 +1102,7 @@ const date = (n) =>
       })
     : 'Overview'
 const ledes = {
-  network: 'Joseph Bailey and AI agents study how neutrinos collide with matter. This map shows who is working now.',
+  network: 'Joseph Bailey and AI agents study how neutrinos collide with matter. Each circle is an AI with its own job, and Joseph is in charge.',
   stories: 'Five questions Joseph and the agents worked through, one step at a time.',
   timeline: 'Every change to the research code since April.',
 }
@@ -1158,8 +1158,8 @@ function summary() {
   const count = Object.values(now.agents).filter((a) => a[1] === 'running').length
   const parts = [
     live,
-    el('span', 'Checked in ' + now.time.slice(11, 16) + ' UTC', 'now'),
-    el('span', count + ' running · ' + (Object.keys(now.agents).length - count) + ' paused', 'now count'),
+    el('span', 'Updated ' + now.time.slice(11, 16) + ' UTC', 'now'),
+    el('span', count + ' AIs running · ' + (Object.keys(now.agents).length - count) + ' paused', 'now count'),
   ]
   $('pulse').replaceChildren(...parts)
   markTime()
@@ -1175,7 +1175,7 @@ function summary() {
         const a = prev.agents[id]?.[1],
           b = f.agents[id]?.[1]
         if (a === b) continue
-        const what = !a ? 'started' : !b ? 'closed' : b === 'paused' ? 'paused' : 'resumed'
+        const what = !a ? 'started' : !b ? 'finished' : b === 'paused' ? 'paused' : 'resumed'
         events.push([f, id, what])
       }
     prev = f
@@ -1266,7 +1266,7 @@ function commitStrip(rows) {
     const info = $('dayinfo')
     info.replaceChildren(
       el('b', day(k)),
-      ' · ' + n.toLocaleString('en-US') + (n === 1 ? ' commit' : ' commits'),
+      ' · ' + n.toLocaleString('en-US') + (n === 1 ? ' code change' : ' code changes'),
     )
     if (n) {
       const a = el('a', 'See them on GitHub ↗')
@@ -1297,7 +1297,7 @@ function commitStrip(rows) {
     const n = count.get(k) || 0
     const b = button(null, () => pick(k, b), marked.has(k) ? 'marked' : '')
     b.style.setProperty('--h', n ? 8 + (92 * Math.log1p(n)) / Math.log1p(most) + '%' : '0%')
-    b.setAttribute('aria-label', day(k) + ', ' + n + (n === 1 ? ' commit' : ' commits'))
+    b.setAttribute('aria-label', day(k) + ', ' + n + (n === 1 ? ' code change' : ' code changes'))
     b.setAttribute('aria-pressed', 'false')
     b.tabIndex = -1
     return b
@@ -1339,7 +1339,7 @@ function sessions(ref) {
   summary()
 
   $('latest').innerHTML = 'Latest <i>' + icon('end') + '</i>'
-  $('range').setAttribute('aria-label', 'Recorded check-in')
+  $('range').setAttribute('aria-label', 'Recorded update')
   if (frames.length) {
     const i =
       typeof ref === 'string' && ref.length >= 7
