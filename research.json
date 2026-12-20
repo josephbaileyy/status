@@ -823,7 +823,7 @@
               "who": "Agent",
               "icon": "chip",
               "verb": "Checked",
-              "text": "Re-ran 2 million events through the saved model to make sure it matched.",
+              "text": "Re-ran about 2 million events through the saved model to make sure it matched.",
               "visual": {
                 "type": "count",
                 "value": "2M",
@@ -847,18 +847,16 @@
               "verb": "Found why",
               "text": "Training saved its best round, but the results came from its last round.",
               "visual": {
-                "type": "compare",
-                "items": [
-                  ["Results used", "last"],
-                  ["File saved", "best"]
-                ]
+                "type": "check",
+                "label": "Saved the wrong round",
+                "bad": true
               }
             },
             {
               "who": "Agent",
               "icon": "chip",
               "verb": "Held the line",
-              "text": "Kept the safety check on and called for a retrain that saves the right model.",
+              "text": "Kept the safety check on until a retrain saves the right model.",
               "visual": {
                 "type": "check",
                 "label": "Retrain ordered"

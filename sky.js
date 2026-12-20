@@ -1426,7 +1426,7 @@ function visual(v) {
     const mark = el('i')
     mark.style.left = v.mark + '%'
     track.append(fill, mark)
-    fig.append(el('b', v.value + '%'), track, el('small', v.label + ' · pass mark ' + v.mark + '%'))
+    fig.append(el('b', v.value + '%'), track, el('small', v.note || v.label + ' · pass mark ' + v.mark + '%'))
   } else if (v.type === 'bump') {
     fig.innerHTML =
       '<svg viewBox="0 0 120 50" aria-hidden="true"><path class="base" d="M4 44 C30 40 40 18 60 16 C80 18 90 40 116 44"/>' +
