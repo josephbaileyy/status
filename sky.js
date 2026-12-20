@@ -1159,7 +1159,7 @@ function changeView(active) {
   $('pulse').hidden = $('digest').hidden = active !== 'network'
   // Research shows each story as a short row of panels, not the lane map.
   $('map').hidden = storyMode
-  $('comic').hidden = !storyMode
+  $('comic').hidden = $('storyRecord').hidden = !storyMode
   $('lede').textContent = ledes[active] || ledes.network
   $('map').classList.toggle('chronicle', inTimeline)
   $('map').classList.toggle('story', storyMode)
@@ -1358,20 +1358,24 @@ function strips(c) {
       who.innerHTML = '<i>' + icon(b.icon || 'chip') + '</i>'
       who.append(el('span', b.who))
       card.append(who, el('h3', b.verb), visual(b.visual), el('p', b.text))
-      const src = nodes.get(b.node)?.sources?.find((s) =>
-        ['https://github.com', 'https://arxiv.org'].includes(new URL(s.url).origin),
-      )
-      if (src) {
-        const a = el('a', 'See the record ↗', 'record')
-        a.href = src.url
-        a.target = '_blank'
-        a.rel = 'noopener'
-        card.append(a)
-      }
       return card
     }),
   )
   box.scrollLeft = 0
+  // One quiet link per story to the agents' own notes, from the first panel that has one.
+  const src = c.beats
+    .map((b) => nodes.get(b.node)?.sources || [])
+    .flat()
+    .find((s) => ['https://github.com', 'https://arxiv.org'].includes(new URL(s.url).origin))
+  const line = $('storyRecord')
+  line.replaceChildren()
+  if (src) {
+    const a = el('a', 'See the agents’ notes ↗')
+    a.href = src.url
+    a.target = '_blank'
+    a.rel = 'noopener'
+    line.append(a)
+  }
 }
 function visual(v) {
   const fig = el('figure', null, 'vis')
