@@ -2421,3 +2421,15 @@ dialog::after {
     bottom: calc(50% + var(--gap));
   }
 }
+
+/* Phones and tablets: one finger scrolls the page past the map; sideways drags and pinches still move it */
+@media (max-width: 960px) {
+  #space {
+    touch-action: pan-y;
+  }
+}
+/* Milestones: a moved date shows the old one struck through */
+#miles small s {
+  color: #6f8396;
+  margin-left: 2px;
+}
