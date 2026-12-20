@@ -1371,6 +1371,8 @@ function strips(c) {
   const actors = new Map((c.relay?.actors || []).map((a) => [a.id, a]))
   const name = (id) => actors.get(id)?.name || id
   box.style.setProperty('--n', c.beats.length)
+  // Panels fade in one by one for the first story only; later switches show them at once.
+  box.classList.toggle('settled', storiesShown++ > 0)
   box.replaceChildren(
     ...c.beats.map((b, i) => {
       const card = el('article', null, 'beat')
@@ -1389,7 +1391,12 @@ function strips(c) {
         meta.append(route)
         card.append(meta, el('h3', b.verb))
         if (b.visual) card.append(visual(b.visual))
-        if (b.quote) card.append(el('blockquote', '“' + b.quote + '”'))
+        if (b.quote) {
+          const q = el('blockquote', '“' + b.quote + '”')
+          // On Joseph's panels the quote is the agent's record of his decision, not his own words.
+          if (b.from === 'joseph') q.append(el('cite', 'From the agent’s notes'))
+          card.append(q)
+        }
         card.append(el('p', b.text))
         card.addEventListener('click', () => relayStep(i, true))
       } else {
@@ -1422,7 +1429,9 @@ function strips(c) {
   if (next && next !== c) {
     // Say where the button goes; after the last story it starts the set again.
     const last = chapters.indexOf(next) === 0
-    const b = el('button', (last ? 'Start again: ' : 'Next: ') + next.title + ' →', 'next')
+    // It also says where the next story sits in the set, so readers know how many are left.
+    const place = ' (' + (chapters.indexOf(next) + 1) + ' of ' + chapters.length + ')'
+    const b = el('button', (last ? 'Start again: ' : 'Next: ') + next.title + place + ' →', 'next')
     b.type = 'button'
     b.onclick = () => {
       openStory(next.events[0].id)
@@ -1436,7 +1445,8 @@ function strips(c) {
 let relayTimer = null,
   relayQuiet = 0,
   relayAt = 0,
-  relayChapter = null
+  relayChapter = null,
+  storiesShown = 0
 function relayStop() {
   clearInterval(relayTimer)
   relayTimer = null
@@ -2115,6 +2125,9 @@ async function load() {
         ...c,
         events: c.events.map((e) => ({ ...byId.get(e.id), ...e })),
       }))
+      // The clearest story opens first: two fixes that each helped and together broke the result.
+      const lead = chapters.findIndex((c) => c.events.some((e) => e.id === 'twofixes'))
+      if (lead > 0) chapters.unshift(...chapters.splice(lead, 1))
       for (const c of chapters)
         $('topics').append(button(c.title, () => openStory(c.events[0].id)))
       $('stories').onclick = () => openStory(chapter?.events[moment].id)
