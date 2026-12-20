@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-20T14:44:48Z",
+ "heartbeat_utc": "2026-12-20T14:47:13Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -39,8 +39,8 @@
   {
    "label": "Eavail139: about two thirds of steps done",
    "original_utc": "2026-12-19",
-   "estimate_utc": "2026-12-20T20:00Z",
-   "estimate_note": "Overdue from noon; owner re-estimating",
+   "estimate_utc": "2026-12-22T18:00Z",
+   "estimate_note": "Waits on a gated NERSC software check",
    "done_utc": "",
    "joseph": false,
    "plain": "Energy result two-thirds done"
