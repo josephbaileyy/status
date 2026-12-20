@@ -680,11 +680,9 @@ function draw() {
   let { svg, circle, ring } = backdrop(hubs)
   for (const [i, id] of channels().entries()) {
     const parent = current.agents[id][0],
-      lead = parent === 'Joseph' && deskHub(),
-      direct = !!current.agents[parent] || lead
-    const [x, y] = position(
-      current.agents[parent] ? parent : lead ? 'project' : hubId(),
-    ),
+      lead = parent === 'Joseph' && deskHub()
+    const from = current.agents[parent] ? parent : lead ? 'project' : hubId()
+    const [x, y] = position(from),
       [a, b] = position(id),
       c = colors(id)
     const bend = a > x ? 0.19 : -0.19
@@ -701,7 +699,8 @@ function draw() {
       a +
       ' ' +
       b
-    const active = direct && !idle(id) && (lead || !idle(parent))
+    // Dashes mean paused, as on the nodes and in the key; every other link reads as "reports to".
+    const active = !idle(id) && !idle(from)
     svg +=
       '<path fill="none" d="' +
       path +
@@ -712,7 +711,7 @@ function draw() {
       '" stroke-width="' +
       (active ? 1.55 : 1.3) +
       '" stroke-dasharray="' +
-      (direct ? '' : '3 6') +
+      (idle(id) ? '3 6' : '') +
       '"/>'
     if (active)
       svg +=
@@ -1048,8 +1047,9 @@ space.onpointermove = (e) => {
   if (!p) return
   const d = pointers.size === 2 ? distance() : 0
   pointers.set(e.pointerId, e)
+  // On touch screens up to tablet width, one finger scrolls the page up and down; sideways drags still move the map.
   const x = e.clientX - p.clientX,
-    y = e.clientY - p.clientY
+    y = e.pointerType === 'touch' && innerWidth <= 960 && pointers.size === 1 ? 0 : e.clientY - p.clientY
   moved += Math.hypot(x, y)
   if (moved < 4) return
   space.setPointerCapture(e.pointerId)
@@ -1227,11 +1227,14 @@ function summary() {
   $('miles').replaceChildren(
     ...list.filter((m) => milesOpen || short.has(m)).map((m) => {
       const li = el('li', null, m.done ? 'done' : m.joseph ? 'mine' : '')
-      const moved = m.planned && day(m.planned) !== day(when(m)) ? ' · was ' + day(m.planned) : ''
-      li.append(
-        el('small', (m.done ? 'Done ' : m.joseph ? "Joseph's call · " : 'Next · ') + day(when(m)) + moved),
-        el('span', m.label),
-      )
+      // One date per item; a moved date keeps the old one struck through beside it.
+      const meta = el('small', (m.done ? 'Done ' : m.joseph ? "Joseph's call · " : '') + day(when(m)))
+      if (m.planned && day(m.planned) !== day(when(m))) {
+        const was = el('s', day(m.planned))
+        was.setAttribute('aria-label', 'planned for ' + day(m.planned))
+        meta.append(' ', was)
+      }
+      li.append(meta, el('span', m.label))
       return li
     }),
   )
