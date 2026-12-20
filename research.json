@@ -1015,8 +1015,8 @@
               "at": "Aug 9",
               "from": "codex",
               "to": "gpu",
-              "verb": "Started three tests",
-              "text": "Fix 1, fix 2, and both together, on a result that was off by 34%.",
+              "verb": "Which fix works?",
+              "text": "The result was off, and there were two ways it might be fixed. The agent tested each one alone, then both together.",
               "node": "twofixes"
             },
             {
