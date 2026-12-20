@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-20T11:26:02Z",
+ "heartbeat_utc": "2026-12-20T11:46:27Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -210,7 +210,7 @@
    "role": "desk",
    "host": "omni-fleet",
    "controlled_by": "Joseph",
-   "state": "paused",
+   "state": "running",
    "area": "Joseph's front door",
    "doing": "Joseph's own channel to both directors; takes instructions from Joseph and the directors."
   },
@@ -274,7 +274,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "step (iv) readout",
    "doing": "Run 3 closed (fetch 5/5). KI 134 closed #2292; KI 142 closed #2295: T0 smoke readout PASS 16/16."
   },
