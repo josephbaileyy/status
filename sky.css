@@ -3088,3 +3088,20 @@ dialog::after {
     mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent);
   }
 }
+
+/* UX laws review fixes (Dec 20): a short result reads as short, three results fit
+   their box, and all five story names sit on one row on desktop. */
+.vis.meter.short .track span {
+  background: var(--alert);
+}
+.vis.compare.many b {
+  font-size: 24px;
+}
+.vis.compare.many small {
+  white-space: normal;
+}
+@media (min-width: 661px) {
+  #topics:not([hidden]) {
+    max-width: none;
+  }
+}
