@@ -1976,8 +1976,8 @@ aside .tasks li.next::before {
   }
 }
 .booting #pulse,
-.booting #stamp,
-.booting #totals,
+.booting #map:not(.story) #stamp,
+.booting #map:not(.story) #totals,
 .booting #changes {
   visibility: hidden;
 }
