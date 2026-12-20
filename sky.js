@@ -1404,6 +1404,7 @@ function strips(c) {
 // The hand-off strip: one circle per agent (or Joseph, or a computer); a glowing packet
 // travels between them, step by step, in the order the record shows.
 let relayTimer = null,
+  relayQuiet = 0,
   relayAt = 0,
   relayChapter = null
 function relayStop() {
@@ -1439,7 +1440,14 @@ function relayStep(i, byHand) {
   const b = c.beats[i]
   const row = $('relay').querySelector('.actors')
   if (!row) return
-  ;[...$('comic').children].forEach((card, k) => card.classList.toggle('live', k === i))
+  const cards = [...$('comic').children]
+  cards.forEach((card, k) => card.classList.toggle('live', k === i))
+  // Autoplay on phones brings the live panel into view (without counting as a swipe).
+  const box = $('comic')
+  if (!byHand && box.scrollWidth > box.clientWidth + 4 && cards[i]) {
+    relayQuiet = Date.now() + 900
+    box.scrollTo({ left: cards[i].offsetLeft - (box.clientWidth - cards[i].offsetWidth) / 2, behavior: 'smooth' })
+  }
   const spot = (id) => row.querySelector('[data-id="' + id + '"]')
   const from = spot(b.from),
     to = spot(b.to || b.from)
@@ -1466,7 +1474,7 @@ $('comic').addEventListener(
   'scroll',
   () => {
     const box = $('comic')
-    if (!relayChapter || box.scrollWidth <= box.clientWidth + 4) return
+    if (!relayChapter || box.scrollWidth <= box.clientWidth + 4 || Date.now() < relayQuiet) return
     const cards = [...box.children]
     const mid = box.scrollLeft + box.clientWidth / 2
     const k = cards.reduce((best, card, n) =>
@@ -1478,6 +1486,8 @@ $('comic').addEventListener(
   },
   { passive: true },
 )
+for (const kind of ['pointerdown', 'wheel', 'keydown'])
+  $('comic').addEventListener(kind, relayStop, { passive: true })
 function visual(v) {
   const fig = el('figure', null, 'vis')
   if (!v) return fig

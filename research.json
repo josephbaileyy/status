@@ -929,7 +929,7 @@
               "to": "codex",
               "verb": "Found",
               "text": "A setting meant to slow training down never ran. It logged the bug instead of quietly changing shared code.",
-              "quote": "Do not “fix” this silently.",
+              "quote": "Do not ‘fix’ this silently.",
               "node": "deadsetting"
             },
             {
