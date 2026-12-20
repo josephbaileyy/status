@@ -1149,7 +1149,6 @@ const day = (v) =>
   })
 // The live strip, recent session changes and milestones under the map. They describe
 // the newest check-in, whatever revision the map is replaying.
-let milesOpen = false
 function summary() {
   const now = latest || frames.at(-1)
   if (!now || now.tasks) return
@@ -1209,23 +1208,9 @@ function summary() {
   )
   const when = (m) => m.done || m.estimate || m.planned
   const list = milestones.filter(when).sort((x, y) => Date.parse(when(x)) - Date.parse(when(y)))
-  // Short list: the last finished item, the next three and any open call of Joseph's.
-  // Show all opens every dated milestone in place, finished ones first.
-  const short = new Set([
-    ...list.filter((m) => m.done).slice(-1),
-    ...list.filter((m) => !m.done).slice(0, 3),
-    ...list.filter((m) => m.joseph && !m.done),
-  ])
-  const more = $('milesMore')
-  more.hidden = short.size === list.length
-  more.textContent = milesOpen ? 'Show less' : 'Show all'
-  more.setAttribute('aria-expanded', milesOpen)
-  more.onclick = () => {
-    milesOpen = !milesOpen
-    summary()
-  }
+  // Every dated milestone, in date order; the side column scrolls if the list grows.
   $('miles').replaceChildren(
-    ...list.filter((m) => milesOpen || short.has(m)).map((m) => {
+    ...list.map((m) => {
       const li = el('li', null, m.done ? 'done' : m.joseph ? 'mine' : '')
       // One date per item; a moved date keeps the old one struck through beside it.
       const meta = el('small', (m.done ? 'Done ' : m.joseph ? "Joseph's call · " : '') + day(when(m)))

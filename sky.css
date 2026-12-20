@@ -1441,21 +1441,6 @@ output {
 #miles li.mine small {
   color: #ffd29b;
 }
-#milesMore[hidden] {
-  display: none;
-}
-#milesMore {
-  margin-top: 12px;
-  padding: 0;
-  font-size: 13px;
-  color: #b9c8d6;
-  text-decoration: underline;
-  text-decoration-color: #3a5168;
-  text-underline-offset: 3px;
-}
-#milesMore:hover {
-  color: var(--cyan);
-}
 @media (max-width: 760px) {
   #digest:not([hidden]) {
     grid-template-columns: 1fr;
