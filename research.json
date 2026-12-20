@@ -906,7 +906,7 @@
               },
               {
                 "id": "gpu",
-                "name": "Training computer",
+                "name": "Supercomputer",
                 "icon": "server"
               }
             ]
@@ -993,7 +993,7 @@
               },
               {
                 "id": "gpu",
-                "name": "Training computers",
+                "name": "Supercomputer",
                 "icon": "server"
               }
             ]
@@ -1073,7 +1073,7 @@
               },
               {
                 "id": "gpu",
-                "name": "Training computers",
+                "name": "Supercomputer",
                 "icon": "server"
               },
               {
