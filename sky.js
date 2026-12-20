@@ -1788,7 +1788,8 @@ function orbit() {
     if (tight && mobile && j % 2) b.classList.add('up')
     b.title = name + ' · ' + total + ' steps'
   }
-  if (!participants.length) {
+  // Story steps without a headline figure (the hand-off stories) draw no centre card.
+  if (!participants.length && n.display) {
     const card = el('div', null, 'core')
     const [label, value, caption] = n.display
     card.append(el('small', label), el('strong', value), el('p', caption))
