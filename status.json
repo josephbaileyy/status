@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-20T06:34:19Z",
+ "heartbeat_utc": "2026-12-20T06:52:43Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -13,9 +13,10 @@
    "label": "Version 2 product + tests on main",
    "original_utc": "2026-12-13",
    "estimate_utc": "2026-12-22T00:00Z",
-   "estimate_note": "Disk cleanup first; firm date Sun 4AM PT",
+   "estimate_note": "Firm: Mon 21 Dec 4 PM PST",
    "done_utc": "",
-   "joseph": false
+   "joseph": false,
+   "plain": "Version 2 of the results"
   },
   {
    "label": "Estimator fix study verdict",
@@ -23,7 +24,8 @@
    "estimate_utc": "2026-12-20T12:00Z",
    "estimate_note": "First results still pending",
    "done_utc": "",
-   "joseph": false
+   "joseph": false,
+   "plain": "Verdict on the estimator fix"
   },
   {
    "label": "Estimator choice decided",
@@ -31,7 +33,8 @@
    "estimate_utc": "2026-12-21T00:00Z",
    "estimate_note": "Yours after the 20 Dec verdict",
    "done_utc": "",
-   "joseph": true
+   "joseph": true,
+   "plain": "Choice of estimator"
   },
   {
    "label": "Eavail139: about two thirds of steps done",
@@ -39,7 +42,8 @@
    "estimate_utc": "2026-12-20T12:00Z",
    "estimate_note": "Next: software version check",
    "done_utc": "",
-   "joseph": false
+   "joseph": false,
+   "plain": "Energy result two-thirds done"
   },
   {
    "label": "NEUT investigation: first technical update",
@@ -47,7 +51,8 @@
    "estimate_utc": "2026-12-20T18:00Z",
    "estimate_note": "Started 19 Dec",
    "done_utc": "",
-   "joseph": false
+   "joseph": false,
+   "plain": "First technical update"
   },
   {
    "label": "Proton multiplicity scoped for v2.1",
@@ -55,7 +60,8 @@
    "estimate_utc": "",
    "estimate_note": "",
    "done_utc": "2026-12-19T20:17:00Z",
-   "joseph": false
+   "joseph": false,
+   "plain": "Proton-count study planned"
   }
  ],
  "hierarchy": [
@@ -66,7 +72,14 @@
    "controlled_by": "-",
    "state": "running",
    "area": "compute, NERSC, science lanes, merge approvals",
-   "doing": "Runs every lane from the always-on host; NERSC work moved to GPU nodes. v2 estimated Sat 19 Dec."
+   "doing": "Runs every lane from the always-on host; v2 firm Mon 21 Dec 4 PM PST.",
+   "plain": "Check and merge finished work",
+   "plain_done": [
+    "Set a firm date for version 2"
+   ],
+   "plain_next": [
+    "Read the new safety check"
+   ]
   },
   {
    "name": "ops-director",
@@ -75,7 +88,15 @@
    "controlled_by": "-",
    "state": "running",
    "area": "status page, quota, idle lanes",
-   "doing": "Hourly page and checks; test-slot queue; writer-loop limit fix installed."
+   "doing": "Hourly page and checks; test-slot queue; writer-loop limit fix installed.",
+   "plain": "Review new tools for the agents",
+   "plain_done": [
+    "Install a fix for usage limits",
+    "Remove three finished copies"
+   ],
+   "plain_next": [
+    "Send the tool review"
+   ]
   },
   {
    "name": "note-director",
@@ -93,7 +114,8 @@
    "controlled_by": "compute-director",
    "state": "running",
    "area": "NERSC windows, fences, tape archives",
-   "doing": "Opens NERSC windows and runs read checks for the lanes."
+   "doing": "Opens NERSC windows and runs read checks for the lanes.",
+   "plain": "Prepare supercomputer safety checks"
   },
   {
    "name": "tier3-design",
@@ -102,7 +124,8 @@
    "controlled_by": "compute-director",
    "state": "running",
    "area": "declarations and amendments",
-   "doing": "S3 tune step-3 re-run on the two real inputs committed (records PR #2294)."
+   "doing": "GDNu2001a probe package sha due 12:00Z.",
+   "plain": "Package a physics-model probe"
   },
   {
    "name": "tune-generator",
@@ -120,7 +143,8 @@
    "controlled_by": "compute-director",
    "state": "running",
    "area": "rerun wrappers and launch packages",
-   "doing": "GPU connect test mutants: 31 of 33 caught; two old survivors under review."
+   "doing": "s5e boot CFS copy package: mutant run in slot 1.",
+   "plain": "Test a data-copy package"
   },
   {
    "name": "ibu-chi",
@@ -129,7 +153,12 @@
    "controlled_by": "compute-director",
    "state": "running",
    "area": "one-measurement ensemble declaration",
-   "doing": "Seeds package test mutants running (162, four shards); package due 18:00 UTC."
+   "doing": "universes139 GO request (director 09:30Z); debug u39 then production ~10:00-15:00Z.",
+   "plain": "Prepare a supercomputer run",
+   "plain_next": [
+    "Run a small test batch",
+    "Run the full batch"
+   ]
   },
   {
    "name": "minerva-lib",
@@ -201,7 +230,8 @@
    "controlled_by": "compute-director",
    "state": "running",
    "area": "139.57 MeV input rebuild",
-   "doing": "F0 production results fetched and merged; waiting on the F0 ruling."
+   "doing": "F0 (B) fetch + KI-163 gate re-run; roster139 mutants after CI.",
+   "plain": "Test a new checking script"
   },
   {
    "name": "ens-build",
@@ -264,7 +294,14 @@
    "controlled_by": "ops-director",
    "state": "running",
    "area": "always-on hosts, watchdogs, moves",
-   "doing": "Back from its park under ops: fixing two checking tools."
+   "doing": "CI speed-up: step A timing run queued for slot 1 after LR.",
+   "plain": "Speed up the automatic checks",
+   "plain_done": [
+    "Profile two slow test suites"
+   ],
+   "plain_next": [
+    "Time one test suite again"
+   ]
   }
  ]
 }
