@@ -1780,7 +1780,7 @@ function probe(n) {
           (100 / range.value).toFixed(3) + '×'
       out.textContent = pion
         ? range.value +
-          ' pions → ' +
+          (range.value === '1' ? ' pion → ' : ' pions → ') +
           (4.57 * range.value).toFixed(2) +
           ' MeV less energy'
         : range.value +

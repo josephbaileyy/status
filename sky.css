@@ -2465,6 +2465,8 @@ dialog::after {
     box-shadow: 0 -14px 44px #000d;
     transform: none;
     z-index: 30;
+    background: #0b1622;
+    border-top: 1px solid #2e4155;
   }
   aside.sheet .bhead {
     padding-right: 34px;
@@ -2479,5 +2481,6 @@ dialog::after {
   }
   .story aside {
     grid-row: 2;
+    margin-top: 12px;
   }
 }
