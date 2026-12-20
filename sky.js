@@ -1157,6 +1157,9 @@ function changeView(active) {
   $('calendar').hidden = !inTimeline
   $('topics').hidden = !storyMode
   $('pulse').hidden = $('digest').hidden = active !== 'network'
+  // Research shows each story as a short row of panels, not the lane map.
+  $('map').hidden = storyMode
+  $('comic').hidden = !storyMode
   $('lede').textContent = ledes[active] || ledes.network
   $('map').classList.toggle('chronicle', inTimeline)
   $('map').classList.toggle('story', storyMode)
@@ -1329,7 +1332,8 @@ function openStory(id) {
     return
   }
 
-  $('lede').textContent = whys[chapter.title] || ledes.stories
+  $('lede').textContent = chapter.why || whys[chapter.title] || ledes.stories
+  strips(chapter)
   $('range').setAttribute('aria-label', 'Investigation step')
   for (const [i, b] of [...$('topics').children].entries())
     b.setAttribute('aria-pressed', chapters[i] === chapter)
@@ -1340,6 +1344,92 @@ function openStory(id) {
     ),
   )
   fit()
+}
+// A story as four short panels: who did what, a picture of it, and the record behind it.
+function strips(c) {
+  const box = $('comic')
+  if (!c.beats) return box.replaceChildren()
+  const nodes = new Map(chapters.flatMap((ch) => ch.events).map((n) => [n.id, n]))
+  box.replaceChildren(
+    ...c.beats.map((b, i) => {
+      const card = el('article', null, 'beat')
+      card.style.setProperty('--i', i)
+      const who = el('div', null, 'who')
+      who.innerHTML = '<i>' + icon(b.icon || 'chip') + '</i>'
+      who.append(el('span', b.who))
+      card.append(who, el('h3', b.verb), visual(b.visual), el('p', b.text))
+      const src = nodes.get(b.node)?.sources?.find((s) =>
+        ['https://github.com', 'https://arxiv.org'].includes(new URL(s.url).origin),
+      )
+      if (src) {
+        const a = el('a', 'See the record ↗', 'record')
+        a.href = src.url
+        a.target = '_blank'
+        a.rel = 'noopener'
+        card.append(a)
+      }
+      return card
+    }),
+  )
+  box.scrollLeft = 0
+}
+function visual(v) {
+  const fig = el('figure', null, 'vis')
+  if (!v) return fig
+  fig.classList.add(v.type)
+  if (v.type === 'compare') {
+    v.items.forEach(([k, val], i) => {
+      if (i) fig.append(el('span', '→', 'to'))
+      const d = el('div', null, i ? 'good' : 'bad')
+      d.append(el('b', val), el('small', k))
+      fig.append(d)
+    })
+  } else if (v.type === 'count') {
+    fig.append(el('b', v.value), el('small', v.label))
+  } else if (v.type === 'check') {
+    const mark = el('i', null, v.bad ? 'bad' : 'good')
+    mark.innerHTML = icon(v.bad ? 'lens' : 'check')
+    fig.append(mark, el('small', v.label))
+  } else if (v.type === 'dots') {
+    const grid = el('div', null, 'grid')
+    // Spread the marked pieces through the grid so they read as scattered, not a block.
+    const step = v.total / v.marked
+    const marked = new Set(Array.from({ length: v.marked }, (_, k) => Math.floor(k * step + step / 2)))
+    for (let k = 0; k < v.total; k++) grid.append(el('i', null, marked.has(k) ? 'on' : ''))
+    fig.append(grid, el('small', v.label))
+  } else if (v.type === 'boxes') {
+    const row = el('div', null, 'row')
+    for (let k = 0; k < v.caught + v.missed; k++) {
+      const caught = k < v.caught
+      const box = el('i', null, caught ? 'good' : 'bad')
+      box.innerHTML = icon(caught ? 'check' : 'help')
+      row.append(box)
+    }
+    fig.append(row, el('small', v.caught + ' caught · ' + v.missed + ' missed'))
+  } else if (v.type === 'bars') {
+    for (const [k, val] of v.rows) {
+      const r = el('div', null, 'bar')
+      const fill = el('span')
+      fill.style.width = val + '%'
+      r.append(el('small', k), fill, el('b', Math.round(val) + '%'))
+      fig.append(r)
+    }
+    fig.append(el('small', v.label, 'cap'))
+  } else if (v.type === 'meter') {
+    const track = el('div', null, 'track')
+    const fill = el('span')
+    fill.style.width = v.value + '%'
+    const mark = el('i')
+    mark.style.left = v.mark + '%'
+    track.append(fill, mark)
+    fig.append(el('b', v.value + '%'), track, el('small', v.label + ' · pass mark ' + v.mark + '%'))
+  } else if (v.type === 'bump') {
+    fig.innerHTML =
+      '<svg viewBox="0 0 120 50" aria-hidden="true"><path class="base" d="M4 44 C30 40 40 18 60 16 C80 18 90 40 116 44"/>' +
+      '<path class="hill" d="M52 18 q8 -14 16 0"/></svg>'
+    fig.append(el('small', 'a small planted bump'))
+  }
+  return fig
 }
 function go(i) {
   stop()

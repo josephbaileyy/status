@@ -673,7 +673,7 @@
       ],
       "investigations": [
         {
-          "title": "The pion mass",
+          "title": "A wrong number",
           "people": [
             "Joseph Bailey",
             "AI director",
@@ -710,10 +710,62 @@
               "id": "pilot",
               "roles": ["AI director"]
             }
+          ],
+          "why": "An agent found a wrong number hiding in the code.",
+          "beats": [
+            {
+              "who": "Joseph Bailey",
+              "icon": "human",
+              "verb": "Asked",
+              "text": "Is the code using the right particle mass?",
+              "node": "pion",
+              "visual": {
+                "type": "compare",
+                "items": [
+                  ["In the code", "135"],
+                  ["Correct", "139.57"]
+                ]
+              }
+            },
+            {
+              "who": "Audit agent",
+              "icon": "chip",
+              "verb": "Searched",
+              "text": "Found the wrong number in seven places in the code.",
+              "node": "sites",
+              "visual": {
+                "type": "count",
+                "value": "7",
+                "label": "places in the code"
+              }
+            },
+            {
+              "who": "AI reviewer",
+              "icon": "lens",
+              "verb": "Double-checked",
+              "text": "Checked every particle to make sure the fix is safe.",
+              "node": "count",
+              "visual": {
+                "type": "count",
+                "value": "34.9M",
+                "label": "particles checked · 0 problems"
+              }
+            },
+            {
+              "who": "AI director",
+              "icon": "net",
+              "verb": "Fixed",
+              "text": "A test run with the right number passed its checks.",
+              "node": "pilot",
+              "visual": {
+                "type": "check",
+                "label": "Test run passed"
+              }
+            }
           ]
         },
         {
-          "title": "Hidden bias",
+          "title": "A hidden mistake",
           "people": ["Joseph Bailey", "AI director", "Analysis agent"],
           "events": [
             {
@@ -741,10 +793,64 @@
               "roles": ["AI director", "Joseph Bailey"],
               "exchange": true
             }
+          ],
+          "why": "The total looked right. An agent looked closer.",
+          "beats": [
+            {
+              "who": "Analysis agent",
+              "icon": "chip",
+              "verb": "Spotted",
+              "text": "The total matched, but 14 of 205 pieces were off.",
+              "node": "flag",
+              "visual": {
+                "type": "dots",
+                "total": 205,
+                "marked": 14,
+                "label": "14 of 205 pieces off"
+              }
+            },
+            {
+              "who": "Joseph Bailey",
+              "icon": "human",
+              "verb": "Decided",
+              "text": "Fix the method and redo the result.",
+              "node": "switch",
+              "visual": {
+                "type": "check",
+                "label": "Redo it properly"
+              }
+            },
+            {
+              "who": "Analysis agent",
+              "icon": "chip",
+              "verb": "Stopped",
+              "text": "Hit a missing number and stopped instead of guessing.",
+              "node": "stop",
+              "visual": {
+                "type": "count",
+                "value": "35",
+                "label": "steps done, then a stop"
+              }
+            },
+            {
+              "who": "AI director",
+              "icon": "net",
+              "verb": "Checked",
+              "text": "Reran everything. The new result is closer to the published one.",
+              "node": "decision",
+              "visual": {
+                "type": "bars",
+                "label": "Pieces close to the published result",
+                "rows": [
+                  ["Before", 82.9],
+                  ["After", 86.8]
+                ]
+              }
+            }
           ]
         },
         {
-          "title": "A hidden signal",
+          "title": "A planted test",
           "people": [],
           "events": [
             {
@@ -766,6 +872,56 @@
             {
               "id": "coverage",
               "roles": []
+            }
+          ],
+          "why": "Agents hid a signal in fake data to see if the method finds it.",
+          "beats": [
+            {
+              "who": "Agents",
+              "icon": "net",
+              "verb": "Planted",
+              "text": "Hid a small bump in fake data.",
+              "node": "question",
+              "visual": {
+                "type": "bump"
+              }
+            },
+            {
+              "who": "Agents",
+              "icon": "net",
+              "verb": "Caught a flaw",
+              "text": "The first test could never fail, so they rewrote it.",
+              "node": "shape",
+              "visual": {
+                "type": "check",
+                "label": "Test rewritten",
+                "bad": true
+              }
+            },
+            {
+              "who": "Agents",
+              "icon": "net",
+              "verb": "Found it",
+              "text": "82% of the bump came back. The pass mark was 80%.",
+              "node": "closure",
+              "visual": {
+                "type": "meter",
+                "value": 82,
+                "mark": 80,
+                "label": "of the bump found"
+              }
+            },
+            {
+              "who": "Agents",
+              "icon": "net",
+              "verb": "Still open",
+              "text": "Next question: does it work every time?",
+              "node": "coverage",
+              "visual": {
+                "type": "count",
+                "value": "?",
+                "label": "next study"
+              }
             }
           ]
         },
@@ -802,10 +958,60 @@
               "id": "refute",
               "roles": ["Review session"]
             }
+          ],
+          "why": "Agents broke the code on purpose to see if the tests noticed.",
+          "beats": [
+            {
+              "who": "Four AI agents",
+              "icon": "net",
+              "verb": "Reviewed",
+              "text": "Four agents split up a review of the code.",
+              "node": "parallel",
+              "visual": {
+                "type": "count",
+                "value": "4",
+                "label": "agents, side by side"
+              }
+            },
+            {
+              "who": "Coordinator",
+              "icon": "chip",
+              "verb": "Broke it",
+              "text": "Made six mistakes on purpose. The tests caught only two.",
+              "node": "mutation",
+              "visual": {
+                "type": "boxes",
+                "caught": 2,
+                "missed": 4
+              }
+            },
+            {
+              "who": "Coordinator",
+              "icon": "chip",
+              "verb": "Found why",
+              "text": "The tests copied their own answer, so they always passed.",
+              "node": "fixture",
+              "visual": {
+                "type": "check",
+                "label": "Blind spot found",
+                "bad": true
+              }
+            },
+            {
+              "who": "AI reviewer",
+              "icon": "lens",
+              "verb": "Checked the check",
+              "text": "A reviewer challenged the audit. The records settled it.",
+              "node": "refute",
+              "visual": {
+                "type": "check",
+                "label": "Audit confirmed"
+              }
+            }
           ]
         },
         {
-          "title": "Beam intensity",
+          "title": "Too sure",
           "people": [],
           "events": [
             {
@@ -823,6 +1029,56 @@
             {
               "id": "exact",
               "roles": []
+            }
+          ],
+          "why": "The result looked too certain. An agent found out why.",
+          "beats": [
+            {
+              "who": "Agent",
+              "icon": "chip",
+              "verb": "Noticed",
+              "text": "The result barely changed when the beam changed. Suspicious.",
+              "node": "beam",
+              "visual": {
+                "type": "count",
+                "value": "≈ 0",
+                "label": "change in the result"
+              }
+            },
+            {
+              "who": "Agent",
+              "icon": "chip",
+              "verb": "Found the cause",
+              "text": "Every test used the same beam count.",
+              "node": "denom",
+              "visual": {
+                "type": "count",
+                "value": "1",
+                "label": "count used for all 100 tests"
+              }
+            },
+            {
+              "who": "Agent",
+              "icon": "chip",
+              "verb": "Fixed",
+              "text": "Rescaled all 100 tests with numbers already saved.",
+              "node": "rescale",
+              "visual": {
+                "type": "count",
+                "value": "100",
+                "label": "tests corrected"
+              }
+            },
+            {
+              "who": "Agent",
+              "icon": "chip",
+              "verb": "Proved",
+              "text": "Two different ways gave exactly the same answer.",
+              "node": "exact",
+              "visual": {
+                "type": "check",
+                "label": "Exact match"
+              }
             }
           ]
         }
