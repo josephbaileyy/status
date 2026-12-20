@@ -62,7 +62,7 @@ const roles = {
     555,
     294,
     'Joseph Bailey',
-    'Sets the goals and makes the final calls. The project uses machine learning to work backwards from detector traces to the distribution of neutrino interactions.',
+    'Sets the goals and makes the final calls.',
     'human',
     '#e2f3ff',
   ],
@@ -70,7 +70,7 @@ const roles = {
     306,
     292,
     'Compute director',
-    'Coordinates the analysis agents, schedules computing time and approves changes to the research code.',
+    'Runs the analysis agents and approves every change to the research code.',
     'chip',
     '#59e7db',
   ],
@@ -78,7 +78,7 @@ const roles = {
     750,
     157,
     'Writing director',
-    'Coordinates the analysis note and manuscript, from technical edits to revisions.',
+    'Runs the writing, from the technical write-up to the paper.',
     'pen',
     '#bd9bff',
   ],
@@ -86,7 +86,7 @@ const roles = {
     743,
     435,
     'Operations director',
-    'Tracks the health of the project, including session availability and status updates.',
+    'Keeps the agents running and posts the updates on this page.',
     'ops',
     '#ffbc73',
   ],
@@ -102,7 +102,7 @@ const roles = {
     557,
     513,
     'Code audit',
-    'Reviews research code. Its reporting relationship changed during the recorded period.',
+    'Reviews the research code for mistakes.',
     null,
     '#8ebdff',
   ],
@@ -110,91 +110,91 @@ const roles = {
     107,
     170,
     '2D uncertainty',
-    'Organizes computing windows and preserves analysis outputs for the two-variable measurement.',
+    'Works out the error bars for the two-variable measurement.',
   ],
   'tier3-design': [
     248,
     74,
     'Study design',
-    'Writes analysis plans and records amendments to the rules for each study.',
+    'Writes the rules for each study before it runs, so results can’t be tuned afterwards.',
   ],
   'limitation-resolver': [
     401,
     138,
     'Rerun tools',
-    'Prepares the code and inputs needed to repeat an analysis.',
+    'Makes sure any analysis can be rerun from scratch.',
   ],
   'ibu-chi': [
     90,
     328,
     'Comparison tests',
-    'Plans how to compare repeated simulated measurements with a single measurement.',
+    'Plans tests that compare many simulated runs with one real measurement.',
   ],
   eav139: [
     161,
     467,
     'Energy inputs',
-    'Rebuilds the available-energy input using the specified 139.57 MeV value.',
+    'Redoes the energy numbers with the correct pion mass.',
   ],
   'ens-build': [
     329,
     514,
     'Ensemble tools',
-    'Builds software for processing groups of repeated analyses.',
+    'Builds tools to run one analysis many times and compare the results.',
   ],
   'fs4-readout': [
     442,
     417,
     'Result readout',
-    'Collects the outputs needed to examine the fourth step of an analysis.',
+    'Gathers the results of one analysis step so they can be checked.',
   ],
   'journal-editor': [
     891,
     78,
     'Journal editing',
-    'Edits the scientific analysis note.',
+    'Edits the technical write-up.',
   ],
   'rewrite-helper': [
     928,
     207,
     'Revisions',
-    'Helps rewrite sections of the note.',
+    'Helps rewrite parts of the write-up.',
   ],
   'note-exec': [
     819,
     296,
     'Note edits',
-    'Applies changes to the analysis note.',
+    'Makes agreed changes to the write-up.',
   ],
   'codex-ops': [
     904,
     502,
     'Usage tracking',
-    'Tracks resource limits and operating rules for agent sessions.',
+    'Tracks how much computing the agents use.',
   ],
   'rc12-rewrite': [
     407,
     553,
     'Notation',
-    'Revises the notation for energy deposits.',
+    'Tidies the math notation in the write-up.',
   ],
   'infra-readers': [
     230,
     385,
     'Second readers',
-    'Provides additional reviews of work products.',
+    'Double-checks other agents’ work.',
   ],
   'power-predicate': [
     640,
     225,
     'Launch guard',
-    'Checks that the always-on server and the NERSC login are healthy before any supercomputer job starts.',
+    'Checks the servers are healthy before any supercomputer job starts.',
   ],
   'infra-247': [
     655,
     375,
     'Infrastructure',
-    'Keeps the always-on servers, logins and usage meters running around the clock.',
+    'Keeps the servers and logins running around the clock.',
   ],
 }
 roles.director = [...roles['compute-director']]
@@ -207,6 +207,9 @@ const wide = matchMedia('(min-width:1101px) and (min-height:700px)')
 let bubble = false,
   work = {}
 const pop = () => wide.matches && !storyMode && !inTimeline
+// On phones the Now view shows an agent's details in a sheet at the bottom of the screen,
+// so a tap on the map never sends the reader scrolling down to find them.
+const sheetView = () => innerWidth <= 960 && !storyMode && !inTimeline
 const vertical = {
   project: [300, 347],
   desk: [108, 365],
@@ -283,7 +286,6 @@ const time = (f) =>
   new Date(f.time).toLocaleString('en-GB', {
     day: 'numeric',
     month: 'short',
-    year: 'numeric',
     hour: '2-digit',
     minute: '2-digit',
     timeZone: 'UTC',
@@ -502,8 +504,16 @@ function tasks(w) {
 function place() {
   const box = $('inspector'),
     tasks = !!current?.tasks,
-    on = pop() && (bubble || tasks)
+    on = pop() && (bubble || tasks),
+    sheet = sheetView() && bubble && !tasks
   box.classList.toggle('open', on)
+  box.classList.toggle('sheet', sheet)
+  box.classList.toggle('idle', sheetView() && !bubble && !tasks)
+  if (sheet && !box.querySelector('.shut')) {
+    const x = button('×', shut, 'shut')
+    x.setAttribute('aria-label', 'Close details')
+    box.prepend(x)
+  }
   $('map').classList.toggle('pop', pop())
   if (!on) return box.style.removeProperty('left'), box.style.removeProperty('top')
   if (tasks) {
@@ -553,7 +563,7 @@ function select(id) {
   bubble = true
   draw()
   inspector()
-  if (innerWidth <= 960) $('inspector').scrollIntoView({ block: 'nearest' })
+  if (innerWidth <= 960 && !sheetView()) $('inspector').scrollIntoView({ block: 'nearest' })
 }
 let still = matchMedia('(prefers-reduced-motion: reduce)').matches
 function motion() {
@@ -817,10 +827,7 @@ function show(index) {
   )
   $('totals').textContent = current.tasks
     ? current.tasks.length + ' tasks'
-    : running(current) +
-      ' agents running · ' +
-      (channels().length - running(current)) +
-      ' paused'
+    : running(current) + '/' + channels().length + ' agents active'
   if (current.rev) {
     const link = el('a', ' ↗')
     link.href =
@@ -830,7 +837,10 @@ function show(index) {
     link.title = 'View public snapshot'
     stamp.append(link)
   }
-  $('stamp').replaceChildren(stamp, time(current))
+  if (current === latest && !offline && !stale && frames[0]) {
+    // The update time is already under the title, so the live stamp offers the replay.
+    $('stamp').replaceChildren(el('b', 'Replay'), 'since ' + day(frames[0].time))
+  } else $('stamp').replaceChildren(stamp, time(current))
   updateBars(index)
   if (current.tasks) selected = 'project'
   if (current.focus) selected = current.focus
@@ -1111,9 +1121,18 @@ const date = (n) =>
       })
     : 'Overview'
 const ledes = {
-  network: 'Joseph Bailey and AI agents study how neutrinos collide with matter. Each circle is one agent, led by Joseph.',
+  network: 'Joseph Bailey leads these AI agents on neutrino research, around the clock. Each circle is one agent.',
   stories: 'Five questions Joseph and the agents worked through, one step at a time.',
   timeline: 'Every change to the research code since April.',
+}
+// Why each Research investigation matters, in one line. It replaces the lede while the
+// investigation is open; a title not listed here keeps the general Research lede.
+const whys = {
+  'The pion mass': 'The code used the wrong particle mass. Did it change the result?',
+  'Hidden bias': 'A result can look right overall and still be wrong in the details.',
+  'A hidden signal': 'Can the method find a signal hidden on purpose?',
+  'Testing the tests': 'Would the checks notice if the code were broken?',
+  'Beam intensity': 'The result looked too certain. A missing factor was why.',
 }
 // Says plainly whether the map shows the newest check-in or an older one.
 function markTime() {
@@ -1138,6 +1157,9 @@ function changeView(active) {
   $('calendar').hidden = !inTimeline
   $('topics').hidden = !storyMode
   $('pulse').hidden = $('digest').hidden = active !== 'network'
+  // Research shows each story as a short row of panels, not the lane map.
+  $('map').hidden = storyMode
+  $('comic').hidden = $('storyRecord').hidden = !storyMode
   $('lede').textContent = ledes[active] || ledes.network
   $('map').classList.toggle('chronicle', inTimeline)
   $('map').classList.toggle('story', storyMode)
@@ -1167,54 +1189,10 @@ function summary() {
   const parts = [
     live,
     el('span', 'Updated ' + now.time.slice(11, 16) + ' UTC', 'now'),
-    el('span', count + ' agents running · ' + (Object.keys(now.agents).length - count) + ' paused', 'now count'),
+    el('span', count + '/' + Object.keys(now.agents).length + ' agents active', 'now count'),
   ]
   $('pulse').replaceChildren(...parts)
   markTime()
-  const events = []
-  let prev
-  for (const f of frames) {
-    if (!f.agents || f.tasks) {
-      prev = null
-      continue
-    }
-    if (prev)
-      for (const id of new Set([...Object.keys(prev.agents), ...Object.keys(f.agents)])) {
-        const a = prev.agents[id]?.[1],
-          b = f.agents[id]?.[1]
-        if (a === b) continue
-        const what = !a ? 'started' : !b ? 'finished' : b === 'paused' ? 'paused' : 'resumed'
-        events.push([f, id, what])
-      }
-    prev = f
-  }
-  // Only agent changes: a session that started, paused, resumed or closed between check-ins.
-  // Changes from one check-in share one time stamp, one line per kind of change.
-  const groups = []
-  for (const [f, id, what] of events.slice(-6)) {
-    let g = groups.find((g) => g.f === f && g.what === what)
-    if (!g) groups.push((g = { f, what, ids: [] }))
-    g.ids.push(id)
-  }
-  // A closed agent is no longer on the map at that check-in, so open the last check-in that still shows it.
-  const open = (f, id) => {
-    const at = f.agents[id] ? f : frames.slice(0, frames.indexOf(f)).findLast((g) => g.agents?.[id] && !g.tasks)
-    sessions((at || f).rev)
-    if (current.agents[id]) select(id)
-  }
-  groups.reverse()
-  $('changes').replaceChildren(
-    ...groups.map(({ f, what, ids }, i) => {
-      const li = el('li', null, 'group')
-      if (groups[i - 1]?.f !== f) li.append(el('small', day(f.time) + ' · ' + f.time.slice(11, 16)))
-      ids.forEach((id, j) => {
-        if (j) li.append(', ')
-        li.append(button(roles[id]?.[2] || id, () => open(f, id)))
-      })
-      li.append(el('span', ' ' + what, what))
-      return li
-    }),
-  )
   const when = (m) => m.done || m.estimate || m.planned
   const list = milestones.filter(when).sort((x, y) => Date.parse(when(x)) - Date.parse(when(y)))
   // Every dated milestone, in date order; the side column scrolls if the list grows.
@@ -1223,13 +1201,6 @@ function summary() {
       const li = el('li', null, m.done ? 'done' : m.joseph ? 'mine' : '')
       // One date per item; a moved date keeps the old one struck through beside it.
       const meta = el('small', (m.done ? 'Done ' : m.joseph ? "Joseph's call · " : '') + day(when(m)))
-      if (m.planned && day(m.planned) !== day(when(m))) {
-        // Screen readers skip a label on <s>, so the struck date is hidden from them
-        // and spelled out in hidden text instead.
-        const was = el('s', day(m.planned))
-        was.setAttribute('aria-hidden', 'true')
-        meta.append(' ', was, el('span', ', planned for ' + day(m.planned), 'vh'))
-      }
       li.append(meta, el('span', m.label))
       return li
     }),
@@ -1250,7 +1221,7 @@ function commitStrip(rows) {
   const marked = new Set()
   for (const c of chapters) for (const e of c.events) if (e.date) marked.add(e.date)
   $('stripTotal').textContent =
-    rows.length.toLocaleString('en-US') + ' since ' + day(keys[0])
+    rows.length.toLocaleString('en-US') + ' code changes since ' + day(keys[0])
   let chosen
   const pick = (k, b) => {
     chosen?.setAttribute('aria-pressed', 'false')
@@ -1262,10 +1233,10 @@ function commitStrip(rows) {
     const info = $('dayinfo')
     info.replaceChildren(
       el('b', day(k)),
-      ' · ' + n.toLocaleString('en-US') + (n === 1 ? ' code change' : ' code changes'),
+      ' · ' + n.toLocaleString('en-US') + (n === 1 ? ' change' : ' changes'),
     )
     if (n) {
-      const a = el('a', 'See them on GitHub ↗')
+      const a = el('a', 'GitHub ↗')
       a.href =
         'https://github.com/josephbaileyy/MINERvA-OmniFold/commits/main?since=' +
         k +
@@ -1279,7 +1250,7 @@ function commitStrip(rows) {
     if (last)
       info.append(
         ' · ',
-        button('Show the agents that day', () => {
+        button('Agents that day', () => {
           sessions(last.rev)
           $('map').scrollIntoView({ block: 'start' })
         }),
@@ -1361,6 +1332,8 @@ function openStory(id) {
     return
   }
 
+  $('lede').textContent = chapter.why || whys[chapter.title] || ledes.stories
+  strips(chapter)
   $('range').setAttribute('aria-label', 'Investigation step')
   for (const [i, b] of [...$('topics').children].entries())
     b.setAttribute('aria-pressed', chapters[i] === chapter)
@@ -1371,6 +1344,96 @@ function openStory(id) {
     ),
   )
   fit()
+}
+// A story as four short panels: who did what, a picture of it, and the record behind it.
+function strips(c) {
+  const box = $('comic')
+  if (!c.beats) return box.replaceChildren()
+  const nodes = new Map(chapters.flatMap((ch) => ch.events).map((n) => [n.id, n]))
+  box.replaceChildren(
+    ...c.beats.map((b, i) => {
+      const card = el('article', null, 'beat')
+      card.style.setProperty('--i', i)
+      const who = el('div', null, 'who')
+      who.innerHTML = '<i>' + icon(b.icon || 'chip') + '</i>'
+      who.append(el('span', b.who))
+      card.append(who, el('h3', b.verb), visual(b.visual), el('p', b.text))
+      return card
+    }),
+  )
+  box.scrollLeft = 0
+  // One quiet link per story to the agents' own notes, from the first panel that has one.
+  const src = c.beats
+    .map((b) => nodes.get(b.node)?.sources || [])
+    .flat()
+    .find((s) => ['https://github.com', 'https://arxiv.org'].includes(new URL(s.url).origin))
+  const line = $('storyRecord')
+  line.replaceChildren()
+  if (src) {
+    const a = el('a', 'See the agents’ notes ↗')
+    a.href = src.url
+    a.target = '_blank'
+    a.rel = 'noopener'
+    line.append(a)
+  }
+}
+function visual(v) {
+  const fig = el('figure', null, 'vis')
+  if (!v) return fig
+  fig.classList.add(v.type)
+  if (v.type === 'compare') {
+    v.items.forEach(([k, val], i) => {
+      if (i) fig.append(el('span', '→', 'to'))
+      const d = el('div', null, i ? 'good' : 'bad')
+      d.append(el('b', val), el('small', k))
+      fig.append(d)
+    })
+  } else if (v.type === 'count') {
+    fig.append(el('b', v.value), el('small', v.label))
+  } else if (v.type === 'check') {
+    const mark = el('i', null, v.bad ? 'bad' : 'good')
+    mark.innerHTML = icon(v.bad ? 'lens' : 'check')
+    fig.append(mark, el('small', v.label))
+  } else if (v.type === 'dots') {
+    const grid = el('div', null, 'grid')
+    // Spread the marked pieces through the grid so they read as scattered, not a block.
+    const step = v.total / v.marked
+    const marked = new Set(Array.from({ length: v.marked }, (_, k) => Math.floor(k * step + step / 2)))
+    for (let k = 0; k < v.total; k++) grid.append(el('i', null, marked.has(k) ? 'on' : ''))
+    fig.append(grid, el('small', v.label))
+  } else if (v.type === 'boxes') {
+    const row = el('div', null, 'row')
+    for (let k = 0; k < v.caught + v.missed; k++) {
+      const caught = k < v.caught
+      const box = el('i', null, caught ? 'good' : 'bad')
+      box.innerHTML = icon(caught ? 'check' : 'help')
+      row.append(box)
+    }
+    fig.append(row, el('small', v.caught + ' caught · ' + v.missed + ' missed'))
+  } else if (v.type === 'bars') {
+    for (const [k, val] of v.rows) {
+      const r = el('div', null, 'bar')
+      const fill = el('span')
+      fill.style.width = val + '%'
+      r.append(el('small', k), fill, el('b', Math.round(val) + '%'))
+      fig.append(r)
+    }
+    fig.append(el('small', v.label, 'cap'))
+  } else if (v.type === 'meter') {
+    const track = el('div', null, 'track')
+    const fill = el('span')
+    fill.style.width = v.value + '%'
+    const mark = el('i')
+    mark.style.left = v.mark + '%'
+    track.append(fill, mark)
+    fig.append(el('b', v.value + '%'), track, el('small', v.label + ' · pass mark ' + v.mark + '%'))
+  } else if (v.type === 'bump') {
+    fig.innerHTML =
+      '<svg viewBox="0 0 120 50" aria-hidden="true"><path class="base" d="M4 44 C30 40 40 18 60 16 C80 18 90 40 116 44"/>' +
+      '<path class="hill" d="M52 18 q8 -14 16 0"/></svg>'
+    fig.append(el('small', 'a small planted bump'))
+  }
+  return fig
 }
 function go(i) {
   stop()
@@ -1732,7 +1795,7 @@ function probe(n) {
       el(
         'figcaption',
         cells
-          ? '14 flagged regions · error in σ_stat'
+          ? 'The 14 pieces that disagreed'
           : '16 regions · simulated weight change',
       ),
     )
@@ -1757,17 +1820,7 @@ function probe(n) {
       const a = data[i]
       buttons.forEach((b, j) => b.setAttribute('aria-pressed', j === i))
       out.textContent = cells
-        ? 'Region ' +
-          a[0] +
-          ' · pT ' +
-          a[1] +
-          ', p∥ ' +
-          a[2] +
-          ' GeV/c. Original ' +
-          a[3] +
-          'σ, refined ' +
-          a[4] +
-          'σ.'
+        ? 'Piece ' + a[0] + ' · off by ' + a[3] + ' error bars before, ' + a[4] + ' after'
         : 'R' +
           String(i).padStart(2, '0') +
           ' · ' +
@@ -1781,7 +1834,7 @@ function probe(n) {
       el(
         'figcaption',
         cells
-          ? 'Gray · original     /     Blue · refined'
+          ? 'Gray · before     /     Blue · after'
           : 'Select a bar to inspect the change',
       ),
     )
@@ -1789,19 +1842,19 @@ function probe(n) {
     const list = el('select')
     list.setAttribute('aria-label', 'Planted change')
     for (const t of [
-      'Iterations · 2 to 1',
-      'Training events · 2 million to 1,000',
-      'Epochs · 8 to 99',
-      'Replace grid with one bin',
-      'Loosen tolerance',
-      'Swap background labels',
+      'Fewer passes',
+      'Far less training data',
+      'Much longer training',
+      'Squash the grid into one box',
+      'Loosen a tolerance',
+      'Swap two labels',
     ])
       list.add(new Option(t))
     list.onchange = () =>
       (out.textContent =
         list.selectedIndex < 4
-          ? 'Missed · same test results as before'
-          : 'Detected · tests reacted to this change')
+          ? 'Missed · the tests still passed'
+          : 'Caught · the tests failed')
     list.onchange()
     fig.append(list)
   } else {
@@ -1812,8 +1865,8 @@ function probe(n) {
     range.max = pion ? 5 : 120
     range.value = pion ? 1 : 110
     const label = pion
-      ? 'Charged pions in an example collision'
-      : 'Example beam intensity (% of original)'
+      ? 'Heavy pions in one collision'
+      : 'Beam strength (% of original)'
     range.setAttribute('aria-label', label)
     range.oninput = () => {
       if (!pion)
@@ -1821,13 +1874,12 @@ function probe(n) {
           (100 / range.value).toFixed(3) + '×'
       out.textContent = pion
         ? range.value +
-          ' × −4.57 MeV = ' +
-          (-4.57 * range.value).toFixed(2) +
-          ' MeV'
+          (range.value === '1' ? ' pion → ' : ' pions → ') +
+          (4.57 * range.value).toFixed(2) +
+          ' MeV less energy'
         : range.value +
-          '% intensity → ' +
-          (100 / range.value).toFixed(3) +
-          ' × original result'
+          '% beam → result × ' +
+          (100 / range.value).toFixed(3)
     }
     range.oninput()
     fig.append(el('figcaption', label), range)

@@ -1362,7 +1362,7 @@ output {
 }
 #digest:not([hidden]) {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 18px;
   padding: 26px 3% 40px;
   border-top: 1px solid var(--line);
@@ -2445,4 +2445,344 @@ dialog::after {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* Phones: the Now view opens an agent's details as a sheet over the bottom of the screen,
+   and shows no details box until a circle is tapped. Research keeps the step card and its
+   controls together and leaves out the lane map, so nothing needs scrolling back and forth. */
+@media (max-width: 960px) {
+  aside.idle {
+    display: none;
+  }
+  #map:not([hidden]) aside.sheet {
+    position: fixed;
+    inset: auto 0 0 0;
+    width: auto;
+    margin: 0;
+    max-height: 52svh;
+    padding: 20px 22px 26px;
+    border-radius: 18px 18px 0 0;
+    box-shadow: 0 -14px 44px #000d;
+    transform: none;
+    z-index: 30;
+    background: #0b1622;
+    border-top: 1px solid #2e4155;
+  }
+  aside.sheet .bhead {
+    padding-right: 34px;
+  }
+  .story #space,
+  .story #legend {
+    display: none;
+  }
+  .story #rail {
+    grid-row: 1;
+    margin-top: 10px;
+  }
+  .story aside {
+    grid-row: 2;
+    margin-top: 12px;
+  }
+}
+
+/* Research stories: four short panels in a row (a swipeable row on phones).
+   Each panel says who acted, what they did, shows it, and links the record. */
+#comic:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  padding: 26px 3% 14px;
+}
+#storyRecord {
+  padding: 0 3% 48px;
+  font-size: 13px;
+}
+#storyRecord a {
+  color: var(--accent);
+  text-decoration: none;
+}
+#storyRecord a:hover {
+  text-decoration: underline;
+}
+.beat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  animation: beat-in 0.5s ease both;
+  animation-delay: calc(var(--i) * 0.35s);
+}
+.beat:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: -14px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid var(--accent);
+  border-right: 2px solid var(--accent);
+  transform: translateY(-50%) rotate(45deg);
+  opacity: 0.7;
+}
+@keyframes beat-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+.beat .who {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  color: var(--dim);
+}
+.beat .who i {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid #2e4155;
+  color: var(--running);
+}
+.beat .who svg {
+  width: 17px;
+  height: 17px;
+}
+.beat h3 {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.beat p {
+  font-size: 15px;
+  line-height: 1.45;
+  color: #dbe4ee;
+}
+.beat .record {
+  margin-top: auto;
+  font-size: 13px;
+  color: var(--accent);
+  text-decoration: none;
+}
+.beat .record:hover {
+  text-decoration: underline;
+}
+.vis {
+  margin: 0;
+  min-height: 112px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 12px;
+  background: #ffffff06;
+}
+.vis small {
+  font-size: 12.5px;
+  color: var(--dim);
+}
+.vis > b {
+  font-size: 40px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.vis.compare {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-around;
+}
+.vis.compare div {
+  display: grid;
+  gap: 4px;
+  text-align: center;
+}
+.vis.compare b {
+  font-size: 28px;
+}
+.vis.compare .bad b {
+  color: var(--alert);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+.vis.compare .good b {
+  color: var(--running);
+}
+.vis .to {
+  color: var(--dim);
+  font-size: 20px;
+}
+.vis.check i {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--running);
+  background: #3dd6a31c;
+}
+.vis.check i.bad {
+  color: var(--waiting);
+  background: #f2b84b1c;
+}
+.vis.check svg {
+  width: 24px;
+  height: 24px;
+}
+.vis .grid {
+  display: grid;
+  grid-template-columns: repeat(21, 1fr);
+  gap: 3px;
+}
+.vis .grid i {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #3a4656;
+}
+.vis .grid i.on {
+  background: var(--alert);
+  animation: dot-on 0.6s ease both;
+  animation-delay: calc(var(--i, 0) * 0.35s + 0.4s);
+}
+.beat:first-child .vis .grid i.on {
+  animation-delay: 0.6s;
+}
+@keyframes dot-on {
+  from {
+    background: #3a4656;
+    transform: scale(1);
+  }
+  60% {
+    transform: scale(1.6);
+  }
+}
+.vis .row {
+  display: flex;
+  gap: 8px;
+}
+.vis .row i {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  color: var(--running);
+  background: #3dd6a31c;
+}
+.vis .row i.bad {
+  color: var(--alert);
+  background: #f27a721c;
+}
+.vis .row svg {
+  width: 17px;
+  height: 17px;
+}
+.vis .bar {
+  display: grid;
+  grid-template-columns: 48px 1fr 40px;
+  align-items: center;
+  gap: 8px;
+}
+.vis .bar span {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--paused);
+}
+.vis .bar:nth-of-type(2) span {
+  background: var(--running);
+}
+.vis .bar b {
+  font-size: 13px;
+  text-align: right;
+}
+.vis .cap {
+  margin-top: 4px;
+}
+.vis .track {
+  position: relative;
+  height: 12px;
+  border-radius: 6px;
+  background: #3a4656;
+}
+.vis .track span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 6px;
+  background: var(--running);
+}
+.vis .track i {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  width: 2px;
+  background: #fff;
+}
+.vis.bump svg {
+  width: 100%;
+  max-height: 70px;
+}
+.vis.bump .base {
+  fill: none;
+  stroke: var(--paused);
+  stroke-width: 2;
+}
+.vis.bump .hill {
+  fill: none;
+  stroke: var(--running);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+/* Undo the generic figure rules (bar charts in the old step card) inside the panels. */
+.vis div {
+  grid-template-columns: none;
+  line-height: 1.3;
+}
+.vis span {
+  height: auto;
+  background: none;
+}
+.vis.compare small {
+  white-space: nowrap;
+}
+@media (max-width: 1100px) {
+  #comic:not([hidden]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .beat:nth-child(2n)::after {
+    display: none;
+  }
+}
+/* Phones: swipe sideways through the panels; the next one peeks in from the right. */
+@media (max-width: 660px) {
+  #comic:not([hidden]) {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 12px;
+    padding: 18px 5% 12px;
+    scrollbar-width: none;
+  }
+  .beat {
+    flex: 0 0 84%;
+    scroll-snap-align: center;
+  }
+  .beat::after {
+    display: none;
+  }
+  #storyRecord {
+    padding: 0 5% 32px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .beat,
+  .vis .grid i.on {
+    animation: none;
+  }
 }
