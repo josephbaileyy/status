@@ -669,188 +669,71 @@
           ],
           "limit": "Checked on one beam version.",
           "display": ["Check", "Exact match", "Quick fix vs new code"]
+        },
+        {
+          "id": "wrongcopy",
+          "label": "Saved model didn’t match",
+          "date": "2026-08-07",
+          "kind": "Story",
+          "title": "Saved model didn’t match",
+          "summary": "An agent rebuilt the results from the saved model and found they did not match.",
+          "attribution": "From the agents’ own notes.",
+          "sources": [
+            {
+              "label": "The finding",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/a6acb7ac1ac7bd92d3ce366b986edd267eb50d5c/docs/orchestration/FINDING-20260807-checkpoint-is-not-the-trained-model.md"
+            }
+          ]
+        },
+        {
+          "id": "deadsetting",
+          "label": "Training setting bug",
+          "date": "2026-08-09",
+          "kind": "Story",
+          "title": "Training setting bug",
+          "summary": "An agent found a training setting that never took effect, fixed it, then took back an overconfident claim.",
+          "attribution": "From the agents’ own notes.",
+          "sources": [
+            {
+              "label": "The issue",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/a6acb7ac1ac7bd92d3ce366b986edd267eb50d5c/docs/known-issues/ISSUE-38-dead-learning-rate-anneal.md"
+            }
+          ]
+        },
+        {
+          "id": "twofixes",
+          "label": "Testing two fixes together",
+          "date": "2026-08-09",
+          "kind": "Story",
+          "title": "Testing two fixes together",
+          "summary": "Agents tested two fixes alone and together, and wrote a rule from what they saw.",
+          "attribution": "From the agents’ own notes.",
+          "sources": [
+            {
+              "label": "The issue",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/a6acb7ac1ac7bd92d3ce366b986edd267eb50d5c/docs/known-issues/ISSUE-39-cold-model-fresh-split-diverges.md"
+            }
+          ]
+        },
+        {
+          "id": "ranges",
+          "label": "Checking the error ranges",
+          "date": "2026-10-05",
+          "kind": "Story",
+          "title": "Checking the error ranges",
+          "summary": "Agents checked how often their uncertainty ranges caught a known answer, reported a fail, and fixed the cause.",
+          "attribution": "From the agents’ own notes.",
+          "sources": [
+            {
+              "label": "The outcome",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/a6acb7ac1ac7bd92d3ce366b986edd267eb50d5c/docs/orchestration/OUTCOME-20261005-2d-fixed-truth-coverage-fail.md"
+            }
+          ]
         }
       ],
       "investigations": [
         {
-          "title": "A wrong number",
-          "people": [
-            "Joseph Bailey",
-            "AI director",
-            "Audit agent",
-            "AI reviewer"
-          ],
-          "events": [
-            {
-              "id": "pion",
-              "roles": ["Joseph Bailey", "AI director"],
-              "exchange": true
-            },
-            {
-              "id": "sites",
-              "roles": ["Audit agent", "AI director"],
-              "exchange": true
-            },
-            {
-              "id": "count",
-              "roles": ["AI reviewer", "Audit agent", "AI director"],
-              "exchange": true
-            },
-            {
-              "id": "keep",
-              "roles": ["AI director", "Joseph Bailey"],
-              "exchange": true
-            },
-            {
-              "id": "reopen",
-              "roles": ["Joseph Bailey", "AI director"],
-              "exchange": true
-            },
-            {
-              "id": "pilot",
-              "roles": ["AI director"]
-            }
-          ],
-          "why": "An agent found a wrong number hiding in the code.",
-          "beats": [
-            {
-              "who": "Joseph Bailey",
-              "icon": "human",
-              "verb": "Asked",
-              "text": "Is the code using the right particle mass?",
-              "node": "pion",
-              "visual": {
-                "type": "compare",
-                "items": [
-                  ["In the code", "135"],
-                  ["Correct", "139.57"]
-                ]
-              }
-            },
-            {
-              "who": "Audit agent",
-              "icon": "chip",
-              "verb": "Searched",
-              "text": "Found the wrong number in seven places in the code.",
-              "node": "sites",
-              "visual": {
-                "type": "count",
-                "value": "7",
-                "label": "places in the code"
-              }
-            },
-            {
-              "who": "AI reviewer",
-              "icon": "lens",
-              "verb": "Double-checked",
-              "text": "Checked every particle to make sure the fix is safe.",
-              "node": "count",
-              "visual": {
-                "type": "count",
-                "value": "34.9M",
-                "label": "particles checked · 0 problems"
-              }
-            },
-            {
-              "who": "AI director",
-              "icon": "net",
-              "verb": "Fixed",
-              "text": "A test run with the right number passed its checks.",
-              "node": "pilot",
-              "visual": {
-                "type": "check",
-                "label": "Test run passed"
-              }
-            }
-          ]
-        },
-        {
-          "title": "A hidden mistake",
-          "people": ["Joseph Bailey", "AI director", "Analysis agent"],
-          "events": [
-            {
-              "id": "flag",
-              "roles": ["Analysis agent", "AI director"],
-              "exchange": true
-            },
-            {
-              "id": "switch",
-              "roles": ["Joseph Bailey", "AI director"],
-              "exchange": true
-            },
-            {
-              "id": "stop",
-              "roles": ["Analysis agent", "AI director"],
-              "exchange": true
-            },
-            {
-              "id": "report",
-              "roles": ["Analysis agent", "AI director"],
-              "exchange": true
-            },
-            {
-              "id": "decision",
-              "roles": ["AI director", "Joseph Bailey"],
-              "exchange": true
-            }
-          ],
-          "why": "The total looked right. An agent looked closer.",
-          "beats": [
-            {
-              "who": "Analysis agent",
-              "icon": "chip",
-              "verb": "Spotted",
-              "text": "The total matched, but 14 of 205 pieces were off.",
-              "node": "flag",
-              "visual": {
-                "type": "dots",
-                "total": 205,
-                "marked": 14,
-                "label": "Each dot is one piece of the result"
-              }
-            },
-            {
-              "who": "Joseph Bailey",
-              "icon": "human",
-              "verb": "Decided",
-              "text": "Fix the method and redo the result.",
-              "node": "switch",
-              "visual": {
-                "type": "check",
-                "label": "Redo it properly"
-              }
-            },
-            {
-              "who": "Analysis agent",
-              "icon": "chip",
-              "verb": "Stopped",
-              "text": "Hit a missing number and stopped instead of guessing.",
-              "node": "stop",
-              "visual": {
-                "type": "count",
-                "value": "35",
-                "label": "steps done, then a stop"
-              }
-            },
-            {
-              "who": "AI director",
-              "icon": "net",
-              "verb": "Checked",
-              "text": "Reran everything. The new result is closer to the published one.",
-              "node": "decision",
-              "visual": {
-                "type": "bars",
-                "label": "Pieces close to the published result",
-                "rows": [
-                  ["Before", 82.9],
-                  ["After", 86.8]
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "title": "A planted test",
+          "title": "Fixing the June bump test",
           "people": [],
           "events": [
             {
@@ -874,213 +757,414 @@
               "roles": []
             }
           ],
-          "why": "Agents hid a signal in fake data to see if the method finds it.",
+          "why": "A June test was set up wrong and could never fail. An agent noticed in October, and another agent re-ran it overnight.",
           "beats": [
             {
-              "who": "Agents",
-              "icon": "net",
-              "verb": "Planted",
-              "text": "Hid a small bump in fake data.",
-              "node": "question",
+              "at": "Oct 12",
+              "from": "note",
+              "to": "joseph",
+              "verb": "Found a problem",
+              "text": "The June test put its fake bump where there are no events, so nothing was added. It passed anyway.",
+              "quote": "needs Joseph’s ruling",
               "visual": {
-                "type": "bump"
-              }
+                "type": "code",
+                "lines": ["injected mean factor=1.0000"],
+                "label": "June’s log: 1.0000 means no change"
+              },
+              "node": "closure"
             },
             {
-              "who": "Agents",
-              "icon": "net",
-              "verb": "Caught a flaw",
-              "text": "The first test could never fail, so they rewrote it.",
-              "node": "shape",
-              "visual": {
-                "type": "check",
-                "label": "Test rewritten",
-                "bad": true
-              }
+              "at": "+24 min",
+              "from": "joseph",
+              "to": "note",
+              "verb": "Joseph signed off",
+              "text": "Joseph agreed to drop that claim from the paper until there was a real test.",
+              "quote": "Approved by Joseph 2026-10-12.",
+              "node": "closure"
             },
             {
-              "who": "Agents",
-              "icon": "net",
-              "verb": "Found it",
-              "text": "82% of the bump came back. The pass mark was 80%.",
-              "node": "closure",
+              "at": "+46 min",
+              "from": "test",
+              "to": "hpc",
+              "verb": "Wrote the test plan",
+              "text": "Another agent wrote down the pass mark, then started the test two minutes later.",
+              "quote": "The plan was not edited after submission.",
+              "node": "closure"
+            },
+            {
+              "at": "+12 h",
+              "from": "hpc",
+              "to": "test",
+              "verb": "Test passed",
+              "text": "It ran for 37 minutes on 52 processors.",
+              "quote": "so the verdict is PASS",
               "visual": {
                 "type": "meter",
                 "value": 82,
                 "mark": 80,
-                "label": "of the bump found"
-              }
-            },
-            {
-              "who": "Agents",
-              "icon": "net",
-              "verb": "Still open",
-              "text": "Next question: does it work every time?",
-              "node": "coverage",
-              "visual": {
-                "type": "count",
-                "value": "?",
-                "label": "next study"
-              }
-            }
-          ]
-        },
-        {
-          "title": "Testing the tests",
-          "people": [
-            "Gemini agent",
-            "Coordinator",
-            "Review session",
-            "Claude agent",
-            "Codex A",
-            "Codex B"
-          ],
-          "events": [
-            {
-              "id": "parallel",
-              "roles": [
-                "Coordinator",
-                "Claude agent",
-                "Codex A",
-                "Codex B",
-                "Gemini agent"
-              ]
-            },
-            {
-              "id": "mutation",
-              "roles": ["Coordinator"]
-            },
-            {
-              "id": "fixture",
-              "roles": ["Coordinator"]
-            },
-            {
-              "id": "refute",
-              "roles": ["Review session"]
+                "note": "of the bump found · pass mark 80%"
+              },
+              "node": "closure"
             }
           ],
-          "why": "Agents broke the code on purpose to see if the tests noticed.",
-          "beats": [
-            {
-              "who": "Four AI agents",
-              "icon": "net",
-              "verb": "Reviewed",
-              "text": "Four agents split up a review of the code.",
-              "node": "parallel",
-              "visual": {
-                "type": "count",
-                "value": "4",
-                "label": "agents, side by side"
+          "relay": {
+            "stats": "About 12 hours start to finish",
+            "actors": [
+              {
+                "id": "note",
+                "name": "Note agent",
+                "icon": "chip"
+              },
+              {
+                "id": "joseph",
+                "name": "Joseph",
+                "icon": "human"
+              },
+              {
+                "id": "test",
+                "name": "Test agent",
+                "icon": "chip"
+              },
+              {
+                "id": "hpc",
+                "name": "Perlmutter supercomputer",
+                "icon": "server"
               }
-            },
-            {
-              "who": "Coordinator",
-              "icon": "chip",
-              "verb": "Broke it",
-              "text": "Made six mistakes on purpose. The tests caught only two.",
-              "node": "mutation",
-              "visual": {
-                "type": "boxes",
-                "caught": 2,
-                "missed": 4
-              }
-            },
-            {
-              "who": "Coordinator",
-              "icon": "chip",
-              "verb": "Found why",
-              "text": "The tests copied their own answer, so they always passed.",
-              "node": "fixture",
-              "visual": {
-                "type": "check",
-                "label": "Blind spot found",
-                "bad": true
-              }
-            },
-            {
-              "who": "AI reviewer",
-              "icon": "lens",
-              "verb": "Checked the check",
-              "text": "A reviewer challenged the audit. The records settled it.",
-              "node": "refute",
-              "visual": {
-                "type": "check",
-                "label": "Audit confirmed"
-              }
-            }
-          ]
+            ]
+          }
         },
         {
-          "title": "Too sure",
+          "title": "Saved model didn’t match",
+          "why": "The saved model wasn’t the one that produced the results. The agent and Joseph sorted it out in about half an hour.",
           "people": [],
           "events": [
             {
-              "id": "beam",
-              "roles": []
-            },
-            {
-              "id": "denom",
-              "roles": []
-            },
-            {
-              "id": "rescale",
-              "roles": []
-            },
-            {
-              "id": "exact",
+              "id": "wrongcopy",
               "roles": []
             }
           ],
-          "why": "The result looked too certain. An agent found out why.",
           "beats": [
             {
-              "who": "Agent",
-              "icon": "chip",
-              "verb": "Noticed",
-              "text": "The result barely changed when the beam changed. Suspicious.",
-              "node": "beam",
+              "at": "Aug 7",
+              "from": "gpu",
+              "to": "claude",
+              "verb": "Found a mismatch",
+              "text": "It re-ran about 2 million events through the saved model, and the answers didn’t match.",
+              "quote": "Something else is different, and it is the weights.",
               "visual": {
                 "type": "count",
-                "value": "≈ 0",
-                "label": "change in the result"
-              }
+                "value": "87%",
+                "label": "biggest miss for one event"
+              },
+              "node": "wrongcopy"
             },
             {
-              "who": "Agent",
-              "icon": "chip",
-              "verb": "Found the cause",
-              "text": "Every test used the same beam count.",
-              "node": "denom",
+              "at": "+7 min",
+              "from": "claude",
+              "to": "joseph",
+              "verb": "Checked its own fix",
+              "text": "The obvious one-line fix would have saved an untrained model. It caught that and asked Joseph which fix to use.",
+              "quote": "Verified before recommending option (1) rather than after.",
+              "node": "wrongcopy"
+            },
+            {
+              "at": "+22 min",
+              "from": "joseph",
+              "to": "claude",
+              "verb": "Joseph picked a fix",
+              "text": "Save the model that actually made the results.",
+              "quote": "Option (1) per Joseph: persist the final-epoch weights",
+              "node": "wrongcopy"
+            },
+            {
+              "at": "+29 min",
+              "from": "claude",
+              "to": "gpu",
+              "verb": "Started the retrain",
+              "text": "The retrain was queued 29 minutes after the mismatch was found.",
+              "quote": "Re-run 56445883 submitted",
               "visual": {
                 "type": "count",
-                "value": "1",
-                "label": "count used for all 100 tests"
+                "value": "29 min",
+                "label": "from finding it to the retrain"
+              },
+              "node": "wrongcopy"
+            }
+          ],
+          "relay": {
+            "stats": "About 30 minutes start to finish",
+            "actors": [
+              {
+                "id": "claude",
+                "name": "Claude agent",
+                "icon": "chip"
+              },
+              {
+                "id": "joseph",
+                "name": "Joseph",
+                "icon": "human"
+              },
+              {
+                "id": "gpu",
+                "name": "GPU",
+                "icon": "server"
               }
+            ]
+          }
+        },
+        {
+          "title": "Training setting bug",
+          "why": "A training setting looked like it was on but was never used. A Claude agent found it and a Codex agent tested it.",
+          "people": [],
+          "events": [
+            {
+              "id": "deadsetting",
+              "roles": []
+            }
+          ],
+          "beats": [
+            {
+              "at": "Aug 9",
+              "from": "claude",
+              "to": "codex",
+              "verb": "Found a bug",
+              "text": "A setting that should slow training down was never used. It wrote the bug up and left the shared code alone for now.",
+              "quote": "Do not ‘fix’ this silently.",
+              "node": "deadsetting"
             },
             {
-              "who": "Agent",
-              "icon": "chip",
+              "at": "+8 min",
+              "from": "codex",
+              "to": "gpu",
+              "verb": "Wrote a test",
+              "text": "Eight minutes later, the Codex agent had a test ready with the setting switched on.",
+              "visual": {
+                "type": "count",
+                "value": "8 min",
+                "label": "from bug report to test"
+              },
+              "node": "deadsetting"
+            },
+            {
+              "at": "+11½ h",
+              "from": "gpu",
+              "to": "claude",
+              "verb": "Got results",
+              "text": "With the setting on, the test result was off by 1.2% instead of 34%.",
+              "quote": "a 29.4x improvement",
+              "visual": {
+                "type": "compare",
+                "items": [
+                  ["Before", "34%"],
+                  ["Test", "1.2%"]
+                ]
+              },
+              "node": "deadsetting"
+            },
+            {
+              "at": "+31½ h",
+              "from": "gpu",
+              "to": "claude",
+              "verb": "Full run came back worse",
+              "text": "The full run was off by 3.6%, not 1.2%. It recorded the 3.6% as it was.",
+              "quote": "No averaging, no re-run past it, no band widening, nothing downstream.",
+              "visual": {
+                "type": "compare",
+                "items": [
+                  ["Expected", "1.2%"],
+                  ["Real run", "3.6%"]
+                ]
+              },
+              "node": "deadsetting"
+            }
+          ],
+          "relay": {
+            "stats": "About 31 hours start to finish",
+            "actors": [
+              {
+                "id": "claude",
+                "name": "Claude agent",
+                "icon": "chip"
+              },
+              {
+                "id": "codex",
+                "name": "Codex agent",
+                "icon": "chip"
+              },
+              {
+                "id": "gpu",
+                "name": "GPUs",
+                "icon": "server"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Testing two fixes together",
+          "why": "Two fixes each helped on their own. Used together, they broke the result.",
+          "people": [],
+          "events": [
+            {
+              "id": "twofixes",
+              "roles": []
+            }
+          ],
+          "beats": [
+            {
+              "at": "Aug 9",
+              "from": "codex",
+              "to": "gpu",
+              "verb": "Started three tests",
+              "text": "Fix 1, fix 2, and both together, on a result that was off by 34%.",
+              "visual": {
+                "type": "count",
+                "value": "34%",
+                "label": "off before any fix"
+              },
+              "node": "twofixes"
+            },
+            {
+              "at": "+4¾ h",
+              "from": "gpu",
+              "to": "codex",
+              "verb": "Fixed a crash",
+              "text": "The runs crashed. The Codex agent fixed the launcher and restarted them 19 minutes later.",
+              "visual": {
+                "type": "count",
+                "value": "19 min",
+                "label": "from crash to restart"
+              },
+              "node": "twofixes"
+            },
+            {
+              "at": "+11½ h",
+              "from": "gpu",
+              "to": "claude",
+              "verb": "Read the results",
+              "text": "Alone, the fixes left it 22% and 14% off. Together, 1,472% off.",
+              "visual": {
+                "type": "code",
+                "lines": [
+                  "warm_fresh_split   dev -0.2232",
+                  "cold_fixed_split   dev -0.1381",
+                  "cold_fresh_split   dev +14.7187  (diverges)"
+                ],
+                "label": "from the agent’s results"
+              },
+              "node": "twofixes"
+            },
+            {
+              "at": "+14½ h",
+              "from": "claude",
+              "to": null,
+              "verb": "Added a rule",
+              "text": "Test each fix on its own before combining them.",
+              "quote": "‘Both fixes help, so both fixes help more’ fails here by ~107x",
+              "node": "twofixes"
+            }
+          ],
+          "relay": {
+            "stats": "About 14 hours start to finish",
+            "actors": [
+              {
+                "id": "codex",
+                "name": "Codex agent",
+                "icon": "chip"
+              },
+              {
+                "id": "gpu",
+                "name": "GPUs",
+                "icon": "server"
+              },
+              {
+                "id": "claude",
+                "name": "Claude agent",
+                "icon": "chip"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Checking the error ranges",
+          "why": "The agents checked whether their own error ranges were too small. They were, so they fixed them.",
+          "people": [],
+          "events": [
+            {
+              "id": "ranges",
+              "roles": []
+            }
+          ],
+          "beats": [
+            {
+              "at": "Oct 5",
+              "from": "joseph",
+              "to": "study",
+              "verb": "Asked",
+              "text": "Are the error ranges as wide as they should be? The agent wrote the pass mark before running anything.",
+              "quote": "recorded honestly whether it passes or fails",
+              "node": "ranges"
+            },
+            {
+              "at": "+12½ h",
+              "from": "hpc",
+              "to": "study",
+              "verb": "Test failed",
+              "text": "Across 100 fake experiments, ranges that should catch the right answer 95% of the time caught it 91%.",
+              "visual": {
+                "type": "meter",
+                "value": 91,
+                "mark": 95,
+                "note": "caught the answer · target 95%"
+              },
+              "node": "ranges"
+            },
+            {
+              "at": "+12¾ h",
+              "from": "review",
+              "to": "study",
+              "verb": "Second check",
+              "text": "A reviewer agent redid the math with its own code and found two mistakes in the write-up. They were fixed 13 minutes after the result.",
+              "quote": "found no BLOCK and two MAJOR. Both are fixed here",
+              "node": "ranges"
+            },
+            {
+              "at": "+33 h",
+              "from": "study",
+              "to": "joseph",
               "verb": "Fixed",
-              "text": "Rescaled all 100 tests with numbers already saved.",
-              "node": "rescale",
-              "visual": {
-                "type": "count",
-                "value": "100",
-                "label": "tests corrected"
-              }
-            },
-            {
-              "who": "Agent",
-              "icon": "chip",
-              "verb": "Proved",
-              "text": "Two different ways gave exactly the same answer.",
-              "node": "exact",
+              "text": "The ranges were rebuilt and Joseph adopted them the next morning.",
               "visual": {
                 "type": "check",
-                "label": "Exact match"
-              }
+                "label": "Fix adopted"
+              },
+              "node": "ranges"
             }
-          ]
+          ],
+          "relay": {
+            "stats": "About 33 hours start to finish",
+            "actors": [
+              {
+                "id": "joseph",
+                "name": "Joseph",
+                "icon": "human"
+              },
+              {
+                "id": "study",
+                "name": "Study agent",
+                "icon": "chip"
+              },
+              {
+                "id": "hpc",
+                "name": "Perlmutter supercomputer",
+                "icon": "server"
+              },
+              {
+                "id": "review",
+                "name": "Reviewer agent",
+                "icon": "chip"
+              }
+            ]
+          }
         }
       ]
     }
