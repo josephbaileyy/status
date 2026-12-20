@@ -249,7 +249,7 @@ function ensureRole(id) {
     ;[x, y, vx, vy] = [555 + 420 * Math.cos(a), 300 + 260 * Math.sin(a), 300 + 250 * Math.cos(a), 347 + 300 * Math.sin(a)]
   }
   const name = id.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase())
-  roles[id] = [Math.round(x), Math.round(y), name, 'An agent lane on the project; its description has not been written yet.']
+  roles[id] = [Math.round(x), Math.round(y), name, 'An AI agent working on the project.']
   roles[id].auto = true
   vertical[id] = [Math.round(vx), Math.round(vy)]
   return true
@@ -490,24 +490,13 @@ function bubbleView(box, id, parent, children) {
   box.scrollTop = 0
   place()
 }
-// A task list for one agent: done, now and next. Uses the status file's done and next
-// lists when it has them; otherwise splits the one-line status at semicolons and
-// sorts each part by its wording.
+// A task list for one agent, as short to-dos: done, now and next, as the status file gives them.
 function tasks(w) {
-  const tidy = (t) => (/^[a-z]{2}/.test(t) ? t.charAt(0).toUpperCase() + t.slice(1) : t).replace(/\.$/, '')
-  if (w.done.length || w.next.length)
-    return [
-      ...w.done.map((t) => ['done', tidy(t)]),
-      ...(w.now ? [['now', tidy(w.now)]] : []),
-      ...w.next.map((t) => ['next', tidy(t)]),
-    ]
-  if (!w.now) return []
-  const next = /\b(next|queued|due|owes|planned|estimated|scheduled|pending|waits?|ready for)\b/i,
-    done = /\b(done|passed|closed|committed|caught|fixed|finished|merged|sent|moved|stopped|pass)\b/i
-  const parts = w.now.split(/;\s+|\.\s+(?![0-9])/).map((t) => t.trim()).filter(Boolean)
-  const sorted = parts.map((t) => [next.test(t) ? 'next' : done.test(t) ? 'done' : 'now', tidy(t)])
-  const rank = { done: 0, now: 1, next: 2 }
-  return sorted.sort((x, y) => rank[x[0]] - rank[y[0]])
+  return [
+    ...w.done.map((t) => ['done', t]),
+    ...(w.now ? [['now', w.now]] : []),
+    ...w.next.map((t) => ['next', t]),
+  ]
 }
 // Puts the details bubble beside the chosen node, on whichever side has room.
 function place() {
@@ -906,6 +895,11 @@ $('latest').onclick = () => {
   else if (storyMode && chapter) scene((moment + 1) % chapter.events.length)
   else if (frames.length) show(frames.length - 1)
 }
+// A short everyday line from the status file, or nothing; plains reads a list of them.
+function plain(v) {
+  return typeof v === 'string' && v.trim() && v.length < 120 ? v.trim() : null
+}
+const plains = (v) => (Array.isArray(v) ? v : [v]).map(plain).filter(Boolean).slice(0, 3)
 async function refresh() {
   try {
     const j = await json('status'),
@@ -922,27 +916,32 @@ async function refresh() {
     milestones = (Array.isArray(j.milestones) ? j.milestones : [])
       .filter((m) => m && typeof m.label === 'string' && m.label.length < 120)
       .map((m) => ({
-        label: m.label,
+        label: plain(m.plain) || m.label,
         planned: iso(m.original_utc),
         estimate: iso(m.estimate_utc),
         done: iso(m.done_utc),
         joseph: m.joseph === true,
       }))
-    const agents = {},
-      text = (v) => (typeof v === 'string' && v.trim() && v.length < 300 ? v.trim() : null),
-      list = (v) => (Array.isArray(v) ? v : [v]).map(text).filter(Boolean).slice(0, 3)
-    // Each agent's own status line, plus optional finished and next items.
+    const agents = {}
+    // Visitors see only an agent's plain to-dos (done, now, next), written for someone who
+    // knows AI only from chatbots. An agent without them shows just its role, never the working notes.
     work = {}
     for (const a of j.hierarchy)
       if (a && typeof a.name === 'string')
-        work[a.name] = { now: text(a.doing), done: list(a.done), next: list(a.next) }
+        work[a.name] = { now: plain(a.plain), done: plains(a.plain_done), next: plains(a.plain_next) }
     for (const a of j.hierarchy) {
       if (
         ensureRole(a.name) &&
         a.name !== 'project' &&
         ['running', 'paused'].includes(a.state)
-      )
+      ) {
         agents[a.name] = [a.controlled_by, a.state]
+        // A new agent the page has no description for can bring its own plain name and role.
+        if (roles[a.name].auto) {
+          roles[a.name][2] = plain(a.plain_name) || roles[a.name][2]
+          roles[a.name][3] = plain(a.plain_role) || roles[a.name][3]
+        }
+      }
     }
     if (
       !Object.keys(agents).length ||
