@@ -207,6 +207,9 @@ const wide = matchMedia('(min-width:1101px) and (min-height:700px)')
 let bubble = false,
   work = {}
 const pop = () => wide.matches && !storyMode && !inTimeline
+// On phones the Now view shows an agent's details in a sheet at the bottom of the screen,
+// so a tap on the map never sends the reader scrolling down to find them.
+const sheetView = () => innerWidth <= 960 && !storyMode && !inTimeline
 const vertical = {
   project: [300, 347],
   desk: [108, 365],
@@ -501,8 +504,16 @@ function tasks(w) {
 function place() {
   const box = $('inspector'),
     tasks = !!current?.tasks,
-    on = pop() && (bubble || tasks)
+    on = pop() && (bubble || tasks),
+    sheet = sheetView() && bubble && !tasks
   box.classList.toggle('open', on)
+  box.classList.toggle('sheet', sheet)
+  box.classList.toggle('idle', sheetView() && !bubble && !tasks)
+  if (sheet && !box.querySelector('.shut')) {
+    const x = button('×', shut, 'shut')
+    x.setAttribute('aria-label', 'Close details')
+    box.prepend(x)
+  }
   $('map').classList.toggle('pop', pop())
   if (!on) return box.style.removeProperty('left'), box.style.removeProperty('top')
   if (tasks) {
@@ -552,7 +563,7 @@ function select(id) {
   bubble = true
   draw()
   inspector()
-  if (innerWidth <= 960) $('inspector').scrollIntoView({ block: 'nearest' })
+  if (innerWidth <= 960 && !sheetView()) $('inspector').scrollIntoView({ block: 'nearest' })
 }
 let still = matchMedia('(prefers-reduced-motion: reduce)').matches
 function motion() {
@@ -1118,7 +1129,7 @@ const ledes = {
 // investigation is open; a title not listed here keeps the general Research lede.
 const whys = {
   'The pion mass': 'The code used the wrong particle mass. Did it change the result?',
-  'Hidden bias': 'The total looked right, but 14 of 205 pieces didn’t.',
+  'Hidden bias': 'A result can look right overall and still be wrong in the details.',
   'A hidden signal': 'Can the method find a signal hidden on purpose?',
   'Testing the tests': 'Would the checks notice if the code were broken?',
   'Beam intensity': 'The result looked too certain. A missing factor was why.',
@@ -1690,7 +1701,7 @@ function probe(n) {
       el(
         'figcaption',
         cells
-          ? '14 flagged regions · error in σ_stat'
+          ? 'The 14 pieces that disagreed'
           : '16 regions · simulated weight change',
       ),
     )
@@ -1715,17 +1726,7 @@ function probe(n) {
       const a = data[i]
       buttons.forEach((b, j) => b.setAttribute('aria-pressed', j === i))
       out.textContent = cells
-        ? 'Region ' +
-          a[0] +
-          ' · pT ' +
-          a[1] +
-          ', p∥ ' +
-          a[2] +
-          ' GeV/c. Original ' +
-          a[3] +
-          'σ, refined ' +
-          a[4] +
-          'σ.'
+        ? 'Piece ' + a[0] + ' · off by ' + a[3] + ' error bars before, ' + a[4] + ' after'
         : 'R' +
           String(i).padStart(2, '0') +
           ' · ' +
@@ -1739,7 +1740,7 @@ function probe(n) {
       el(
         'figcaption',
         cells
-          ? 'Gray · original     /     Blue · refined'
+          ? 'Gray · before     /     Blue · after'
           : 'Select a bar to inspect the change',
       ),
     )
@@ -1747,19 +1748,19 @@ function probe(n) {
     const list = el('select')
     list.setAttribute('aria-label', 'Planted change')
     for (const t of [
-      'Iterations · 2 to 1',
-      'Training events · 2 million to 1,000',
-      'Epochs · 8 to 99',
-      'Replace grid with one bin',
-      'Loosen tolerance',
-      'Swap background labels',
+      'Fewer passes',
+      'Far less training data',
+      'Much longer training',
+      'Squash the grid into one box',
+      'Loosen a tolerance',
+      'Swap two labels',
     ])
       list.add(new Option(t))
     list.onchange = () =>
       (out.textContent =
         list.selectedIndex < 4
-          ? 'Missed · same test results as before'
-          : 'Detected · tests reacted to this change')
+          ? 'Missed · the tests still passed'
+          : 'Caught · the tests failed')
     list.onchange()
     fig.append(list)
   } else {
@@ -1770,8 +1771,8 @@ function probe(n) {
     range.max = pion ? 5 : 120
     range.value = pion ? 1 : 110
     const label = pion
-      ? 'Charged pions in an example collision'
-      : 'Example beam intensity (% of original)'
+      ? 'Heavy pions in one collision'
+      : 'Beam strength (% of original)'
     range.setAttribute('aria-label', label)
     range.oninput = () => {
       if (!pion)
@@ -1779,13 +1780,12 @@ function probe(n) {
           (100 / range.value).toFixed(3) + '×'
       out.textContent = pion
         ? range.value +
-          ' × −4.57 MeV = ' +
-          (-4.57 * range.value).toFixed(2) +
-          ' MeV'
+          ' pions → ' +
+          (4.57 * range.value).toFixed(2) +
+          ' MeV less energy'
         : range.value +
-          '% intensity → ' +
-          (100 / range.value).toFixed(3) +
-          ' × original result'
+          '% beam → result × ' +
+          (100 / range.value).toFixed(3)
     }
     range.oninput()
     fig.append(el('figcaption', label), range)

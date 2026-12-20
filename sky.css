@@ -2446,3 +2446,38 @@ dialog::after {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* Phones: the Now view opens an agent's details as a sheet over the bottom of the screen,
+   and shows no details box until a circle is tapped. Research keeps the step card and its
+   controls together and leaves out the lane map, so nothing needs scrolling back and forth. */
+@media (max-width: 960px) {
+  aside.idle {
+    display: none;
+  }
+  #map:not([hidden]) aside.sheet {
+    position: fixed;
+    inset: auto 0 0 0;
+    width: auto;
+    margin: 0;
+    max-height: 52svh;
+    padding: 20px 22px 26px;
+    border-radius: 18px 18px 0 0;
+    box-shadow: 0 -14px 44px #000d;
+    transform: none;
+    z-index: 30;
+  }
+  aside.sheet .bhead {
+    padding-right: 34px;
+  }
+  .story #space,
+  .story #legend {
+    display: none;
+  }
+  .story #rail {
+    grid-row: 1;
+    margin-top: 10px;
+  }
+  .story aside {
+    grid-row: 2;
+  }
+}
