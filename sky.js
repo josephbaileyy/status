@@ -1102,7 +1102,7 @@ const date = (n) =>
       })
     : 'Overview'
 const ledes = {
-  network: 'Joseph Bailey and AI agents study how neutrinos collide with matter. Each circle is an AI with its own job, and Joseph is in charge.',
+  network: 'Joseph Bailey and AI agents study how neutrinos collide with matter. Each circle is one AI, led by Joseph.',
   stories: 'Five questions Joseph and the agents worked through, one step at a time.',
   timeline: 'Every change to the research code since April.',
 }
