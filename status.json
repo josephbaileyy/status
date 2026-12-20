@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-20T15:48:46Z",
+ "heartbeat_utc": "2026-12-20T17:36:35Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -122,7 +122,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "paused",
+   "state": "running",
    "area": "declarations and amendments",
    "doing": "GDNu2001a probe package sha due 12:00Z.",
    "plain": "Package a physics-model probe"
@@ -238,7 +238,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "paused",
+   "state": "running",
    "area": "ensemble support packages",
    "doing": "LL5D new-set binding (#2285) passed checks; post-v2 test items next."
   },
@@ -274,7 +274,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "paused",
+   "state": "running",
    "area": "step (iv) readout",
    "doing": "Run 3 closed (fetch 5/5). KI 134 closed #2292; KI 142 closed #2295: T0 smoke readout PASS 16/16."
   },
