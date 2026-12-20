@@ -3044,6 +3044,9 @@ dialog::after {
 
 /* Story review fixes: a side-by-side result can mark the one that went wrong; the next
    story waits where the reader finishes; the phone picker fades only where names hide. */
+.vis.compare {
+  gap: 14px;
+}
 .vis.compare .alert b {
   color: var(--alert);
 }
