@@ -970,9 +970,10 @@
               "quote": "No averaging, no re-run past it, no band widening, nothing downstream.",
               "visual": {
                 "type": "compare",
+                "arrow": true,
                 "items": [
-                  ["Expected", "1.2%"],
-                  ["Real run", "3.6%"]
+                  ["Expected", "1.2%", "plain"],
+                  ["Real run", "3.6%", "alert"]
                 ]
               },
               "node": "deadsetting"
@@ -1016,11 +1017,6 @@
               "to": "gpu",
               "verb": "Started three tests",
               "text": "Fix 1, fix 2, and both together, on a result that was off by 34%.",
-              "visual": {
-                "type": "count",
-                "value": "34%",
-                "label": "off before any fix"
-              },
               "node": "twofixes"
             },
             {
@@ -1041,15 +1037,10 @@
               "from": "gpu",
               "to": "claude",
               "verb": "Read the results",
-              "text": "Alone, the fixes left it 22% and 14% off. Together, 1,472% off.",
+              "text": "It started 34% off. Alone, fix 1 left it 22% off and fix 2 left it 14% off. Together, 1,472% off.",
               "visual": {
-                "type": "code",
-                "lines": [
-                  "warm_fresh_split   dev -0.2232",
-                  "cold_fixed_split   dev -0.1381",
-                  "cold_fresh_split   dev +14.7187  (diverges)"
-                ],
-                "label": "from the agent’s results"
+                "type": "compare",
+                "items": [["Fix 1", "22%", "good"], ["Fix 2", "14%", "good"], ["Both", "1,472%", "alert"]]
               },
               "node": "twofixes"
             },

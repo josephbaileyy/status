@@ -3041,3 +3041,118 @@ dialog::after {
     font-size: 28px;
   }
 }
+
+/* Story review fixes: a side-by-side result can mark the one that went wrong; the next
+   story waits where the reader finishes; the phone picker fades only where names hide. */
+.vis.compare {
+  gap: 14px;
+}
+.vis.compare .alert b {
+  color: var(--alert);
+}
+#storyRecord {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+}
+#storyRecord .next {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid #3b6ea0;
+  border-radius: 999px;
+  background: #10263d;
+  color: #dbe8f5;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+#storyRecord .next:hover {
+  background: #163250;
+}
+@media (max-width: 660px) {
+  #storyRecord .next {
+    order: -1;
+    flex: 1 1 100%;
+  }
+  #topics.more-right {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+  }
+  #topics.more-left {
+    -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent);
+    mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent);
+  }
+  #topics.more-left.more-right {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+  }
+}
+
+/* UX laws review fixes (Dec 20): a short result reads as short, three results fit
+   their box, and all five story names sit on one row on desktop. */
+.vis.meter.short .track span {
+  background: var(--alert);
+}
+.vis.compare.many {
+  align-items: flex-start;
+}
+.vis.compare.many b {
+  font-size: 24px;
+}
+.vis.compare.many small {
+  white-space: normal;
+}
+@media (min-width: 661px) {
+  #topics:not([hidden]) {
+    max-width: none;
+  }
+}
+
+/* UX laws review, round 2 (Dec 20): panels fade in for the first story only, a quote on
+   Joseph's panels says it comes from the agent's notes, long result labels read in
+   sentence case, and on desktop the next story waits on the right, above the fold. */
+#comic.settled .beat {
+  animation: none;
+}
+.beat blockquote cite {
+  display: block;
+  margin-top: 4px;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 11.5px;
+  font-style: normal;
+  color: var(--dim);
+}
+.vis > small {
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+@media (min-width: 661px) {
+  #storyRecord .next {
+    margin-left: auto;
+  }
+  #relay:not([hidden]) {
+    padding-top: 14px;
+  }
+  #comic:not([hidden]) {
+    padding-top: 16px;
+  }
+  .beat {
+    gap: 10px;
+  }
+  .beat h3 {
+    margin: 4px 0 0;
+  }
+}
+@media (min-width: 661px) and (max-width: 1400px) {
+  .beat {
+    padding: 18px;
+  }
+  .beat h3 {
+    font-size: 20px;
+  }
+  .beat .meta {
+    font-size: 12px;
+    gap: 4px 8px;
+  }
+}
