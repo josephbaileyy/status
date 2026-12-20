@@ -283,7 +283,6 @@ const time = (f) =>
   new Date(f.time).toLocaleString('en-GB', {
     day: 'numeric',
     month: 'short',
-    year: 'numeric',
     hour: '2-digit',
     minute: '2-digit',
     timeZone: 'UTC',
@@ -817,10 +816,7 @@ function show(index) {
   )
   $('totals').textContent = current.tasks
     ? current.tasks.length + ' tasks'
-    : running(current) +
-      ' agents running · ' +
-      (channels().length - running(current)) +
-      ' paused'
+    : running(current) + '/' + channels().length + ' agents active'
   if (current.rev) {
     const link = el('a', ' ↗')
     link.href =
@@ -1167,7 +1163,7 @@ function summary() {
   const parts = [
     live,
     el('span', 'Updated ' + now.time.slice(11, 16) + ' UTC', 'now'),
-    el('span', count + ' agents running · ' + (Object.keys(now.agents).length - count) + ' paused', 'now count'),
+    el('span', count + '/' + Object.keys(now.agents).length + ' agents active', 'now count'),
   ]
   $('pulse').replaceChildren(...parts)
   markTime()
@@ -1262,10 +1258,10 @@ function commitStrip(rows) {
     const info = $('dayinfo')
     info.replaceChildren(
       el('b', day(k)),
-      ' · ' + n.toLocaleString('en-US') + (n === 1 ? ' code change' : ' code changes'),
+      ' · ' + n.toLocaleString('en-US') + (n === 1 ? ' change' : ' changes'),
     )
     if (n) {
-      const a = el('a', 'See them on GitHub ↗')
+      const a = el('a', 'GitHub ↗')
       a.href =
         'https://github.com/josephbaileyy/MINERvA-OmniFold/commits/main?since=' +
         k +
@@ -1279,7 +1275,7 @@ function commitStrip(rows) {
     if (last)
       info.append(
         ' · ',
-        button('Show the agents that day', () => {
+        button('Agents that day', () => {
           sessions(last.rev)
           $('map').scrollIntoView({ block: 'start' })
         }),
