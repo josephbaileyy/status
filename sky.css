@@ -2884,6 +2884,13 @@ dialog::after {
   font-family: var(--mono, ui-monospace, monospace);
   color: var(--accent);
 }
+.beat .route {
+  display: inline;
+}
+.beat .route b,
+.beat .route i {
+  display: inline;
+}
 .beat .route b {
   font-weight: 500;
   color: #c9d5e2;
