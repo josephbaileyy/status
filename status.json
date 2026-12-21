@@ -1,6 +1,6 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-21T03:31:01Z",
+  "heartbeat_utc": "2026-12-21T03:33:53Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
@@ -40,10 +40,19 @@
       "plain": "Verdict on the estimator fix"
     },
     {
+      "label": "Fix-study M1 hybrid wiring frozen",
+      "original_utc": "2026-12-24T18:00Z",
+      "estimate_utc": "2026-12-24T18:00Z",
+      "estimate_note": "owner ens-build",
+      "done_utc": "",
+      "joseph": false,
+      "plain": "Fix-study wiring, step 1 fixed"
+    },
+    {
       "label": "Estimator choice decided",
       "original_utc": "2026-12-11",
-      "estimate_utc": "2026-12-22T18:00Z",
-      "estimate_note": "re-plan: modules unwired; LR plan 22T12Z",
+      "estimate_utc": "2027-01-05T18:00Z",
+      "estimate_note": "after C1 G5 verdict + M1–M6 frozen",
       "done_utc": "",
       "joseph": true,
       "plain": "Choice of estimator"
@@ -65,15 +74,6 @@
       "done_utc": "2026-12-20T13:26Z",
       "joseph": false,
       "plain": "First technical update"
-    },
-    {
-      "label": "Proton multiplicity scoped for v2.1",
-      "original_utc": "2026-12-20T18:00Z",
-      "estimate_utc": "",
-      "estimate_note": "",
-      "done_utc": "2026-12-19T20:17:00Z",
-      "joseph": false,
-      "plain": "Proton-count study planned"
     }
   ],
   "hierarchy": [
@@ -250,9 +250,9 @@
       "role": "lane",
       "host": "omni-fleet",
       "controlled_by": "compute-director",
-      "state": "paused",
+      "state": "running",
       "area": "ensemble support packages",
-      "doing": "LL5D new-set binding (#2285) passed checks; post-v2 test items next."
+      "doing": "Owns fix-study M1/M2: hybrid wiring frozen by 24 Dec (M1)."
     },
     {
       "name": "codex-ops",
