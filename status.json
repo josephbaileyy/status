@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-20T23:24:19Z",
+ "heartbeat_utc": "2026-12-21T00:05:59Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -23,7 +23,7 @@
    "original_utc": "2026-12-11",
    "estimate_utc": "2026-12-21T00:30Z",
    "estimate_note": "Verdict given; done when record merges",
-   "done_utc": "",
+   "done_utc": "2026-12-21T00:05Z",
    "joseph": false,
    "plain": "Verdict on the estimator fix"
   },
@@ -103,7 +103,7 @@
    "role": "director",
    "host": "omni-fleet",
    "controlled_by": "-",
-   "state": "running",
+   "state": "paused",
    "area": "note and paper",
    "doing": "Moved off the VM to the fleet on 12-19; the Overleaf sync finished on 12-18."
   },
@@ -122,7 +122,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "paused",
+   "state": "running",
    "area": "declarations and amendments",
    "doing": "GDNu2001a probe package sha due 12:00Z.",
    "plain": "Package a physics-model probe"
@@ -210,7 +210,7 @@
    "role": "desk",
    "host": "omni-fleet",
    "controlled_by": "Joseph",
-   "state": "paused",
+   "state": "running",
    "area": "Joseph's front door",
    "doing": "Joseph's own channel to both directors; takes instructions from Joseph and the directors."
   },
@@ -228,7 +228,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "paused",
+   "state": "running",
    "area": "139.57 MeV input rebuild",
    "doing": "F0 (B) fetch + KI-163 gate re-run; roster139 mutants after CI.",
    "plain": "Test a new checking script"
@@ -238,7 +238,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "paused",
+   "state": "running",
    "area": "ensemble support packages",
    "doing": "LL5D new-set binding (#2285) passed checks; post-v2 test items next."
   },
@@ -265,7 +265,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "note-director",
-   "state": "paused",
+   "state": "running",
    "area": "note edits",
    "doing": "First-pass triage of the note review reports, for the note director."
   },
