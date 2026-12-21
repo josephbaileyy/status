@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-21T18:24:40Z",
+ "heartbeat_utc": "2026-12-21T22:23:41Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -70,7 +70,7 @@
    "role": "director",
    "host": "omni-fleet",
    "controlled_by": "-",
-   "state": "running",
+   "state": "paused",
    "area": "compute, NERSC, science lanes, merge approvals",
    "doing": "Runs every lane from the always-on host; v2 firm Mon 21 Dec 4 PM PST.",
    "plain": "Check and merge finished work",
@@ -113,7 +113,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "NERSC windows, fences, tape archives",
    "doing": "Opens NERSC windows and runs read checks for the lanes.",
    "plain": "Prepare supercomputer safety checks"
@@ -123,7 +123,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "declarations and amendments",
    "doing": "GDNu2001a probe package sha due 12:00Z.",
    "plain": "Package a physics-model probe"
@@ -142,7 +142,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "rerun wrappers and launch packages",
    "doing": "Fix-study integration plan merged (#2469); M1-C2 check done: one Codex v2 asked.",
    "plain": "Plan the estimator fix work"
@@ -207,7 +207,7 @@
    "role": "desk",
    "host": "omni-fleet",
    "controlled_by": "Joseph",
-   "state": "running",
+   "state": "paused",
    "area": "Joseph's front door",
    "doing": "Joseph's own channel to both directors; takes instructions from Joseph and the directors.",
    "plain": "Relay Joseph's questions and answers"
@@ -226,7 +226,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "139.57 MeV input rebuild",
    "doing": "F0 (B) fetch + KI-163 gate re-run; roster139 mutants after CI.",
    "plain": "Test a new checking script"
@@ -236,7 +236,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "ensemble support packages",
    "doing": "Owns fix-study M1/M2: hybrid wiring frozen by 24 Dec (M1).",
    "plain": "Build the estimator fix pieces"
@@ -264,7 +264,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "note-director",
-   "state": "running",
+   "state": "paused",
    "area": "note edits",
    "doing": "KI-113 items (2) and (4): runs done on the fleet; reissue prep next.",
    "plain": "Check the note's numbers and citations"
@@ -274,7 +274,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "step (iv) readout",
    "doing": "Run 3 closed (fetch 5/5). KI 134 closed #2292; KI 142 closed #2295: T0 smoke readout PASS 16/16.",
    "plain": "Run supercomputer jobs and read results"
@@ -293,7 +293,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "ops-director",
-   "state": "running",
+   "state": "paused",
    "area": "always-on hosts, watchdogs, moves",
    "doing": "CI speed-up: step A timing run queued for slot 1 after LR.",
    "plain": "Speed up the automatic checks",
