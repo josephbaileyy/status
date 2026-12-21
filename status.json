@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-21T02:28:14Z",
+ "heartbeat_utc": "2026-12-21T03:25:02Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -10,14 +10,14 @@
  "running": [
   {
    "label": "T1 package mutant re-run (221 mutants)",
-   "state": "next",
+   "state": "running",
    "done": 0,
    "total": 221,
    "unit": "mutants",
    "where": "omni-fleet",
    "eta_utc": "2026-12-21T05:00Z",
    "back_at_utc": "",
-   "note": "director-cleared re-run; serial, one slot"
+   "note": "director-cleared re-run; serial, one slot; started 02:22Z"
   }
  ],
  "milestones": [
@@ -250,7 +250,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "ensemble support packages",
    "doing": "LL5D new-set binding (#2285) passed checks; post-v2 test items next."
   },
