@@ -1,339 +1,339 @@
 {
-  "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-21T07:26:23Z",
-  "heartbeat_interval_min": 60,
-  "private_url": "https://omnifold-status.josephbailey.workers.dev",
-  "top_line": {
-    "state": "slipping",
-    "sentence": "Version 2 (product + tests on main): firm Mon 21 Dec 4 PM PST. F0 rows 5–6 move to v2.1; long-term-storage copies follow just after v2."
+ "schema": "omnifold-status/3",
+ "heartbeat_utc": "2026-12-21T07:31:22Z",
+ "heartbeat_interval_min": 60,
+ "private_url": "https://omnifold-status.josephbailey.workers.dev",
+ "top_line": {
+  "state": "slipping",
+  "sentence": "Version 2 (product + tests on main): firm Mon 21 Dec 4 PM PST. F0 rows 5–6 move to v2.1; long-term-storage copies follow just after v2."
+ },
+ "running": [],
+ "milestones": [
+  {
+   "label": "Version 2 product + tests on main",
+   "original_utc": "2026-12-13",
+   "estimate_utc": "2026-12-22T00:00Z",
+   "estimate_note": "Firm: Mon 21 Dec 4 PM PST",
+   "done_utc": "",
+   "joseph": false,
+   "plain": "Version 2 of the results"
   },
-  "running": [],
-  "milestones": [
-    {
-      "label": "Version 2 product + tests on main",
-      "original_utc": "2026-12-13",
-      "estimate_utc": "2026-12-22T00:00Z",
-      "estimate_note": "Firm: Mon 21 Dec 4 PM PST",
-      "done_utc": "",
-      "joseph": false,
-      "plain": "Version 2 of the results"
-    },
-    {
-      "label": "Estimator fix study verdict",
-      "original_utc": "2026-12-11",
-      "estimate_utc": "2026-12-21T00:30Z",
-      "estimate_note": "Verdict given; done when record merges",
-      "done_utc": "2026-12-21T00:05Z",
-      "joseph": false,
-      "plain": "Verdict on the estimator fix"
-    },
-    {
-      "label": "Fix-study M1 hybrid wiring frozen",
-      "original_utc": "2026-12-24T18:00Z",
-      "estimate_utc": "2026-12-24T18:00Z",
-      "estimate_note": "owner ens-build",
-      "done_utc": "",
-      "joseph": false,
-      "plain": "Fix-study wiring, step 1 fixed"
-    },
-    {
-      "label": "Estimator choice decided",
-      "original_utc": "2026-12-11",
-      "estimate_utc": "2027-01-05T18:00Z",
-      "estimate_note": "earliest 12-31 if C1 stops (#2469)",
-      "done_utc": "",
-      "joseph": true,
-      "plain": "Choice of estimator"
-    },
-    {
-      "label": "Eavail139: about two thirds of steps done",
-      "original_utc": "2026-12-19",
-      "estimate_utc": "2026-12-22T18:00Z",
-      "estimate_note": "Waits on a gated NERSC software check",
-      "done_utc": "",
-      "joseph": false,
-      "plain": "Energy result two-thirds done"
-    },
-    {
-      "label": "NEUT investigation: first technical update",
-      "original_utc": "2026-12-19",
-      "estimate_utc": "2026-12-20T18:00Z",
-      "estimate_note": "Started 19 Dec",
-      "done_utc": "2026-12-20T13:26Z",
-      "joseph": false,
-      "plain": "First technical update"
-    }
-  ],
-  "hierarchy": [
-    {
-      "name": "compute-director",
-      "role": "director",
-      "host": "omni-fleet",
-      "controlled_by": "-",
-      "state": "running",
-      "area": "compute, NERSC, science lanes, merge approvals",
-      "doing": "Runs every lane from the always-on host; v2 firm Mon 21 Dec 4 PM PST.",
-      "plain": "Check and merge finished work",
-      "plain_done": [
-        "Set a firm date for version 2"
-      ],
-      "plain_next": [
-        "Read the new safety check"
-      ]
-    },
-    {
-      "name": "ops-director",
-      "role": "director",
-      "host": "omni-fleet",
-      "controlled_by": "-",
-      "state": "running",
-      "area": "status page, quota, idle lanes",
-      "doing": "Hourly page and checks; test-slot queue; writer-loop limit fix installed.",
-      "plain": "Review new tools for the agents",
-      "plain_done": [
-        "Install a fix for usage limits",
-        "Remove three finished copies"
-      ],
-      "plain_next": [
-        "Send the tool review"
-      ]
-    },
-    {
-      "name": "note-director",
-      "role": "director",
-      "host": "omni-fleet",
-      "controlled_by": "-",
-      "state": "running",
-      "area": "note and paper",
-      "doing": "Moved off the VM to the fleet on 12-19; the Overleaf sync finished on 12-18."
-    },
-    {
-      "name": "cov2d",
-      "role": "lane",
-      "host": "omni-fleet",
-      "controlled_by": "compute-director",
-      "state": "running",
-      "area": "NERSC windows, fences, tape archives",
-      "doing": "Opens NERSC windows and runs read checks for the lanes.",
-      "plain": "Prepare supercomputer safety checks"
-    },
-    {
-      "name": "tier3-design",
-      "role": "lane",
-      "host": "omni-fleet",
-      "controlled_by": "compute-director",
-      "state": "paused",
-      "area": "declarations and amendments",
-      "doing": "GDNu2001a probe package sha due 12:00Z.",
-      "plain": "Package a physics-model probe"
-    },
-    {
-      "name": "tune-generator",
-      "role": "lane",
-      "host": "laptop",
-      "controlled_by": "compute-director",
-      "state": "closed",
-      "area": "generator tunes",
-      "doing": ""
-    },
-    {
-      "name": "limitation-resolver",
-      "role": "lane",
-      "host": "omni-fleet",
-      "controlled_by": "compute-director",
-      "state": "running",
-      "area": "rerun wrappers and launch packages",
-      "doing": "Fix-study integration plan merged (#2469); M1-C2 check done: one Codex v2 asked.",
-      "plain": "Plan the estimator fix work"
-    },
-    {
-      "name": "ibu-chi",
-      "role": "lane",
-      "host": "omni-fleet",
-      "controlled_by": "compute-director",
-      "state": "running",
-      "area": "one-measurement ensemble declaration",
-      "doing": "F0 package PR #2465 merged 21 Dec (f2839c46); next item from the director.",
-      "plain": "Finish a data-package update"
-    },
-    {
-      "name": "minerva-lib",
-      "role": "lane",
-      "host": "laptop",
-      "controlled_by": "compute-director",
-      "state": "closed",
-      "area": "library",
-      "doing": ""
-    },
-    {
-      "name": "journal-editor",
-      "role": "lane",
-      "host": "hub-vm",
-      "controlled_by": "note-director",
-      "state": "closed",
-      "area": "note editing",
-      "doing": "Retired 12-18 before the VM stop."
-    },
-    {
-      "name": "rewrite-helper",
-      "role": "lane",
-      "host": "hub-vm",
-      "controlled_by": "note-director",
-      "state": "closed",
-      "area": "note rewriting",
-      "doing": "Retired 12-18 before the VM stop."
-    },
-    {
-      "name": "rc12-rewrite",
-      "role": "lane",
-      "host": "laptop",
-      "controlled_by": "compute-director",
-      "state": "closed",
-      "area": "deposit notation respin (RC12)",
-      "doing": ""
-    },
-    {
-      "name": "infra",
-      "role": "lane",
-      "host": "hub-vm",
-      "controlled_by": "compute-director",
-      "state": "closed",
-      "area": "hub VM setup",
-      "doing": ""
-    },
-    {
-      "name": "desk",
-      "role": "desk",
-      "host": "omni-fleet",
-      "controlled_by": "Joseph",
-      "state": "running",
-      "area": "Joseph's front door",
-      "doing": "Joseph's own channel to both directors; takes instructions from Joseph and the directors."
-    },
-    {
-      "name": "infra-readers",
-      "role": "lane",
-      "host": "hub-vm",
-      "controlled_by": "compute-director",
-      "state": "closed",
-      "area": "second readers on the VM",
-      "doing": "Closed; VM second reads run from a plain shell."
-    },
-    {
-      "name": "eav139",
-      "role": "lane",
-      "host": "omni-fleet",
-      "controlled_by": "compute-director",
-      "state": "paused",
-      "area": "139.57 MeV input rebuild",
-      "doing": "F0 (B) fetch + KI-163 gate re-run; roster139 mutants after CI.",
-      "plain": "Test a new checking script"
-    },
-    {
-      "name": "ens-build",
-      "role": "lane",
-      "host": "omni-fleet",
-      "controlled_by": "compute-director",
-      "state": "running",
-      "area": "ensemble support packages",
-      "doing": "Owns fix-study M1/M2: hybrid wiring frozen by 24 Dec (M1)."
-    },
-    {
-      "name": "codex-ops",
-      "role": "lane",
-      "host": "laptop",
-      "controlled_by": "ops-director",
-      "state": "closed",
-      "area": "account meters and ops rules",
-      "doing": "Retired 12-18: its meter and feed work now runs in the ops lane on the fleet."
-    },
-    {
-      "name": "codex-b",
-      "role": "lane",
-      "host": "omni-fleet",
-      "controlled_by": "independent (audit)",
-      "state": "paused",
-      "area": "code audits",
-      "doing": "Fleet Codex kit lane; first review done (13 findings, all fixed). State now read from its runner."
-    },
-    {
-      "name": "note-exec",
-      "role": "lane",
-      "host": "omni-fleet",
-      "controlled_by": "note-director",
-      "state": "running",
-      "area": "note edits",
-      "doing": "First-pass triage of the note review reports, for the note director."
-    },
-    {
-      "name": "fs4-readout",
-      "role": "lane",
-      "host": "omni-fleet",
-      "controlled_by": "compute-director",
-      "state": "running",
-      "area": "step (iv) readout",
-      "doing": "Run 3 closed (fetch 5/5). KI 134 closed #2292; KI 142 closed #2295: T0 smoke readout PASS 16/16."
-    },
-    {
-      "name": "power-predicate",
-      "role": "lane",
-      "host": "omni-fleet",
-      "controlled_by": "compute-director",
-      "state": "closed",
-      "area": "Linux portability of launch packages",
-      "doing": "Parked 12-18 after the director's T0 check (PR #2308); owes a freshness check by 12-19."
-    },
-    {
-      "name": "infra-247",
-      "role": "lane",
-      "host": "omni-fleet",
-      "controlled_by": "ops-director",
-      "state": "running",
-      "area": "always-on hosts, watchdogs, moves",
-      "doing": "CI speed-up: step A timing run queued for slot 1 after LR.",
-      "plain": "Speed up the automatic checks",
-      "plain_done": [
-        "Profile two slow test suites"
-      ],
-      "plain_next": [
-        "Time one test suite again"
-      ]
-    },
-    {
-      "name": "codex-tooling",
-      "role": "lane",
-      "host": "omni-fleet",
-      "controlled_by": "ops-director",
-      "state": "running",
-      "area": "Codex lane kit and tooling (Codex school2)",
-      "doing": "Package 3: removing the barred school-1 route from its worker; final manifest pending."
-    },
-    {
-      "name": "codex-writer-1",
-      "role": "lane",
-      "host": "omni-fleet",
-      "controlled_by": "ops-director",
-      "state": "running",
-      "area": "Codex code-writer queue (school2)",
-      "doing": "Landed fix-study C2 v2 and C3' v2; session full until 02:46Z, then takes the next queued task."
-    },
-    {
-      "name": "codex-writer-2",
-      "role": "lane",
-      "host": "omni-fleet",
-      "controlled_by": "ops-director",
-      "state": "paused",
-      "area": "second Codex code-writer",
-      "doing": "Paused: the school-1 workspace policy refuses writes; director to decide retire or reroute."
-    },
-    {
-      "name": "codex-note",
-      "role": "lane",
-      "host": "omni-fleet",
-      "controlled_by": "director-note",
-      "state": "running",
-      "area": "note reads (Codex)",
-      "doing": ""
-    }
-  ]
+  {
+   "label": "Estimator fix study verdict",
+   "original_utc": "2026-12-11",
+   "estimate_utc": "2026-12-21T00:30Z",
+   "estimate_note": "Verdict given; done when record merges",
+   "done_utc": "2026-12-21T00:05Z",
+   "joseph": false,
+   "plain": "Verdict on the estimator fix"
+  },
+  {
+   "label": "Fix-study M1 hybrid wiring frozen",
+   "original_utc": "2026-12-24T18:00Z",
+   "estimate_utc": "2026-12-24T18:00Z",
+   "estimate_note": "owner ens-build",
+   "done_utc": "",
+   "joseph": false,
+   "plain": "Fix-study wiring, step 1 fixed"
+  },
+  {
+   "label": "Estimator choice decided",
+   "original_utc": "2026-12-11",
+   "estimate_utc": "2027-01-05T18:00Z",
+   "estimate_note": "earliest 12-31 if C1 stops (#2469)",
+   "done_utc": "",
+   "joseph": true,
+   "plain": "Choice of estimator"
+  },
+  {
+   "label": "Eavail139: about two thirds of steps done",
+   "original_utc": "2026-12-19",
+   "estimate_utc": "2026-12-22T18:00Z",
+   "estimate_note": "Waits on a gated NERSC software check",
+   "done_utc": "",
+   "joseph": false,
+   "plain": "Energy result two-thirds done"
+  },
+  {
+   "label": "NEUT investigation: first technical update",
+   "original_utc": "2026-12-19",
+   "estimate_utc": "2026-12-20T18:00Z",
+   "estimate_note": "Started 19 Dec",
+   "done_utc": "2026-12-20T13:26Z",
+   "joseph": false,
+   "plain": "First technical update"
+  }
+ ],
+ "hierarchy": [
+  {
+   "name": "compute-director",
+   "role": "director",
+   "host": "omni-fleet",
+   "controlled_by": "-",
+   "state": "running",
+   "area": "compute, NERSC, science lanes, merge approvals",
+   "doing": "Runs every lane from the always-on host; v2 firm Mon 21 Dec 4 PM PST.",
+   "plain": "Check and merge finished work",
+   "plain_done": [
+    "Set a firm date for version 2"
+   ],
+   "plain_next": [
+    "Read the new safety check"
+   ]
+  },
+  {
+   "name": "ops-director",
+   "role": "director",
+   "host": "omni-fleet",
+   "controlled_by": "-",
+   "state": "running",
+   "area": "status page, quota, idle lanes",
+   "doing": "Hourly page and checks; test-slot queue; writer-loop limit fix installed.",
+   "plain": "Review new tools for the agents",
+   "plain_done": [
+    "Install a fix for usage limits",
+    "Remove three finished copies"
+   ],
+   "plain_next": [
+    "Send the tool review"
+   ]
+  },
+  {
+   "name": "note-director",
+   "role": "director",
+   "host": "omni-fleet",
+   "controlled_by": "-",
+   "state": "running",
+   "area": "note and paper",
+   "doing": "Moved off the VM to the fleet on 12-19; the Overleaf sync finished on 12-18."
+  },
+  {
+   "name": "cov2d",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "compute-director",
+   "state": "running",
+   "area": "NERSC windows, fences, tape archives",
+   "doing": "Opens NERSC windows and runs read checks for the lanes.",
+   "plain": "Prepare supercomputer safety checks"
+  },
+  {
+   "name": "tier3-design",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "compute-director",
+   "state": "paused",
+   "area": "declarations and amendments",
+   "doing": "GDNu2001a probe package sha due 12:00Z.",
+   "plain": "Package a physics-model probe"
+  },
+  {
+   "name": "tune-generator",
+   "role": "lane",
+   "host": "laptop",
+   "controlled_by": "compute-director",
+   "state": "closed",
+   "area": "generator tunes",
+   "doing": ""
+  },
+  {
+   "name": "limitation-resolver",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "compute-director",
+   "state": "running",
+   "area": "rerun wrappers and launch packages",
+   "doing": "Fix-study integration plan merged (#2469); M1-C2 check done: one Codex v2 asked.",
+   "plain": "Plan the estimator fix work"
+  },
+  {
+   "name": "ibu-chi",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "compute-director",
+   "state": "running",
+   "area": "one-measurement ensemble declaration",
+   "doing": "F0 package PR #2465 merged 21 Dec (f2839c46); next item from the director.",
+   "plain": "Finish a data-package update"
+  },
+  {
+   "name": "minerva-lib",
+   "role": "lane",
+   "host": "laptop",
+   "controlled_by": "compute-director",
+   "state": "closed",
+   "area": "library",
+   "doing": ""
+  },
+  {
+   "name": "journal-editor",
+   "role": "lane",
+   "host": "hub-vm",
+   "controlled_by": "note-director",
+   "state": "closed",
+   "area": "note editing",
+   "doing": "Retired 12-18 before the VM stop."
+  },
+  {
+   "name": "rewrite-helper",
+   "role": "lane",
+   "host": "hub-vm",
+   "controlled_by": "note-director",
+   "state": "closed",
+   "area": "note rewriting",
+   "doing": "Retired 12-18 before the VM stop."
+  },
+  {
+   "name": "rc12-rewrite",
+   "role": "lane",
+   "host": "laptop",
+   "controlled_by": "compute-director",
+   "state": "closed",
+   "area": "deposit notation respin (RC12)",
+   "doing": ""
+  },
+  {
+   "name": "infra",
+   "role": "lane",
+   "host": "hub-vm",
+   "controlled_by": "compute-director",
+   "state": "closed",
+   "area": "hub VM setup",
+   "doing": ""
+  },
+  {
+   "name": "desk",
+   "role": "desk",
+   "host": "omni-fleet",
+   "controlled_by": "Joseph",
+   "state": "running",
+   "area": "Joseph's front door",
+   "doing": "Joseph's own channel to both directors; takes instructions from Joseph and the directors."
+  },
+  {
+   "name": "infra-readers",
+   "role": "lane",
+   "host": "hub-vm",
+   "controlled_by": "compute-director",
+   "state": "closed",
+   "area": "second readers on the VM",
+   "doing": "Closed; VM second reads run from a plain shell."
+  },
+  {
+   "name": "eav139",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "compute-director",
+   "state": "paused",
+   "area": "139.57 MeV input rebuild",
+   "doing": "F0 (B) fetch + KI-163 gate re-run; roster139 mutants after CI.",
+   "plain": "Test a new checking script"
+  },
+  {
+   "name": "ens-build",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "compute-director",
+   "state": "running",
+   "area": "ensemble support packages",
+   "doing": "Owns fix-study M1/M2: hybrid wiring frozen by 24 Dec (M1)."
+  },
+  {
+   "name": "meter-ops",
+   "role": "lane",
+   "host": "laptop",
+   "controlled_by": "ops-director",
+   "state": "closed",
+   "area": "account meters and ops rules",
+   "doing": "Retired 12-18: its meter and feed work now runs in the ops lane on the fleet."
+  },
+  {
+   "name": "code-audit",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "independent (audit)",
+   "state": "paused",
+   "area": "code audits",
+   "doing": "Fleet kit lane; first review done (13 findings, all fixed). State now read from its runner."
+  },
+  {
+   "name": "note-exec",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "note-director",
+   "state": "running",
+   "area": "note edits",
+   "doing": "First-pass triage of the note review reports, for the note director."
+  },
+  {
+   "name": "fs4-readout",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "compute-director",
+   "state": "running",
+   "area": "step (iv) readout",
+   "doing": "Run 3 closed (fetch 5/5). KI 134 closed #2292; KI 142 closed #2295: T0 smoke readout PASS 16/16."
+  },
+  {
+   "name": "power-predicate",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "compute-director",
+   "state": "closed",
+   "area": "Linux portability of launch packages",
+   "doing": "Parked 12-18 after the director's T0 check (PR #2308); owes a freshness check by 12-19."
+  },
+  {
+   "name": "infra-247",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "ops-director",
+   "state": "running",
+   "area": "always-on hosts, watchdogs, moves",
+   "doing": "CI speed-up: step A timing run queued for slot 1 after LR.",
+   "plain": "Speed up the automatic checks",
+   "plain_done": [
+    "Profile two slow test suites"
+   ],
+   "plain_next": [
+    "Time one test suite again"
+   ]
+  },
+  {
+   "name": "lane-tooling",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "ops-director",
+   "state": "running",
+   "area": "lane kit and tooling",
+   "doing": "Package 3: removing the barred managed-workspace route from its worker; final manifest pending."
+  },
+  {
+   "name": "writer-1",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "ops-director",
+   "state": "running",
+   "area": "code-writer queue",
+   "doing": "Landed fix-study C2 v2 and C3' v2; session full until 02:46Z, then takes the next queued task."
+  },
+  {
+   "name": "writer-2",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "ops-director",
+   "state": "paused",
+   "area": "second code-writer",
+   "doing": "Paused: the managed workspace refuses writes; director to decide retire or reroute."
+  },
+  {
+   "name": "note-reader",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "director-note",
+   "state": "running",
+   "area": "note reads",
+   "doing": ""
+  }
+ ]
 }
