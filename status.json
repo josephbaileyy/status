@@ -1,13 +1,25 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-21T00:05:59Z",
+ "heartbeat_utc": "2026-12-21T02:28:14Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
   "state": "slipping",
   "sentence": "Version 2 (product + tests on main): firm Mon 21 Dec 4 PM PST. F0 rows 5–6 move to v2.1; long-term-storage copies follow just after v2."
  },
- "running": [],
+ "running": [
+  {
+   "label": "T1 package mutant re-run (221 mutants)",
+   "state": "next",
+   "done": 0,
+   "total": 221,
+   "unit": "mutants",
+   "where": "omni-fleet",
+   "eta_utc": "2026-12-21T05:00Z",
+   "back_at_utc": "",
+   "note": "director-cleared re-run; serial, one slot"
+  }
+ ],
  "milestones": [
   {
    "label": "Version 2 product + tests on main",
@@ -30,8 +42,8 @@
   {
    "label": "Estimator choice decided",
    "original_utc": "2026-12-11",
-   "estimate_utc": "2026-12-21T00:00Z",
-   "estimate_note": "Yours after the 20 Dec verdict",
+   "estimate_utc": "2026-12-23T18:00Z",
+   "estimate_note": "after C2/C3′/C4 host runs + tier3 read",
    "done_utc": "",
    "joseph": true,
    "plain": "Choice of estimator"
@@ -122,7 +134,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "declarations and amendments",
    "doing": "GDNu2001a probe package sha due 12:00Z.",
    "plain": "Package a physics-model probe"
@@ -141,7 +153,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "rerun wrappers and launch packages",
    "doing": "s5e boot CFS copy package: mutant run in slot 1.",
    "plain": "Test a data-copy package"
@@ -265,7 +277,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "note-director",
-   "state": "running",
+   "state": "paused",
    "area": "note edits",
    "doing": "First-pass triage of the note review reports, for the note director."
   },
@@ -292,7 +304,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "ops-director",
-   "state": "running",
+   "state": "paused",
    "area": "always-on hosts, watchdogs, moves",
    "doing": "CI speed-up: step A timing run queued for slot 1 after LR.",
    "plain": "Speed up the automatic checks",
@@ -302,6 +314,42 @@
    "plain_next": [
     "Time one test suite again"
    ]
+  },
+  {
+   "name": "codex-tooling",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "ops-director",
+   "state": "running",
+   "area": "Codex lane kit and tooling (Codex school2)",
+   "doing": "Package 3: removing the barred school-1 route from its worker; final manifest pending."
+  },
+  {
+   "name": "codex-writer-1",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "ops-director",
+   "state": "running",
+   "area": "Codex code-writer queue (school2)",
+   "doing": "Landed fix-study C2 v2 and C3' v2; session full until 02:46Z, then takes the next queued task."
+  },
+  {
+   "name": "codex-writer-2",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "ops-director",
+   "state": "paused",
+   "area": "second Codex code-writer",
+   "doing": "Paused: the school-1 workspace policy refuses writes; director to decide retire or reroute."
+  },
+  {
+   "name": "codex-note",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "director-note",
+   "state": "running",
+   "area": "note reads (Codex)",
+   "doing": ""
   }
  ]
 }
