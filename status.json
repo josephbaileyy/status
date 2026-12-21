@@ -1,19 +1,31 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-21T22:23:41Z",
+ "heartbeat_utc": "2026-12-21T23:34:55Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
   "state": "slipping",
-  "sentence": "Version 2 (product + tests on main): firm Mon 21 Dec 4 PM PST. F0 rows 5–6 move to v2.1; long-term-storage copies follow just after v2."
+  "sentence": "Version 2 missed Mon 4 PM PST; a new firm time is due by 9 PM PST tonight. The estimator stability test failed today (out of memory); a rerun is planned."
  },
- "running": [],
+ "running": [
+  {
+   "label": "Estimator: stability test of the first fix (rerun)",
+   "state": "next",
+   "done": null,
+   "total": null,
+   "unit": "",
+   "where": "NERSC",
+   "eta_utc": "",
+   "back_at_utc": "",
+   "note": "First run failed 21 Dec (out of memory); measuring memory before the rerun"
+  }
+ ],
  "milestones": [
   {
    "label": "Version 2 product + tests on main",
    "original_utc": "2026-12-13",
-   "estimate_utc": "2026-12-22T00:00Z",
-   "estimate_note": "Firm: Mon 21 Dec 4 PM PST",
+   "estimate_utc": "2026-12-22T05:00Z",
+   "estimate_note": "re-dating, firm time by 22T05:00Z",
    "done_utc": "",
    "joseph": false,
    "plain": "Version 2 of the results"
@@ -72,13 +84,13 @@
    "controlled_by": "-",
    "state": "paused",
    "area": "compute, NERSC, science lanes, merge approvals",
-   "doing": "Runs every lane from the always-on host; v2 firm Mon 21 Dec 4 PM PST.",
+   "doing": "Merging finished work; new firm v2 time due 22 Dec 05:00Z.",
    "plain": "Check and merge finished work",
    "plain_done": [
-    "Set a firm date for version 2"
+    "Find why a big test failed"
    ],
    "plain_next": [
-    "Read the new safety check"
+    "Set a new date for version 2"
    ]
   },
   {
@@ -88,14 +100,13 @@
    "controlled_by": "-",
    "state": "running",
    "area": "status page, quota, idle lanes",
-   "doing": "Hourly page and checks; test-slot queue; writer-loop limit fix installed.",
-   "plain": "Review new tools for the agents",
+   "doing": "Moved the lanes to Opus 5.6; building campaign cards for this page.",
+   "plain": "Show each project's progress here",
    "plain_done": [
-    "Install a fix for usage limits",
-    "Remove three finished copies"
+    "Move the agents to a newer model"
    ],
    "plain_next": [
-    "Send the tool review"
+    "Compare two models on real tasks"
    ]
   },
   {
@@ -142,7 +153,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "paused",
+   "state": "running",
    "area": "rerun wrappers and launch packages",
    "doing": "Fix-study integration plan merged (#2469); M1-C2 check done: one Codex v2 asked.",
    "plain": "Plan the estimator fix work"
@@ -207,7 +218,7 @@
    "role": "desk",
    "host": "omni-fleet",
    "controlled_by": "Joseph",
-   "state": "paused",
+   "state": "running",
    "area": "Joseph's front door",
    "doing": "Joseph's own channel to both directors; takes instructions from Joseph and the directors.",
    "plain": "Relay Joseph's questions and answers"
