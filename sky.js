@@ -280,7 +280,8 @@ let frames = [],
   latest,
   offline = false,
   following = false,
-  milestones = []
+  milestones = [],
+  campaigns = []
 const running = (f) =>
   Object.values(f.agents).filter((a) => a[1] === 'running').length
 const time = (f) =>
@@ -933,6 +934,9 @@ async function refresh() {
         done: iso(m.done_utc),
         joseph: m.joseph === true,
       }))
+    campaigns = (Array.isArray(j.campaigns) ? j.campaigns : []).filter(
+      (c) => c && typeof c.name === 'string' && typeof c.now === 'string' && Array.isArray(c.steps),
+    )
     const agents = {}
     // Visitors see only an agent's plain to-dos (done, now, next), written for someone who
     // knows AI only from chatbots. An agent without them shows just its role, never the working notes.
@@ -1194,6 +1198,7 @@ function summary() {
   ]
   $('pulse').replaceChildren(...parts)
   markTime()
+  campaignCards()
   const when = (m) => m.done || m.estimate || m.planned
   const list = milestones.filter(when).sort((x, y) => Date.parse(when(x)) - Date.parse(when(y)))
   // Every dated milestone, in date order; the side column scrolls if the list grows.
@@ -1204,6 +1209,49 @@ function summary() {
       const meta = el('small', (m.done ? 'Done ' : m.joseph ? "Joseph's call · " : '') + day(when(m)))
       li.append(meta, el('span', m.label))
       return li
+    }),
+  )
+}
+// One card per campaign: where it stands, and on tap its ordered steps, what it waits on and why its date moved.
+function campaignCards() {
+  $('campsBox').hidden = !campaigns.length
+  const open = new Set([...$('camps').querySelectorAll('details[open]')].map((d) => d.dataset.name))
+  const mark = { done: '✓', running: '▶', failed: '✗', next: '•' }
+  const date = (v) => (Number.isFinite(Date.parse(v)) ? day(v) : '')
+  $('camps').replaceChildren(
+    ...campaigns.map((c) => {
+      const box = el('details', null, 'camp')
+      box.dataset.name = c.name
+      box.open = open.has(c.name)
+      const head = el('summary')
+      const done = c.steps.filter((s) => s.state === 'done').length
+      const failed = c.steps.some((s) => s.state === 'failed')
+      head.append(
+        el('b', c.name),
+        el('small', date(c.end_utc) ? 'Expected ' + date(c.end_utc) : 'No end date yet'),
+        el('span', c.now),
+        el('small', done + ' of ' + c.steps.length + ' steps done' + (failed ? ', ' + c.steps.filter((s) => s.state === 'failed').length + ' failed' : ''), failed ? 'bad' : ''),
+      )
+      const list = el('ol')
+      for (const s of c.steps) {
+        const li = el('li', null, 's-' + s.state)
+        const on = date(s.on_utc)
+        li.append(
+          el('i', mark[s.state] || ''),
+          el('span', s.label),
+          el('small', { done: 'Done ' + on, failed: 'Failed ' + on, running: 'In progress' + (on ? ', about ' + on : '') }[s.state] || (on ? 'About ' + on : 'No date yet')),
+        )
+        if (s.note) li.append(el('span', s.note, 'why'))
+        list.append(li)
+      }
+      box.append(head, list)
+      for (const [k, v] of [['Waiting on', c.waits_on], ['Owner', c.owner], ['Original date', date(c.original_utc)], ['Why it moved', c.why_moved]])
+        if (v) {
+          const p = el('p')
+          p.append(el('b', k + ': '), v)
+          box.append(p)
+        }
+      return box
     }),
   )
 }
