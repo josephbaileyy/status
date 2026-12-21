@@ -1,25 +1,13 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-21T03:40:27Z",
+  "heartbeat_utc": "2026-12-21T07:26:23Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
     "state": "slipping",
     "sentence": "Version 2 (product + tests on main): firm Mon 21 Dec 4 PM PST. F0 rows 5–6 move to v2.1; long-term-storage copies follow just after v2."
   },
-  "running": [
-    {
-      "label": "T1 package mutant re-run (221 mutants)",
-      "state": "running",
-      "done": 0,
-      "total": 221,
-      "unit": "mutants",
-      "where": "omni-fleet",
-      "eta_utc": "2026-12-21T05:00Z",
-      "back_at_utc": "",
-      "note": "director-cleared re-run; serial, one slot; started 02:22Z"
-    }
-  ],
+  "running": [],
   "milestones": [
     {
       "label": "Version 2 product + tests on main",
@@ -115,7 +103,7 @@
       "role": "director",
       "host": "omni-fleet",
       "controlled_by": "-",
-      "state": "paused",
+      "state": "running",
       "area": "note and paper",
       "doing": "Moved off the VM to the fleet on 12-19; the Overleaf sync finished on 12-18."
     },
@@ -153,10 +141,10 @@
       "role": "lane",
       "host": "omni-fleet",
       "controlled_by": "compute-director",
-      "state": "paused",
+      "state": "running",
       "area": "rerun wrappers and launch packages",
-      "doing": "s5e boot CFS copy package: mutant run in slot 1.",
-      "plain": "Test a data-copy package"
+      "doing": "Fix-study integration plan merged (#2469); M1-C2 check done: one Codex v2 asked.",
+      "plain": "Plan the estimator fix work"
     },
     {
       "name": "ibu-chi",
@@ -165,12 +153,8 @@
       "controlled_by": "compute-director",
       "state": "running",
       "area": "one-measurement ensemble declaration",
-      "doing": "universes139 GO request (director 09:30Z); debug u39 then production ~10:00-15:00Z.",
-      "plain": "Prepare a supercomputer run",
-      "plain_next": [
-        "Run a small test batch",
-        "Run the full batch"
-      ]
+      "doing": "F0 package PR #2465 merged 21 Dec (f2839c46); next item from the director.",
+      "plain": "Finish a data-package update"
     },
     {
       "name": "minerva-lib",
@@ -240,7 +224,7 @@
       "role": "lane",
       "host": "omni-fleet",
       "controlled_by": "compute-director",
-      "state": "running",
+      "state": "paused",
       "area": "139.57 MeV input rebuild",
       "doing": "F0 (B) fetch + KI-163 gate re-run; roster139 mutants after CI.",
       "plain": "Test a new checking script"
@@ -277,7 +261,7 @@
       "role": "lane",
       "host": "omni-fleet",
       "controlled_by": "note-director",
-      "state": "paused",
+      "state": "running",
       "area": "note edits",
       "doing": "First-pass triage of the note review reports, for the note director."
     },
@@ -304,7 +288,7 @@
       "role": "lane",
       "host": "omni-fleet",
       "controlled_by": "ops-director",
-      "state": "paused",
+      "state": "running",
       "area": "always-on hosts, watchdogs, moves",
       "doing": "CI speed-up: step A timing run queued for slot 1 after LR.",
       "plain": "Speed up the automatic checks",
