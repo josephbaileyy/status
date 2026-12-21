@@ -1,6 +1,6 @@
 {
   "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-21T12:39:13Z",
+  "heartbeat_utc": "2026-12-21T17:25:37Z",
   "heartbeat_interval_min": 60,
   "private_url": "https://omnifold-status.josephbailey.workers.dev",
   "top_line": {
@@ -103,7 +103,7 @@
       "role": "director",
       "host": "omni-fleet",
       "controlled_by": "-",
-      "state": "paused",
+      "state": "running",
       "area": "note and paper",
       "doing": "Moved off the VM to the fleet on 12-19; the Overleaf sync finished on 12-18.",
       "plain": "Keep the analysis note up to date"
