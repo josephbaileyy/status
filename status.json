@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-21T23:34:55Z",
+ "heartbeat_utc": "2026-12-21T23:54:56Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -82,7 +82,7 @@
    "role": "director",
    "host": "omni-fleet",
    "controlled_by": "-",
-   "state": "paused",
+   "state": "running",
    "area": "compute, NERSC, science lanes, merge approvals",
    "doing": "Merging finished work; new firm v2 time due 22 Dec 05:00Z.",
    "plain": "Check and merge finished work",
@@ -100,13 +100,13 @@
    "controlled_by": "-",
    "state": "running",
    "area": "status page, quota, idle lanes",
-   "doing": "Moved the lanes to Opus 5.6; building campaign cards for this page.",
-   "plain": "Show each project's progress here",
+   "doing": "Running the model comparison study; campaign cards are live.",
+   "plain": "Compare two models on real tasks",
    "plain_done": [
-    "Move the agents to a newer model"
+    "Show each project's progress here"
    ],
    "plain_next": [
-    "Compare two models on real tasks"
+    "Speed up the checks before a merge"
    ]
   },
   {
@@ -353,6 +353,114 @@
    "area": "note reads",
    "doing": "No reads since 20 Dec; on call for the note director.",
    "plain": "Read note sections on request"
+  }
+ ],
+ "campaigns": [
+  {
+   "name": "Estimator choice",
+   "owner": "Director; the choice is Joseph's",
+   "now": "The first of up to four candidate fixes is in testing. Its stability test failed on 21 Dec: four of eight machines ran out of memory. The cause is known and a rerun is being set up. Version 2 uses the current estimator.",
+   "waits_on": "Memory measurements from the failed run, which set how many tests fit on one machine.",
+   "original_utc": "2026-12-11",
+   "end_utc": "2027-01-05T18:00Z",
+   "why_moved": "No candidate had been tested by the first date. If the first fix passes, the choice could come in late December; that estimate was made before the test failed.",
+   "steps": [
+    {
+     "label": "Show that the test can tell good from bad",
+     "state": "done",
+     "on_utc": "2026-12-20T16:56Z",
+     "note": "The current estimator fails the stability limits, as expected"
+    },
+    {
+     "label": "Stability test of the first fix",
+     "state": "failed",
+     "on_utc": "2026-12-21T18:13Z",
+     "note": "Out of memory; 32 of 32 jobs on the other four machines finished"
+    },
+    {
+     "label": "Measure memory use, set the new job layout",
+     "state": "next",
+     "on_utc": "",
+     "note": "Uses files that already exist, no new computing"
+    },
+    {
+     "label": "Stability test, second try",
+     "state": "next",
+     "on_utc": "",
+     "note": "About 25 node-hours of supercomputer time"
+    },
+    {
+     "label": "Pass or fail for the first fix",
+     "state": "next",
+     "on_utc": "",
+     "note": "Was 23 Dec before the failure"
+    },
+    {
+     "label": "Trial on real data, if it passes",
+     "state": "next",
+     "on_utc": "",
+     "note": "Was 27 to 28 Dec before the failure"
+    },
+    {
+     "label": "If it fails: test the second fix",
+     "state": "next",
+     "on_utc": "",
+     "note": "Its code is being prepared in parallel"
+    },
+    {
+     "label": "Joseph chooses the estimator",
+     "state": "next",
+     "on_utc": "2027-01-05T18:00Z",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "name": "Version 2 of the results",
+   "owner": "Director",
+   "now": "The 21 Dec date was missed. Several inputs are not finished, and the longest one has not started.",
+   "waits_on": "A full list of the remaining steps, due tonight. The new firm date follows by 9 PM Pacific.",
+   "original_utc": "2026-12-13",
+   "end_utc": "",
+   "why_moved": "The list of remaining steps behind the last date was incomplete.",
+   "steps": [
+    {
+     "label": "Systematic variations, main set",
+     "state": "done",
+     "on_utc": "2026-12-21T18:27Z",
+     "note": ""
+    },
+    {
+     "label": "Acceptance checks on the finished sets",
+     "state": "next",
+     "on_utc": "",
+     "note": "The first two are approved and planned for tonight"
+    },
+    {
+     "label": "Statistical replicas",
+     "state": "next",
+     "on_utc": "",
+     "note": "Not started; a validation step comes first. The longest step left"
+    },
+    {
+     "label": "Detector response set",
+     "state": "next",
+     "on_utc": "",
+     "note": "Not run yet"
+    },
+    {
+     "label": "Rerun of the running-period set",
+     "state": "next",
+     "on_utc": "",
+     "note": "Has a known error; being redone"
+    },
+    {
+     "label": "Assemble, test and merge",
+     "state": "next",
+     "on_utc": "",
+     "note": ""
+    }
+   ]
   }
  ]
 }

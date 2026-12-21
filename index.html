@@ -115,6 +115,25 @@ body.owner-locked #lock .quiet { color: var(--muted, #888); font-size: .8rem; te
 .jo-tag { display: inline-block; font-size: .64rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--jo); border: 1px solid var(--jo); border-radius: 4px; padding: 0 3px; margin-left: 5px; vertical-align: 1px; }
 .legend { font-size: .72rem; color: var(--muted); margin-top: 7px; display: flex; flex-wrap: wrap; gap: 2px 12px; }
 
+/* 3b. campaigns: one card each */
+.camps { display: grid; gap: 8px; }
+.camp-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.camp-name { font-weight: 700; overflow-wrap: anywhere; }
+.camp-end { font-size: .82rem; text-align: right; }
+.camp-now { margin: 3px 0 6px; overflow-wrap: anywhere; }
+.steps { display: grid; gap: 4px; }
+.step { display: grid; grid-template-columns: 18px 1fr auto; gap: 0 8px; align-items: baseline; }
+.step .mk { font-weight: 800; text-align: center; font-size: .9rem; color: var(--muted); }
+.step .lb { overflow-wrap: anywhere; min-width: 0; }
+.step .on { font-size: .8rem; color: var(--muted); text-align: right; white-space: nowrap; }
+.step .nt { grid-column: 2 / 4; font-size: .78rem; color: var(--muted); overflow-wrap: anywhere; }
+.s-done .mk { color: var(--ok); } .s-done .lb { color: var(--muted); }
+.s-running .mk { color: var(--info); } .s-running .lb { font-weight: 600; }
+.s-failed .mk, .s-failed .on { color: var(--bad); }
+.camp-foot { margin-top: 7px; padding-top: 6px; border-top: 1px solid var(--line); font-size: .82rem; color: var(--muted); overflow-wrap: anywhere; }
+.camp-foot b { color: var(--ink); font-weight: 600; }
+.need-h { font-size: .78rem; font-weight: 700; color: var(--muted); margin: 12px 0 4px; }
+
 /* 5. health */
 .health { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .tile { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; min-width: 0; }
@@ -166,6 +185,7 @@ footer { margin-top: 18px; color: var(--muted); font-size: .74rem; }
   <div class="card lock" id="lock" hidden></div>
 
   <section id="needs-s" hidden><h2>Needs you</h2><div class="card need" id="needs"></div></section>
+  <section id="camps-s" hidden><h2>Campaigns <span class="aside">Pacific time</span></h2><div class="camps" id="camps"></div></section>
   <section id="running-s"><h2>Running now</h2><div class="card" id="running"></div></section>
   <section id="miles-s"><h2>Milestones <span class="aside">Pacific time</span></h2><div class="card" id="miles"></div></section>
   <section id="health-s" hidden><h2>Health</h2><div class="health" id="health"></div></section>
@@ -283,15 +303,50 @@ footer { margin-top: 18px; color: var(--muted); font-size: .74rem; }
       if (str(nx.what)) box.appendChild(el("div", "else", "Next for you: " + show(when(nx.utc)) + ", " + str(nx.what)));
       return;
     }
+    var mine = items.filter(function (n) { return !str(n.waiting_on); }), others = items.filter(function (n) { return str(n.waiting_on); });
+    if (!mine.length) { box.className = "card need none"; box.appendChild(el("div", "what", "Nothing for you right now.")); }
+    else box.appendChild(needList(mine));
+    if (others.length) { box.appendChild(el("div", "need-h", "Waiting on others")); box.appendChild(needList(others)); }
+  }
+  function needList(items) {
     var ul = el("ul");
     items.forEach(function (n) {
       var li = el("li"); li.appendChild(el("div", "what", str(n.what)));
+      if (str(n.waiting_on)) { li.appendChild(el("div", "else", "Waiting on: " + str(n.waiting_on))); ul.appendChild(li); return; }
       var w = when(n.deadline_utc), left = w ? (w.end - Date.now()) / 3600000 : null;
       li.appendChild(el("div", "by", w ? "By " + show(w) + (left > 0 ? " (in " + dur(left) + ")" : " (passed)") : "By: whenever you choose"));
       li.appendChild(el("div", "else", "If not: " + str(n.if_no_answer)));
       ul.appendChild(li);
     });
-    box.appendChild(ul);
+    return ul;
+  }
+
+  /* ---------- 3b. campaigns ---------- */
+  function renderCamps() {
+    var cs = Array.isArray(pub.campaigns) ? pub.campaigns : [], box = $("camps"); box.textContent = "";
+    $("camps-s").hidden = !cs.length;
+    var MK = { done: "\u2713", running: "\u25b6", failed: "\u2717", next: "\u2022" };
+    cs.forEach(function (c) {
+      var d = el("div", "card camp"), h = el("div", "camp-head"), end = when(c.end_utc), orig = when(c.original_utc);
+      h.appendChild(el("span", "camp-name", str(c.name)));
+      h.appendChild(el("span", "camp-end", end ? "expected " + show(end) : "no end date yet"));
+      d.appendChild(h); d.appendChild(el("p", "camp-now", str(c.now)));
+      var list = el("div", "steps");
+      (Array.isArray(c.steps) ? c.steps : []).forEach(function (s) {
+        var r = el("div", "step s-" + str(s.state)), w = when(s.on_utc);
+        r.appendChild(el("span", "mk", MK[s.state] || "")); r.appendChild(el("span", "lb", str(s.label)));
+        var word = { done: "done", running: "in progress", failed: "failed", next: "" }[s.state] || "";
+        r.appendChild(el("span", "on", s.state === "running" ? word + (w ? ", ~" + show(w) : "") : s.state === "next" ? (w ? "~" + show(w) : "no date yet") : word + " " + show(w)));
+        if (str(s.note)) r.appendChild(el("span", "nt", str(s.note)));
+        list.appendChild(r);
+      });
+      d.appendChild(list);
+      var f = el("div", "camp-foot");
+      function line(k, v) { if (!v) return; var p = el("div"); p.appendChild(el("b", null, k + ": ")); p.appendChild(document.createTextNode(v)); f.appendChild(p); }
+      line("Waiting on", str(c.waits_on)); line("Owner", str(c.owner));
+      line("Original date", orig ? show(orig) : ""); line("Why it moved", str(c.why_moved));
+      d.appendChild(f); box.appendChild(d);
+    });
   }
 
   /* ---------- 3. running ---------- */
@@ -499,6 +554,7 @@ footer { margin-top: 18px; color: var(--muted); font-size: .74rem; }
     section("top line", "top", renderTop);
     section("lock", "lock", function () { renderLock(); });
     section("needs you", "needs", renderNeeds);
+    section("campaigns", "camps", renderCamps);
     section("running", "running", renderRunning);
     section("milestones", "miles", renderMiles);
     section("health", "health", renderHealth);
