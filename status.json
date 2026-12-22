@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-22T14:27:51Z",
+ "heartbeat_utc": "2026-12-22T14:30:16Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -94,7 +94,7 @@
    ],
    "activity": {
     "busy": 4,
-    "memory": 5,
+    "memory": 8,
     "flow": 4
    }
   },
@@ -116,8 +116,8 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 7,
-    "flow": 3
+    "memory": 9,
+    "flow": 4
    }
   },
   {
@@ -146,7 +146,7 @@
    "plain": "Prepare supercomputer safety checks",
    "activity": {
     "busy": 3,
-    "memory": 7,
+    "memory": 8,
     "flow": 4
    }
   },
@@ -160,8 +160,8 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 2,
-    "memory": 5,
+    "busy": 3,
+    "memory": 7,
     "flow": 2
    }
   },
@@ -185,8 +185,8 @@
    "plain": "Plan the estimator fix work",
    "activity": {
     "busy": 3,
-    "memory": 5,
-    "flow": 2
+    "memory": 9,
+    "flow": 3
    }
   },
   {
@@ -199,8 +199,8 @@
    "doing": "",
    "plain": "Finish a data-package update",
    "activity": {
-    "busy": 3,
-    "memory": 8,
+    "busy": 4,
+    "memory": 9,
     "flow": 3
    }
   },
@@ -260,8 +260,8 @@
    "plain": "Relay Joseph's questions and answers",
    "activity": {
     "busy": 3,
-    "memory": 7,
-    "flow": 1
+    "memory": 8,
+    "flow": 2
    }
   },
   {
@@ -284,7 +284,7 @@
    "plain": "Test a new checking script",
    "activity": {
     "busy": 3,
-    "memory": 5,
+    "memory": 6,
     "flow": 2
    }
   },
@@ -298,8 +298,8 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 1,
-    "memory": 6,
+    "busy": 2,
+    "memory": 8,
     "flow": 1
    }
   },
@@ -326,14 +326,14 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "note-director",
-   "state": "paused",
+   "state": "running",
    "area": "note edits",
    "doing": "",
    "plain": "Check the note's numbers and citations",
    "activity": {
-    "busy": 0,
-    "memory": 6,
-    "flow": 0
+    "busy": 3,
+    "memory": 10,
+    "flow": 1
    }
   },
   {
@@ -346,7 +346,7 @@
    "doing": "",
    "plain": "Run supercomputer jobs and read results",
    "activity": {
-    "busy": 3,
+    "busy": 2,
     "memory": 5,
     "flow": 2
    }
@@ -376,8 +376,8 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 3,
-    "memory": 9,
+    "busy": 4,
+    "memory": 4,
     "flow": 3
    }
   },
@@ -449,8 +449,25 @@
    "plain_name": "Access builder",
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
-    "busy": 2,
-    "memory": 5,
+    "busy": 3,
+    "memory": 7,
+    "flow": 1
+   }
+  },
+  {
+   "name": "bias-plan",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "compute-director",
+   "state": "running",
+   "area": "plans for a later version",
+   "doing": "",
+   "plain": "Plan how to improve the next version",
+   "plain_name": "Method planner",
+   "plain_role": "Plans tests that could improve a later version of the result.",
+   "activity": {
+    "busy": 1,
+    "memory": 3,
     "flow": 1
    }
   }
