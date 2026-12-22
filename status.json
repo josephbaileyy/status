@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-22T07:24:12Z",
+ "heartbeat_utc": "2026-12-22T07:33:59Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -91,7 +91,12 @@
    ],
    "plain_next": [
     "Approve the next version 2 test run"
-   ]
+   ],
+   "activity": {
+    "busy": 4,
+    "memory": 8,
+    "flow": 3
+   }
   },
   {
    "name": "ops-director",
@@ -108,7 +113,12 @@
    ],
    "plain_next": [
     "Write a plan for running the agents"
-   ]
+   ],
+   "activity": {
+    "busy": 4,
+    "memory": 6,
+    "flow": 3
+   }
   },
   {
    "name": "note-director",
@@ -118,7 +128,12 @@
    "state": "running",
    "area": "note and paper",
    "doing": "",
-   "plain": "Keep the analysis note up to date"
+   "plain": "Keep the analysis note up to date",
+   "activity": {
+    "busy": 0,
+    "memory": 8,
+    "flow": 0
+   }
   },
   {
    "name": "cov2d",
@@ -128,7 +143,12 @@
    "state": "running",
    "area": "safety checks for shared storage",
    "doing": "",
-   "plain": "Prepare supercomputer safety checks"
+   "plain": "Prepare supercomputer safety checks",
+   "activity": {
+    "busy": 4,
+    "memory": 5,
+    "flow": 3
+   }
   },
   {
    "name": "tier3-design",
@@ -138,7 +158,12 @@
    "state": "paused",
    "area": "plans and their changes",
    "doing": "",
-   "plain": "Package a physics-model probe"
+   "plain": "Package a physics-model probe",
+   "activity": {
+    "busy": 0,
+    "memory": 4,
+    "flow": 0
+   }
   },
   {
    "name": "tune-generator",
@@ -157,7 +182,12 @@
    "state": "running",
    "area": "estimator fixes",
    "doing": "",
-   "plain": "Plan the estimator fix work"
+   "plain": "Plan the estimator fix work",
+   "activity": {
+    "busy": 4,
+    "memory": 4,
+    "flow": 3
+   }
   },
   {
    "name": "ibu-chi",
@@ -167,7 +197,12 @@
    "state": "running",
    "area": "statistical samples",
    "doing": "",
-   "plain": "Finish a data-package update"
+   "plain": "Finish a data-package update",
+   "activity": {
+    "busy": 4,
+    "memory": 6,
+    "flow": 3
+   }
   },
   {
    "name": "minerva-lib",
@@ -222,7 +257,12 @@
    "state": "running",
    "area": "Joseph's front door",
    "doing": "",
-   "plain": "Relay Joseph's questions and answers"
+   "plain": "Relay Joseph's questions and answers",
+   "activity": {
+    "busy": 1,
+    "memory": 4,
+    "flow": 3
+   }
   },
   {
    "name": "infra-readers",
@@ -241,7 +281,12 @@
    "state": "paused",
    "area": "energy measurement inputs",
    "doing": "",
-   "plain": "Test a new checking script"
+   "plain": "Test a new checking script",
+   "activity": {
+    "busy": 0,
+    "memory": 7,
+    "flow": 0
+   }
   },
   {
    "name": "ens-build",
@@ -251,7 +296,12 @@
    "state": "paused",
    "area": "estimator fix code",
    "doing": "",
-   "plain": "Build the estimator fix pieces"
+   "plain": "Build the estimator fix pieces",
+   "activity": {
+    "busy": 0,
+    "memory": 9,
+    "flow": 0
+   }
   },
   {
    "name": "meter-ops",
@@ -279,7 +329,12 @@
    "state": "paused",
    "area": "note edits",
    "doing": "",
-   "plain": "Check the note's numbers and citations"
+   "plain": "Check the note's numbers and citations",
+   "activity": {
+    "busy": 0,
+    "memory": 6,
+    "flow": 0
+   }
   },
   {
    "name": "fs4-readout",
@@ -289,7 +344,12 @@
    "state": "paused",
    "area": "reading job results",
    "doing": "",
-   "plain": "Run supercomputer jobs and read results"
+   "plain": "Run supercomputer jobs and read results",
+   "activity": {
+    "busy": 0,
+    "memory": 9,
+    "flow": 0
+   }
   },
   {
    "name": "power-predicate",
@@ -314,7 +374,12 @@
    ],
    "plain_next": [
     "Time one test suite again"
-   ]
+   ],
+   "activity": {
+    "busy": 0,
+    "memory": 8,
+    "flow": 0
+   }
   },
   {
    "name": "lane-tooling",
@@ -365,7 +430,12 @@
    "doing": "",
    "plain": "Redesign this status page",
    "plain_name": "Page designer",
-   "plain_role": "Designs the page you are looking at."
+   "plain_role": "Designs the page you are looking at.",
+   "activity": {
+    "busy": 4,
+    "memory": 10,
+    "flow": 3
+   }
   },
   {
    "name": "agent-access",
@@ -377,7 +447,12 @@
    "doing": "",
    "plain": "Connect helpers to the team",
    "plain_name": "Access builder",
-   "plain_role": "Connects the outside helpers to the agent team."
+   "plain_role": "Connects the outside helpers to the agent team.",
+   "activity": {
+    "busy": 0,
+    "memory": 4,
+    "flow": 0
+   }
   }
  ],
  "campaigns": [
