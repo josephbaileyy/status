@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-22T18:23:41Z",
+ "heartbeat_utc": "2026-12-22T19:04:57Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -805,8 +805,8 @@
   {
    "name": "Agent access",
    "owner": "Operations",
-   "now": "Goal: every AI assistant works from the same files and rules, whichever company made it. The first one opened its own first pull request on 22 Dec; another agent now reads it. Next: supercomputer jobs through an approval step.",
-   "waits_on": "Safety checks before the second assistant can join, and reviews of the new steps.",
+   "now": "Goal: every AI assistant works from the same files and rules, whichever company made it. The first one reads, writes code and opens pull requests. The second finished two test tasks on 22 Dec.",
+   "waits_on": "Reviews of the new steps. Version 2's jobs go first.",
    "original_utc": "2026-12-22T18:00Z",
    "end_utc": "2026-12-30T02:00Z",
    "why_moved": "New steps were added this week.",
@@ -856,14 +856,20 @@
     {
      "label": "Written plan for supercomputer jobs from outside assistants",
      "state": "next",
-     "on_utc": "2026-12-24T18:00Z",
-     "note": "With the same approval steps as our own agents"
+     "on_utc": "2026-12-25T18:00Z",
+     "note": "The same tests will hold for every company's agents"
     },
     {
      "label": "First assistant runs several jobs at once",
      "state": "next",
      "on_utc": "2026-12-26T18:00Z",
      "note": "After a short test that two jobs can share one login"
+    },
+    {
+     "label": "First assistant reads from the supercomputer",
+     "state": "next",
+     "on_utc": "2026-12-30T18:00Z",
+     "note": "Only after version 2 is finished and its safety tests are passed"
     },
     {
      "label": "Second assistant joins",
