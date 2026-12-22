@@ -109,6 +109,17 @@ function place(b, x, y, w, h, color, gap) {
   return b
 }
 // The first dashboard recorded joint tasks, with no reporting hierarchy.
+// How late the newest check-in is, in whole hours, or 0 while it still counts as current.
+// The hourly writer often pauses for a few hours, so the page waits six hours (or two
+// intervals, if longer) before it says so, and then says it plainly in gray.
+export function lateHours(time, interval) {
+  const age = Date.now() - Date.parse(time)
+  return age > Math.max(6 * 3600000, 2 * 60000 * (interval || 60))
+    ? Math.floor(age / 3600000)
+    : 0
+}
+export const lateWords = (hours) =>
+  'Last update ' + (hours < 48 ? hours + ' hours' : Math.floor(hours / 24) + ' days') + ' ago'
 export function taskMap(
   frame,
   { el, button, backdrop, viewport, motion, stop, roleHistory, frames },
@@ -686,8 +697,7 @@ export function createTimeline(ui) {
     )
     list.scrollTop = 0
     if (live) {
-      const stale =
-        Date.now() - Date.parse(newest.time) > 120000 * (newest.interval || 60)
+      const late = lateHours(newest.time, newest.interval)
       const count = Object.values(newest.agents).filter(
         (a) => a[1] === 'running',
       ).length
@@ -715,7 +725,7 @@ export function createTimeline(ui) {
       list.append(
         el(
           'h3',
-          (offline ? 'Archived' : stale ? 'Stale' : 'Latest') +
+          (offline ? 'Archived' : late ? 'Last' : 'Latest') +
             ' check-in · ' +
             clock(Date.parse(newest.time)).slice(0, 5) +
             ' UTC',

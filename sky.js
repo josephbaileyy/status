@@ -1,6 +1,6 @@
 // timeline.js carries the same ?v= version as this file (set in research.html),
 // so a new release never pairs fresh code with a cached old module.
-const { createTimeline, taskMap } = await import(
+const { createTimeline, taskMap, lateHours, lateWords } = await import(
   './timeline.js' + new URL(import.meta.url).search
 )
 const $ = (id) => document.getElementById(id)
@@ -550,12 +550,15 @@ function place() {
   box.style.top = Math.max(12, top) + 'px'
 }
 function shut() {
+  // Closing the details hands keyboard focus back to the node they belonged to.
+  const back = $('inspector').contains(document.activeElement)
   bubble = false
   draw()
   place()
+  if (back) $('nodes').querySelector('[data-id="' + selected + '"]')?.focus({ preventScroll: true })
 }
 addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && bubble && pop()) shut()
+  if (e.key === 'Escape' && bubble && (pop() || sheetView())) shut()
 })
 function select(id) {
   stop()
@@ -565,6 +568,12 @@ function select(id) {
   bubble = true
   draw()
   inspector()
+  // Keyboard and screen-reader users land on the details they just opened.
+  const h = $('inspector').querySelector('h2, h3')
+  if (h) {
+    h.tabIndex = -1
+    h.focus({ preventScroll: true })
+  }
   if (innerWidth <= 960 && !sheetView()) $('inspector').scrollIntoView({ block: 'nearest' })
 }
 let still = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -812,16 +821,14 @@ function show(index) {
   slider.max = frames.length - 1
   slider.value = index
   slider.setAttribute('aria-valuetext', time(current))
-  const stale =
-    current === latest &&
-    Date.now() - Date.parse(current.time) > current.interval * 120000
+  const stale = current === latest && lateHours(current.time, current.interval) > 0
   const stamp = el(
     'b',
     current === latest
       ? offline
         ? 'Offline · cached'
         : stale
-          ? 'Old update'
+          ? 'Last update'
           : 'Latest update'
       : offline && index === frames.length - 1
         ? 'Offline · archive'
@@ -1188,12 +1195,18 @@ const day = (v) =>
 function summary() {
   const now = latest || frames.at(-1)
   if (!now || now.tasks) return
-  const stale = !offline && Date.now() - Date.parse(now.time) > now.interval * 120000
-  const live = el('span', offline ? 'Offline' : stale ? 'Stale' : 'Live', 'live' + (offline || stale ? ' off' : ''))
+  // A late update is no fault, so it reads in gray as how long ago it was, not as a warning.
+  const late = offline ? 0 : lateHours(now.time, now.interval)
+  const live = el(
+    'span',
+    offline ? 'Offline' : late ? lateWords(late) : 'Live',
+    'live' + (offline ? ' off' : late ? ' late' : ''),
+  )
   const count = Object.values(now.agents).filter((a) => a[1] === 'running').length
   const parts = [
     live,
-    el('span', 'Updated ' + now.time.slice(11, 16) + ' UTC', 'now'),
+    // A late chip already says when, so the clock time shows only for a current update.
+    ...(late ? [] : [el('span', 'Updated ' + now.time.slice(11, 16) + ' UTC', 'now')]),
     el('span', count + '/' + Object.keys(now.agents).length + ' agents active', 'now count'),
   ]
   $('pulse').replaceChildren(...parts)
