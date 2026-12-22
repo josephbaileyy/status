@@ -3351,7 +3351,7 @@ dialog::after {
         ><span class="k-story"><i class="k-dot big"></i>Person</span
         ><span class="k-story"><i class="k-arrow"></i>Hand-off</span
         ><span class="k-hint">Tap a circle</span>
-        <span class="usage-key">Size: how busy · Ring: how full its memory is<br />Moving dots: how much it reads and writes</span>
+        <span class="usage-key">Size: reading and writing speed<br />Ring: memory used · Moving dots: steps taken</span>
       </div>
       <aside id="inspector"><p>Reading the research archive…</p></aside>
       <div id="rail">
@@ -3420,7 +3420,7 @@ dialog::after {
       Lines show who reports to whom. Dashed circles are paused. Press play to
       replay every update since 1 December. Replay times are UTC; the other dates are Pacific.
     </p>
-    <p>Bigger circles are agents that did more in the last hour. The ring shows how full an agent's working memory is. When it fills up, the agent sums up its work and carries on. More moving dots mean it is reading or writing more.</p>
+    <p>Bigger circles are agents that read and wrote more in the last hour. The ring shows how much of an agent's working memory is used. When it fills up, the agent sums up its work and carries on. More moving dots mean it took more steps, such as opening a file or running a test.</p>
     <h3>Research</h3>
     <p>
       Each story shows agents finding and fixing a real problem. The link
@@ -4719,10 +4719,10 @@ function createOwner() {
   function mapStyle(id, hub) {
     const u = reading(priv?.lanes?.[id]);
     if (!u) return null;
-    const turns = Number.isFinite(u.turns_1h) ? Math.max(0, Math.min(100, u.turns_1h)) : null;
-    const factor = turns == null ? 1 : 0.8 + (hub ? 0.45 : 0.9) * Math.sqrt(turns / 100);
-    const tokens = u.new_tokens_1h;
-    const dots = Number.isFinite(tokens) && tokens >= 1000 ? Math.min(4, Math.floor(Math.log10(tokens)) - 2) : 0;
+    // Size: new tokens, full size at a million an hour. Dots: one per 25 turns, at most four.
+    const tokens = Number.isFinite(u.new_tokens_1h) ? Math.max(0, Math.min(1e6, u.new_tokens_1h)) : null;
+    const factor = tokens == null ? 1 : 0.8 + (hub ? 0.45 : 0.9) * Math.sqrt(tokens / 1e6);
+    const dots = Number.isFinite(u.turns_1h) ? Math.max(0, Math.min(4, Math.ceil(u.turns_1h / 25))) : 0;
     return { dots, factor, fraction: contextFraction(u) };
   }
   function accountBars(box, account) {
@@ -4945,7 +4945,7 @@ function createOwner() {
   }
 
   function init() {
-    $("legend").querySelector(".usage-key").textContent = "Size: turns/h · Ring: context · Moving dots: new tokens";
+    $("legend").querySelector(".usage-key").textContent = "Size: new tokens/h · Ring: context · Moving dots: turns/h";
     const phone = matchMedia("(max-width: 660px)");
     function placeAttention() {
       if (phone.matches) $("map").before($("attention"));
