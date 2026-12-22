@@ -2308,6 +2308,17 @@ aside::after {
   color: var(--alert);
   border-color: #6b3a37;
 }
+#pulse .live.late {
+  color: var(--paused);
+  border-color: #3a434d;
+}
+#pulse .live.late::before {
+  animation: none;
+  box-shadow: none;
+  background: none;
+  border: 1.5px dashed currentColor;
+  box-sizing: border-box;
+}
 #topics button {
   border-color: var(--line);
   background: #0c1118;
