@@ -3166,3 +3166,19 @@ dialog::after {
     gap: 4px 8px;
   }
 }
+
+#legend:not(.measured) .usage-key, #legend.measured .k-hint { display: none; }
+#legend.measured { gap: 10px; font-size: 11px; }
+#legend.measured .usage-key { color: #bfdbf2; }
+/* Two lines at every width, so the legend never reaches the circles beside it. */
+#legend.measured { height: auto; padding: 2px 10px; flex-wrap: wrap; gap: 0 12px; line-height: 1.5; max-width: min(90%, 420px); }
+#legend.measured .usage-key { flex-basis: 100%; white-space: normal; text-wrap: balance; }
+
+/* Reserve space below the map for the key and zoom controls. */
+@media (min-width: 961px) {
+  #map:not(.story, .chronicle) #legend { bottom: 118px; }
+  #map:not(.story, .chronicle) #world {
+    top: calc(50% + 21px);
+    width: min(calc(100% - var(--side)), max(580px, calc((100svh - 389px) * 1.6667)));
+  }
+}

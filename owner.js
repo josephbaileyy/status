@@ -272,7 +272,7 @@ function createOwner() {
   }
   function mapStyle(id, hub) {
     const u = reading(priv?.lanes?.[id]);
-    if (!u) return { dots: 0 };
+    if (!u) return null;
     const turns = Number.isFinite(u.turns_1h) ? Math.max(0, Math.min(100, u.turns_1h)) : null;
     const factor = turns == null ? 1 : 0.8 + (hub ? 0.45 : 0.9) * Math.sqrt(turns / 100);
     const tokens = u.new_tokens_1h;
@@ -499,8 +499,7 @@ function createOwner() {
   }
 
   function init() {
-    const legend = el("span", "usage-key", "Size: turns/h · Ring: context · Moving dots: new tokens");
-    $("legend").appendChild(legend);
+    $("legend").querySelector(".usage-key").textContent = "Size: turns/h · Ring: context · Moving dots: new tokens";
     const phone = matchMedia("(max-width: 660px)");
     function placeAttention() {
       if (phone.matches) $("map").before($("attention"));
