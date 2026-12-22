@@ -270,14 +270,13 @@ function createOwner() {
     if (!Number.isFinite(u.context_tokens) || !Number.isFinite(u.context_limit) || u.context_limit <= 0) return null;
     return Math.max(0, Math.min(1, u.context_tokens / u.context_limit));
   }
-  function mapStyle(id, hub) {
+  function mapStyle(id) {
     const u = reading(priv?.lanes?.[id]);
     if (!u) return null;
-    // Size: new tokens, full size at a million an hour. Dots: one per 25 turns, at most four.
     const tokens = Number.isFinite(u.new_tokens_1h) ? Math.max(0, Math.min(1e6, u.new_tokens_1h)) : null;
-    const factor = tokens == null ? 1 : 0.8 + (hub ? 0.45 : 0.9) * Math.sqrt(tokens / 1e6);
+    const dotScale = tokens == null ? 1 : 0.6 + 1.4 * Math.sqrt(tokens / 1e6);
     const dots = Number.isFinite(u.turns_1h) ? Math.max(0, Math.min(4, Math.ceil(u.turns_1h / 25))) : 0;
-    return { dots, factor, fraction: contextFraction(u) };
+    return { dots, dotScale, fraction: contextFraction(u) };
   }
   function accountBars(box, account) {
     const accounts = priv.accounts?.meters;
@@ -499,7 +498,7 @@ function createOwner() {
   }
 
   function init() {
-    $("legend").querySelector(".usage-key").textContent = "Size: new tokens/h · Ring: context · Moving dots: turns/h";
+    $("legend").querySelector(".usage-key").replaceChildren("Size and ring: context", el("br"), "Dots: turns/h · Bigger dots: more new tokens/h");
     const phone = matchMedia("(max-width: 660px)");
     function placeAttention() {
       if (phone.matches) $("map").before($("attention"));

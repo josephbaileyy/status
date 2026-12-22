@@ -201,13 +201,13 @@ const roles = {
     'Infrastructure',
     'Keeps the servers and logins running around the clock.',
   ],
-  'lane-tooling': [735, 562, 'Agent tools', 'Builds the tools that let the agents work safely with other AI models.'],
+  'lane-tooling': [752, 564, 'Agent tools', 'Builds the tools that let the agents work safely with other AI models.'],
   'mission-control': [690, 272, 'Page designer', 'Builds the public and owner views of Mission Control.'],
-  'agent-access': [480, 208, 'Access builder', 'Sets up access to project tools for agents.'],
+  'agent-access': [624, 540, 'Access builder', 'Sets up access to project tools for agents.'],
   'writer-1': [885, 398, 'Code writer', 'Writes new code to order, for other agents to check.'],
   'writer-2': [905, 506, 'Second writer', 'A second code writer, for busy days.'],
   'note-reader': [928, 200, 'Test reader', 'Reads parts of the write-up with fresh eyes and reports what is unclear.'],
-  'code-audit': [505, 508, 'Code review', 'Reviews the research code for mistakes.'],
+  'code-audit': [491, 508, 'Code review', 'Reviews the research code for mistakes.'],
 }
 roles.director = [...roles['compute-director']]
 roles.director[2] = 'Director'
@@ -246,10 +246,10 @@ const vertical = {
   'infra-readers': [250, 286],
   'power-predicate': [185, 115],
   'infra-247': [390, 425],
-  'lane-tooling': [495, 615],
+  'lane-tooling': [517, 620],
   'mission-control': [302, 466],
-  'agent-access': [411, 112],
-  'writer-1': [350, 630],
+  'agent-access': [424, 594],
+  'writer-1': [332, 634],
   'writer-2': [505, 385],
   'note-reader': [85, 580],
   'code-audit': [210, 625],
@@ -300,7 +300,6 @@ let frames = [],
   latest,
   offline = false,
   following = false,
-  milestones = [],
   campaigns = []
 const running = (f) =>
   Object.values(f.agents).filter((a) => a[1] === 'running').length
@@ -742,13 +741,13 @@ function placeNames(nodes, w, h) {
 let activity = new Map()
 // The levels have no time of their own; two hours after the check-in they no longer say what happens now.
 const fresh = (time) => Date.now() - Date.parse(time) <= 7200000
-function publicStyle(data, big) {
+function publicStyle(data) {
   if (!data || typeof data !== 'object') return null
   const valid = (n, max) => Number.isInteger(n) && n >= 0 && n <= max
   const { busy, memory, flow } = data
   if (!valid(busy, 5) && !valid(memory, 10) && !valid(flow, 4)) return null
   return {
-    factor: valid(busy, 5) ? 0.8 + (big ? 0.45 : 0.9) * busy / 5 : 1,
+    dotScale: valid(busy, 5) ? 0.6 + 1.4 * busy / 5 : 1,
     fraction: valid(memory, 10) ? memory / 10 : null,
     dots: valid(flow, 4) ? flow : 0,
   }
@@ -760,15 +759,18 @@ function draw() {
   const nodes = $('nodes'),
     focus = nodes.contains(document.activeElement)
   nodes.replaceChildren()
-  const measured = current === latest && !inTimeline && !storyMode && (owner || activity.size)
   const styles = new Map()
+  if (current === latest && !inTimeline && !storyMode) {
+    for (const id of channels()) {
+      if (idle(id)) continue
+      const style = owner?.mapStyle(id) ?? activity.get(id)
+      if (style) styles.set(id, style)
+    }
+  }
+  const measured = styles.size > 0
   placements.clear()
   for (const id of ids) {
     const [x, y] = position(id), [, , name, , hub] = roles[id], c = colors(id)
-    if (measured && !idle(id) && id !== 'project') {
-      const style = owner?.mapStyle(id, hub) ?? activity.get(id)
-      if (style) styles.set(id, style)
-    }
     const gap = hub ? 48 : measured ? 25 : 20
     const n = button(null, () => select(id), 'node' + (hub ? ' big' : ''), hub)
     n.style.cssText =
@@ -799,7 +801,7 @@ function draw() {
     n.setAttribute('aria-pressed', id === selected && (bubble || !pop()))
     nodes.append(n)
   }
-  $('legend').classList.toggle('measured', styles.size > 0)
+  $('legend').classList.toggle('measured', measured)
   placeNames(nodes, w, h)
   const hubs = ids
     .filter((id) => roles[id][4] && !(id === 'project' && deskHub()))
@@ -818,27 +820,20 @@ function draw() {
               : 224,
     ])
   let { svg, circle, ring } = backdrop(hubs)
+  const routes = new Map(ids.map(id => [id, []]))
+  function dot(path, color, size, duration, offset) {
+    return '<g>' + circle(0, 0, 8 * size, color, 0.11) +
+      circle(0, 0, 4 * size, color, 0.37) + circle(0, 0, 2 * size, 'white') +
+      `<animateMotion path="${path}" dur="${duration}s" begin="-${offset}s" repeatCount="indefinite"/></g>`
+  }
   for (const [i, id] of channels().entries()) {
     const parent = current.agents[id][0],
       lead = parent === 'Joseph' && deskHub()
     const from = current.agents[parent] ? parent : lead ? 'project' : hubId()
-    const [x, y] = position(from),
-      [a, b] = position(id),
-      c = colors(id)
+    const [x, y] = position(from), [a, b] = position(id)
     const bend = a > x ? 0.19 : -0.19
-    const path =
-      'M' +
-      x +
-      ' ' +
-      y +
-      ' Q' +
-      ((x + a) / 2 - (b - y) * bend) +
-      ' ' +
-      ((y + b) / 2 + (a - x) * bend) +
-      ' ' +
-      a +
-      ' ' +
-      b
+    const cx = (x + a) / 2 - (b - y) * bend, cy = (y + b) / 2 + (a - x) * bend
+    const path = `M${x} ${y} Q${cx} ${cy} ${a} ${b}`
     // Dashes mean paused, as on the nodes and in the key; every other link reads as "reports to".
     const active = !idle(id) && !idle(from)
     svg +=
@@ -853,28 +848,36 @@ function draw() {
       '" stroke-dasharray="' +
       (idle(id) ? '3 6' : '') +
       '"/>'
-    const count = measured ? styles.get(id)?.dots || 0 : 1
-    const duration = measured ? 5.5 - count * 0.6 : 4 + (i % 4)
-    for (let j = 0; active && j < count; j++)
-      svg +=
-        '<g>' +
-        circle(0, 0, 8, c, 0.11) +
-        circle(0, 0, 4, c, 0.37) +
-        circle(0, 0, 2, 'white') +
-        '<animateMotion path="' +
-        path +
-        '" dur="' +
-        duration +
-        's" begin="-' +
-        (i * 0.77 + j * duration / count) +
-        's" repeatCount="indefinite"/></g>'
+    if (!active) continue
+    if (!measured) {
+      svg += dot(path, colors(id), 1, 4 + (i % 4), i * 0.77)
+      continue
+    }
+    // Offset the two curves on opposite sides while keeping both ends at the nodes.
+    const length = Math.hypot(a - x, b - y) || 1
+    const ox = 9 * (y - b) / length, oy = 9 * (a - x) / length
+    routes.get(from).push([id, `M${x} ${y} Q${cx + ox} ${cy + oy} ${a} ${b}`])
+    routes.get(id).push([from, `M${a} ${b} Q${cx - ox} ${cy - oy} ${x} ${y}`])
+  }
+  // Each sender has one budget across all its running links. Sort by stable
+  // identifiers so a reordered status file doesn't move dots to new lines.
+  for (const [id, { dots, dotScale }] of styles) {
+    const links = routes.get(id)
+    if (!dots || !links.length) continue
+    links.sort(([a], [b]) => a.localeCompare(b))
+    for (let j = 0; j < dots; j++) {
+      const k = dots >= links.length ? j % links.length : Math.floor((j + 0.5) * links.length / dots)
+      const [, path] = links[k]
+      svg += dot(path, colors(id), dotScale, 4.5, 4.5 * (j + 0.5) / dots)
+    }
   }
   for (const id of ids) {
     const [x, y] = position(id),
       hub = roles[id][4],
       c = colors(id),
       style = styles.get(id),
-      r = (hub ? 27 : 8) * (style?.factor ?? 1)
+      factor = style?.fraction == null ? 1 : 0.8 + (hub ? 0.45 : 0.9) * style.fraction,
+      r = (hub ? 27 : 8) * factor
     const paused = idle(id) && roles[id][4] !== 'human'
     svg +=
       circle(x, y, r + 14, c, paused ? 0.03 : 0.12) +
@@ -1054,21 +1057,12 @@ async function refresh() {
       !Array.isArray(j.hierarchy)
     )
       throw Error()
-    const iso = (v) => (Number.isFinite(Date.parse(v)) ? v : null)
-    milestones = (Array.isArray(j.milestones) ? j.milestones : [])
-      .filter((m) => m && typeof m.label === 'string' && m.label.length < 120)
-      .map((m) => ({
-        label: plain(m.plain) || m.label,
-        planned: iso(m.original_utc),
-        estimate: iso(m.estimate_utc),
-        done: iso(m.done_utc),
-        joseph: m.joseph === true,
-      }))
     campaigns = (Array.isArray(j.campaigns) ? j.campaigns : [])
       .concat(owner ? owner.panels(j) : [])
       .filter(
         (c) => c && typeof c.name === 'string' && typeof c.now === 'string' && Array.isArray(c.steps),
       )
+    if (!owner) campaigns = campaigns.filter(c => !ownerCampaigns.has(c.name))
     const agents = {}, readings = new Map()
     // Visitors see only an agent's plain to-dos (done, now, next), written for someone who
     // knows AI only from chatbots. An agent without them shows just its role, never the working notes.
@@ -1083,7 +1077,7 @@ async function refresh() {
         ['running', 'paused'].includes(a.state)
       ) {
         agents[a.name] = [a.controlled_by, a.state]
-        const style = fresh(j.heartbeat_utc) && publicStyle(a.activity, roles[a.name][4])
+        const style = fresh(j.heartbeat_utc) && publicStyle(a.activity)
         if (style) readings.set(a.name, style)
         // A new agent the page has no description for can bring its own plain name and role.
         if (roles[a.name].auto) {
@@ -1326,7 +1320,7 @@ const day = (v) =>
     month: 'short',
     timeZone: 'UTC',
   })
-// Campaigns, goals and the update time read in Joseph's own time zone, Pacific. A date without a
+// Campaigns and the update time read in Joseph's own time zone, Pacific. A date without a
 // time is that calendar day. The replay and the commit strip stay in UTC, and say so.
 const PT = 'America/Los_Angeles'
 const ptDay = (v) =>
@@ -1336,11 +1330,8 @@ const ptDay = (v) =>
     timeZone: /^\d{4}-\d{2}-\d{2}$/.test(v) ? 'UTC' : PT,
   })
 const ptClock = (v) => new Date(v).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: PT })
-// A goal that is only a campaign's own end date is shown once, on the campaign.
-const onCampaign = (m) =>
-  !m.done && campaigns.some((c) => c.end_utc && c.end_utc === m.estimate && c.original_utc === m.planned)
-// The live strip, recent session changes and milestones under the map. They describe
-// the newest check-in, whatever revision the map is replaying.
+const ownerCampaigns = new Set(['Infrastructure', 'Agent access', 'Restricted storage'])
+// The strip describes the latest check-in even during replay.
 function summary() {
   const now = latest || frames.at(-1)
   if (!now || now.tasks) return
@@ -1360,25 +1351,12 @@ function summary() {
   $('pulse').replaceChildren(...parts)
   markTime()
   campaignCards()
-  const when = (m) => m.done || m.estimate || m.planned
-  // Goals still ahead come first, in date order, then the finished ones.
-  const list = milestones
-    .filter((m) => when(m) && !onCampaign(m))
-    .sort((x, y) => !!x.done - !!y.done || Date.parse(when(x)) - Date.parse(when(y)))
-  $('miles').parentElement.hidden = !list.length
-  $('miles').replaceChildren(
-    ...list.map((m) => {
-      const li = el('li', null, m.done ? 'done' : m.joseph ? 'mine' : '')
-      // One date per item; a moved date keeps the old one struck through beside it.
-      const meta = el('small', (m.done ? 'Done ' : m.joseph ? "Joseph's call · " : '') + ptDay(when(m)))
-      li.append(meta, el('span', m.label))
-      return li
-    }),
-  )
 }
 // One card per campaign: where it stands, and on tap its ordered steps, what it waits on and why its date moved.
 function campaignCards() {
   $('campsBox').hidden = !campaigns.length
+  $('campsBox').querySelector('h2').textContent = owner ? 'Campaigns' : "What they're working on"
+  $('campsBox').classList.toggle('compact', !owner)
   const open = new Set([...$('camps').querySelectorAll('details[open]')].map((d) => d.dataset.name))
   const mark = { done: '✓', running: '▶', failed: '✗', next: '•' }
   const date = (v) => (Number.isFinite(Date.parse(v)) ? ptDay(v) : '')
@@ -1390,7 +1368,6 @@ function campaignCards() {
       const head = el('summary')
       const done = c.steps.filter((s) => s.state === 'done').length
       const failed = c.steps.filter((s) => s.state === 'failed').length
-      // Closed, a card shows its name, date, a bar with one part per step, and the step in hand.
       const bar = el('span', null, 'segs')
       bar.setAttribute('aria-hidden', 'true')
       bar.append(...c.steps.map((s) => el('i', null, 's-' + s.state)))

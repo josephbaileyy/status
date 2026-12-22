@@ -31,11 +31,11 @@
   <!-- GitHub Pages lets browsers keep files for 10 minutes. Change v in both
        lines below whenever sky.css, sky.js or timeline.js changes, so a reload
        picks up the new files at once. -->
-  <link rel="stylesheet" href="sky.css?v=2026-12-22j" />
+  <link rel="stylesheet" href="sky.css?v=2026-12-22k" />
   <!-- Fetch the font and the second script alongside the stylesheet, instead of
        waiting for sky.css and sky.js to ask for them. -->
   <link rel="preload" href="inter-variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="modulepreload" href="timeline.js?v=2026-12-22j" />
+  <link rel="modulepreload" href="timeline.js?v=2026-12-22k" />
   <header>
     <a href="/" class="brand"
       ><svg
@@ -110,7 +110,7 @@
         ><span class="k-story"><i class="k-dot big"></i>Person</span
         ><span class="k-story"><i class="k-arrow"></i>Hand-off</span
         ><span class="k-hint">Tap a circle</span>
-        <span class="usage-key">Size: reading and writing speed<br />Ring: memory used · Moving dots: steps taken</span>
+        <span class="usage-key">Size: memory · Dots: messages · Dot size: amount of text</span>
       </div>
       <aside id="inspector"><p>Reading the research archive…</p></aside>
       <div id="rail">
@@ -139,15 +139,11 @@
     <p id="storyRecord" hidden></p>
     <noscript><a href="research.json">Read the research records</a></noscript>
   </main>
-  <section id="digest" hidden aria-label="Recent changes and milestones">
+  <section id="digest" hidden aria-label="Campaigns and recent changes">
     <div id="campsBox" hidden>
-      <h2>Campaigns</h2>
+      <h2>What they're working on</h2>
       <p class="note">Select a campaign to see its steps.</p>
       <div id="camps"></div>
-    </div>
-    <div>
-      <h2>Next goals</h2>
-      <ol id="miles"></ol>
     </div>
     <div id="strip">
       <h2><span id="stripTotal">Code changes</span
@@ -170,7 +166,7 @@
       Lines show who reports to whom. Dashed circles are paused. Press play to
       replay every update since 1 December. Replay times are UTC; the other dates are Pacific.
     </p>
-    <p>Bigger circles are agents that read and wrote more in the last hour. The ring shows how much of an agent's working memory is used. When it fills up, the agent sums up its work and carries on. More moving dots mean it took more steps, such as opening a file or running a test.</p>
+    <p>Bigger circles are agents holding more in their working memory, and the ring shows how full it is. When it fills up, the agent sums up its work and carries on. Dots are the messages an agent sends as it works, mostly to its own tools, such as to open a file or run a test. Bigger dots mean it is reading and writing more text.</p>
     <h3>Research</h3>
     <p>
       Each story shows agents finding and fixing a real problem. The link
@@ -181,5 +177,5 @@
     <a href="research.json">Evidence data ↗</a> ·
     <a href="https://omnifold-status.josephbailey.workers.dev/">Private view ↗</a>
   </dialog>
-  <script type="module" src="sky.js?v=2026-12-22j"></script>
+  <script type="module" src="sky.js?v=2026-12-22k"></script>
 </html>
