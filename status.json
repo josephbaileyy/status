@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-22T20:23:32Z",
+ "heartbeat_utc": "2026-12-22T21:24:19Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -93,9 +93,9 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 3,
-    "memory": 8,
-    "flow": 3
+    "busy": 4,
+    "memory": 6,
+    "flow": 4
    }
   },
   {
@@ -116,8 +116,8 @@
    ],
    "activity": {
     "busy": 5,
-    "memory": 8,
-    "flow": 3
+    "memory": 10,
+    "flow": 4
    }
   },
   {
@@ -131,7 +131,7 @@
    "plain": "Keep the analysis note up to date",
    "activity": {
     "busy": 1,
-    "memory": 6,
+    "memory": 2,
     "flow": 1
    }
   },
@@ -145,9 +145,9 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 3,
-    "memory": 4,
-    "flow": 4
+    "busy": 2,
+    "memory": 9,
+    "flow": 3
    }
   },
   {
@@ -160,9 +160,9 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 0,
+    "busy": 4,
     "memory": 4,
-    "flow": 0
+    "flow": 2
    }
   },
   {
@@ -185,8 +185,8 @@
    "plain": "Plan the estimator fix work",
    "activity": {
     "busy": 2,
-    "memory": 3,
-    "flow": 1
+    "memory": 7,
+    "flow": 2
    }
   },
   {
@@ -200,7 +200,7 @@
    "plain": "Finish a data-package update",
    "activity": {
     "busy": 2,
-    "memory": 8,
+    "memory": 10,
     "flow": 2
    }
   },
@@ -283,8 +283,8 @@
    "doing": "",
    "plain": "Test a new checking script",
    "activity": {
-    "busy": 1,
-    "memory": 10,
+    "busy": 2,
+    "memory": 3,
     "flow": 1
    }
   },
@@ -298,9 +298,9 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 3,
-    "memory": 7,
-    "flow": 3
+    "busy": 2,
+    "memory": 9,
+    "flow": 2
    }
   },
   {
@@ -331,9 +331,9 @@
    "doing": "",
    "plain": "Check the note's numbers and citations",
    "activity": {
-    "busy": 1,
-    "memory": 3,
-    "flow": 1
+    "busy": 4,
+    "memory": 8,
+    "flow": 2
    }
   },
   {
@@ -346,9 +346,9 @@
    "doing": "",
    "plain": "Run supercomputer jobs and read results",
    "activity": {
-    "busy": 0,
+    "busy": 2,
     "memory": 4,
-    "flow": 0
+    "flow": 1
    }
   },
   {
@@ -377,7 +377,7 @@
    ],
    "activity": {
     "busy": 5,
-    "memory": 10,
+    "memory": 6,
     "flow": 4
    }
   },
@@ -449,9 +449,9 @@
    "plain_name": "Access builder",
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
-    "busy": 0,
-    "memory": 4,
-    "flow": 0
+    "busy": 4,
+    "memory": 8,
+    "flow": 4
    }
   },
   {
@@ -466,9 +466,9 @@
    "plain_name": "Method planner",
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
-    "busy": 0,
-    "memory": 5,
-    "flow": 0
+    "busy": 3,
+    "memory": 9,
+    "flow": 2
    }
   }
  ],
@@ -476,8 +476,8 @@
   {
    "name": "Version 2 of the results",
    "owner": "Director",
-   "now": "The 21 Dec date was missed. The new date is Sunday 27 Dec, 6 PM Pacific, and 25 to 26 Dec is expected. Every finished set has passed its check. 50 of 2,000 statistical replicas are done.",
-   "waits_on": "The other 1,950 replicas, whose second batch is now in the supercomputer's queue, and the rerun of the 30 running-period replicas. The NERSC key is renewed until 23 Dec, 6:13 AM Pacific.",
+   "now": "The 21 Dec date was missed. The new date is Sunday 27 Dec, 6 PM Pacific, and 25 to 26 Dec is expected. Every finished set has passed its check. 1,330 of 2,000 statistical replicas are done.",
+   "waits_on": "The last 670 replicas, now running at the supercomputer, and the rerun of the 30 running-period replicas. The NERSC key is renewed until 23 Dec, 6:13 AM Pacific.",
    "original_utc": "2026-12-13",
    "end_utc": "2026-12-28T02:00Z",
    "why_moved": "The list of remaining steps behind the last date was incomplete.",
@@ -705,8 +705,8 @@
   {
    "name": "Unbinned release",
    "owner": "Director",
-   "now": "Version 2 is planned to come with event weights for its five-observable result, so other physicists can choose their own bins. The spread between physics models will be given in bins. The largest part is 2,000 statistical replicas; the first 50 are checked.",
-   "waits_on": "The other 1,950 replicas, two smaller sets, the final checks, and Joseph's choice of how to release the files.",
+   "now": "Version 2 is planned to come with event weights for its five-observable result, so other physicists can choose their own bins. The spread between physics models will be given in bins. The largest part is 2,000 statistical replicas; 1,330 are checked.",
+   "waits_on": "The last 670 replicas, two smaller sets, the final checks, and Joseph's choice of how to release the files.",
    "original_utc": "",
    "end_utc": "",
    "why_moved": "",
@@ -805,7 +805,7 @@
   {
    "name": "Agent access",
    "owner": "Operations",
-   "now": "Goal: every AI assistant works from the same files and rules, whichever company made it. The first one reads, writes code and opens pull requests. The second finished two test tasks on 22 Dec.",
+   "now": "Goal: every AI assistant works from the same files and rules, whichever company made it. The first one reads, searches the web, writes code and opens pull requests. The second finished two test tasks on 22 Dec.",
    "waits_on": "Reviews of the new steps. Version 2's jobs go first.",
    "original_utc": "2026-12-22T18:00Z",
    "end_utc": "2026-12-30T02:00Z",
@@ -852,6 +852,12 @@
      "state": "done",
      "on_utc": "2026-12-22T15:19Z",
      "note": "The first one went out on 22 Dec. Another agent still reviews each one"
+    },
+    {
+     "label": "First assistant can search the web",
+     "state": "done",
+     "on_utc": "2026-12-22T20:36Z",
+     "note": ""
     },
     {
      "label": "Written plan for supercomputer jobs from outside assistants",
