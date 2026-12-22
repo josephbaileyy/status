@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-22T00:27:51Z",
+ "heartbeat_utc": "2026-12-22T00:39:39Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -458,6 +458,111 @@
      "label": "Assemble, test and merge",
      "state": "next",
      "on_utc": "2026-12-28T02:00Z",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "name": "Agent access",
+   "owner": "Operations",
+   "now": "Every assistant will read the same project files as others in its role, whichever company made it. The new launcher is built and tested, and is waiting for review.",
+   "waits_on": "A review of the package, then the director installs it.",
+   "original_utc": "2026-12-22T18:00Z",
+   "end_utc": "2026-12-22T18:00Z",
+   "why_moved": "",
+   "steps": [
+    {
+     "label": "Write the rules, the launcher and its tests",
+     "state": "done",
+     "on_utc": "2026-12-22T00:39Z",
+     "note": ""
+    },
+    {
+     "label": "Independent review",
+     "state": "next",
+     "on_utc": "",
+     "note": ""
+    },
+    {
+     "label": "Live for Codex",
+     "state": "next",
+     "on_utc": "2026-12-22T18:00Z",
+     "note": ""
+    },
+    {
+     "label": "Live for agy",
+     "state": "next",
+     "on_utc": "",
+     "note": "Date set after a check of its past sessions"
+    }
+   ]
+  },
+  {
+   "name": "Restricted storage",
+   "owner": "Infrastructure",
+   "now": "Planning a separate, restricted place for files that only some roles use.",
+   "waits_on": "The plan, due Thursday 24 Dec, 10 AM Pacific.",
+   "original_utc": "2026-12-24T18:00Z",
+   "end_utc": "",
+   "why_moved": "",
+   "steps": [
+    {
+     "label": "Plan",
+     "state": "next",
+     "on_utc": "2026-12-24T18:00Z",
+     "note": ""
+    },
+    {
+     "label": "Test with sample files",
+     "state": "next",
+     "on_utc": "",
+     "note": ""
+    },
+    {
+     "label": "Move the first files",
+     "state": "next",
+     "on_utc": "",
+     "note": ""
+    },
+    {
+     "label": "Move the rest, after version 2",
+     "state": "next",
+     "on_utc": "",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "name": "Infrastructure",
+   "owner": "Infrastructure",
+   "now": "The machine that runs all the agents is on a free trial that ends about 10 to 12 January. Its replacement is not chosen yet.",
+   "waits_on": "A comparison of the options and their costs, due 29 Dec. Joseph decides on 2 January.",
+   "original_utc": "2027-01-08",
+   "end_utc": "2027-01-08",
+   "why_moved": "",
+   "steps": [
+    {
+     "label": "Compare the options and costs",
+     "state": "next",
+     "on_utc": "2026-12-29T18:00Z",
+     "note": ""
+    },
+    {
+     "label": "Joseph chooses",
+     "state": "next",
+     "on_utc": "2027-01-02",
+     "note": ""
+    },
+    {
+     "label": "Rehearse the move",
+     "state": "next",
+     "on_utc": "2027-01-05T20:00Z",
+     "note": ""
+    },
+    {
+     "label": "New machine ready",
+     "state": "next",
+     "on_utc": "2027-01-08",
      "note": ""
     }
    ]
