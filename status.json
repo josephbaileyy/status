@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-22T19:04:57Z",
+ "heartbeat_utc": "2026-12-22T19:07:39Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -856,7 +856,7 @@
     {
      "label": "Written plan for supercomputer jobs from outside assistants",
      "state": "next",
-     "on_utc": "2026-12-25T18:00Z",
+     "on_utc": "2026-12-23T18:00Z",
      "note": "The same tests will hold for every company's agents"
     },
     {
@@ -868,8 +868,8 @@
     {
      "label": "First assistant reads from the supercomputer",
      "state": "next",
-     "on_utc": "2026-12-30T18:00Z",
-     "note": "Only after version 2 is finished and its safety tests are passed"
+     "on_utc": "",
+     "note": "After the plan is approved and a test on made-up files is passed, planned for 24 Dec"
     },
     {
      "label": "Second assistant joins",
