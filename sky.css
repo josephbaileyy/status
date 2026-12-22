@@ -196,6 +196,19 @@ main:has(#map:not([hidden])) {
     0 0 8px #030813;
   letter-spacing: -0.02em;
 }
+/* Keep labels for newly added agents inside the map, even at its edges. */
+.node.auto span {
+  width: max-content;
+  max-width: 25cqw;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.15;
+  transform: translateX(clamp(calc(50% - var(--anchor) + 1cqw), 0px, calc(99cqw - var(--anchor) - 50%)));
+}
+.node.auto.low span {
+  top: auto;
+  bottom: calc(50% + var(--gap));
+}
 .node.big span {
   font-size: clamp(14px, 1.7cqw, 21px);
   color: var(--c);
@@ -1430,10 +1443,13 @@ output {
 }
 .camp {
   border-top: 1px solid var(--line);
-  padding: 10px 0;
+  margin-top: 0;
+  padding: 0;
+  overflow-wrap: anywhere;
   font-size: 14px;
 }
 .camp summary {
+  padding: 7px 0;
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 2px 10px;
@@ -1441,24 +1457,56 @@ output {
   cursor: pointer;
   list-style: none;
 }
+.camp[open] {
+  padding-bottom: 12px;
+}
 .camp summary::-webkit-details-marker {
   display: none;
 }
-.camp summary > span,
-.camp summary > small:last-child {
+.camp .segs {
   grid-column: 1 / -1;
+  display: flex;
+  gap: 3px;
+  margin: 2px 0;
+}
+.camp .segs i {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: #22344a;
+}
+.camp .segs .s-done {
+  background: var(--accent);
+}
+.camp .segs .s-running {
+  background: #3dd6a3;
+}
+.camp .segs .s-failed {
+  background: #ff9d8f;
+}
+.camp .step {
+  font-size: 13px;
+  color: #b9c8d6;
+}
+.camp summary:hover b {
+  color: var(--cyan);
 }
 .camp small {
   color: var(--dim);
 }
-.camp summary > small:last-child::after {
-  content: " · show steps";
+.camp summary > small {
+  justify-self: end;
+}
+.camp small.bad {
+  color: #ff9d8f;
+}
+.camp summary .count::after {
+  content: " ▾";
   color: var(--cyan);
 }
-.camp[open] summary > small:last-child::after {
-  content: " · hide steps";
+.camp[open] summary .count::after {
+  content: " ▴";
 }
-.camp small.bad,
 .camp .s-failed > i,
 .camp .s-failed > small:not(.why) {
   color: #ff9d8f;
@@ -1489,6 +1537,11 @@ output {
   font-size: 13px;
   color: var(--dim);
   margin-top: 3px;
+}
+#digest .camp .said {
+  font-size: 14px;
+  color: #dbe6f1;
+  margin-top: 10px;
 }
 .camp p b {
   color: #dbe6f1;
