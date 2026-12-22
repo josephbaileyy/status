@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-22T01:21:48Z",
+ "heartbeat_utc": "2026-12-22T02:23:42Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -104,7 +104,7 @@
    "plain": "Test a new coding helper",
    "plain_done": [
     "Finish the two-model comparison",
-    "Open two new agents"
+    "Connect a second kind of assistant"
    ],
    "plain_next": [
     "Write a plan for running the agents"
@@ -488,6 +488,47 @@
    ]
   },
   {
+   "name": "Note and version 1",
+   "owner": "Writing director",
+   "now": "The shared version of the technical write-up is up to date, with the last corrections in.",
+   "waits_on": "Sign-offs and the funding text.",
+   "original_utc": "",
+   "end_utc": "",
+   "why_moved": "",
+   "steps": [
+    {
+     "label": "Measure the last two corrections",
+     "state": "done",
+     "on_utc": "2026-12-21T13:14Z",
+     "note": ""
+    },
+    {
+     "label": "Correct the write-up",
+     "state": "done",
+     "on_utc": "2026-12-21T23:37Z",
+     "note": ""
+    },
+    {
+     "label": "Update the shared version",
+     "state": "done",
+     "on_utc": "2026-12-22T02:10Z",
+     "note": ""
+    },
+    {
+     "label": "Sign-offs and funding text",
+     "state": "next",
+     "on_utc": "",
+     "note": ""
+    },
+    {
+     "label": "Joseph publishes the data record and posts the write-up",
+     "state": "next",
+     "on_utc": "",
+     "note": ""
+    }
+   ]
+  },
+  {
    "name": "Infrastructure",
    "owner": "Infrastructure",
    "now": "The machine that runs all the agents is on a free trial that ends about 10 to 12 January. Its replacement is not chosen yet.",
@@ -518,6 +559,88 @@
      "label": "New machine ready",
      "state": "next",
      "on_utc": "2027-01-08",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "name": "Agent access",
+   "owner": "Operations",
+   "now": "Goal: every AI assistant on the project works from the same files and rules, whichever company made it. Joseph's own assistant can now exchange messages with the agents. The rest waits for a review.",
+   "waits_on": "The review.",
+   "original_utc": "2026-12-22T18:00Z",
+   "end_utc": "2026-12-30T02:00Z",
+   "why_moved": "The second kind of assistant was given its own, later date.",
+   "steps": [
+    {
+     "label": "Write the rules and build the tools",
+     "state": "done",
+     "on_utc": "2026-12-22T00:39Z",
+     "note": ""
+    },
+    {
+     "label": "Assistants can message each other",
+     "state": "done",
+     "on_utc": "2026-12-22T02:06Z",
+     "note": ""
+    },
+    {
+     "label": "Independent review",
+     "state": "next",
+     "on_utc": "2026-12-22T18:00Z",
+     "note": ""
+    },
+    {
+     "label": "First assistant can read the project",
+     "state": "next",
+     "on_utc": "2026-12-22T18:00Z",
+     "note": ""
+    },
+    {
+     "label": "First assistant can write code for the project",
+     "state": "next",
+     "on_utc": "2026-12-24T18:00Z",
+     "note": "Two test runs are done; the review comes next"
+    },
+    {
+     "label": "Second assistant joins",
+     "state": "next",
+     "on_utc": "2026-12-30T02:00Z",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "name": "Restricted storage",
+   "owner": "Infrastructure",
+   "now": "Goal: a separate place for files that only some agents need. The plan is being written.",
+   "waits_on": "The plan, due Thursday 24 Dec, 10 AM Pacific.",
+   "original_utc": "2026-12-24T18:00Z",
+   "end_utc": "",
+   "why_moved": "",
+   "steps": [
+    {
+     "label": "Write the plan",
+     "state": "next",
+     "on_utc": "2026-12-24T18:00Z",
+     "note": ""
+    },
+    {
+     "label": "Test with sample files",
+     "state": "next",
+     "on_utc": "",
+     "note": ""
+    },
+    {
+     "label": "Move the first files",
+     "state": "next",
+     "on_utc": "",
+     "note": ""
+    },
+    {
+     "label": "Move the rest, after version 2",
+     "state": "next",
+     "on_utc": "",
      "note": ""
     }
    ]
