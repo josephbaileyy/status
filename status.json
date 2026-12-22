@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-22T08:07:54Z",
+ "heartbeat_utc": "2026-12-22T08:13:13Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -94,8 +94,8 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 5,
-    "flow": 4
+    "memory": 6,
+    "flow": 3
    }
   },
   {
@@ -116,8 +116,8 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 6,
-    "flow": 2
+    "memory": 7,
+    "flow": 3
    }
   },
   {
@@ -185,8 +185,8 @@
    "plain": "Plan the estimator fix work",
    "activity": {
     "busy": 3,
-    "memory": 7,
-    "flow": 4
+    "memory": 8,
+    "flow": 3
    }
   },
   {
@@ -200,7 +200,7 @@
    "plain": "Finish a data-package update",
    "activity": {
     "busy": 3,
-    "memory": 9,
+    "memory": 10,
     "flow": 3
    }
   },
