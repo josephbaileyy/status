@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-22T14:20:08Z",
+ "heartbeat_utc": "2026-12-22T14:23:58Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -94,7 +94,7 @@
    ],
    "activity": {
     "busy": 4,
-    "memory": 8,
+    "memory": 5,
     "flow": 4
    }
   },
@@ -115,9 +115,9 @@
     "Write a plan for running the agents"
    ],
    "activity": {
-    "busy": 2,
-    "memory": 3,
-    "flow": 2
+    "busy": 3,
+    "memory": 7,
+    "flow": 3
    }
   },
   {
@@ -161,8 +161,8 @@
    "plain": "Package a physics-model probe",
    "activity": {
     "busy": 2,
-    "memory": 4,
-    "flow": 1
+    "memory": 5,
+    "flow": 2
    }
   },
   {
@@ -184,8 +184,8 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 2,
-    "memory": 4,
+    "busy": 3,
+    "memory": 5,
     "flow": 2
    }
   },
@@ -200,7 +200,7 @@
    "plain": "Finish a data-package update",
    "activity": {
     "busy": 3,
-    "memory": 6,
+    "memory": 8,
     "flow": 3
    }
   },
@@ -283,8 +283,8 @@
    "doing": "",
    "plain": "Test a new checking script",
    "activity": {
-    "busy": 2,
-    "memory": 10,
+    "busy": 3,
+    "memory": 5,
     "flow": 2
    }
   },
@@ -299,7 +299,7 @@
    "plain": "Build the estimator fix pieces",
    "activity": {
     "busy": 1,
-    "memory": 5,
+    "memory": 6,
     "flow": 1
    }
   },
@@ -346,8 +346,8 @@
    "doing": "",
    "plain": "Run supercomputer jobs and read results",
    "activity": {
-    "busy": 2,
-    "memory": 4,
+    "busy": 3,
+    "memory": 5,
     "flow": 2
    }
   },
@@ -376,9 +376,9 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 2,
-    "memory": 3,
-    "flow": 2
+    "busy": 3,
+    "memory": 9,
+    "flow": 3
    }
   },
   {
@@ -432,9 +432,9 @@
    "plain_name": "Page designer",
    "plain_role": "Designs the page you are looking at.",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 7,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -460,7 +460,7 @@
    "name": "Version 2 of the results",
    "owner": "Director",
    "now": "The 21 Dec date was missed. The new date is Sunday 27 Dec, 6 PM Pacific, and 25 to 26 Dec is expected. Every finished set has passed its check. 50 of 2,000 statistical replicas are done.",
-   "waits_on": "Tests of the code that starts the other 1,950 replicas, and the rerun of the running-period set. The NERSC key also has to be renewed by 22 Dec, 3:15 PM Pacific.",
+   "waits_on": "The other 1,950 replicas, whose second batch is in its trial run, and the rerun of the 30 running-period replicas. The NERSC key is renewed until 23 Dec, 6:13 AM Pacific.",
    "original_utc": "2026-12-13",
    "end_utc": "2026-12-28T02:00Z",
    "why_moved": "The list of remaining steps behind the last date was incomplete.",
@@ -481,19 +481,19 @@
      "label": "Statistical replicas",
      "state": "running",
      "on_utc": "",
-     "note": "50 of 2,000 made and checked. The rest run in three batches. The longest step left, expected to finish on 23 Dec"
+     "note": "50 of 2,000 made and checked. The second batch is in its trial run. The rest are expected to finish on 23 Dec"
     },
     {
      "label": "Detector response set",
-     "state": "next",
-     "on_utc": "",
-     "note": "Not run yet"
+     "state": "done",
+     "on_utc": "2026-12-22T07:10Z",
+     "note": "All 11 runs passed their check"
     },
     {
      "label": "Rerun of the running-period set",
      "state": "running",
      "on_utc": "",
-     "note": "The fix is in and the trial run was fine. The full run was submitted on 22 Dec"
+     "note": "The fix passed its full test on 22 Dec. The code that reruns all 30 replicas is being tested"
     },
     {
      "label": "Assemble, test and merge",
