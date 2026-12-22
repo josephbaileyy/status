@@ -178,8 +178,8 @@ const roles = {
     'Tracks how much computing the agents use.',
   ],
   'rc12-rewrite': [
-    407,
-    553,
+    425,
+    560,
     'Notation',
     'Tidies the math notation in the write-up.',
   ],
@@ -202,7 +202,7 @@ const roles = {
     'Keeps the servers and logins running around the clock.',
   ],
   'lane-tooling': [735, 562, 'Agent tools', 'Builds the tools that let the agents work safely with other AI models.'],
-  'mission-control': [532, 385, 'Page designer', 'Builds the public and owner views of Mission Control.'],
+  'mission-control': [690, 272, 'Page designer', 'Builds the public and owner views of Mission Control.'],
   'agent-access': [480, 208, 'Access builder', 'Sets up access to project tools for agents.'],
   'writer-1': [885, 398, 'Code writer', 'Writes new code to order, for other agents to check.'],
   'writer-2': [905, 506, 'Second writer', 'A second code writer, for busy days.'],
@@ -238,11 +238,11 @@ const vertical = {
   'note-director': [175, 492],
   'director-note': [175, 492],
   'ops-director': [435, 502],
-  'journal-editor': [91, 615],
+  'journal-editor': [91, 648],
   'rewrite-helper': [286, 641],
   'note-exec': [298, 540],
   'codex-ops': [484, 615],
-  'rc12-rewrite': [350, 250],
+  'rc12-rewrite': [350, 270],
   'infra-readers': [250, 286],
   'power-predicate': [185, 115],
   'infra-247': [390, 425],
@@ -251,7 +251,7 @@ const vertical = {
   'agent-access': [411, 112],
   'writer-1': [350, 630],
   'writer-2': [505, 385],
-  'note-reader': [85, 590],
+  'note-reader': [85, 580],
   'code-audit': [210, 625],
 }
 // A lane the tables above do not name yet still gets a place: a default label, description and a free slot, so lanes
@@ -738,6 +738,21 @@ function placeNames(nodes, w, h) {
     grid.sort((a, b) => a[2] - b[2]).some(([x, y]) => trySpot(x, y))
   }
 }
+// Public readings are discrete levels, kept separate from recorded frames.
+let activity = new Map()
+// The levels have no time of their own; two hours after the check-in they no longer say what happens now.
+const fresh = (time) => Date.now() - Date.parse(time) <= 7200000
+function publicStyle(data, big) {
+  if (!data || typeof data !== 'object') return null
+  const valid = (n, max) => Number.isInteger(n) && n >= 0 && n <= max
+  const { busy, memory, flow } = data
+  if (!valid(busy, 5) && !valid(memory, 10) && !valid(flow, 4)) return null
+  return {
+    factor: valid(busy, 5) ? 0.8 + (big ? 0.45 : 0.9) * busy / 5 : 1,
+    fraction: valid(memory, 10) ? memory / 10 : null,
+    dots: valid(flow, 4) ? flow : 0,
+  }
+}
 function draw() {
   if (current.tasks) return
   const [w, h] = viewport()
@@ -745,13 +760,16 @@ function draw() {
   const nodes = $('nodes'),
     focus = nodes.contains(document.activeElement)
   nodes.replaceChildren()
-  const liveOwner = owner && current === latest && !inTimeline && !storyMode
+  const measured = current === latest && !inTimeline && !storyMode && (owner || activity.size)
   const styles = new Map()
   placements.clear()
   for (const id of ids) {
     const [x, y] = position(id), [, , name, , hub] = roles[id], c = colors(id)
-    if (liveOwner && !idle(id) && id !== 'project') styles.set(id, owner.mapStyle(id, hub))
-    const gap = hub ? 48 : liveOwner ? 25 : 20
+    if (measured && !idle(id) && id !== 'project') {
+      const style = owner?.mapStyle(id, hub) ?? activity.get(id)
+      if (style) styles.set(id, style)
+    }
+    const gap = hub ? 48 : measured ? 25 : 20
     const n = button(null, () => select(id), 'node' + (hub ? ' big' : ''), hub)
     n.style.cssText =
       'left:' +
@@ -781,7 +799,7 @@ function draw() {
     n.setAttribute('aria-pressed', id === selected && (bubble || !pop()))
     nodes.append(n)
   }
-  $('legend').classList.toggle('measured', [...styles.values()].some(s => s.factor != null))
+  $('legend').classList.toggle('measured', styles.size > 0)
   placeNames(nodes, w, h)
   const hubs = ids
     .filter((id) => roles[id][4] && !(id === 'project' && deskHub()))
@@ -835,8 +853,8 @@ function draw() {
       '" stroke-dasharray="' +
       (idle(id) ? '3 6' : '') +
       '"/>'
-    const count = liveOwner ? styles.get(id)?.dots || 0 : 1
-    const duration = liveOwner ? 5.5 - count * 0.6 : 4 + (i % 4)
+    const count = measured ? styles.get(id)?.dots || 0 : 1
+    const duration = measured ? 5.5 - count * 0.6 : 4 + (i % 4)
     for (let j = 0; active && j < count; j++)
       svg +=
         '<g>' +
@@ -1051,7 +1069,7 @@ async function refresh() {
       .filter(
         (c) => c && typeof c.name === 'string' && typeof c.now === 'string' && Array.isArray(c.steps),
       )
-    const agents = {}
+    const agents = {}, readings = new Map()
     // Visitors see only an agent's plain to-dos (done, now, next), written for someone who
     // knows AI only from chatbots. An agent without them shows just its role, never the working notes.
     work = {}
@@ -1065,6 +1083,8 @@ async function refresh() {
         ['running', 'paused'].includes(a.state)
       ) {
         agents[a.name] = [a.controlled_by, a.state]
+        const style = fresh(j.heartbeat_utc) && publicStyle(a.activity, roles[a.name][4])
+        if (style) readings.set(a.name, style)
         // A new agent the page has no description for can bring its own plain name and role.
         if (roles[a.name].auto) {
           roles[a.name][2] = plain(a.plain_name) || roles[a.name][2]
@@ -1082,10 +1102,12 @@ async function refresh() {
       !owner && latest &&
       !offline &&
       latest.time === j.heartbeat_utc &&
+      JSON.stringify([...readings]) === JSON.stringify([...activity]) &&
       JSON.stringify(agents) === JSON.stringify(latest.agents) &&
       Date.now() - t < j.heartbeat_interval_min * 120000
     )
       return
+    activity = readings
     // Follow the newest check-in when the map was showing the newest frame.
     following = !current || current === latest || current === frames.at(-1)
     if (latest && !latest.rev) frames.pop()
@@ -1104,6 +1126,7 @@ async function refresh() {
     offline = false
   } catch {
     offline = true
+    if (latest && !fresh(latest.time)) activity = new Map()
   }
   renderConnection()
 }

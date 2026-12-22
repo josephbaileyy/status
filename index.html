@@ -3176,6 +3176,22 @@ dialog::after {
   }
 }
 
+#legend:not(.measured) .usage-key, #legend.measured .k-hint { display: none; }
+#legend.measured { gap: 10px; font-size: 11px; }
+#legend.measured .usage-key { color: #bfdbf2; }
+/* Two lines at every width, so the legend never reaches the circles beside it. */
+#legend.measured { height: auto; padding: 2px 10px; flex-wrap: wrap; gap: 0 12px; line-height: 1.5; max-width: min(90%, 420px); }
+#legend.measured .usage-key { flex-basis: 100%; white-space: normal; text-wrap: balance; }
+
+/* Reserve space below the map for the key and zoom controls. */
+@media (min-width: 961px) {
+  #map:not(.story, .chronicle) #legend { bottom: 118px; }
+  #map:not(.story, .chronicle) #world {
+    top: calc(50% + 21px);
+    width: min(calc(100% - var(--side)), max(580px, calc((100svh - 389px) * 1.6667)));
+  }
+}
+
 /* Owner-only additions inherit the public dashboard's palette and layout. */
 .owner-locked > :not(header), .owner-locked header > :not(#lock) { display: none !important; }
 .owner-locked header {
@@ -3258,12 +3274,6 @@ dialog::after {
 .agent-limits { display: flex; gap: 14px; margin: 6px 0; }
 .agent-limit { flex: 1; font-size: 12px; color: #c5dcf2; }
 .agent-limit .u-track { margin: 4px 0; }
-#legend:not(.measured) .usage-key, #legend.measured .k-hint { display: none; }
-#legend.measured { gap: 10px; font-size: 11px; }
-#legend.measured .usage-key { color: #bfdbf2; }
-/* Two lines at every width, so the legend never reaches the circles beside it. */
-#legend.measured { height: auto; padding: 2px 10px; flex-wrap: wrap; gap: 0 12px; line-height: 1.5; max-width: min(90%, 372px); }
-#legend.measured .usage-key { flex-basis: 100%; white-space: normal; }
 </style>
   <body class="owner-locked">
   <header>
@@ -3341,6 +3351,7 @@ dialog::after {
         ><span class="k-story"><i class="k-dot big"></i>Person</span
         ><span class="k-story"><i class="k-arrow"></i>Hand-off</span
         ><span class="k-hint">Tap a circle</span>
+        <span class="usage-key">Size: how busy · Ring: how full its memory is<br />Moving dots: how much it reads and writes</span>
       </div>
       <aside id="inspector"><p>Reading the research archive…</p></aside>
       <div id="rail">
@@ -3409,6 +3420,7 @@ dialog::after {
       Lines show who reports to whom. Dashed circles are paused. Press play to
       replay every update since 1 December. Replay times are UTC; the other dates are Pacific.
     </p>
+    <p>Bigger circles are agents that did more in the last hour. The ring shows how full an agent's working memory is. When it fills up, the agent sums up its work and carries on. More moving dots mean it is reading or writing more.</p>
     <h3>Research</h3>
     <p>
       Each story shows agents finding and fixing a real problem. The link
@@ -4706,7 +4718,7 @@ function createOwner() {
   }
   function mapStyle(id, hub) {
     const u = reading(priv?.lanes?.[id]);
-    if (!u) return { dots: 0 };
+    if (!u) return null;
     const turns = Number.isFinite(u.turns_1h) ? Math.max(0, Math.min(100, u.turns_1h)) : null;
     const factor = turns == null ? 1 : 0.8 + (hub ? 0.45 : 0.9) * Math.sqrt(turns / 100);
     const tokens = u.new_tokens_1h;
@@ -4933,8 +4945,7 @@ function createOwner() {
   }
 
   function init() {
-    const legend = el("span", "usage-key", "Size: turns/h · Ring: context · Moving dots: new tokens");
-    $("legend").appendChild(legend);
+    $("legend").querySelector(".usage-key").textContent = "Size: turns/h · Ring: context · Moving dots: new tokens";
     const phone = matchMedia("(max-width: 660px)");
     function placeAttention() {
       if (phone.matches) $("map").before($("attention"));
@@ -5139,8 +5150,8 @@ const roles = {
     'Tracks how much computing the agents use.',
   ],
   'rc12-rewrite': [
-    407,
-    553,
+    425,
+    560,
     'Notation',
     'Tidies the math notation in the write-up.',
   ],
@@ -5163,7 +5174,7 @@ const roles = {
     'Keeps the servers and logins running around the clock.',
   ],
   'lane-tooling': [735, 562, 'Agent tools', 'Builds the tools that let the agents work safely with other AI models.'],
-  'mission-control': [532, 385, 'Page designer', 'Builds the public and owner views of Mission Control.'],
+  'mission-control': [690, 272, 'Page designer', 'Builds the public and owner views of Mission Control.'],
   'agent-access': [480, 208, 'Access builder', 'Sets up access to project tools for agents.'],
   'writer-1': [885, 398, 'Code writer', 'Writes new code to order, for other agents to check.'],
   'writer-2': [905, 506, 'Second writer', 'A second code writer, for busy days.'],
@@ -5199,11 +5210,11 @@ const vertical = {
   'note-director': [175, 492],
   'director-note': [175, 492],
   'ops-director': [435, 502],
-  'journal-editor': [91, 615],
+  'journal-editor': [91, 648],
   'rewrite-helper': [286, 641],
   'note-exec': [298, 540],
   'codex-ops': [484, 615],
-  'rc12-rewrite': [350, 250],
+  'rc12-rewrite': [350, 270],
   'infra-readers': [250, 286],
   'power-predicate': [185, 115],
   'infra-247': [390, 425],
@@ -5212,7 +5223,7 @@ const vertical = {
   'agent-access': [411, 112],
   'writer-1': [350, 630],
   'writer-2': [505, 385],
-  'note-reader': [85, 590],
+  'note-reader': [85, 580],
   'code-audit': [210, 625],
 }
 // A lane the tables above do not name yet still gets a place: a default label, description and a free slot, so lanes
@@ -5699,6 +5710,21 @@ function placeNames(nodes, w, h) {
     grid.sort((a, b) => a[2] - b[2]).some(([x, y]) => trySpot(x, y))
   }
 }
+// Public readings are discrete levels, kept separate from recorded frames.
+let activity = new Map()
+// The levels have no time of their own; two hours after the check-in they no longer say what happens now.
+const fresh = (time) => Date.now() - Date.parse(time) <= 7200000
+function publicStyle(data, big) {
+  if (!data || typeof data !== 'object') return null
+  const valid = (n, max) => Number.isInteger(n) && n >= 0 && n <= max
+  const { busy, memory, flow } = data
+  if (!valid(busy, 5) && !valid(memory, 10) && !valid(flow, 4)) return null
+  return {
+    factor: valid(busy, 5) ? 0.8 + (big ? 0.45 : 0.9) * busy / 5 : 1,
+    fraction: valid(memory, 10) ? memory / 10 : null,
+    dots: valid(flow, 4) ? flow : 0,
+  }
+}
 function draw() {
   if (current.tasks) return
   const [w, h] = viewport()
@@ -5706,13 +5732,16 @@ function draw() {
   const nodes = $('nodes'),
     focus = nodes.contains(document.activeElement)
   nodes.replaceChildren()
-  const liveOwner = owner && current === latest && !inTimeline && !storyMode
+  const measured = current === latest && !inTimeline && !storyMode && (owner || activity.size)
   const styles = new Map()
   placements.clear()
   for (const id of ids) {
     const [x, y] = position(id), [, , name, , hub] = roles[id], c = colors(id)
-    if (liveOwner && !idle(id) && id !== 'project') styles.set(id, owner.mapStyle(id, hub))
-    const gap = hub ? 48 : liveOwner ? 25 : 20
+    if (measured && !idle(id) && id !== 'project') {
+      const style = owner?.mapStyle(id, hub) ?? activity.get(id)
+      if (style) styles.set(id, style)
+    }
+    const gap = hub ? 48 : measured ? 25 : 20
     const n = button(null, () => select(id), 'node' + (hub ? ' big' : ''), hub)
     n.style.cssText =
       'left:' +
@@ -5742,7 +5771,7 @@ function draw() {
     n.setAttribute('aria-pressed', id === selected && (bubble || !pop()))
     nodes.append(n)
   }
-  $('legend').classList.toggle('measured', [...styles.values()].some(s => s.factor != null))
+  $('legend').classList.toggle('measured', styles.size > 0)
   placeNames(nodes, w, h)
   const hubs = ids
     .filter((id) => roles[id][4] && !(id === 'project' && deskHub()))
@@ -5796,8 +5825,8 @@ function draw() {
       '" stroke-dasharray="' +
       (idle(id) ? '3 6' : '') +
       '"/>'
-    const count = liveOwner ? styles.get(id)?.dots || 0 : 1
-    const duration = liveOwner ? 5.5 - count * 0.6 : 4 + (i % 4)
+    const count = measured ? styles.get(id)?.dots || 0 : 1
+    const duration = measured ? 5.5 - count * 0.6 : 4 + (i % 4)
     for (let j = 0; active && j < count; j++)
       svg +=
         '<g>' +
@@ -6012,7 +6041,7 @@ async function refresh() {
       .filter(
         (c) => c && typeof c.name === 'string' && typeof c.now === 'string' && Array.isArray(c.steps),
       )
-    const agents = {}
+    const agents = {}, readings = new Map()
     // Visitors see only an agent's plain to-dos (done, now, next), written for someone who
     // knows AI only from chatbots. An agent without them shows just its role, never the working notes.
     work = {}
@@ -6026,6 +6055,8 @@ async function refresh() {
         ['running', 'paused'].includes(a.state)
       ) {
         agents[a.name] = [a.controlled_by, a.state]
+        const style = fresh(j.heartbeat_utc) && publicStyle(a.activity, roles[a.name][4])
+        if (style) readings.set(a.name, style)
         // A new agent the page has no description for can bring its own plain name and role.
         if (roles[a.name].auto) {
           roles[a.name][2] = plain(a.plain_name) || roles[a.name][2]
@@ -6043,10 +6074,12 @@ async function refresh() {
       !owner && latest &&
       !offline &&
       latest.time === j.heartbeat_utc &&
+      JSON.stringify([...readings]) === JSON.stringify([...activity]) &&
       JSON.stringify(agents) === JSON.stringify(latest.agents) &&
       Date.now() - t < j.heartbeat_interval_min * 120000
     )
       return
+    activity = readings
     // Follow the newest check-in when the map was showing the newest frame.
     following = !current || current === latest || current === frames.at(-1)
     if (latest && !latest.rev) frames.pop()
@@ -6065,6 +6098,7 @@ async function refresh() {
     offline = false
   } catch {
     offline = true
+    if (latest && !fresh(latest.time)) activity = new Map()
   }
   renderConnection()
 }
