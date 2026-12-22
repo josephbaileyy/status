@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-22T10:23:53Z",
+ "heartbeat_utc": "2026-12-22T11:25:39Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -93,8 +93,8 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 4,
-    "memory": 9,
+    "busy": 5,
+    "memory": 4,
     "flow": 4
    }
   },
@@ -115,7 +115,7 @@
     "Write a plan for running the agents"
    ],
    "activity": {
-    "busy": 3,
+    "busy": 4,
     "memory": 7,
     "flow": 4
    }
@@ -130,8 +130,8 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 3,
-    "memory": 10,
+    "busy": 2,
+    "memory": 5,
     "flow": 2
    }
   },
@@ -145,9 +145,9 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 4,
-    "memory": 9,
-    "flow": 4
+    "busy": 3,
+    "memory": 7,
+    "flow": 3
    }
   },
   {
@@ -160,8 +160,8 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 2,
-    "memory": 8,
+    "busy": 3,
+    "memory": 4,
     "flow": 2
    }
   },
@@ -184,9 +184,9 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 3,
-    "memory": 5,
-    "flow": 3
+    "busy": 4,
+    "memory": 7,
+    "flow": 4
    }
   },
   {
@@ -199,8 +199,8 @@
    "doing": "",
    "plain": "Finish a data-package update",
    "activity": {
-    "busy": 2,
-    "memory": 9,
+    "busy": 3,
+    "memory": 7,
     "flow": 3
    }
   },
@@ -283,9 +283,9 @@
    "doing": "",
    "plain": "Test a new checking script",
    "activity": {
-    "busy": 4,
-    "memory": 5,
-    "flow": 4
+    "busy": 2,
+    "memory": 9,
+    "flow": 3
    }
   },
   {
@@ -298,8 +298,8 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 5,
-    "memory": 10,
+    "busy": 4,
+    "memory": 5,
     "flow": 4
    }
   },
@@ -346,8 +346,8 @@
    "doing": "",
    "plain": "Run supercomputer jobs and read results",
    "activity": {
-    "busy": 3,
-    "memory": 4,
+    "busy": 4,
+    "memory": 6,
     "flow": 3
    }
   },
@@ -376,9 +376,9 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 3,
-    "memory": 4,
-    "flow": 4
+    "busy": 1,
+    "memory": 6,
+    "flow": 1
    }
   },
   {
@@ -432,7 +432,7 @@
    "plain_name": "Page designer",
    "plain_role": "Designs the page you are looking at.",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 7,
     "flow": 1
    }
@@ -449,9 +449,9 @@
    "plain_name": "Access builder",
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
-    "busy": 1,
-    "memory": 2,
-    "flow": 1
+    "busy": 2,
+    "memory": 5,
+    "flow": 2
    }
   }
  ],
@@ -606,17 +606,17 @@
   {
    "name": "Energy result",
    "owner": "Energy agent",
-   "now": "Redoing the energy inputs with the correct pion mass. The first check of a finished set stopped at setup: a fault in our own script, not in the results. The fix is approved.",
-   "waits_on": "The fix has to be merged after a tested change to other tools. Then a turn on the supercomputer.",
+   "now": "Redoing the energy inputs with the correct pion mass. The first of two finished sets of results passed its check on 22 Dec, with nothing missing. The check of the second set has been sent to the supercomputer.",
+   "waits_on": "The second check. After that, a software check and the last three of four batches of repeat runs.",
    "original_utc": "",
    "end_utc": "",
-   "why_moved": "The first check stopped at setup on 22 Dec and has to be repeated. The software check moved from 22 Dec to 23 Dec: it waits on a safety check and an approval.",
+   "why_moved": "The first check stopped at setup on 22 Dec, because of a fault in our own script, and was repeated. The software check moved from 22 Dec to 23 Dec: it waits on a safety check and an approval.",
    "steps": [
     {
      "label": "Check two finished sets of results",
-     "state": "next",
+     "state": "running",
      "on_utc": "2026-12-23T22:00Z",
-     "note": "Provisional: today if the fix is merged in time, else first with the next access key"
+     "note": "The first set passed on 22 Dec. The second check is sent"
     },
     {
      "label": "Check the installed software",
@@ -788,8 +788,8 @@
   {
    "name": "Agent access",
    "owner": "Operations",
-   "now": "Goal: every AI assistant on the project works from the same files and rules, whichever company made it. The first one can now write code in a sealed workspace; other agents check and merge its work. Reading the project directly is in final tests.",
-   "waits_on": "The last tests, then adding the shared reading rules to the project.",
+   "now": "Goal: every AI assistant on the project works from the same files and rules, whichever company made it. The first one can now read the project and write code for it, in a sealed workspace. Other agents check everything it writes.",
+   "waits_on": "Safety checks before the second assistant can join.",
    "original_utc": "2026-12-22T18:00Z",
    "end_utc": "2026-12-30T02:00Z",
    "why_moved": "The second kind of assistant was given its own, later date.",
@@ -808,15 +808,15 @@
     },
     {
      "label": "Independent review",
-     "state": "next",
-     "on_utc": "2026-12-22T18:00Z",
+     "state": "done",
+     "on_utc": "2026-12-22T11:02Z",
      "note": ""
     },
     {
      "label": "First assistant can read the project",
-     "state": "next",
-     "on_utc": "2026-12-22T18:00Z",
-     "note": ""
+     "state": "done",
+     "on_utc": "2026-12-22T11:02Z",
+     "note": "Seven hours ahead of its date"
     },
     {
      "label": "First assistant can write code for the project",
