@@ -1,11 +1,11 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-22T00:25:46Z",
+ "heartbeat_utc": "2026-12-22T00:27:51Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
   "state": "slipping",
-  "sentence": "Version 2 missed Mon 4 PM PST; a new firm time is due by 9 PM PST tonight. The estimator stability test failed today (out of memory); a rerun is planned."
+  "sentence": "Version 2 now has a date: Sun 27 Dec, 6 PM Pacific. The estimator stability test failed on 21 Dec (out of memory); a rerun is planned."
  },
  "running": [
   {
@@ -24,8 +24,8 @@
   {
    "label": "Version 2 product + tests on main",
    "original_utc": "2026-12-13",
-   "estimate_utc": "2026-12-22T05:00Z",
-   "estimate_note": "re-dating, firm time by 22T05:00Z",
+   "estimate_utc": "2026-12-28T02:00Z",
+   "estimate_note": "Expected 25-26 Dec; date allows slack",
    "done_utc": "",
    "joseph": false,
    "plain": "Version 2 of the results"
@@ -84,13 +84,13 @@
    "controlled_by": "-",
    "state": "running",
    "area": "compute, NERSC, science lanes, merge approvals",
-   "doing": "Merging finished work; new firm v2 time due 22 Dec 05:00Z.",
+   "doing": "Merging finished work; version 2 is now dated Sun 27 Dec, 6 PM Pacific.",
    "plain": "Check and merge finished work",
    "plain_done": [
-    "Find why a big test failed"
+    "Set a new date for version 2"
    ],
    "plain_next": [
-    "Set a new date for version 2"
+    "Approve the next version 2 test run"
    ]
   },
   {
@@ -418,10 +418,10 @@
   {
    "name": "Version 2 of the results",
    "owner": "Director",
-   "now": "The 21 Dec date was missed. Several inputs are not finished, and the longest one has not started.",
-   "waits_on": "A full list of the remaining steps, due tonight. The new firm date follows by 9 PM Pacific.",
+   "now": "The 21 Dec date was missed. The new date is Sunday 27 Dec, 6 PM Pacific, and 25 to 26 Dec is expected. The longest step has not started.",
+   "waits_on": "A validation run, then 2,000 statistical replicas. The NERSC key also has to be renewed by 22 Dec, 3:15 PM Pacific.",
    "original_utc": "2026-12-13",
-   "end_utc": "",
+   "end_utc": "2026-12-28T02:00Z",
    "why_moved": "The list of remaining steps behind the last date was incomplete.",
    "steps": [
     {
@@ -440,7 +440,7 @@
      "label": "Statistical replicas",
      "state": "next",
      "on_utc": "",
-     "note": "Not started; a validation step comes first. The longest step left"
+     "note": "Not started; a validation step comes first. The longest step left, expected to finish on 23 Dec"
     },
     {
      "label": "Detector response set",
@@ -457,7 +457,7 @@
     {
      "label": "Assemble, test and merge",
      "state": "next",
-     "on_utc": "",
+     "on_utc": "2026-12-28T02:00Z",
      "note": ""
     }
    ]
