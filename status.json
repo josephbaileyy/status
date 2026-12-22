@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-22T10:02:33Z",
+ "heartbeat_utc": "2026-12-22T10:23:53Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -60,7 +60,7 @@
   {
    "label": "Energy: two finished sets of results checked",
    "original_utc": "2026-12-22T23:00Z",
-   "estimate_utc": "2026-12-22T23:00Z",
+   "estimate_utc": "2026-12-23T22:00Z",
    "estimate_note": "",
    "done_utc": "",
    "joseph": false,
@@ -93,8 +93,8 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 5,
-    "memory": 4,
+    "busy": 4,
+    "memory": 9,
     "flow": 4
    }
   },
@@ -115,8 +115,8 @@
     "Write a plan for running the agents"
    ],
    "activity": {
-    "busy": 5,
-    "memory": 4,
+    "busy": 3,
+    "memory": 7,
     "flow": 4
    }
   },
@@ -131,7 +131,7 @@
    "plain": "Keep the analysis note up to date",
    "activity": {
     "busy": 3,
-    "memory": 5,
+    "memory": 10,
     "flow": 2
    }
   },
@@ -160,9 +160,9 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 3,
-    "memory": 5,
-    "flow": 3
+    "busy": 2,
+    "memory": 8,
+    "flow": 2
    }
   },
   {
@@ -184,9 +184,9 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 4,
-    "memory": 8,
-    "flow": 4
+    "busy": 3,
+    "memory": 5,
+    "flow": 3
    }
   },
   {
@@ -199,8 +199,8 @@
    "doing": "",
    "plain": "Finish a data-package update",
    "activity": {
-    "busy": 3,
-    "memory": 6,
+    "busy": 2,
+    "memory": 9,
     "flow": 3
    }
   },
@@ -259,7 +259,7 @@
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
    "activity": {
-    "busy": 2,
+    "busy": 1,
     "memory": 5,
     "flow": 1
    }
@@ -283,8 +283,8 @@
    "doing": "",
    "plain": "Test a new checking script",
    "activity": {
-    "busy": 5,
-    "memory": 7,
+    "busy": 4,
+    "memory": 5,
     "flow": 4
    }
   },
@@ -300,7 +300,7 @@
    "activity": {
     "busy": 5,
     "memory": 10,
-    "flow": 3
+    "flow": 4
    }
   },
   {
@@ -346,9 +346,9 @@
    "doing": "",
    "plain": "Run supercomputer jobs and read results",
    "activity": {
-    "busy": 4,
-    "memory": 10,
-    "flow": 4
+    "busy": 3,
+    "memory": 4,
+    "flow": 3
    }
   },
   {
@@ -376,8 +376,8 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 5,
-    "memory": 10,
+    "busy": 3,
+    "memory": 4,
     "flow": 4
    }
   },
@@ -433,7 +433,7 @@
    "plain_role": "Designs the page you are looking at.",
    "activity": {
     "busy": 1,
-    "memory": 6,
+    "memory": 7,
     "flow": 1
    }
   },
@@ -449,8 +449,8 @@
    "plain_name": "Access builder",
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
-    "busy": 3,
-    "memory": 6,
+    "busy": 1,
+    "memory": 2,
     "flow": 1
    }
   }
@@ -606,17 +606,17 @@
   {
    "name": "Energy result",
    "owner": "Energy agent",
-   "now": "Redoing the energy inputs with the correct pion mass. Tonight: checking two finished sets of results on the supercomputer.",
-   "waits_on": "Approval of a fix to the checking program, then a turn on the supercomputer.",
+   "now": "Redoing the energy inputs with the correct pion mass. The first check of a finished set stopped at setup: a fault in our own script, not in the results. The fix is approved.",
+   "waits_on": "The fix has to be merged after a tested change to other tools. Then a turn on the supercomputer.",
    "original_utc": "",
    "end_utc": "",
-   "why_moved": "The software check moved from 22 Dec to 23 Dec: it waits on a safety check and an approval. An earlier target, two thirds of the steps, is dropped because it could not be backed by a count.",
+   "why_moved": "The first check stopped at setup on 22 Dec and has to be repeated. The software check moved from 22 Dec to 23 Dec: it waits on a safety check and an approval.",
    "steps": [
     {
      "label": "Check two finished sets of results",
      "state": "next",
-     "on_utc": "2026-12-22T23:00Z",
-     "note": ""
+     "on_utc": "2026-12-23T22:00Z",
+     "note": "Provisional: today if the fix is merged in time, else first with the next access key"
     },
     {
      "label": "Check the installed software",
