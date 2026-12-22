@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-22T07:33:59Z",
+ "heartbeat_utc": "2026-12-22T07:46:23Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -93,7 +93,7 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 4,
+    "busy": 3,
     "memory": 8,
     "flow": 3
    }
@@ -115,9 +115,9 @@
     "Write a plan for running the agents"
    ],
    "activity": {
-    "busy": 4,
+    "busy": 3,
     "memory": 6,
-    "flow": 3
+    "flow": 2
    }
   },
   {
@@ -145,9 +145,9 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 4,
+    "busy": 3,
     "memory": 5,
-    "flow": 3
+    "flow": 4
    }
   },
   {
@@ -185,8 +185,8 @@
    "plain": "Plan the estimator fix work",
    "activity": {
     "busy": 4,
-    "memory": 4,
-    "flow": 3
+    "memory": 7,
+    "flow": 4
    }
   },
   {
@@ -199,8 +199,8 @@
    "doing": "",
    "plain": "Finish a data-package update",
    "activity": {
-    "busy": 4,
-    "memory": 6,
+    "busy": 3,
+    "memory": 7,
     "flow": 3
    }
   },
@@ -259,9 +259,9 @@
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
    "activity": {
-    "busy": 1,
+    "busy": 2,
     "memory": 4,
-    "flow": 3
+    "flow": 1
    }
   },
   {
@@ -432,9 +432,9 @@
    "plain_name": "Page designer",
    "plain_role": "Designs the page you are looking at.",
    "activity": {
-    "busy": 4,
-    "memory": 10,
-    "flow": 3
+    "busy": 2,
+    "memory": 3,
+    "flow": 2
    }
   },
   {
