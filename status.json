@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-22T14:23:58Z",
+ "heartbeat_utc": "2026-12-22T14:27:51Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -788,11 +788,11 @@
   {
    "name": "Agent access",
    "owner": "Operations",
-   "now": "Goal: every AI assistant works from the same files and rules, whichever company made it. The first can read the project and write code; others check its work. Not planned: outside assistants merging work or using the supercomputer. Our own agents do both.",
-   "waits_on": "Safety checks before the second assistant can join. Version 2 comes before running several jobs at once.",
+   "now": "Goal: every AI assistant works from the same files and rules, whichever company made it. The first can read the project and write code; others check its work. Planned after version 2: opening its own pull requests, and asking for supercomputer jobs.",
+   "waits_on": "Safety checks before the second assistant can join. The later steps still need approval, and version 2 comes first.",
    "original_utc": "2026-12-22T18:00Z",
-   "end_utc": "2026-12-31T02:00Z",
-   "why_moved": "A step was added: several jobs at once for the first assistant.",
+   "end_utc": "2027-01-02T18:00Z",
+   "why_moved": "Steps were added after version 2: several jobs at once, pull requests and a plan for supercomputer jobs.",
    "steps": [
     {
      "label": "Write the rules and build the tools",
@@ -841,6 +841,18 @@
      "state": "next",
      "on_utc": "2026-12-31T02:00Z",
      "note": "After version 2, because testing shared logins could interrupt its reviews"
+    },
+    {
+     "label": "First assistant opens its own pull requests",
+     "state": "next",
+     "on_utc": "2026-12-31T02:00Z",
+     "note": "If approved. Another agent still reviews them, as for all our agents"
+    },
+    {
+     "label": "Written plan for supercomputer jobs from outside assistants",
+     "state": "next",
+     "on_utc": "2027-01-02T18:00Z",
+     "note": "Same approval steps as our own agents. They never hold the key"
     }
    ]
   },
