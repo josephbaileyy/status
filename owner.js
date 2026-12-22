@@ -157,7 +157,7 @@ function createOwner() {
     });
   }
 
-  /* ---------- 5b. usage meters (private): bar = % used; line = even pace to 100% at the reset ---------- */
+  /* ---------- 5b. usage meters (private): bar = % left; line = what even use down to zero at the reset would leave now ---------- */
   function resetMs(m) {
     return Date.parse(str(m.resets_utc).replace(/(T\d\d:\d\d)$/, "$1Z"));
   }
@@ -173,23 +173,27 @@ function createOwner() {
     const warning = reset < now ? 0 : full ? 3 : cap < reset - 1800000 ? 2 : 0;
     return { used, reset, cap, pace, warning, color: full ? " full" : ahead ? " ahead" : "" };
   }
-  function meterBar(m, detailed) {
+  function meterBar(m) {
     const bar = el("div", "u-track");
     if (!Number.isFinite(m?.used)) return bar;
     const fill = el("div", "u-fill" + m.color);
-    fill.style.width = Math.max(0, Math.min(100, m.used)) + "%";
+    fill.style.width = Math.max(0, Math.min(100, 100 - m.used)) + "%";
     bar.appendChild(fill);
-    bar.title = Math.round(m.used) + "% used";
-    if (detailed && m.pace != null) {
+    // An empty bar has nothing to color, so the track turns red.
+    if (m.used >= 100) bar.classList.add("out");
+    bar.title = percent(m) + " left";
+    if (m.pace != null) {
       const line = el("div", "u-pace");
-      line.style.left = m.pace + "%";
-      line.title = "Even pace · " + Math.round(m.pace) + "% used";
+      line.style.left = 100 - m.pace + "%";
+      line.title = "Even use would leave " + Math.round(100 - m.pace) + "%";
       bar.appendChild(line);
     }
     return bar;
   }
   function percent(m) {
-    return Number.isFinite(m?.used) ? Math.round(m.used) + "%" : "—";
+    if (!Number.isFinite(m?.used)) return "—";
+    const left = Math.max(0, 100 - m.used);
+    return left > 0 && left < 1 ? "<1%" : Math.round(left) + "%";
   }
   function limitKeys(values) {
     return values.geminiSession || values.geminiWeekly ? ["geminiSession", "geminiWeekly"] : ["session", "weekly"];
@@ -217,7 +221,7 @@ function createOwner() {
       return { account, meters, worst, severity: worst?.warning || 0 };
     }).sort((x, y) => y.severity - x.severity || x.worst?.cap - y.worst?.cap);
     const head = el("div", "ac ac-head");
-    for (const title of ["Account", "5-hour used", "Weekly used"]) head.appendChild(el("span", null, title));
+    for (const title of ["Account", "5-hour left", "Weekly left"]) head.appendChild(el("span", null, title));
     box.appendChild(head);
     const all = fold("meters", "fold", "Every meter");
     for (const { account, meters, worst, severity } of accounts) {
@@ -225,7 +229,7 @@ function createOwner() {
       row.appendChild(el("span", "ac-n", account));
       for (const key of limitKeys(a.meters[account])) {
         const m = meters.get(key), cell = el("div", "ac-meter");
-        if (Number.isFinite(m?.used)) cell.appendChild(meterBar(m, false));
+        if (Number.isFinite(m?.used)) cell.appendChild(meterBar(m));
         cell.appendChild(el("span", "u-pct", percent(m)));
         row.appendChild(cell);
       }
@@ -238,8 +242,8 @@ function createOwner() {
       all.appendChild(el("div", "u-acct", account));
       for (const [key, m] of meters) {
         const line = el("div", "u-row");
-        line.append(el("span", "u-name", names[key] || key), meterBar(m, true),
-          el("span", "u-pct", percent(m) + (Number.isFinite(m.used) ? " used" : "")));
+        line.append(el("span", "u-name", names[key] || key), meterBar(m),
+          el("span", "u-pct", percent(m) + (Number.isFinite(m.used) ? " left" : "")));
         if (Number.isFinite(m.reset)) line.appendChild(el("div", "u-sub", "Resets " + at(m.reset)));
         all.appendChild(line);
       }
@@ -247,8 +251,8 @@ function createOwner() {
     const credits = [];
     for (const [name, entries] of Object.entries(a.credits || {}))
       for (const value of Object.values(entries)) if (value > 0) credits.push(name + " " + value);
-    all.appendChild(el("div", "u-key", "Bars show usage. The line marks an even pace to reset. Amber means more than two percentage points ahead. Red means the limit is used up." +
-      (credits.length ? " Limit-reset credits · " + credits.join(", ") : "")));
+    box.appendChild(el("div", "u-key", "The line shows what even use would leave by now. Amber: less than that is left. Red: used up."));
+    if (credits.length) all.appendChild(el("div", "u-key", "Limit-reset credits · " + credits.join(", ")));
     box.appendChild(all);
   }
 
@@ -290,7 +294,7 @@ function createOwner() {
       if (!Number.isFinite(values[k]?.used_pct)) return;
       const m = meter(values[k], null, Date.now());
       const cell = el("div", "agent-limit");
-      cell.append(el("span", null, (i ? "Weekly" : "5h") + " · " + percent(m) + " used"), meterBar(m, false));
+      cell.append(el("span", null, (i ? "Weekly" : "5h") + " · " + percent(m) + " left"), meterBar(m));
       line.appendChild(cell);
     });
     if (line.childElementCount) box.appendChild(line);
