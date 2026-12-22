@@ -550,12 +550,15 @@ function place() {
   box.style.top = Math.max(12, top) + 'px'
 }
 function shut() {
+  // Closing the details hands keyboard focus back to the node they belonged to.
+  const back = $('inspector').contains(document.activeElement)
   bubble = false
   draw()
   place()
+  if (back) $('nodes').querySelector('[data-id="' + selected + '"]')?.focus({ preventScroll: true })
 }
 addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && bubble && pop()) shut()
+  if (e.key === 'Escape' && bubble && (pop() || sheetView())) shut()
 })
 function select(id) {
   stop()
@@ -565,6 +568,12 @@ function select(id) {
   bubble = true
   draw()
   inspector()
+  // Keyboard and screen-reader users land on the details they just opened.
+  const h = $('inspector').querySelector('h2, h3')
+  if (h) {
+    h.tabIndex = -1
+    h.focus({ preventScroll: true })
+  }
   if (innerWidth <= 960 && !sheetView()) $('inspector').scrollIntoView({ block: 'nearest' })
 }
 let still = matchMedia('(prefers-reduced-motion: reduce)').matches
