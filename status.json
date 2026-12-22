@@ -1,761 +1,761 @@
 {
-  "schema": "omnifold-status/3",
-  "heartbeat_utc": "2026-12-22T04:25:50Z",
-  "heartbeat_interval_min": 60,
-  "private_url": "https://omnifold-status.josephbailey.workers.dev",
-  "top_line": {
-    "state": "slipping",
-    "sentence": "Version 2 now has a date: Sun 27 Dec, 6 PM Pacific. The estimator stability test failed on 21 Dec (out of memory); a rerun is planned."
+ "schema": "omnifold-status/3",
+ "heartbeat_utc": "2026-12-22T05:32:46Z",
+ "heartbeat_interval_min": 60,
+ "private_url": "https://omnifold-status.josephbailey.workers.dev",
+ "top_line": {
+  "state": "slipping",
+  "sentence": "Version 2 now has a date: Sun 27 Dec, 6 PM Pacific. The estimator stability test failed on 21 Dec (out of memory); a rerun is planned."
+ },
+ "running": [
+  {
+   "label": "Estimator: stability test of the first fix (rerun)",
+   "state": "next",
+   "done": null,
+   "total": null,
+   "unit": "",
+   "where": "NERSC",
+   "eta_utc": "",
+   "back_at_utc": "",
+   "note": "First run failed 21 Dec (out of memory); measuring memory before the rerun"
+  }
+ ],
+ "milestones": [
+  {
+   "label": "Version 2 product + tests on main",
+   "original_utc": "2026-12-13",
+   "estimate_utc": "2026-12-28T02:00Z",
+   "estimate_note": "",
+   "done_utc": "",
+   "joseph": false,
+   "plain": "Version 2 of the results"
   },
-  "running": [
+  {
+   "label": "Estimator fix study verdict",
+   "original_utc": "2026-12-11",
+   "estimate_utc": "2026-12-21T00:30Z",
+   "estimate_note": "",
+   "done_utc": "2026-12-21T00:05Z",
+   "joseph": false,
+   "plain": "Verdict on the estimator fix"
+  },
+  {
+   "label": "Fix-study M1 hybrid wiring frozen",
+   "original_utc": "2026-12-24T18:00Z",
+   "estimate_utc": "2026-12-24T18:00Z",
+   "estimate_note": "",
+   "done_utc": "",
+   "joseph": false,
+   "plain": "Fix-study wiring, step 1 fixed"
+  },
+  {
+   "label": "Estimator choice decided",
+   "original_utc": "2026-12-11",
+   "estimate_utc": "2027-01-05T18:00Z",
+   "estimate_note": "",
+   "done_utc": "",
+   "joseph": true,
+   "plain": "Choice of estimator"
+  },
+  {
+   "label": "Eavail139: about two thirds of steps done",
+   "original_utc": "2026-12-19",
+   "estimate_utc": "2026-12-22T18:00Z",
+   "estimate_note": "",
+   "done_utc": "",
+   "joseph": false,
+   "plain": "Energy result two-thirds done"
+  },
+  {
+   "label": "NEUT investigation: first technical update",
+   "original_utc": "2026-12-19",
+   "estimate_utc": "2026-12-20T18:00Z",
+   "estimate_note": "",
+   "done_utc": "2026-12-20T13:26Z",
+   "joseph": false,
+   "plain": "First technical update"
+  }
+ ],
+ "hierarchy": [
+  {
+   "name": "compute-director",
+   "role": "director",
+   "host": "omni-fleet",
+   "controlled_by": "-",
+   "state": "running",
+   "area": "science lanes and merging",
+   "doing": "",
+   "plain": "Check and merge finished work",
+   "plain_done": [
+    "Set a new date for version 2"
+   ],
+   "plain_next": [
+    "Approve the next version 2 test run"
+   ]
+  },
+  {
+   "name": "ops-director",
+   "role": "director",
+   "host": "omni-fleet",
+   "controlled_by": "-",
+   "state": "running",
+   "area": "accounts, tools and this page",
+   "doing": "",
+   "plain": "Test a new coding helper",
+   "plain_done": [
+    "Finish the two-model comparison",
+    "Connect a second kind of assistant"
+   ],
+   "plain_next": [
+    "Write a plan for running the agents"
+   ]
+  },
+  {
+   "name": "note-director",
+   "role": "director",
+   "host": "omni-fleet",
+   "controlled_by": "-",
+   "state": "running",
+   "area": "note and paper",
+   "doing": "",
+   "plain": "Keep the analysis note up to date"
+  },
+  {
+   "name": "cov2d",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "compute-director",
+   "state": "running",
+   "area": "safety checks for shared storage",
+   "doing": "",
+   "plain": "Prepare supercomputer safety checks"
+  },
+  {
+   "name": "tier3-design",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "compute-director",
+   "state": "paused",
+   "area": "plans and their changes",
+   "doing": "",
+   "plain": "Package a physics-model probe"
+  },
+  {
+   "name": "tune-generator",
+   "role": "lane",
+   "host": "laptop",
+   "controlled_by": "compute-director",
+   "state": "closed",
+   "area": "generator tunes",
+   "doing": ""
+  },
+  {
+   "name": "limitation-resolver",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "compute-director",
+   "state": "running",
+   "area": "estimator fixes",
+   "doing": "",
+   "plain": "Plan the estimator fix work"
+  },
+  {
+   "name": "ibu-chi",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "compute-director",
+   "state": "running",
+   "area": "statistical samples",
+   "doing": "",
+   "plain": "Finish a data-package update"
+  },
+  {
+   "name": "minerva-lib",
+   "role": "lane",
+   "host": "laptop",
+   "controlled_by": "compute-director",
+   "state": "closed",
+   "area": "library",
+   "doing": ""
+  },
+  {
+   "name": "journal-editor",
+   "role": "lane",
+   "host": "hub-vm",
+   "controlled_by": "note-director",
+   "state": "closed",
+   "area": "note editing",
+   "doing": ""
+  },
+  {
+   "name": "rewrite-helper",
+   "role": "lane",
+   "host": "hub-vm",
+   "controlled_by": "note-director",
+   "state": "closed",
+   "area": "note rewriting",
+   "doing": ""
+  },
+  {
+   "name": "rc12-rewrite",
+   "role": "lane",
+   "host": "laptop",
+   "controlled_by": "compute-director",
+   "state": "closed",
+   "area": "notation for the data release",
+   "doing": ""
+  },
+  {
+   "name": "infra",
+   "role": "lane",
+   "host": "hub-vm",
+   "controlled_by": "compute-director",
+   "state": "closed",
+   "area": "machine setup",
+   "doing": ""
+  },
+  {
+   "name": "desk",
+   "role": "desk",
+   "host": "omni-fleet",
+   "controlled_by": "Joseph",
+   "state": "running",
+   "area": "Joseph's front door",
+   "doing": "",
+   "plain": "Relay Joseph's questions and answers"
+  },
+  {
+   "name": "infra-readers",
+   "role": "lane",
+   "host": "hub-vm",
+   "controlled_by": "compute-director",
+   "state": "closed",
+   "area": "second readers",
+   "doing": ""
+  },
+  {
+   "name": "eav139",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "compute-director",
+   "state": "paused",
+   "area": "energy measurement inputs",
+   "doing": "",
+   "plain": "Test a new checking script"
+  },
+  {
+   "name": "ens-build",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "compute-director",
+   "state": "paused",
+   "area": "estimator fix code",
+   "doing": "",
+   "plain": "Build the estimator fix pieces"
+  },
+  {
+   "name": "meter-ops",
+   "role": "lane",
+   "host": "laptop",
+   "controlled_by": "ops-director",
+   "state": "closed",
+   "area": "account meters and ops rules",
+   "doing": ""
+  },
+  {
+   "name": "code-audit",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "independent (audit)",
+   "state": "paused",
+   "area": "code audits",
+   "doing": ""
+  },
+  {
+   "name": "note-exec",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "note-director",
+   "state": "running",
+   "area": "note edits",
+   "doing": "",
+   "plain": "Check the note's numbers and citations"
+  },
+  {
+   "name": "fs4-readout",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "compute-director",
+   "state": "paused",
+   "area": "reading job results",
+   "doing": "",
+   "plain": "Run supercomputer jobs and read results"
+  },
+  {
+   "name": "power-predicate",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "compute-director",
+   "state": "closed",
+   "area": "moving tools between machines",
+   "doing": ""
+  },
+  {
+   "name": "infra-247",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "ops-director",
+   "state": "paused",
+   "area": "machines and tool reviews",
+   "doing": "",
+   "plain": "Speed up the automatic checks",
+   "plain_done": [
+    "Profile two slow test suites"
+   ],
+   "plain_next": [
+    "Time one test suite again"
+   ]
+  },
+  {
+   "name": "lane-tooling",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "ops-director",
+   "state": "running",
+   "area": "lane kit and tooling",
+   "doing": "",
+   "plain": "Build tools for the outside helpers"
+  },
+  {
+   "name": "writer-1",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "ops-director",
+   "state": "running",
+   "area": "code-writer queue",
+   "doing": "",
+   "plain": "Write code for queued fix-study tasks"
+  },
+  {
+   "name": "writer-2",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "ops-director",
+   "state": "paused",
+   "area": "second code-writer",
+   "doing": ""
+  },
+  {
+   "name": "note-reader",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "note-director",
+   "state": "running",
+   "area": "note reads",
+   "doing": "",
+   "plain": "Read note sections on request"
+  },
+  {
+   "name": "mission-control",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "ops-director",
+   "state": "running",
+   "area": "this status page",
+   "doing": "",
+   "plain": "Redesign this status page",
+   "plain_name": "Page designer",
+   "plain_role": "Designs the page you are looking at."
+  },
+  {
+   "name": "agent-access",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "ops-director",
+   "state": "running",
+   "area": "tools for outside helpers",
+   "doing": "",
+   "plain": "Connect helpers to the team",
+   "plain_name": "Access builder",
+   "plain_role": "Connects the outside helpers to the agent team."
+  }
+ ],
+ "campaigns": [
+  {
+   "name": "Version 2 of the results",
+   "owner": "Director",
+   "now": "The 21 Dec date was missed. The new date is Sunday 27 Dec, 6 PM Pacific, and 25 to 26 Dec is expected. The longest step has not started.",
+   "waits_on": "A validation run, then 2,000 statistical replicas. The NERSC key also has to be renewed by 22 Dec, 3:15 PM Pacific.",
+   "original_utc": "2026-12-13",
+   "end_utc": "2026-12-28T02:00Z",
+   "why_moved": "The list of remaining steps behind the last date was incomplete.",
+   "steps": [
     {
-      "label": "Estimator: stability test of the first fix (rerun)",
-      "state": "next",
-      "done": null,
-      "total": null,
-      "unit": "",
-      "where": "NERSC",
-      "eta_utc": "",
-      "back_at_utc": "",
-      "note": "First run failed 21 Dec (out of memory); measuring memory before the rerun"
+     "label": "Systematic variations, main set",
+     "state": "done",
+     "on_utc": "2026-12-21T18:27Z",
+     "note": ""
+    },
+    {
+     "label": "Acceptance checks on the finished sets",
+     "state": "next",
+     "on_utc": "",
+     "note": "The first two are approved and planned for tonight"
+    },
+    {
+     "label": "Statistical replicas",
+     "state": "next",
+     "on_utc": "",
+     "note": "Not started; a validation step comes first. The longest step left, expected to finish on 23 Dec"
+    },
+    {
+     "label": "Detector response set",
+     "state": "next",
+     "on_utc": "",
+     "note": "Not run yet"
+    },
+    {
+     "label": "Rerun of the running-period set",
+     "state": "next",
+     "on_utc": "",
+     "note": "Has a known error; being redone"
+    },
+    {
+     "label": "Assemble, test and merge",
+     "state": "next",
+     "on_utc": "2026-12-28T02:00Z",
+     "note": ""
     }
-  ],
-  "milestones": [
+   ]
+  },
+  {
+   "name": "Estimator choice",
+   "owner": "Director; the choice is Joseph's",
+   "now": "The first of up to four candidate fixes is in testing. Its stability test failed on 21 Dec: four of eight machines ran out of memory. The cause is known and a rerun is being set up. Version 2 uses the current estimator.",
+   "waits_on": "Memory measurements from the failed run, which set how many tests fit on one machine.",
+   "original_utc": "2026-12-11",
+   "end_utc": "2027-01-05T18:00Z",
+   "why_moved": "No candidate had been tested by the first date. If the first fix passes, the choice could come in late December; that estimate was made before the test failed.",
+   "steps": [
     {
-      "label": "Version 2 product + tests on main",
-      "original_utc": "2026-12-13",
-      "estimate_utc": "2026-12-28T02:00Z",
-      "estimate_note": "",
-      "done_utc": "",
-      "joseph": false,
-      "plain": "Version 2 of the results"
+     "label": "Show that the test can tell good from bad",
+     "state": "done",
+     "on_utc": "2026-12-20T16:56Z",
+     "note": "The current estimator fails the stability limits, as expected"
     },
     {
-      "label": "Estimator fix study verdict",
-      "original_utc": "2026-12-11",
-      "estimate_utc": "2026-12-21T00:30Z",
-      "estimate_note": "",
-      "done_utc": "2026-12-21T00:05Z",
-      "joseph": false,
-      "plain": "Verdict on the estimator fix"
+     "label": "Stability test of the first fix",
+     "state": "failed",
+     "on_utc": "2026-12-21T18:13Z",
+     "note": "Out of memory; 32 of 32 jobs on the other four machines finished"
     },
     {
-      "label": "Fix-study M1 hybrid wiring frozen",
-      "original_utc": "2026-12-24T18:00Z",
-      "estimate_utc": "2026-12-24T18:00Z",
-      "estimate_note": "",
-      "done_utc": "",
-      "joseph": false,
-      "plain": "Fix-study wiring, step 1 fixed"
+     "label": "Measure memory use, set the new job layout",
+     "state": "next",
+     "on_utc": "",
+     "note": "Uses files that already exist, no new computing"
     },
     {
-      "label": "Estimator choice decided",
-      "original_utc": "2026-12-11",
-      "estimate_utc": "2027-01-05T18:00Z",
-      "estimate_note": "",
-      "done_utc": "",
-      "joseph": true,
-      "plain": "Choice of estimator"
+     "label": "Stability test, second try",
+     "state": "next",
+     "on_utc": "",
+     "note": "About 25 node-hours of supercomputer time"
     },
     {
-      "label": "Eavail139: about two thirds of steps done",
-      "original_utc": "2026-12-19",
-      "estimate_utc": "2026-12-22T18:00Z",
-      "estimate_note": "",
-      "done_utc": "",
-      "joseph": false,
-      "plain": "Energy result two-thirds done"
+     "label": "Pass or fail for the first fix",
+     "state": "next",
+     "on_utc": "",
+     "note": "Was 23 Dec before the failure"
     },
     {
-      "label": "NEUT investigation: first technical update",
-      "original_utc": "2026-12-19",
-      "estimate_utc": "2026-12-20T18:00Z",
-      "estimate_note": "",
-      "done_utc": "2026-12-20T13:26Z",
-      "joseph": false,
-      "plain": "First technical update"
+     "label": "Trial on real data, if it passes",
+     "state": "next",
+     "on_utc": "",
+     "note": "Was 27 to 28 Dec before the failure"
+    },
+    {
+     "label": "If it fails: test the second fix",
+     "state": "next",
+     "on_utc": "",
+     "note": "Its code is being prepared in parallel"
+    },
+    {
+     "label": "Joseph chooses the estimator",
+     "state": "next",
+     "on_utc": "2027-01-05T18:00Z",
+     "note": ""
     }
-  ],
-  "hierarchy": [
+   ]
+  },
+  {
+   "name": "Note and version 1",
+   "owner": "Writing director",
+   "now": "The shared version of the technical write-up is up to date, with the last corrections in.",
+   "waits_on": "Sign-offs and the funding text.",
+   "original_utc": "",
+   "end_utc": "",
+   "why_moved": "",
+   "steps": [
     {
-      "name": "compute-director",
-      "role": "director",
-      "host": "omni-fleet",
-      "controlled_by": "-",
-      "state": "running",
-      "area": "science lanes and merging",
-      "doing": "",
-      "plain": "Check and merge finished work",
-      "plain_done": [
-        "Set a new date for version 2"
-      ],
-      "plain_next": [
-        "Approve the next version 2 test run"
-      ]
+     "label": "Measure the last two corrections",
+     "state": "done",
+     "on_utc": "2026-12-21T13:14Z",
+     "note": ""
     },
     {
-      "name": "ops-director",
-      "role": "director",
-      "host": "omni-fleet",
-      "controlled_by": "-",
-      "state": "running",
-      "area": "accounts, tools and this page",
-      "doing": "",
-      "plain": "Test a new coding helper",
-      "plain_done": [
-        "Finish the two-model comparison",
-        "Connect a second kind of assistant"
-      ],
-      "plain_next": [
-        "Write a plan for running the agents"
-      ]
+     "label": "Correct the write-up",
+     "state": "done",
+     "on_utc": "2026-12-21T23:37Z",
+     "note": ""
     },
     {
-      "name": "note-director",
-      "role": "director",
-      "host": "omni-fleet",
-      "controlled_by": "-",
-      "state": "running",
-      "area": "note and paper",
-      "doing": "",
-      "plain": "Keep the analysis note up to date"
+     "label": "Update the shared version",
+     "state": "done",
+     "on_utc": "2026-12-22T02:10Z",
+     "note": ""
     },
     {
-      "name": "cov2d",
-      "role": "lane",
-      "host": "omni-fleet",
-      "controlled_by": "compute-director",
-      "state": "paused",
-      "area": "safety checks for shared storage",
-      "doing": "",
-      "plain": "Prepare supercomputer safety checks"
+     "label": "Sign-offs and funding text",
+     "state": "next",
+     "on_utc": "",
+     "note": ""
     },
     {
-      "name": "tier3-design",
-      "role": "lane",
-      "host": "omni-fleet",
-      "controlled_by": "compute-director",
-      "state": "paused",
-      "area": "plans and their changes",
-      "doing": "",
-      "plain": "Package a physics-model probe"
-    },
-    {
-      "name": "tune-generator",
-      "role": "lane",
-      "host": "laptop",
-      "controlled_by": "compute-director",
-      "state": "closed",
-      "area": "generator tunes",
-      "doing": ""
-    },
-    {
-      "name": "limitation-resolver",
-      "role": "lane",
-      "host": "omni-fleet",
-      "controlled_by": "compute-director",
-      "state": "running",
-      "area": "estimator fixes",
-      "doing": "",
-      "plain": "Plan the estimator fix work"
-    },
-    {
-      "name": "ibu-chi",
-      "role": "lane",
-      "host": "omni-fleet",
-      "controlled_by": "compute-director",
-      "state": "running",
-      "area": "statistical samples",
-      "doing": "",
-      "plain": "Finish a data-package update"
-    },
-    {
-      "name": "minerva-lib",
-      "role": "lane",
-      "host": "laptop",
-      "controlled_by": "compute-director",
-      "state": "closed",
-      "area": "library",
-      "doing": ""
-    },
-    {
-      "name": "journal-editor",
-      "role": "lane",
-      "host": "hub-vm",
-      "controlled_by": "note-director",
-      "state": "closed",
-      "area": "note editing",
-      "doing": ""
-    },
-    {
-      "name": "rewrite-helper",
-      "role": "lane",
-      "host": "hub-vm",
-      "controlled_by": "note-director",
-      "state": "closed",
-      "area": "note rewriting",
-      "doing": ""
-    },
-    {
-      "name": "rc12-rewrite",
-      "role": "lane",
-      "host": "laptop",
-      "controlled_by": "compute-director",
-      "state": "closed",
-      "area": "notation for the data release",
-      "doing": ""
-    },
-    {
-      "name": "infra",
-      "role": "lane",
-      "host": "hub-vm",
-      "controlled_by": "compute-director",
-      "state": "closed",
-      "area": "machine setup",
-      "doing": ""
-    },
-    {
-      "name": "desk",
-      "role": "desk",
-      "host": "omni-fleet",
-      "controlled_by": "Joseph",
-      "state": "running",
-      "area": "Joseph's front door",
-      "doing": "",
-      "plain": "Relay Joseph's questions and answers"
-    },
-    {
-      "name": "infra-readers",
-      "role": "lane",
-      "host": "hub-vm",
-      "controlled_by": "compute-director",
-      "state": "closed",
-      "area": "second readers",
-      "doing": ""
-    },
-    {
-      "name": "eav139",
-      "role": "lane",
-      "host": "omni-fleet",
-      "controlled_by": "compute-director",
-      "state": "paused",
-      "area": "energy measurement inputs",
-      "doing": "",
-      "plain": "Test a new checking script"
-    },
-    {
-      "name": "ens-build",
-      "role": "lane",
-      "host": "omni-fleet",
-      "controlled_by": "compute-director",
-      "state": "paused",
-      "area": "estimator fix code",
-      "doing": "",
-      "plain": "Build the estimator fix pieces"
-    },
-    {
-      "name": "meter-ops",
-      "role": "lane",
-      "host": "laptop",
-      "controlled_by": "ops-director",
-      "state": "closed",
-      "area": "account meters and ops rules",
-      "doing": ""
-    },
-    {
-      "name": "code-audit",
-      "role": "lane",
-      "host": "omni-fleet",
-      "controlled_by": "independent (audit)",
-      "state": "paused",
-      "area": "code audits",
-      "doing": ""
-    },
-    {
-      "name": "note-exec",
-      "role": "lane",
-      "host": "omni-fleet",
-      "controlled_by": "note-director",
-      "state": "running",
-      "area": "note edits",
-      "doing": "",
-      "plain": "Check the note's numbers and citations"
-    },
-    {
-      "name": "fs4-readout",
-      "role": "lane",
-      "host": "omni-fleet",
-      "controlled_by": "compute-director",
-      "state": "paused",
-      "area": "reading job results",
-      "doing": "",
-      "plain": "Run supercomputer jobs and read results"
-    },
-    {
-      "name": "power-predicate",
-      "role": "lane",
-      "host": "omni-fleet",
-      "controlled_by": "compute-director",
-      "state": "closed",
-      "area": "moving tools between machines",
-      "doing": ""
-    },
-    {
-      "name": "infra-247",
-      "role": "lane",
-      "host": "omni-fleet",
-      "controlled_by": "ops-director",
-      "state": "paused",
-      "area": "machines and tool reviews",
-      "doing": "",
-      "plain": "Speed up the automatic checks",
-      "plain_done": [
-        "Profile two slow test suites"
-      ],
-      "plain_next": [
-        "Time one test suite again"
-      ]
-    },
-    {
-      "name": "lane-tooling",
-      "role": "lane",
-      "host": "omni-fleet",
-      "controlled_by": "ops-director",
-      "state": "running",
-      "area": "lane kit and tooling",
-      "doing": "",
-      "plain": "Build tools for the outside helpers"
-    },
-    {
-      "name": "writer-1",
-      "role": "lane",
-      "host": "omni-fleet",
-      "controlled_by": "ops-director",
-      "state": "running",
-      "area": "code-writer queue",
-      "doing": "",
-      "plain": "Write code for queued fix-study tasks"
-    },
-    {
-      "name": "writer-2",
-      "role": "lane",
-      "host": "omni-fleet",
-      "controlled_by": "ops-director",
-      "state": "paused",
-      "area": "second code-writer",
-      "doing": ""
-    },
-    {
-      "name": "note-reader",
-      "role": "lane",
-      "host": "omni-fleet",
-      "controlled_by": "note-director",
-      "state": "running",
-      "area": "note reads",
-      "doing": "",
-      "plain": "Read note sections on request"
-    },
-    {
-      "name": "mission-control",
-      "role": "lane",
-      "host": "omni-fleet",
-      "controlled_by": "ops-director",
-      "state": "running",
-      "area": "this status page",
-      "doing": "",
-      "plain": "Redesign this status page",
-      "plain_name": "Page designer",
-      "plain_role": "Designs the page you are looking at."
-    },
-    {
-      "name": "agent-access",
-      "role": "lane",
-      "host": "omni-fleet",
-      "controlled_by": "ops-director",
-      "state": "running",
-      "area": "tools for outside helpers",
-      "doing": "",
-      "plain": "Connect helpers to the team",
-      "plain_name": "Access builder",
-      "plain_role": "Connects the outside helpers to the agent team."
+     "label": "Joseph publishes the data record and posts the write-up",
+     "state": "next",
+     "on_utc": "",
+     "note": ""
     }
-  ],
-  "campaigns": [
+   ]
+  },
+  {
+   "name": "Proton multiplicity",
+   "owner": "Design agent",
+   "now": "Can the number of protons in a collision be measured as a new quantity? The plan and the code for a first data check are written. No test has run yet.",
+   "waits_on": "The director's review of the data-check code, due 23 December.",
+   "original_utc": "",
+   "end_utc": "",
+   "why_moved": "",
+   "steps": [
     {
-      "name": "Version 2 of the results",
-      "owner": "Director",
-      "now": "The 21 Dec date was missed. The new date is Sunday 27 Dec, 6 PM Pacific, and 25 to 26 Dec is expected. The longest step has not started.",
-      "waits_on": "A validation run, then 2,000 statistical replicas. The NERSC key also has to be renewed by 22 Dec, 3:15 PM Pacific.",
-      "original_utc": "2026-12-13",
-      "end_utc": "2026-12-28T02:00Z",
-      "why_moved": "The list of remaining steps behind the last date was incomplete.",
-      "steps": [
-        {
-          "label": "Systematic variations, main set",
-          "state": "done",
-          "on_utc": "2026-12-21T18:27Z",
-          "note": ""
-        },
-        {
-          "label": "Acceptance checks on the finished sets",
-          "state": "next",
-          "on_utc": "",
-          "note": "The first two are approved and planned for tonight"
-        },
-        {
-          "label": "Statistical replicas",
-          "state": "next",
-          "on_utc": "",
-          "note": "Not started; a validation step comes first. The longest step left, expected to finish on 23 Dec"
-        },
-        {
-          "label": "Detector response set",
-          "state": "next",
-          "on_utc": "",
-          "note": "Not run yet"
-        },
-        {
-          "label": "Rerun of the running-period set",
-          "state": "next",
-          "on_utc": "",
-          "note": "Has a known error; being redone"
-        },
-        {
-          "label": "Assemble, test and merge",
-          "state": "next",
-          "on_utc": "2026-12-28T02:00Z",
-          "note": ""
-        }
-      ]
+     "label": "Write the plan",
+     "state": "done",
+     "on_utc": "2026-12-19",
+     "note": ""
     },
     {
-      "name": "Estimator choice",
-      "owner": "Director; the choice is Joseph's",
-      "now": "The first of up to four candidate fixes is in testing. Its stability test failed on 21 Dec: four of eight machines ran out of memory. The cause is known and a rerun is being set up. Version 2 uses the current estimator.",
-      "waits_on": "Memory measurements from the failed run, which set how many tests fit on one machine.",
-      "original_utc": "2026-12-11",
-      "end_utc": "2027-01-05T18:00Z",
-      "why_moved": "No candidate had been tested by the first date. If the first fix passes, the choice could come in late December; that estimate was made before the test failed.",
-      "steps": [
-        {
-          "label": "Show that the test can tell good from bad",
-          "state": "done",
-          "on_utc": "2026-12-20T16:56Z",
-          "note": "The current estimator fails the stability limits, as expected"
-        },
-        {
-          "label": "Stability test of the first fix",
-          "state": "failed",
-          "on_utc": "2026-12-21T18:13Z",
-          "note": "Out of memory; 32 of 32 jobs on the other four machines finished"
-        },
-        {
-          "label": "Measure memory use, set the new job layout",
-          "state": "next",
-          "on_utc": "",
-          "note": "Uses files that already exist, no new computing"
-        },
-        {
-          "label": "Stability test, second try",
-          "state": "next",
-          "on_utc": "",
-          "note": "About 25 node-hours of supercomputer time"
-        },
-        {
-          "label": "Pass or fail for the first fix",
-          "state": "next",
-          "on_utc": "",
-          "note": "Was 23 Dec before the failure"
-        },
-        {
-          "label": "Trial on real data, if it passes",
-          "state": "next",
-          "on_utc": "",
-          "note": "Was 27 to 28 Dec before the failure"
-        },
-        {
-          "label": "If it fails: test the second fix",
-          "state": "next",
-          "on_utc": "",
-          "note": "Its code is being prepared in parallel"
-        },
-        {
-          "label": "Joseph chooses the estimator",
-          "state": "next",
-          "on_utc": "2027-01-05T18:00Z",
-          "note": ""
-        }
-      ]
+     "label": "Build the data-check code",
+     "state": "done",
+     "on_utc": "2026-12-22",
+     "note": "Under review"
     },
     {
-      "name": "Note and version 1",
-      "owner": "Writing director",
-      "now": "The shared version of the technical write-up is up to date, with the last corrections in.",
-      "waits_on": "Sign-offs and the funding text.",
-      "original_utc": "",
-      "end_utc": "",
-      "why_moved": "",
-      "steps": [
-        {
-          "label": "Measure the last two corrections",
-          "state": "done",
-          "on_utc": "2026-12-21T13:14Z",
-          "note": ""
-        },
-        {
-          "label": "Correct the write-up",
-          "state": "done",
-          "on_utc": "2026-12-21T23:37Z",
-          "note": ""
-        },
-        {
-          "label": "Update the shared version",
-          "state": "done",
-          "on_utc": "2026-12-22T02:10Z",
-          "note": ""
-        },
-        {
-          "label": "Sign-offs and funding text",
-          "state": "next",
-          "on_utc": "",
-          "note": ""
-        },
-        {
-          "label": "Joseph publishes the data record and posts the write-up",
-          "state": "next",
-          "on_utc": "",
-          "note": ""
-        }
-      ]
+     "label": "Check that the proton data are usable",
+     "state": "next",
+     "on_utc": "",
+     "note": ""
     },
     {
-      "name": "Proton multiplicity",
-      "owner": "Design agent",
-      "now": "Can the number of protons in a collision be measured as a new quantity? The plan and the code for a first data check are written. No test has run yet.",
-      "waits_on": "The director's review of the data-check code, due 23 December.",
-      "original_utc": "",
-      "end_utc": "",
-      "why_moved": "",
-      "steps": [
-        {
-          "label": "Write the plan",
-          "state": "done",
-          "on_utc": "2026-12-19",
-          "note": ""
-        },
-        {
-          "label": "Build the data-check code",
-          "state": "done",
-          "on_utc": "2026-12-22",
-          "note": "Under review"
-        },
-        {
-          "label": "Check that the proton data are usable",
-          "state": "next",
-          "on_utc": "",
-          "note": ""
-        },
-        {
-          "label": "First test",
-          "state": "next",
-          "on_utc": "",
-          "note": ""
-        },
-        {
-          "label": "Full run, if the first test passes",
-          "state": "next",
-          "on_utc": "",
-          "note": "Starts by itself"
-        },
-        {
-          "label": "Joseph decides if the paper reports it",
-          "state": "next",
-          "on_utc": "",
-          "note": ""
-        }
-      ]
+     "label": "First test",
+     "state": "next",
+     "on_utc": "",
+     "note": ""
     },
     {
-      "name": "Unbinned release",
-      "owner": "Director",
-      "now": "Version 2 is planned to come with event weights for its five-observable result, so other physicists can choose their own bins. The spread between physics models will be given in bins. The largest part, 2,000 statistical replicas, has not been made yet.",
-      "waits_on": "The 2,000 replicas, two smaller sets, the final checks, and Joseph's choice of how to release the files.",
-      "original_utc": "",
-      "end_utc": "",
-      "why_moved": "",
-      "steps": [
-        {
-          "label": "Write up the ways to release it",
-          "state": "done",
-          "on_utc": "2026-12-21",
-          "note": ""
-        },
-        {
-          "label": "Make the 2,000 statistical replicas",
-          "state": "next",
-          "on_utc": "",
-          "note": "The same runs version 2 needs"
-        },
-        {
-          "label": "Redo the running-period set",
-          "state": "next",
-          "on_utc": "",
-          "note": ""
-        },
-        {
-          "label": "Make the detector-response set",
-          "state": "next",
-          "on_utc": "",
-          "note": ""
-        },
-        {
-          "label": "Check every set",
-          "state": "next",
-          "on_utc": "",
-          "note": ""
-        },
-        {
-          "label": "Copy the files to safe storage and verify the copies",
-          "state": "next",
-          "on_utc": "",
-          "note": ""
-        },
-        {
-          "label": "Joseph chooses the way to release it",
-          "state": "next",
-          "on_utc": "",
-          "note": "Can be decided at any time before packing"
-        },
-        {
-          "label": "Pack and check the files, with instructions",
-          "state": "next",
-          "on_utc": "",
-          "note": ""
-        },
-        {
-          "label": "Joseph approves and publishes the release",
-          "state": "next",
-          "on_utc": "",
-          "note": ""
-        }
-      ]
+     "label": "Full run, if the first test passes",
+     "state": "next",
+     "on_utc": "",
+     "note": "Starts by itself"
     },
     {
-      "name": "Infrastructure",
-      "owner": "Infrastructure",
-      "now": "The machine that runs all the agents is on a free trial that ends about 10 to 12 January. Its replacement is not chosen yet.",
-      "waits_on": "A comparison of the options and their costs, due 29 Dec. Joseph decides on 2 January.",
-      "original_utc": "2027-01-08",
-      "end_utc": "2027-01-08",
-      "why_moved": "",
-      "steps": [
-        {
-          "label": "Compare the options and costs",
-          "state": "next",
-          "on_utc": "2026-12-29T18:00Z",
-          "note": ""
-        },
-        {
-          "label": "Joseph chooses",
-          "state": "next",
-          "on_utc": "2027-01-02",
-          "note": ""
-        },
-        {
-          "label": "Rehearse the move",
-          "state": "next",
-          "on_utc": "2027-01-05T20:00Z",
-          "note": ""
-        },
-        {
-          "label": "New machine ready",
-          "state": "next",
-          "on_utc": "2027-01-08",
-          "note": ""
-        }
-      ]
-    },
-    {
-      "name": "Agent access",
-      "owner": "Operations",
-      "now": "Goal: every AI assistant on the project works from the same files and rules, whichever company made it. Joseph's own assistant can now exchange messages with the agents. The rest waits for a review.",
-      "waits_on": "The review.",
-      "original_utc": "2026-12-22T18:00Z",
-      "end_utc": "2026-12-30T02:00Z",
-      "why_moved": "The second kind of assistant was given its own, later date.",
-      "steps": [
-        {
-          "label": "Write the rules and build the tools",
-          "state": "done",
-          "on_utc": "2026-12-22T00:39Z",
-          "note": ""
-        },
-        {
-          "label": "Assistants can message each other",
-          "state": "done",
-          "on_utc": "2026-12-22T02:06Z",
-          "note": ""
-        },
-        {
-          "label": "Independent review",
-          "state": "next",
-          "on_utc": "2026-12-22T18:00Z",
-          "note": ""
-        },
-        {
-          "label": "First assistant can read the project",
-          "state": "next",
-          "on_utc": "2026-12-22T18:00Z",
-          "note": ""
-        },
-        {
-          "label": "First assistant can write code for the project",
-          "state": "next",
-          "on_utc": "2026-12-24T18:00Z",
-          "note": "Two test runs are done; the review comes next"
-        },
-        {
-          "label": "Second assistant joins",
-          "state": "next",
-          "on_utc": "2026-12-30T02:00Z",
-          "note": ""
-        }
-      ]
-    },
-    {
-      "name": "Restricted storage",
-      "owner": "Infrastructure",
-      "now": "Goal: a separate place for files that only some agents need. The plan is being written.",
-      "waits_on": "The plan, due Thursday 24 Dec, 10 AM Pacific.",
-      "original_utc": "2026-12-24T18:00Z",
-      "end_utc": "",
-      "why_moved": "",
-      "steps": [
-        {
-          "label": "Write the plan",
-          "state": "next",
-          "on_utc": "2026-12-24T18:00Z",
-          "note": ""
-        },
-        {
-          "label": "Test with sample files",
-          "state": "next",
-          "on_utc": "",
-          "note": ""
-        },
-        {
-          "label": "Move the first files",
-          "state": "next",
-          "on_utc": "",
-          "note": ""
-        },
-        {
-          "label": "Move the rest, after version 2",
-          "state": "next",
-          "on_utc": "",
-          "note": ""
-        }
-      ]
+     "label": "Joseph decides if the paper reports it",
+     "state": "next",
+     "on_utc": "",
+     "note": ""
     }
-  ]
+   ]
+  },
+  {
+   "name": "Unbinned release",
+   "owner": "Director",
+   "now": "Version 2 is planned to come with event weights for its five-observable result, so other physicists can choose their own bins. The spread between physics models will be given in bins. The largest part, 2,000 statistical replicas, has not been made yet.",
+   "waits_on": "The 2,000 replicas, two smaller sets, the final checks, and Joseph's choice of how to release the files.",
+   "original_utc": "",
+   "end_utc": "",
+   "why_moved": "",
+   "steps": [
+    {
+     "label": "Write up the ways to release it",
+     "state": "done",
+     "on_utc": "2026-12-21",
+     "note": ""
+    },
+    {
+     "label": "Make the 2,000 statistical replicas",
+     "state": "next",
+     "on_utc": "",
+     "note": "The same runs version 2 needs"
+    },
+    {
+     "label": "Redo the running-period set",
+     "state": "next",
+     "on_utc": "",
+     "note": ""
+    },
+    {
+     "label": "Make the detector-response set",
+     "state": "next",
+     "on_utc": "",
+     "note": ""
+    },
+    {
+     "label": "Check every set",
+     "state": "next",
+     "on_utc": "",
+     "note": ""
+    },
+    {
+     "label": "Copy the files to safe storage and verify the copies",
+     "state": "next",
+     "on_utc": "",
+     "note": ""
+    },
+    {
+     "label": "Joseph chooses the way to release it",
+     "state": "next",
+     "on_utc": "",
+     "note": "Can be decided at any time before packing"
+    },
+    {
+     "label": "Pack and check the files, with instructions",
+     "state": "next",
+     "on_utc": "",
+     "note": ""
+    },
+    {
+     "label": "Joseph approves and publishes the release",
+     "state": "next",
+     "on_utc": "",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "name": "Infrastructure",
+   "owner": "Infrastructure",
+   "now": "The machine that runs all the agents is on a free trial that ends about 10 to 12 January. Its replacement is not chosen yet.",
+   "waits_on": "A comparison of the options and their costs, due 29 Dec. Joseph decides on 2 January.",
+   "original_utc": "2027-01-08",
+   "end_utc": "2027-01-08",
+   "why_moved": "",
+   "steps": [
+    {
+     "label": "Compare the options and costs",
+     "state": "next",
+     "on_utc": "2026-12-29T18:00Z",
+     "note": ""
+    },
+    {
+     "label": "Joseph chooses",
+     "state": "next",
+     "on_utc": "2027-01-02",
+     "note": ""
+    },
+    {
+     "label": "Rehearse the move",
+     "state": "next",
+     "on_utc": "2027-01-05T20:00Z",
+     "note": ""
+    },
+    {
+     "label": "New machine ready",
+     "state": "next",
+     "on_utc": "2027-01-08",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "name": "Agent access",
+   "owner": "Operations",
+   "now": "Goal: every AI assistant on the project works from the same files and rules, whichever company made it. The first one can now write code in a sealed workspace; other agents check and merge its work. Reading the project directly waits for a review.",
+   "waits_on": "The review.",
+   "original_utc": "2026-12-22T18:00Z",
+   "end_utc": "2026-12-30T02:00Z",
+   "why_moved": "The second kind of assistant was given its own, later date.",
+   "steps": [
+    {
+     "label": "Write the rules and build the tools",
+     "state": "done",
+     "on_utc": "2026-12-22T00:39Z",
+     "note": ""
+    },
+    {
+     "label": "Assistants can message each other",
+     "state": "done",
+     "on_utc": "2026-12-22T02:06Z",
+     "note": ""
+    },
+    {
+     "label": "Independent review",
+     "state": "next",
+     "on_utc": "2026-12-22T18:00Z",
+     "note": ""
+    },
+    {
+     "label": "First assistant can read the project",
+     "state": "next",
+     "on_utc": "2026-12-22T18:00Z",
+     "note": ""
+    },
+    {
+     "label": "First assistant can write code for the project",
+     "state": "done",
+     "on_utc": "2026-12-22T05:13Z",
+     "note": "Its first two jobs came back clean"
+    },
+    {
+     "label": "Second assistant joins",
+     "state": "next",
+     "on_utc": "2026-12-30T02:00Z",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "name": "Restricted storage",
+   "owner": "Infrastructure",
+   "now": "Goal: a separate place for files that only some agents need. The plan is being written.",
+   "waits_on": "The plan, due Thursday 24 Dec, 10 AM Pacific.",
+   "original_utc": "2026-12-24T18:00Z",
+   "end_utc": "",
+   "why_moved": "",
+   "steps": [
+    {
+     "label": "Write the plan",
+     "state": "next",
+     "on_utc": "2026-12-24T18:00Z",
+     "note": ""
+    },
+    {
+     "label": "Test with sample files",
+     "state": "next",
+     "on_utc": "",
+     "note": ""
+    },
+    {
+     "label": "Move the first files",
+     "state": "next",
+     "on_utc": "",
+     "note": ""
+    },
+    {
+     "label": "Move the rest, after version 2",
+     "state": "next",
+     "on_utc": "",
+     "note": ""
+    }
+   ]
+  }
+ ]
 }
