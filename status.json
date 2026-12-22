@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-22T11:25:39Z",
+ "heartbeat_utc": "2026-12-22T12:01:54Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -60,9 +60,9 @@
   {
    "label": "Energy: two finished sets of results checked",
    "original_utc": "2026-12-22T23:00Z",
-   "estimate_utc": "2026-12-23T22:00Z",
+   "estimate_utc": "2026-12-22T11:36Z",
    "estimate_note": "",
-   "done_utc": "",
+   "done_utc": "2026-12-22T11:36Z",
    "joseph": false,
    "plain": "Two energy result sets checked"
   },
@@ -93,8 +93,8 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 5,
-    "memory": 4,
+    "busy": 4,
+    "memory": 9,
     "flow": 4
    }
   },
@@ -116,7 +116,7 @@
    ],
    "activity": {
     "busy": 4,
-    "memory": 7,
+    "memory": 10,
     "flow": 4
    }
   },
@@ -130,9 +130,9 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 5,
-    "flow": 2
+    "flow": 1
    }
   },
   {
@@ -146,8 +146,8 @@
    "plain": "Prepare supercomputer safety checks",
    "activity": {
     "busy": 3,
-    "memory": 7,
-    "flow": 3
+    "memory": 5,
+    "flow": 4
    }
   },
   {
@@ -161,7 +161,7 @@
    "plain": "Package a physics-model probe",
    "activity": {
     "busy": 3,
-    "memory": 4,
+    "memory": 6,
     "flow": 2
    }
   },
@@ -184,9 +184,9 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 4,
-    "memory": 7,
-    "flow": 4
+    "busy": 2,
+    "memory": 8,
+    "flow": 2
    }
   },
   {
@@ -199,8 +199,8 @@
    "doing": "",
    "plain": "Finish a data-package update",
    "activity": {
-    "busy": 3,
-    "memory": 7,
+    "busy": 2,
+    "memory": 9,
     "flow": 3
    }
   },
@@ -283,9 +283,9 @@
    "doing": "",
    "plain": "Test a new checking script",
    "activity": {
-    "busy": 2,
-    "memory": 9,
-    "flow": 3
+    "busy": 3,
+    "memory": 5,
+    "flow": 4
    }
   },
   {
@@ -298,9 +298,9 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 4,
-    "memory": 5,
-    "flow": 4
+    "busy": 3,
+    "memory": 8,
+    "flow": 3
    }
   },
   {
@@ -346,9 +346,9 @@
    "doing": "",
    "plain": "Run supercomputer jobs and read results",
    "activity": {
-    "busy": 4,
+    "busy": 5,
     "memory": 6,
-    "flow": 3
+    "flow": 4
    }
   },
   {
@@ -377,7 +377,7 @@
    ],
    "activity": {
     "busy": 1,
-    "memory": 6,
+    "memory": 7,
     "flow": 1
    }
   },
@@ -449,9 +449,9 @@
    "plain_name": "Access builder",
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 5,
-    "flow": 2
+    "flow": 0
    }
   }
  ],
@@ -459,8 +459,8 @@
   {
    "name": "Version 2 of the results",
    "owner": "Director",
-   "now": "The 21 Dec date was missed. The new date is Sunday 27 Dec, 6 PM Pacific, and 25 to 26 Dec is expected. The longest step has not started.",
-   "waits_on": "A validation run, then 2,000 statistical replicas. The NERSC key also has to be renewed by 22 Dec, 3:15 PM Pacific.",
+   "now": "The 21 Dec date was missed. The new date is Sunday 27 Dec, 6 PM Pacific, and 25 to 26 Dec is expected. The first 50 of 2,000 statistical replicas are made and checked.",
+   "waits_on": "Tests of the code that starts the other 1,950 replicas, and a validation run tonight. The NERSC key also has to be renewed by 22 Dec, 3:15 PM Pacific.",
    "original_utc": "2026-12-13",
    "end_utc": "2026-12-28T02:00Z",
    "why_moved": "The list of remaining steps behind the last date was incomplete.",
@@ -473,15 +473,15 @@
     },
     {
      "label": "Acceptance checks on the finished sets",
-     "state": "next",
+     "state": "running",
      "on_utc": "",
-     "note": "The first two are approved and planned for tonight"
+     "note": "Three sets passed on 22 Dec. One more is planned for this morning"
     },
     {
      "label": "Statistical replicas",
-     "state": "next",
+     "state": "running",
      "on_utc": "",
-     "note": "Not started; a validation step comes first. The longest step left, expected to finish on 23 Dec"
+     "note": "50 of 2,000 made and checked. The rest run in three batches. The longest step left, expected to finish on 23 Dec"
     },
     {
      "label": "Detector response set",
@@ -606,17 +606,17 @@
   {
    "name": "Energy result",
    "owner": "Energy agent",
-   "now": "Redoing the energy inputs with the correct pion mass. The first of two finished sets of results passed its check on 22 Dec, with nothing missing. The check of the second set has been sent to the supercomputer.",
-   "waits_on": "The second check. After that, a software check and the last three of four batches of repeat runs.",
+   "now": "Redoing the energy inputs with the correct pion mass. Both finished sets of results passed their checks on 22 Dec, with nothing missing.",
+   "waits_on": "A software check, and the last three of four batches of repeat runs.",
    "original_utc": "",
    "end_utc": "",
-   "why_moved": "The first check stopped at setup on 22 Dec, because of a fault in our own script, and was repeated. The software check moved from 22 Dec to 23 Dec: it waits on a safety check and an approval.",
+   "why_moved": "The software check moved from 22 Dec to 23 Dec: it waits on a safety check and an approval.",
    "steps": [
     {
      "label": "Check two finished sets of results",
-     "state": "running",
-     "on_utc": "2026-12-23T22:00Z",
-     "note": "The first set passed on 22 Dec. The second check is sent"
+     "state": "done",
+     "on_utc": "2026-12-22T11:36Z",
+     "note": "Both sets passed"
     },
     {
      "label": "Check the installed software",
@@ -688,8 +688,8 @@
   {
    "name": "Unbinned release",
    "owner": "Director",
-   "now": "Version 2 is planned to come with event weights for its five-observable result, so other physicists can choose their own bins. The spread between physics models will be given in bins. The largest part, 2,000 statistical replicas, has not been made yet.",
-   "waits_on": "The 2,000 replicas, two smaller sets, the final checks, and Joseph's choice of how to release the files.",
+   "now": "Version 2 is planned to come with event weights for its five-observable result, so other physicists can choose their own bins. The spread between physics models will be given in bins. The largest part is 2,000 statistical replicas; the first 50 are checked.",
+   "waits_on": "The other 1,950 replicas, two smaller sets, the final checks, and Joseph's choice of how to release the files.",
    "original_utc": "",
    "end_utc": "",
    "why_moved": "",
@@ -702,9 +702,9 @@
     },
     {
      "label": "Make the 2,000 statistical replicas",
-     "state": "next",
+     "state": "running",
      "on_utc": "",
-     "note": "The same runs version 2 needs"
+     "note": "50 made and checked. The same runs version 2 needs"
     },
     {
      "label": "Redo the running-period set",
