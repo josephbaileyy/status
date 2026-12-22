@@ -112,6 +112,7 @@ def build(args):
     </div>
     <div id="running-s"><h2>Running now</h2><div id="running"></div></div>
     <div id="usage-s"><h2>Accounts <small id="usage-age"></small></h2><div id="usage"></div></div>
+    <div id="agent-usage-s" hidden><details><summary>Agent usage <small id="agent-age"></small></summary><div id="agent-usage"></div></details></div>
     <div id="health-s"><h2>Health</h2><div id="health"></div></div>
     <div id="details-panel"><details id="more"><summary>Work log</summary><div id="more-body"></div></details></div>''')
     link, = re.findall(r'<link rel="stylesheet" href="sky.css\?v=[^"]+" />', html)

@@ -9,7 +9,7 @@ function createOwner() {
   window.__statusErrors = [];
   if (!PRIVATE_MODE) {
     document.body.classList.remove("owner-locked");
-    for (const id of ["lock", "attention", "running-s", "usage-s", "health-s", "details-panel"]) $(id).remove();
+    for (const id of ["lock", "attention", "running-s", "usage-s", "agent-usage-s", "health-s", "details-panel"]) $(id).remove();
     return null;
   }
   var pub = null, priv = null, privChecked = false, autoTried = false;
@@ -158,71 +158,181 @@ function createOwner() {
   }
 
   /* ---------- 5b. usage meters (private): bar = % used; line = even pace to 100% at the reset ---------- */
+  function resetMs(m) {
+    return Date.parse(str(m.resets_utc).replace(/(T\d\d:\d\d)$/, "$1Z"));
+  }
+  function at(ms) { return show(when(new Date(ms).toISOString().slice(0, 16) + "Z")); }
+  function meter(m, projection, now) {
+    // A limit that has reset since the reading is unknown until the next one.
+    const reset = resetMs(m), used = reset < now ? null : m.used_pct;
+    const cap = projection?.n >= 3 ? Date.parse(projection.caps_utc) : NaN;
+    const pace = m.window_s > 0 && Number.isFinite(reset)
+      ? Math.max(0, Math.min(100, 100 - (reset - now) / (10 * m.window_s))) : null;
+    const full = used >= 100;
+    const ahead = pace != null && used > pace + 2;
+    const warning = reset < now ? 0 : full ? 3 : cap < reset - 1800000 ? 2 : 0;
+    return { used, reset, cap, pace, warning, color: full ? " full" : ahead ? " ahead" : "" };
+  }
+  function meterBar(m, detailed) {
+    const bar = el("div", "u-track");
+    if (!Number.isFinite(m?.used)) return bar;
+    const fill = el("div", "u-fill" + m.color);
+    fill.style.width = Math.max(0, Math.min(100, m.used)) + "%";
+    bar.appendChild(fill);
+    bar.title = Math.round(m.used) + "% used";
+    if (detailed && m.pace != null) {
+      const line = el("div", "u-pace");
+      line.style.left = m.pace + "%";
+      line.title = "Even pace · " + Math.round(m.pace) + "% used";
+      bar.appendChild(line);
+    }
+    return bar;
+  }
+  function percent(m) {
+    return Number.isFinite(m?.used) ? Math.round(m.used) + "%" : "—";
+  }
+  function limitKeys(values) {
+    return values.geminiSession || values.geminiWeekly ? ["geminiSession", "geminiWeekly"] : ["session", "weekly"];
+  }
   function renderUsage() {
-    var s = $("usage-s"), box = $("usage"); box.textContent = "";
-    var a = priv && priv.accounts; s.hidden = !(a && a.meters); if (s.hidden) return;
-    $("usage-age").textContent = "snapshot " + ago(a.written_utc);
-    var proj = {}; (Array.isArray(a.projections) ? a.projections : []).forEach(function (x) { proj[x.account + "\u0000" + x.meter] = x; });
-    var now = Date.now(), grid = el("div", "u-grid");
-    var NAMES = { geminiSession: "Gemini 5h", geminiWeekly: "Gemini wk", nonGeminiSession: "other 5h", nonGeminiWeekly: "other wk", session: "5-hour", weekly: "weekly", fable: "Fable wk" };
-    accountRows(a, proj, NAMES, now).forEach(function (r) { box.appendChild(r); });
-    var all = fold("meters", "fold", "Every meter"), inner = el("div"); all.appendChild(inner); inner.appendChild(grid); box.appendChild(all);
-    Object.keys(a.meters).forEach(function (acct) {
-      var g = el("div"); grid.appendChild(g); g.appendChild(el("div", "u-acct", acct));
-      var ms = a.meters[acct];
-      Object.keys(ms).forEach(function (k) {
-        var m = ms[k], u = m.used_pct, p = proj[acct + "\u0000" + k];
-        var rs = m.resets_utc ? Date.parse(String(m.resets_utc).replace(/(T\d\d:\d\d)$/, "$1Z")) : NaN;
-        var pace = null;
-        if (typeof m.window_s === "number" && m.window_s > 0 && !isNaN(rs)) pace = Math.max(0, Math.min(100, 100 * (now - (rs - m.window_s * 1000)) / (m.window_s * 1000)));
-        var row = el("div", "u-row"), nm = el("div", "u-name", NAMES[k] || k); nm.title = k; row.appendChild(nm);
-        var left = u == null ? null : Math.max(0, Math.min(100, 100 - u)), evenLeft = pace == null ? null : 100 - pace;
-        var tr = el("div", "u-track"), f = el("div", "u-fill" + (u != null && u >= 100 ? " full" : (left != null && evenLeft != null && left < evenLeft - 2 ? " ahead" : "")));
-        f.style.width = (left == null ? 0 : left) + "%"; tr.appendChild(f);
-        if (evenLeft != null) { var mk = el("div", "u-pace"); mk.style.left = evenLeft + "%"; mk.title = "even pace: " + Math.round(evenLeft) + "% left by now"; tr.appendChild(mk); }
-        tr.title = (left == null ? "?" : Math.round(left) + "% left") + (evenLeft != null ? " · even pace " + Math.round(evenLeft) + "% left" : "");
-        row.appendChild(tr); row.appendChild(el("div", "u-pct", left == null ? "?" : Math.round(left) + "% left"));
-        var sub = [];
-        if (!isNaN(rs)) sub.push("resets " + show(when(new Date(rs).toISOString().slice(0, 16) + "Z")));
-        if (p && p.n >= 3) {
-          if (p.caps_utc) sub.push("runs out " + show(when(p.caps_utc)) + " (recent pace)");
-          else if (p.pace_pp_h > 0) sub.push("~" + Math.max(0, Math.round(100 - p.at_reset_pct)) + "% left at reset (recent pace)");
-        }
-        if (sub.length) row.appendChild(el("div", "u-sub", sub.join(" · ")));
-        g.appendChild(row);
-      });
-    });
-    var cr = a.credits && typeof a.credits === "object" ? a.credits : {}, cs = [];
-    Object.keys(cr).forEach(function (x) { Object.keys(cr[x]).forEach(function (k) { if (cr[x][k] > 0) cs.push(x + " " + cr[x][k]); }); });
-    inner.appendChild(el("div", "u-key", "Bar: what is left. Line: what would be left now at an even pace to zero at the reset. Amber: the bar is more than 2 points short of its line, i.e. used faster than even pace so far. \u201cRecent pace\u201d projects the last ~3 hours (shown once there are 3+ readings)." + (cs.length ? " Limit-reset credits: " + cs.join(", ") + "." : "")));
+    const box = $("usage"), a = priv.accounts;
+    box.replaceChildren();
+    $("usage-s").hidden = !a?.meters;
+    if (!a?.meters) return;
+    $("usage-age").textContent = ago(a.written_utc);
+    const names = { geminiSession: "Gemini 5h", geminiWeekly: "Gemini weekly", nonGeminiSession: "Other 5h",
+      nonGeminiWeekly: "Other weekly", session: "5-hour", weekly: "Weekly", fable: "Fable weekly" };
+    const now = Date.now(), projections = a.projections || [];
+    const accounts = Object.entries(a.meters).map(([account, values]) => {
+      const meters = new Map();
+      let worst;
+      for (const [key, value] of Object.entries(values)) {
+        if (!value) continue;
+        const p = projections.find(x => x.account === account && x.meter === key);
+        const m = meter(value, p, now);
+        meters.set(key, m);
+        if (m.warning && (!worst || m.warning > worst.warning ||
+            (m.warning === worst.warning && m.cap < worst.cap))) worst = { ...m, name: names[key] || key };
+      }
+      return { account, meters, worst, severity: worst?.warning || 0 };
+    }).sort((x, y) => y.severity - x.severity || x.worst?.cap - y.worst?.cap);
+    const head = el("div", "ac ac-head");
+    for (const title of ["Account", "5-hour used", "Weekly used"]) head.appendChild(el("span", null, title));
+    box.appendChild(head);
+    const all = fold("meters", "fold", "Every meter");
+    for (const { account, meters, worst, severity } of accounts) {
+      const row = el("div", "ac sev" + severity);
+      row.appendChild(el("span", "ac-n", account));
+      for (const key of limitKeys(a.meters[account])) {
+        const m = meters.get(key), cell = el("div", "ac-meter");
+        if (Number.isFinite(m?.used)) cell.appendChild(meterBar(m, false));
+        cell.appendChild(el("span", "u-pct", percent(m)));
+        row.appendChild(cell);
+      }
+      if (worst) {
+        const message = (severity === 3 ? "out now" : worst.cap < now ? "may be out" : "runs out " + at(worst.cap)) +
+          (Number.isFinite(worst.reset) ? ", back " + at(worst.reset) : "");
+        row.appendChild(el("div", "ac-v", worst.name + " · " + message));
+      }
+      box.appendChild(row);
+      all.appendChild(el("div", "u-acct", account));
+      for (const [key, m] of meters) {
+        const line = el("div", "u-row");
+        line.append(el("span", "u-name", names[key] || key), meterBar(m, true),
+          el("span", "u-pct", percent(m) + (Number.isFinite(m.used) ? " used" : "")));
+        if (Number.isFinite(m.reset)) line.appendChild(el("div", "u-sub", "Resets " + at(m.reset)));
+        all.appendChild(line);
+      }
+    }
+    const credits = [];
+    for (const [name, entries] of Object.entries(a.credits || {}))
+      for (const value of Object.values(entries)) if (value > 0) credits.push(name + " " + value);
+    all.appendChild(el("div", "u-key", "Bars show usage. The line marks an even pace to reset. Amber means more than two percentage points ahead. Red means the limit is used up." +
+      (credits.length ? " Limit-reset credits · " + credits.join(", ") : "")));
+    box.appendChild(all);
   }
 
-  // One row per account, the account that stops work soonest first. The meter shown is the one that costs the most waiting.
-  function resetMs(m) { return m.resets_utc ? Date.parse(String(m.resets_utc).replace(/(T\d\d:\d\d)$/, "$1Z")) : NaN; }
-  function at(ms) { return show(when(new Date(ms).toISOString().slice(0, 16) + "Z")); }
-  function accountRows(a, proj, NAMES, now) {
-    return Object.keys(a.meters).map(function (acct) {
-      var best = null;
-      Object.keys(a.meters[acct]).forEach(function (k) {
-        var m = a.meters[acct][k], u = m.used_pct, rs = resetMs(m), p = proj[acct + "\u0000" + k], cap = p && p.n >= 3 && p.caps_utc ? Date.parse(p.caps_utc) : NaN;
-        var o = { left: u == null ? null : Math.max(0, 100 - u), sev: 0, wait: 0, stop: Infinity, text: "" }, nm = (NAMES[k] || k).replace("5-hour", "5-hour limit").replace("weekly", "weekly limit").replace(/ (wk|5h)$/, function (x) { return x === " wk" ? " weekly limit" : " 5-hour limit"; });
-        if (rs < now) o.text = "The " + nm + " has reset since this reading";
-        else if (u != null && u >= 100) { o.sev = 3; o.wait = rs - now || 1; o.stop = now; o.text = "Out now, back " + (isNaN(rs) ? "at an unknown time" : at(rs)) + " (" + nm + ")"; }
-        else if (cap < rs - 1800000) {  // stops of under 30 minutes are not worth a warning
-          o.sev = 2; o.wait = rs - Math.max(cap, now); o.stop = cap;
-          o.text = "The " + nm + (cap < now ? " may already be used up" : " runs out " + at(cap)) + " at the recent pace, resets " + at(rs);
-        }
-        else o.text = (p && p.n >= 3 ? "Lasts at the recent pace; the " : "The ") + nm + (isNaN(rs) ? " has no reset time" : " resets " + at(rs));
-        var low = best && best.sev === 0 && o.sev === 0 && o.left != null && (best.left == null || o.left < best.left);
-        if (!best || o.sev > best.sev || (o.sev === best.sev && o.wait > best.wait) || low) best = o;
-      });
-      return { acct: acct, b: best };
-    }).filter(function (x) { return x.b; }).sort(function (x, y) { return y.b.sev - x.b.sev || (x.b.stop === y.b.stop ? 0 : x.b.stop - y.b.stop); }).map(function (x) {
-      var r = el("div", "ac sev" + x.b.sev), tr = el("div", "u-track"), f = el("div", "u-fill" + (x.b.sev === 2 ? " ahead" : x.b.sev === 3 ? " full" : ""));
-      f.style.width = (x.b.left == null ? 0 : x.b.left) + "%"; tr.appendChild(f);
-      r.appendChild(el("span", "ac-n", x.acct)); r.appendChild(tr); r.appendChild(el("span", "u-pct", x.b.left == null ? "?" : Math.round(x.b.left) + "% left")); r.appendChild(el("div", "ac-v", x.b.text));
-      return r;
+  const millions = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 });
+  function compact(value) {
+    if (!Number.isFinite(value)) return "—";
+    if (value < 1000) return String(value);
+    return value < 999500 ? Math.round(value / 1000) + "k" : millions.format(value);
+  }
+  function reading(lane) {
+    const u = lane?.usage;
+    if (!u || !(Date.parse(u.measured_utc) >= Date.now() - 7200000)) return null;
+    return u;
+  }
+  function metrics(u) {
+    return [u.turns_1h, u.context_tokens, u.new_tokens_1h].map(compact);
+  }
+  function contextFraction(u) {
+    if (!Number.isFinite(u.context_tokens) || !Number.isFinite(u.context_limit) || u.context_limit <= 0) return null;
+    return Math.max(0, Math.min(1, u.context_tokens / u.context_limit));
+  }
+  function mapStyle(id, hub) {
+    const u = reading(priv?.lanes?.[id]);
+    if (!u) return { dots: 0 };
+    const turns = Number.isFinite(u.turns_1h) ? Math.max(0, Math.min(100, u.turns_1h)) : null;
+    const factor = turns == null ? 1 : 0.8 + (hub ? 0.45 : 0.9) * Math.sqrt(turns / 100);
+    const tokens = u.new_tokens_1h;
+    const dots = Number.isFinite(tokens) && tokens >= 1000 ? Math.min(4, Math.floor(Math.log10(tokens)) - 2) : 0;
+    return { dots, factor, fraction: contextFraction(u) };
+  }
+  function accountBars(box, account) {
+    const accounts = priv.accounts?.meters;
+    if (!accounts || !account) return;
+    const keys = Object.keys(accounts);
+    const matches = keys.filter(k => k.endsWith(" " + account));
+    const key = keys.includes(account) ? account : matches.length === 1 ? matches[0] : null;
+    if (!key) return;
+    const values = accounts[key], line = el("div", "agent-limits");
+    limitKeys(values).forEach((k, i) => {
+      if (!Number.isFinite(values[k]?.used_pct)) return;
+      const m = meter(values[k], null, Date.now());
+      const cell = el("div", "agent-limit");
+      cell.append(el("span", null, (i ? "Weekly" : "5h") + " · " + percent(m) + " used"), meterBar(m, false));
+      line.appendChild(cell);
     });
+    if (line.childElementCount) box.appendChild(line);
+  }
+  function renderAgentUsage() {
+    const box = $("agent-usage");
+    box.replaceChildren();
+    const rows = [];
+    for (const [id, lane] of Object.entries(priv.lanes || {})) {
+      const u = reading(lane);
+      if (!u) continue;
+      const entry = pub.hierarchy.find(x => x.name === id);
+      const name = Object.hasOwn(roles, id) && !roles[id].auto ? label(id) :
+        plain(entry?.plain_name) || roles[id]?.[2] || id.replaceAll("-", " ");
+      rows.push({ name, u });
+    }
+    $("agent-usage-s").hidden = !rows.length;
+    if (!rows.length) return;
+    const newest = Math.max(...rows.map(r => Date.parse(r.u.measured_utc)));
+    $("agent-age").textContent = ago(new Date(newest).toISOString());
+    rows.sort((a, b) => (b.u.turns_1h ?? -1) - (a.u.turns_1h ?? -1) || a.name.localeCompare(b.name));
+    function table(items) {
+      const grid = el("table", "agent-stats");
+      const header = grid.createTHead().insertRow();
+      for (const title of ["Agent", "Turns/h", "Context", "New tokens/h"]) header.appendChild(el("th", null, title));
+      const body = grid.createTBody();
+      for (const { name, u } of items) {
+        const row = body.insertRow();
+        for (const value of [name, ...metrics(u)]) row.insertCell().textContent = value;
+      }
+      return grid;
+    }
+    const active = rows.filter(r => r.u.turns_1h >= 1);
+    if (active.length) box.appendChild(table(active));
+    const quiet = rows.slice(active.length);
+    if (quiet.length) {
+      const more = fold("quiet", "fold", quiet.length + (quiet.length === 1 ? " quiet agent" : " quiet agents"));
+      more.appendChild(table(quiet));
+      box.appendChild(more);
+    }
+    box.appendChild(el("p", "u-key", "New tokens: text read or written for the first time. Re-read context isn't counted."));
   }
 
   /* ---------- 5. health (private) ---------- */
@@ -279,6 +389,14 @@ function createOwner() {
   function doing(x) { var p = priv && priv.lanes && priv.lanes[x.name]; return str((p && p.doing) || x.doing); }
   function detail(x) {
     var d = el("div", "ndetail"), p = priv && priv.lanes && priv.lanes[x.name];
+    const u = reading(p);
+    if (u) {
+      const [turns, context, tokens] = metrics(u);
+      const fraction = contextFraction(u);
+      const pct = fraction == null ? "" : " (" + Math.round(fraction * 100) + "%)";
+      d.appendChild(el("p", "agent-rate", turns + " turns/h, " + context + " context" + pct + ", " + tokens + " new tokens/h"));
+    }
+    accountBars(d, p?.account);
     const work = doing(x).trim();
     const note = p && Date.now() - Date.parse(p.blurb_utc) < 172800000 && str(p.blurb).trim();
     if (work && work !== note) d.appendChild(el("p", null, work));
@@ -367,6 +485,7 @@ function createOwner() {
     section("needs", "needs", renderNeeds);
     section("jobs", "running", renderRunning);
     section("usage", "usage", renderUsage);
+    section("agent usage", "agent-usage", renderAgentUsage);
     section("health", "health", renderHealth);
     section("more", "more-body", renderMore);
     $("details-panel").hidden = !$("more-body").childElementCount;
@@ -380,6 +499,8 @@ function createOwner() {
   }
 
   function init() {
+    const legend = el("span", "usage-key", "Size: turns/h · Ring: context · Moving dots: new tokens");
+    $("legend").appendChild(legend);
     const phone = matchMedia("(max-width: 660px)");
     function placeAttention() {
       if (phone.matches) $("map").before($("attention"));
@@ -402,9 +523,10 @@ function createOwner() {
     const previous = priv;
     await loadPrivate(false);
     if (priv && priv === previous) {
+      section("agent usage", "agent-usage", renderAgentUsage);
       offline = true;
       renderConnection();
     }
   }
-  return { init, panels, agent, poll };
+  return { init, panels, agent, poll, mapStyle };
 }
