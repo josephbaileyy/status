@@ -1,0 +1,58 @@
+/* Owner-only additions inherit the public dashboard's palette and layout. */
+.owner-locked > :not(header), .owner-locked header > :not(#lock) { display: none !important; }
+.owner-locked header {
+  min-height: 100svh;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at 50% 45%, #132338, var(--bg) 65%);
+}
+#lock { order: 2; display: flex; align-items: center; gap: 10px; font-size: 13px; }
+#lock .sub, .m, #usage-age { color: var(--dim); }
+#lock.big { flex-direction: column; font-size: 17px; gap: 18px; padding: 30px 20px;
+  border: 1px solid var(--line); border-radius: 16px; background: #0a1420;
+  width: min(100%, 350px); text-align: center; }
+#lock button { color: var(--cyan); border: 1px solid var(--line); padding: 6px 13px; border-radius: 8px; }
+#lock.big .sub { color: #edf3fa; font-weight: 600; }
+#lock.big a { font-size: 14px; color: var(--dim); }
+#lock.big button { color: var(--bg); background: var(--cyan); padding: 11px 20px; }
+#lock[hidden], #digest > [hidden] { display: none !important; }
+#help { margin-left: auto; margin-right: 12px; }
+#attention, #running-s, #health-s, #usage-s, #details-panel, .ndetail {
+  font-size: 13px; line-height: 1.5; overflow-wrap: anywhere;
+}
+#attention h2 { color: #ffce8b; font-size: 15px; }
+#attention ul { padding: 0; list-style: none; margin: 6px 0; }
+#attention li { display: block; margin-top: 5px; line-height: 1.35; }
+#attention details, #more { border: 0; margin: 0; }
+#attention summary, #more > summary { padding: 0; }
+#attention .by { display: block; font-size: 0.92em; }
+#attention .else { margin: 4px 0; }
+#alerts:not([hidden]) { margin-bottom: 10px; }
+#more > summary { font-weight: 560; font-size: 14px; }
+#attention .what, .run-label, .ac-n, .u-acct, .dl-h { font-weight: 620; }
+#attention .by, .sev2 .ac-v { color: #ffc580; }
+#attention .else, .need-h, .u-key, .ac-v, .u-sub, .run-meta, .where { color: var(--dim); }
+#alerts .alert, .hl.act, .sev3 .ac-v { color: #ff9d8f; }
+#alerts .alert { padding-left: 10px; border-left: 2px solid; margin-top: 8px; }
+#usage-age { float: right; font-size: 11px; font-weight: 400; }
+.run, .hl, .ac, .log-entry, .ndetail { margin-top: 7px; padding-top: 7px; border-top: 1px solid var(--line); }
+.run-head, .u-row, .ac { display: grid; gap: 4px 10px; grid-template-columns: 1fr auto; }
+.u-row, .ac { grid-template-columns: minmax(0,1fr) 33% 4.5em; align-items: center; }
+.ac-v, .u-sub { grid-column: 1/-1; }
+.u-pct { text-align: right; font-variant-numeric: tabular-nums; }
+.bar, .u-track { position: relative; height: 6px; border-radius: 6px; background: var(--line); margin: 7px 0; }
+.bar i, .u-fill { display: block; height: 100%; background: var(--cyan); border-radius: inherit; }
+.u-fill.ahead { background: #ffc580; }
+.u-pace { position: absolute; height: 10px; top: -2px; width: 1px; background: white; }
+.dl-h, .u-key, .u-acct { margin-top: 14px; }
+.ndetail p { margin: 5px 0; overflow-wrap: anywhere; }
+@media (max-width: 1000px) {
+  #lock:not(.big) .sub { display: none; }
+}
+@media (max-width: 660px) {
+  main > #attention { margin: 12px 4% 0; border: 1px solid var(--line); background: #0a1420; padding: 12px 16px; border-radius: 14px; }
+  #lock button { padding: 5px 9px; }
+  #help { margin-right: 5px; }
+  header .brand { font-size: 14px; }
+  #attention, #running-s, #health-s, #usage-s, #details-panel { font-size: 14px; }
+}

@@ -25,6 +25,33 @@ and movies, and rewrite them in every hourly update so they match `doing`.
 - Leave a field out rather than guess. An agent without to-dos shows only
   its duty; a milestone without `plain` shows its `label`.
 
+## Owner view
+
+Run `python3 tools/build_owner.py --strict` from the site root after updating
+the public snapshots. Stop the release on any nonzero exit. No network or
+package installation is needed. Keep the resulting `index.html` with the change.
+Run `python3 tools/test_build_owner.py` to test the builder with synthetic data.
+
+The template is `research.html`. Both pages use `sky.js`, `timeline.js` and
+`sky.css`. Edit those sources and the owner additions in `owner.js` and
+`owner.css`, then rebuild. The builder verifies the original fcd2210 sign-in
+block and packs one page with system fonts, public research, replay history
+and UTC counts computed from `commits.json`. Only public data belongs in
+these inputs. The full commit archive stays out of the bundle.
+
+For a review checkout without the archive, use
+`python3 tools/build_owner.py --strict --counts ../example/daily-counts.json`
+with an approved public counts snapshot. Omitting `--strict` permits a
+preview with missing snapshots, with links back to the public page.
+
+The host switches the mode from public to private. In private mode only the
+unlock screen appears until the authenticated API returns data. Needs you
+and current failures appear before campaigns on desktop and above the phone
+map. Jobs, meters, health and the work log follow campaigns. Agent bubbles
+include owner notes only at the latest check-in. Explicit usage limits are
+grouped by their Pacific return time and disappear on expiry. Unknown stops
+stay red. Old notes and past timeline entries are hidden.
+
 ## Public research observatory
 
 The portfolio's public redirect opens `research.html`. Owner mode, the status

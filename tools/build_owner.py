@@ -1,0 +1,141 @@
+"""Pack the public dashboard and owner additions into one offline-capable HTML file."""
+import argparse
+import datetime
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+from html.parser import HTMLParser
+
+SITE = Path(__file__).resolve().parents[1]
+# Verified against the original fcd2210 unlock block, including its trailing newline.
+AUTH_HASH = "d0a014ec9fde4343c06912b29fb55a65832dcfd3897e401c4c22064a4979327f"
+
+
+def check(test, message):
+    if not test:
+        raise SystemExit(message)
+
+
+def source(name):
+    return (SITE / name).read_bytes().decode("utf-8")
+
+
+def check_auth(text):
+    auth = re.findall(r"^  /\* ---------- private layer: passkey unlock.*?^  function lock\(\).*?\n",
+                      text, re.S | re.M)
+    check(len(auth) == 1 and hashlib.sha256(auth[0].encode()).hexdigest() == AUTH_HASH,
+          "Sign-in block differs from fcd2210")
+
+
+def once(text, before, after):
+    check(text.count(before) == 1, "Expected one template marker: " + before[:60])
+    return text.replace(before, after)
+
+
+def snapshot(path, strict):
+    if path.is_file():
+        value = json.loads(path.read_bytes())
+        check(value is not None, "Empty snapshot " + str(path))
+        return value
+    check(not strict, "Missing " + str(path))
+    print("Warning: missing", path, file=sys.stderr)
+    return None
+
+
+def inputs(args):
+    research = snapshot(SITE / "research.json", args.strict)
+    history = snapshot(SITE / "history.json", args.strict)
+    if research is not None:
+        check(research["schema"] == 2 and research["projects"][0]["investigations"]
+              and research["projects"][0]["nodes"], "Bad research data")
+    if history is not None:
+        check(isinstance(history, list) and history and
+              all(x["time"] and isinstance(x["agents"], dict) for x in history), "Bad replay data")
+    if args.counts:
+        daily = snapshot(args.counts, True)
+    elif (SITE / "commits.json").is_file():
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "counts.json"
+            subprocess.run([sys.executable, SITE / "tools/daily_counts.py", SITE / "commits.json", path],
+                           check=True)
+            daily = snapshot(path, True)
+    else:
+        daily = snapshot(SITE / "commits.json", args.strict)
+    if daily is not None:
+        check(set(daily) == {"total", "days"} and type(daily["total"]) is int, "Unexpected counts fields")
+        days = daily["days"]
+        check(days and all(datetime.date.fromisoformat(d).isoformat() == d and
+                           type(n) is int and n > 0 for d, n in days.items())
+              and daily["total"] == sum(days.values()), "Invalid daily counts")
+    data = dict(research=research, history=history or [], daily=daily)
+    return json.dumps(data, separators=(",", ":"), allow_nan=False).replace("<", r"\u003c")
+
+
+class Resources(HTMLParser):
+    def handle_starttag(self, tag, attrs):
+        for key, value in attrs:
+            check(key not in ("src", "srcset", "poster", "data", "srcdoc") and
+                  not (key == "href" and tag != "a"), "External resource: " + str(value))
+
+
+def build(args):
+    html = source("research.html")
+    html = re.sub(r'  <title>.*?</title>.*?(?=  <link rel="icon")',
+                  '  <title>Mission Control · Owner view</title>\n', html, flags=re.S)
+    check(not re.search(r'og:|twitter:|share\.png|name="description"', html), "Public share metadata")
+    css = source("sky.css")
+    css = re.sub(r"@font-face\s*\{[^}]*\}", "", css).replace("Inter", "system-ui")
+    css += "\n" + source("owner.css")
+    check(not re.search(r"url\s*\(|@import|</style", css, re.I), "External stylesheet resource")
+    html = re.sub(r'  <link rel="(?:icon|apple-touch-icon)".*?\n', "", html)
+    html = re.sub(r'    <noscript>.*?</noscript>', "", html)
+    html = re.sub(r'    <a href="research.json".*?</dialog>', '    <a href="https://josephrbailey.com/status/research.html">Public view ↗</a>\n  </dialog>', html, flags=re.S)
+    html = once(html, '  <header>', '''  <body class="owner-locked">
+  <header>
+    <div id="lock" aria-live="polite"></div>''')
+    html = once(html, '    <div id="campsBox"', '''    <div id="attention">
+      <div id="alerts" role="status" hidden></div>
+      <section id="needs-s"><h2>Needs you</h2><div id="needs"></div></section>
+    </div>
+    <div id="campsBox"''')
+    html = once(html, '      <div id="camps"></div>\n    </div>', '''      <div id="camps"></div>
+    </div>
+    <div id="running-s"><h2>Running now</h2><div id="running"></div></div>
+    <div id="usage-s"><h2>Accounts <small id="usage-age"></small></h2><div id="usage"></div></div>
+    <div id="health-s"><h2>Health</h2><div id="health"></div></div>
+    <div id="details-panel"><details id="more"><summary>Work log</summary><div id="more-body"></div></details></div>''')
+    link, = re.findall(r'<link rel="stylesheet" href="sky.css\?v=[^"]+" />', html)
+    html = once(html, link, '<meta name="omnifold-mode" content="public">\n<style>' + css + '</style>')
+    sky = source("sky.js")
+    timeline = source("timeline.js").replace("export function ", "function ").replace("export const ", "const ")
+    imports, = re.findall(r"const \{ createTimeline, taskMap, lateHours, lateWords \} = await import\(.*?\n\)", sky, re.S)
+    sky = once(sky, imports, "const { createTimeline, taskMap, lateHours, lateWords } = (() => {\n" + timeline +
+               "\nreturn {createTimeline, taskMap, lateHours, lateWords}\n})()")
+    sky = once(sky, "const owner = null", source("owner.js") + "\nconst owner = createOwner()")
+    sky = once(sky, "const snapshots = null", "const snapshots = " + inputs(args))
+    check("</script" not in sky.lower() and not re.search(r"\bimport\s*\(", sky),
+          "Unsafe script or unresolved import")
+    tag, = re.findall(r'<script type="module" src="sky.js\?v=[^"]+"></script>', html)
+    html = once(html, tag, '<script type="module">\n' + sky + '</script>\n</body>')
+    check_auth(html)
+    check("workers.dev" not in html, "Owner host address in output")
+    check(html.count('name="omnifold-mode" content="public"') == 1, "Missing mode switch")
+    Resources().feed(html)
+    return html
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--strict", action="store_true", help="require all three snapshots")
+    parser.add_argument("--counts", type=Path, help="precomputed public UTC counts for offline review")
+    args = parser.parse_args()
+    result = build(args)
+    with tempfile.NamedTemporaryFile(dir=SITE, delete=False) as f:
+        f.write(result.encode())
+    os.chmod(f.name, 0o644)
+    os.replace(f.name, SITE / "index.html")

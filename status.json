@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-22T03:23:28Z",
+ "heartbeat_utc": "2026-12-22T06:23:36Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -135,7 +135,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "plans and their changes",
    "doing": "",
    "plain": "Package a physics-model probe"
@@ -238,7 +238,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "energy measurement inputs",
    "doing": "",
    "plain": "Test a new checking script"
@@ -248,7 +248,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "estimator fix code",
    "doing": "",
    "plain": "Build the estimator fix pieces"
@@ -286,7 +286,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "reading job results",
    "doing": "",
    "plain": "Run supercomputer jobs and read results"
@@ -305,7 +305,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "ops-director",
-   "state": "running",
+   "state": "paused",
    "area": "machines and tool reviews",
    "doing": "",
    "plain": "Speed up the automatic checks",
@@ -529,6 +529,118 @@
    ]
   },
   {
+   "name": "Proton multiplicity",
+   "owner": "Design agent",
+   "now": "Can the number of protons in a collision be measured as a new quantity? The plan and the code for a first data check are written. No test has run yet.",
+   "waits_on": "The director's review of the data-check code, due 23 December.",
+   "original_utc": "",
+   "end_utc": "",
+   "why_moved": "",
+   "steps": [
+    {
+     "label": "Write the plan",
+     "state": "done",
+     "on_utc": "2026-12-19",
+     "note": ""
+    },
+    {
+     "label": "Build the data-check code",
+     "state": "done",
+     "on_utc": "2026-12-22",
+     "note": "Under review"
+    },
+    {
+     "label": "Check that the proton data are usable",
+     "state": "next",
+     "on_utc": "",
+     "note": ""
+    },
+    {
+     "label": "First test",
+     "state": "next",
+     "on_utc": "",
+     "note": ""
+    },
+    {
+     "label": "Full run, if the first test passes",
+     "state": "next",
+     "on_utc": "",
+     "note": "Starts by itself"
+    },
+    {
+     "label": "Joseph decides if the paper reports it",
+     "state": "next",
+     "on_utc": "",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "name": "Unbinned release",
+   "owner": "Director",
+   "now": "Version 2 is planned to come with event weights for its five-observable result, so other physicists can choose their own bins. The spread between physics models will be given in bins. The largest part, 2,000 statistical replicas, has not been made yet.",
+   "waits_on": "The 2,000 replicas, two smaller sets, the final checks, and Joseph's choice of how to release the files.",
+   "original_utc": "",
+   "end_utc": "",
+   "why_moved": "",
+   "steps": [
+    {
+     "label": "Write up the ways to release it",
+     "state": "done",
+     "on_utc": "2026-12-21",
+     "note": ""
+    },
+    {
+     "label": "Make the 2,000 statistical replicas",
+     "state": "next",
+     "on_utc": "",
+     "note": "The same runs version 2 needs"
+    },
+    {
+     "label": "Redo the running-period set",
+     "state": "next",
+     "on_utc": "",
+     "note": ""
+    },
+    {
+     "label": "Make the detector-response set",
+     "state": "next",
+     "on_utc": "",
+     "note": ""
+    },
+    {
+     "label": "Check every set",
+     "state": "next",
+     "on_utc": "",
+     "note": ""
+    },
+    {
+     "label": "Copy the files to safe storage and verify the copies",
+     "state": "next",
+     "on_utc": "",
+     "note": ""
+    },
+    {
+     "label": "Joseph chooses the way to release it",
+     "state": "next",
+     "on_utc": "",
+     "note": "Can be decided at any time before packing"
+    },
+    {
+     "label": "Pack and check the files, with instructions",
+     "state": "next",
+     "on_utc": "",
+     "note": ""
+    },
+    {
+     "label": "Joseph approves and publishes the release",
+     "state": "next",
+     "on_utc": "",
+     "note": ""
+    }
+   ]
+  },
+  {
    "name": "Infrastructure",
    "owner": "Infrastructure",
    "now": "The machine that runs all the agents is on a free trial that ends about 10 to 12 January. Its replacement is not chosen yet.",
@@ -566,7 +678,7 @@
   {
    "name": "Agent access",
    "owner": "Operations",
-   "now": "Goal: every AI assistant on the project works from the same files and rules, whichever company made it. Joseph's own assistant can now exchange messages with the agents. The rest waits for a review.",
+   "now": "Goal: every AI assistant on the project works from the same files and rules, whichever company made it. The first one can now write code in a sealed workspace; other agents check and merge its work. Reading the project directly waits for a review.",
    "waits_on": "The review.",
    "original_utc": "2026-12-22T18:00Z",
    "end_utc": "2026-12-30T02:00Z",
@@ -598,9 +710,9 @@
     },
     {
      "label": "First assistant can write code for the project",
-     "state": "next",
-     "on_utc": "2026-12-24T18:00Z",
-     "note": "Two test runs are done; the review comes next"
+     "state": "done",
+     "on_utc": "2026-12-22T05:13Z",
+     "note": "Its first two jobs came back clean"
     },
     {
      "label": "Second assistant joins",

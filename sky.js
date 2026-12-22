@@ -3,6 +3,9 @@
 const { createTimeline, taskMap, lateHours, lateWords } = await import(
   './timeline.js' + new URL(import.meta.url).search
 )
+// The offline build supplies these two values at the same entry point.
+const owner = null
+const snapshots = null
 const $ = (id) => document.getElementById(id)
 const paths = {
   human: 'M8 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0M4 21v-2a8 6 0 0 1 16 0v2',
@@ -53,6 +56,7 @@ function button(text, action, cls, symbol) {
   return b
 }
 async function json(file) {
+  if (snapshots && file !== 'status') return snapshots[file]
   const r = await fetch(file + '.json', { cache: 'no-cache' })
   if (!r.ok) throw Error()
   return r.json()
@@ -197,6 +201,13 @@ const roles = {
     'Infrastructure',
     'Keeps the servers and logins running around the clock.',
   ],
+  'lane-tooling': [735, 562, 'Agent tools', 'Builds the tools that let the agents work safely with other AI models.'],
+  'mission-control': [532, 385, 'Page designer', 'Builds the public and owner views of Mission Control.'],
+  'agent-access': [480, 208, 'Access builder', 'Sets up access to project tools for agents.'],
+  'writer-1': [885, 398, 'Code writer', 'Writes new code to order, for other agents to check.'],
+  'writer-2': [905, 506, 'Second writer', 'A second code writer, for busy days.'],
+  'note-reader': [928, 200, 'Test reader', 'Reads parts of the write-up with fresh eyes and reports what is unclear.'],
+  'code-audit': [505, 508, 'Code review', 'Reviews the research code for mistakes.'],
 }
 roles.director = [...roles['compute-director']]
 roles.director[2] = 'Director'
@@ -235,6 +246,13 @@ const vertical = {
   'infra-readers': [250, 286],
   'power-predicate': [185, 115],
   'infra-247': [390, 425],
+  'lane-tooling': [495, 615],
+  'mission-control': [302, 466],
+  'agent-access': [411, 112],
+  'writer-1': [350, 630],
+  'writer-2': [505, 385],
+  'note-reader': [85, 590],
+  'code-audit': [210, 625],
 }
 // A lane the tables above do not name yet still gets a place: a default label, description and a free slot, so lanes
 // are added and removed from the live list without breaking the views. Hand-written entries above always win.
@@ -261,7 +279,9 @@ function ensureRole(id) {
 // When the research desk is open it sits at the center, with Joseph Bailey above it.
 const deskHub = () => !!current?.agents?.desk && !current.tasks
 const hubId = () => (deskHub() ? 'desk' : 'project')
+const placements = new Map()
 function position(id) {
+  if (placements.has(id)) return placements.get(id)
   if (deskHub() && (id === 'desk' || id === 'project')) {
     if (narrow.matches) return id === 'desk' ? vertical.project : vertical.desk
     return id === 'desk' ? roles.project.slice(0, 2) : [555, 89]
@@ -468,6 +488,7 @@ function bubbleView(box, id, parent, children) {
   if (!project) head.append(el('span', idle(id) ? 'Paused' : 'Running', 'bstate'))
   box.replaceChildren(head, el('p', roles[id][3], 'brole'))
   const w = current === latest && work[id]
+  if (owner && current === latest) owner.agent(box, id)
   const items = w ? tasks(w) : []
   if (items.length) {
     const ul = el('ul', null, 'tasks')
@@ -671,10 +692,90 @@ function backdrop(hubs) {
   }
   return { svg, circle, ring }
 }
+// Measure labels in map coordinates. Keep a name next to its own dot,
+// moving the entire node (including its links) when both sides are busy.
+function placeNames(nodes, w, h) {
+  if (!nodes.querySelector('.auto') || !world.clientWidth) return
+  const unit = w / world.clientWidth
+  const taken = []
+  const fits = ([x, y, r, t]) => x >= r && x + r <= w && y >= 0 && y + t <= h &&
+    taken.every(([a, b, s, u]) => Math.abs(x - a) > r + s + 5 || y > b + u + 4 || b > y + t + 4)
+  const sizes = [...nodes.children].map(node => {
+    const span = node.querySelector('span')
+    return [node, span.offsetWidth * unit / 2, span.offsetHeight * unit]
+  })
+  for (const [node, radius, height] of sizes) {
+    if (node.classList.contains('auto')) continue
+    const [x, y] = position(node.dataset.id)
+    const gap = node.classList.contains('big') ? 48 : 20
+    taken.push([x, y + gap, radius, height], [x, y - gap, gap, 2 * gap])
+  }
+  for (const [node, radius, height] of sizes) {
+    if (!node.classList.contains('auto')) continue
+    const id = node.dataset.id
+    const [x0, y0] = position(id)
+    function trySpot(x, y) {
+      const dot = [x, y - 16, 16, 32]
+      if (!fits(dot)) return false
+      for (const above of [false, true]) {
+        const name = [x, above ? y - 20 - height : y + 20, radius, height]
+        if (!fits(name)) continue
+        taken.push(dot, name)
+        placements.set(id, [x, y])
+        node.style.left = x * 100 / w + '%'
+        node.style.top = y * 100 / h + '%'
+        node.style.setProperty('--anchor', x * 100 / w + 'cqw')
+        node.classList.toggle('low', above)
+        return true
+      }
+      return false
+    }
+    if (trySpot(x0, y0)) continue
+    const grid = []
+    for (let x = 24; x < w; x += 24)
+      for (let y = 24; y < h; y += 24) grid.push([x, y, Math.hypot(x - x0, y - y0)])
+    grid.sort((a, b) => a[2] - b[2]).some(([x, y]) => trySpot(x, y))
+  }
+}
 function draw() {
   if (current.tasks) return
   const [w, h] = viewport()
   const ids = ['project', ...channels()]
+  const nodes = $('nodes'),
+    focus = nodes.contains(document.activeElement)
+  nodes.replaceChildren()
+  placements.clear()
+  for (const id of ids) {
+    const [x, y] = position(id), [, , name, , hub] = roles[id], c = colors(id)
+    const n = button(null, () => select(id), 'node' + (hub ? ' big' : ''), hub)
+    n.style.cssText =
+      'left:' +
+      (x * 100) / w +
+      '%;top:' +
+      (y * 100) / h +
+      '%;--c:' +
+      c +
+      ';--gap:' +
+      ((hub ? 48 : 20) * 100) / w +
+      'cqw'
+    if (roles[id].auto) {
+      n.classList.add('auto')
+      n.classList.toggle('low', y > h * 0.84)
+      n.style.setProperty('--anchor', (x * 100) / w + 'cqw')
+    }
+    n.append(el('span', name))
+    n.dataset.id = id
+    if (roles[id][3]) n.dataset.tip = roles[id][3]
+    if (idle(id)) n.dataset.paused = ''
+    n.setAttribute(
+      'aria-label',
+      roles[id][4] === 'human' ? name : name + (idle(id) ? ', paused' : ', running'),
+    )
+    // Pressed only while its details show: on a wide screen the bubble can be closed.
+    n.setAttribute('aria-pressed', id === selected && (bubble || !pop()))
+    nodes.append(n)
+  }
+  placeNames(nodes, w, h)
   const hubs = ids
     .filter((id) => roles[id][4] && !(id === 'project' && deskHub()))
     .map((id) => [
@@ -741,12 +842,9 @@ function draw() {
         i * 0.77 +
         's" repeatCount="indefinite"/></g>'
   }
-  const nodes = $('nodes'),
-    focus = nodes.contains(document.activeElement)
-  nodes.replaceChildren()
   for (const id of ids) {
     const [x, y] = position(id),
-      [, , name, , hub] = roles[id],
+      hub = roles[id][4],
       c = colors(id),
       r = hub ? 27 : 8
     const paused = idle(id) && roles[id][4] !== 'human'
@@ -765,28 +863,6 @@ function draw() {
         circle(x, y, r, '#0b1724') +
         circle(x, y, r - 1, c, hub ? 0.17 : 0.35)
     if (!hub && !idle(id)) svg += circle(x, y, 5, c) + circle(x, y, 2.5, '#fff')
-    const n = button(null, () => select(id), 'node' + (hub ? ' big' : ''), hub)
-    n.style.cssText =
-      'left:' +
-      (x * 100) / w +
-      '%;top:' +
-      (y * 100) / h +
-      '%;--c:' +
-      c +
-      ';--gap:' +
-      ((hub ? 48 : 20) * 100) / w +
-      'cqw'
-    n.append(el('span', name))
-    n.dataset.id = id
-    if (roles[id][3]) n.dataset.tip = roles[id][3]
-    if (idle(id)) n.dataset.paused = ''
-    n.setAttribute(
-      'aria-label',
-      roles[id][4] === 'human' ? name : name + (idle(id) ? ', paused' : ', running'),
-    )
-    // Pressed only while its details show: on a wide screen the bubble can be closed.
-    n.setAttribute('aria-pressed', id === selected && (bubble || !pop()))
-    nodes.append(n)
   }
   if (focus)
     nodes.querySelector('[data-id="' + selected + '"]')?.focus({ preventScroll: true })
@@ -858,8 +934,20 @@ function show(index) {
   $('stamp').dataset.archive = String(current !== latest)
   if (selected !== 'project' && !current.agents[selected])
     selected = channels().find((k) => roles[k] === roles[selected]) || 'project'
+  const box = $('inspector')
+  const focused = box.contains(document.activeElement) ? document.activeElement : null
+  const scroll = box.scrollTop
   draw()
   inspector()
+  if (focused && bubble) {
+    const target = [...box.querySelectorAll('button')].find(b =>
+      b.className === focused.className && b.textContent === focused.textContent) || box.querySelector('h2')
+    if (target) {
+      if (target.tagName === 'H2') target.tabIndex = -1
+      target.focus({ preventScroll: true })
+      box.scrollTop = scroll
+    }
+  }
   markTime()
 }
 function stop() {
@@ -941,9 +1029,11 @@ async function refresh() {
         done: iso(m.done_utc),
         joseph: m.joseph === true,
       }))
-    campaigns = (Array.isArray(j.campaigns) ? j.campaigns : []).filter(
-      (c) => c && typeof c.name === 'string' && typeof c.now === 'string' && Array.isArray(c.steps),
-    )
+    campaigns = (Array.isArray(j.campaigns) ? j.campaigns : [])
+      .concat(owner ? owner.panels(j) : [])
+      .filter(
+        (c) => c && typeof c.name === 'string' && typeof c.now === 'string' && Array.isArray(c.steps),
+      )
     const agents = {}
     // Visitors see only an agent's plain to-dos (done, now, next), written for someone who
     // knows AI only from chatbots. An agent without them shows just its role, never the working notes.
@@ -972,7 +1062,7 @@ async function refresh() {
     )
       throw Error()
     if (
-      latest &&
+      !owner && latest &&
       !offline &&
       latest.time === j.heartbeat_utc &&
       JSON.stringify(agents) === JSON.stringify(latest.agents) &&
@@ -998,6 +1088,9 @@ async function refresh() {
   } catch {
     offline = true
   }
+  renderConnection()
+}
+function renderConnection() {
   timeline.update(frames, offline)
   summary()
   if (inTimeline) return
@@ -1103,6 +1196,7 @@ space.addEventListener(
 )
 window.addEventListener('resize', () => {
   fit()
+  if (!storyMode && !inTimeline && current && $('nodes').querySelector('.auto')) draw()
   place()
   if (!storyMode && !inTimeline && current) updateBars(frames.indexOf(current))
 })
@@ -1170,6 +1264,7 @@ function changeView(active) {
   $('topics').hidden = !storyMode
   $('pulse').hidden = $('digest').hidden = active !== 'network'
   // Research shows each story as a short row of panels, not the lane map.
+  if (owner) $('attention').hidden = active !== 'network'
   $('map').hidden = storyMode
   $('comic').hidden = $('storyRecord').hidden = !storyMode
   $('lede').textContent = ledes[active] || ledes.network
@@ -1190,6 +1285,19 @@ const day = (v) =>
     month: 'short',
     timeZone: 'UTC',
   })
+// Campaigns, goals and the update time read in Joseph's own time zone, Pacific. A date without a
+// time is that calendar day. The replay and the commit strip stay in UTC, and say so.
+const PT = 'America/Los_Angeles'
+const ptDay = (v) =>
+  new Date(v).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    timeZone: /^\d{4}-\d{2}-\d{2}$/.test(v) ? 'UTC' : PT,
+  })
+const ptClock = (v) => new Date(v).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: PT })
+// A goal that is only a campaign's own end date is shown once, on the campaign.
+const onCampaign = (m) =>
+  !m.done && campaigns.some((c) => c.end_utc && c.end_utc === m.estimate && c.original_utc === m.planned)
 // The live strip, recent session changes and milestones under the map. They describe
 // the newest check-in, whatever revision the map is replaying.
 function summary() {
@@ -1205,21 +1313,23 @@ function summary() {
   const count = Object.values(now.agents).filter((a) => a[1] === 'running').length
   const parts = [
     live,
-    // A late chip already says when, so the clock time shows only for a current update.
-    ...(late ? [] : [el('span', 'Updated ' + now.time.slice(11, 16) + ' UTC', 'now')]),
+    ...(late ? [] : [el('span', 'Updated ' + ptClock(now.time) + ' Pacific', 'now')]),
     el('span', count + '/' + Object.keys(now.agents).length + ' agents active', 'now count'),
   ]
   $('pulse').replaceChildren(...parts)
   markTime()
   campaignCards()
   const when = (m) => m.done || m.estimate || m.planned
-  const list = milestones.filter(when).sort((x, y) => Date.parse(when(x)) - Date.parse(when(y)))
-  // Every dated milestone, in date order; the side column scrolls if the list grows.
+  // Goals still ahead come first, in date order, then the finished ones.
+  const list = milestones
+    .filter((m) => when(m) && !onCampaign(m))
+    .sort((x, y) => !!x.done - !!y.done || Date.parse(when(x)) - Date.parse(when(y)))
+  $('miles').parentElement.hidden = !list.length
   $('miles').replaceChildren(
     ...list.map((m) => {
       const li = el('li', null, m.done ? 'done' : m.joseph ? 'mine' : '')
       // One date per item; a moved date keeps the old one struck through beside it.
-      const meta = el('small', (m.done ? 'Done ' : m.joseph ? "Joseph's call · " : '') + day(when(m)))
+      const meta = el('small', (m.done ? 'Done ' : m.joseph ? "Joseph's call · " : '') + ptDay(when(m)))
       li.append(meta, el('span', m.label))
       return li
     }),
@@ -1230,7 +1340,7 @@ function campaignCards() {
   $('campsBox').hidden = !campaigns.length
   const open = new Set([...$('camps').querySelectorAll('details[open]')].map((d) => d.dataset.name))
   const mark = { done: '✓', running: '▶', failed: '✗', next: '•' }
-  const date = (v) => (Number.isFinite(Date.parse(v)) ? day(v) : '')
+  const date = (v) => (Number.isFinite(Date.parse(v)) ? ptDay(v) : '')
   $('camps').replaceChildren(
     ...campaigns.map((c) => {
       const box = el('details', null, 'camp')
@@ -1238,12 +1348,24 @@ function campaignCards() {
       box.open = open.has(c.name)
       const head = el('summary')
       const done = c.steps.filter((s) => s.state === 'done').length
-      const failed = c.steps.some((s) => s.state === 'failed')
+      const failed = c.steps.filter((s) => s.state === 'failed').length
+      // Closed, a card shows its name, date, a bar with one part per step, and the step in hand.
+      const bar = el('span', null, 'segs')
+      bar.setAttribute('aria-hidden', 'true')
+      bar.append(...c.steps.map((s) => el('i', null, 's-' + s.state)))
+      const failedStep = c.steps.find((s) => s.state === 'failed')
+      const running = c.steps.find((s) => s.state === 'running')
+      const next = c.steps.find((s) => s.state === 'next')
+      const step = running || failedStep || next
+      const finished = c.steps.length > 0 && done === c.steps.length
+      const caption = step ? (running ? 'Now: ' : failedStep ? 'Failed: ' : 'Next: ') + step.label
+        : finished ? 'All steps done' : 'No update yet'
       head.append(
         el('b', c.name),
-        el('small', date(c.end_utc) ? 'Expected ' + date(c.end_utc) : 'No end date yet'),
-        el('span', c.now),
-        el('small', done + ' of ' + c.steps.length + ' steps done' + (failed ? ', ' + c.steps.filter((s) => s.state === 'failed').length + ' failed' : ''), failed ? 'bad' : ''),
+        el('small', finished ? 'Complete' : date(c.end_utc) ? 'Expected ' + date(c.end_utc) : 'No end date yet'),
+        bar,
+        el('span', caption, 'step'),
+        el('small', done + ' of ' + c.steps.length + (failed ? ', ' + failed + ' failed' : ''), 'count' + (failed ? ' bad' : '')),
       )
       const list = el('ol')
       for (const s of c.steps) {
@@ -1252,12 +1374,12 @@ function campaignCards() {
         li.append(
           el('i', mark[s.state] || ''),
           el('span', s.label),
-          el('small', { done: 'Done ' + on, failed: 'Failed ' + on, running: 'In progress' + (on ? ', about ' + on : '') }[s.state] || (on ? 'About ' + on : 'No date yet')),
+          el('small', { done: 'Done ' + on, failed: 'Failed ' + on, running: 'In progress' + (on ? ', about ' + on : '') }[s.state] || (on ? 'About ' + on : '')),
         )
         if (s.note) li.append(el('span', s.note, 'why'))
         list.append(li)
       }
-      box.append(head, list)
+      box.append(head, el('p', c.now, 'said'), list)
       for (const [k, v] of [['Waiting on', c.waits_on], ['Owner', c.owner], ['Original date', date(c.original_utc)], ['Why it moved', c.why_moved]])
         if (v) {
           const p = el('p')
@@ -1269,8 +1391,8 @@ function campaignCards() {
   )
 }
 // Every commit since the first one, counted per UTC day. Days with check-ins open that day's last check-in.
-function commitStrip(rows) {
-  const count = new Map()
+function commitStrip(rows, daily) {
+  const count = new Map(Object.entries(daily?.days || {}))
   for (const r of rows) {
     const k = new Date(r[0] * 1000).toISOString().slice(0, 10)
     count.set(k, (count.get(k) || 0) + 1)
@@ -1283,7 +1405,7 @@ function commitStrip(rows) {
   const marked = new Set()
   for (const c of chapters) for (const e of c.events) if (e.date) marked.add(e.date)
   $('stripTotal').textContent =
-    rows.length.toLocaleString('en-US') + ' code changes since ' + day(keys[0])
+    (daily?.total ?? rows.length).toLocaleString('en-US') + ' code changes since ' + day(keys[0])
   let chosen
   const pick = (k, b) => {
     chosen?.setAttribute('aria-pressed', 'false')
@@ -2108,13 +2230,25 @@ async function load() {
   await researchReady
   // The commit archive is over half a megabyte, so it waits until the first view
   // is on screen and the small files have landed; on a phone it would slow them.
-  const [archive, snapshots] = await Promise.all([
+  const [archive, recordedFrames] = await Promise.all([
     json('commits').catch(() => null),
     historyP,
   ])
-  frames = snapshots
+  frames = recordedFrames
   for (const f of frames) for (const id of Object.keys(f.agents || {})) ensureRole(id)
   if (archive?.rows?.length) commitStrip(archive.rows)
+  else if (snapshots?.daily) commitStrip([], snapshots.daily)
+  if (snapshots) {
+    const missing = []
+    if (!snapshots.daily) { $('strip').hidden = true; missing.push('code changes') }
+    if (!snapshots.history.length) { $('rail').hidden = true; missing.push('replay') }
+    if (!snapshots.research) { $('stories').hidden = true; missing.push('research') }
+    if (missing.length) {
+      const link = el('a', 'See ' + missing.join(', ') + ' on the public page ↗')
+      link.href = 'https://josephrbailey.com/status/research.html'
+      $('digest').append(link)
+    }
+  }
   if (archive) timeline.init(archive, frames, chapters)
   else $('timeline').disabled = true
   $('network').onclick = () => sessions()
@@ -2137,10 +2271,15 @@ async function load() {
     await refresh()
   }
   document.body.classList.remove('booting')
-  setInterval(refresh, 120000)
+  window.__statusRendered = true
+  setInterval(owner ? owner.poll : refresh, 120000)
 }
-load().catch((err) => {
-  document.body.classList.remove('booting')
-  console.error(err.stack)
-  $('inspector').textContent = 'Could not load the archive. Reload to retry.'
-})
+function startDashboard() {
+  load().catch((err) => {
+    document.body.classList.remove('booting')
+    console.error(err.stack)
+    $('inspector').textContent = 'Could not load the archive. Reload to retry.'
+  })
+}
+if (owner) owner.init()
+else startDashboard()
