@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-22T14:30:16Z",
+ "heartbeat_utc": "2026-12-22T14:32:47Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -805,11 +805,11 @@
   {
    "name": "Agent access",
    "owner": "Operations",
-   "now": "Goal: every AI assistant works from the same files and rules, whichever company made it. The first can read the project and write code; others check its work. Planned after version 2: opening its own pull requests, and asking for supercomputer jobs.",
-   "waits_on": "Safety checks before the second assistant can join. The later steps still need approval, and version 2 comes first.",
+   "now": "Goal: every AI assistant works from the same files and rules, whichever company made it. The first can read the project and write code; others check its work. Being built now: opening its own pull requests. Next: a plan for asking for supercomputer jobs.",
+   "waits_on": "Safety checks before the second assistant can join, and reviews of the new steps.",
    "original_utc": "2026-12-22T18:00Z",
-   "end_utc": "2027-01-02T18:00Z",
-   "why_moved": "Steps were added after version 2: several jobs at once, pull requests and a plan for supercomputer jobs.",
+   "end_utc": "2026-12-30T02:00Z",
+   "why_moved": "New steps were added this week.",
    "steps": [
     {
      "label": "Write the rules and build the tools",
@@ -848,28 +848,28 @@
      "note": "It opens on 22 Dec and only prepares work on its first day"
     },
     {
-     "label": "Second assistant joins",
-     "state": "next",
-     "on_utc": "2026-12-30T02:00Z",
-     "note": "It reads first. Writing and several jobs at once are decided after a clean first week"
-    },
-    {
-     "label": "First assistant runs several jobs at once",
-     "state": "next",
-     "on_utc": "2026-12-31T02:00Z",
-     "note": "After version 2, because testing shared logins could interrupt its reviews"
-    },
-    {
      "label": "First assistant opens its own pull requests",
      "state": "next",
-     "on_utc": "2026-12-31T02:00Z",
-     "note": "If approved. Another agent still reviews them, as for all our agents"
+     "on_utc": "2026-12-24T18:00Z",
+     "note": "Another agent still reviews them, as for all our agents"
     },
     {
      "label": "Written plan for supercomputer jobs from outside assistants",
      "state": "next",
-     "on_utc": "2027-01-02T18:00Z",
-     "note": "Same approval steps as our own agents. They never hold the key"
+     "on_utc": "2026-12-24T18:00Z",
+     "note": "With the same approval steps as our own agents"
+    },
+    {
+     "label": "First assistant runs several jobs at once",
+     "state": "next",
+     "on_utc": "2026-12-26T18:00Z",
+     "note": "After a short test that two jobs can share one login"
+    },
+    {
+     "label": "Second assistant joins",
+     "state": "next",
+     "on_utc": "2026-12-30T02:00Z",
+     "note": "It reads first. Writing and several jobs at once are decided after a clean first week"
     }
    ]
   },
