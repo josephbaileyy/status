@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-22T00:39:39Z",
+ "heartbeat_utc": "2026-12-22T01:21:48Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -25,7 +25,7 @@
    "label": "Version 2 product + tests on main",
    "original_utc": "2026-12-13",
    "estimate_utc": "2026-12-28T02:00Z",
-   "estimate_note": "Expected 25-26 Dec; date allows slack",
+   "estimate_note": "",
    "done_utc": "",
    "joseph": false,
    "plain": "Version 2 of the results"
@@ -34,7 +34,7 @@
    "label": "Estimator fix study verdict",
    "original_utc": "2026-12-11",
    "estimate_utc": "2026-12-21T00:30Z",
-   "estimate_note": "Verdict given; done when record merges",
+   "estimate_note": "",
    "done_utc": "2026-12-21T00:05Z",
    "joseph": false,
    "plain": "Verdict on the estimator fix"
@@ -43,7 +43,7 @@
    "label": "Fix-study M1 hybrid wiring frozen",
    "original_utc": "2026-12-24T18:00Z",
    "estimate_utc": "2026-12-24T18:00Z",
-   "estimate_note": "owner ens-build",
+   "estimate_note": "",
    "done_utc": "",
    "joseph": false,
    "plain": "Fix-study wiring, step 1 fixed"
@@ -52,7 +52,7 @@
    "label": "Estimator choice decided",
    "original_utc": "2026-12-11",
    "estimate_utc": "2027-01-05T18:00Z",
-   "estimate_note": "earliest 12-31 if C1 stops (#2469)",
+   "estimate_note": "",
    "done_utc": "",
    "joseph": true,
    "plain": "Choice of estimator"
@@ -61,7 +61,7 @@
    "label": "Eavail139: about two thirds of steps done",
    "original_utc": "2026-12-19",
    "estimate_utc": "2026-12-22T18:00Z",
-   "estimate_note": "Waits on a gated NERSC software check",
+   "estimate_note": "",
    "done_utc": "",
    "joseph": false,
    "plain": "Energy result two-thirds done"
@@ -70,7 +70,7 @@
    "label": "NEUT investigation: first technical update",
    "original_utc": "2026-12-19",
    "estimate_utc": "2026-12-20T18:00Z",
-   "estimate_note": "Started 19 Dec",
+   "estimate_note": "",
    "done_utc": "2026-12-20T13:26Z",
    "joseph": false,
    "plain": "First technical update"
@@ -83,8 +83,8 @@
    "host": "omni-fleet",
    "controlled_by": "-",
    "state": "running",
-   "area": "compute, NERSC, science lanes, merge approvals",
-   "doing": "Merging finished work; version 2 is now dated Sun 27 Dec, 6 PM Pacific.",
+   "area": "science lanes and merging",
+   "doing": "",
    "plain": "Check and merge finished work",
    "plain_done": [
     "Set a new date for version 2"
@@ -99,14 +99,15 @@
    "host": "omni-fleet",
    "controlled_by": "-",
    "state": "running",
-   "area": "status page, quota, idle lanes",
-   "doing": "Model comparison: all 72 runs done, scoring next. Timing the faster merge checks.",
-   "plain": "Score the two-model comparison",
+   "area": "accounts, tools and this page",
+   "doing": "",
+   "plain": "Test a new coding helper",
    "plain_done": [
-    "Run all 72 comparison tests"
+    "Finish the two-model comparison",
+    "Open two new agents"
    ],
    "plain_next": [
-    "Speed up the checks before a merge"
+    "Write a plan for running the agents"
    ]
   },
   {
@@ -116,7 +117,7 @@
    "controlled_by": "-",
    "state": "running",
    "area": "note and paper",
-   "doing": "Moved off the VM to the fleet on 12-19; the Overleaf sync finished on 12-18.",
+   "doing": "",
    "plain": "Keep the analysis note up to date"
   },
   {
@@ -125,8 +126,8 @@
    "host": "omni-fleet",
    "controlled_by": "compute-director",
    "state": "paused",
-   "area": "NERSC windows, fences, tape archives",
-   "doing": "Opens NERSC windows and runs read checks for the lanes.",
+   "area": "safety checks for shared storage",
+   "doing": "",
    "plain": "Prepare supercomputer safety checks"
   },
   {
@@ -135,8 +136,8 @@
    "host": "omni-fleet",
    "controlled_by": "compute-director",
    "state": "paused",
-   "area": "declarations and amendments",
-   "doing": "GDNu2001a probe package sha due 12:00Z.",
+   "area": "plans and their changes",
+   "doing": "",
    "plain": "Package a physics-model probe"
   },
   {
@@ -154,8 +155,8 @@
    "host": "omni-fleet",
    "controlled_by": "compute-director",
    "state": "running",
-   "area": "rerun wrappers and launch packages",
-   "doing": "Fix-study integration plan merged (#2469); M1-C2 check done: one Codex v2 asked.",
+   "area": "estimator fixes",
+   "doing": "",
    "plain": "Plan the estimator fix work"
   },
   {
@@ -164,8 +165,8 @@
    "host": "omni-fleet",
    "controlled_by": "compute-director",
    "state": "running",
-   "area": "one-measurement ensemble declaration",
-   "doing": "F0 package PR #2465 merged 21 Dec (f2839c46); next item from the director.",
+   "area": "statistical samples",
+   "doing": "",
    "plain": "Finish a data-package update"
   },
   {
@@ -184,7 +185,7 @@
    "controlled_by": "note-director",
    "state": "closed",
    "area": "note editing",
-   "doing": "Retired 12-18 before the VM stop."
+   "doing": ""
   },
   {
    "name": "rewrite-helper",
@@ -193,7 +194,7 @@
    "controlled_by": "note-director",
    "state": "closed",
    "area": "note rewriting",
-   "doing": "Retired 12-18 before the VM stop."
+   "doing": ""
   },
   {
    "name": "rc12-rewrite",
@@ -201,7 +202,7 @@
    "host": "laptop",
    "controlled_by": "compute-director",
    "state": "closed",
-   "area": "deposit notation respin (RC12)",
+   "area": "notation for the data release",
    "doing": ""
   },
   {
@@ -210,7 +211,7 @@
    "host": "hub-vm",
    "controlled_by": "compute-director",
    "state": "closed",
-   "area": "hub VM setup",
+   "area": "machine setup",
    "doing": ""
   },
   {
@@ -220,7 +221,7 @@
    "controlled_by": "Joseph",
    "state": "running",
    "area": "Joseph's front door",
-   "doing": "Joseph's own channel to both directors; takes instructions from Joseph and the directors.",
+   "doing": "",
    "plain": "Relay Joseph's questions and answers"
   },
   {
@@ -229,8 +230,8 @@
    "host": "hub-vm",
    "controlled_by": "compute-director",
    "state": "closed",
-   "area": "second readers on the VM",
-   "doing": "Closed; VM second reads run from a plain shell."
+   "area": "second readers",
+   "doing": ""
   },
   {
    "name": "eav139",
@@ -238,8 +239,8 @@
    "host": "omni-fleet",
    "controlled_by": "compute-director",
    "state": "paused",
-   "area": "139.57 MeV input rebuild",
-   "doing": "F0 (B) fetch + KI-163 gate re-run; roster139 mutants after CI.",
+   "area": "energy measurement inputs",
+   "doing": "",
    "plain": "Test a new checking script"
   },
   {
@@ -248,8 +249,8 @@
    "host": "omni-fleet",
    "controlled_by": "compute-director",
    "state": "paused",
-   "area": "ensemble support packages",
-   "doing": "Owns fix-study M1/M2: hybrid wiring frozen by 24 Dec (M1).",
+   "area": "estimator fix code",
+   "doing": "",
    "plain": "Build the estimator fix pieces"
   },
   {
@@ -259,7 +260,7 @@
    "controlled_by": "ops-director",
    "state": "closed",
    "area": "account meters and ops rules",
-   "doing": "Retired 12-18: its meter and feed work now runs in the ops lane on the fleet."
+   "doing": ""
   },
   {
    "name": "code-audit",
@@ -268,7 +269,7 @@
    "controlled_by": "independent (audit)",
    "state": "paused",
    "area": "code audits",
-   "doing": "Fleet kit lane; first review done (13 findings, all fixed). State now read from its runner."
+   "doing": ""
   },
   {
    "name": "note-exec",
@@ -277,7 +278,7 @@
    "controlled_by": "note-director",
    "state": "paused",
    "area": "note edits",
-   "doing": "KI-113 items (2) and (4): runs done on the fleet; reissue prep next.",
+   "doing": "",
    "plain": "Check the note's numbers and citations"
   },
   {
@@ -286,8 +287,8 @@
    "host": "omni-fleet",
    "controlled_by": "compute-director",
    "state": "paused",
-   "area": "step (iv) readout",
-   "doing": "Run 3 closed (fetch 5/5). KI 134 closed #2292; KI 142 closed #2295: T0 smoke readout PASS 16/16.",
+   "area": "reading job results",
+   "doing": "",
    "plain": "Run supercomputer jobs and read results"
   },
   {
@@ -296,8 +297,8 @@
    "host": "omni-fleet",
    "controlled_by": "compute-director",
    "state": "closed",
-   "area": "Linux portability of launch packages",
-   "doing": "Parked 12-18 after the director's T0 check (PR #2308); owes a freshness check by 12-19."
+   "area": "moving tools between machines",
+   "doing": ""
   },
   {
    "name": "infra-247",
@@ -305,8 +306,8 @@
    "host": "omni-fleet",
    "controlled_by": "ops-director",
    "state": "paused",
-   "area": "always-on hosts, watchdogs, moves",
-   "doing": "CI speed-up: step A timing run queued for slot 1 after LR.",
+   "area": "machines and tool reviews",
+   "doing": "",
    "plain": "Speed up the automatic checks",
    "plain_done": [
     "Profile two slow test suites"
@@ -322,7 +323,7 @@
    "controlled_by": "ops-director",
    "state": "running",
    "area": "lane kit and tooling",
-   "doing": "Package 3: removing the barred managed-workspace route from its worker; final manifest pending.",
+   "doing": "",
    "plain": "Build tools for the outside helpers"
   },
   {
@@ -332,7 +333,7 @@
    "controlled_by": "ops-director",
    "state": "running",
    "area": "code-writer queue",
-   "doing": "M1-C2 v3.2 running, M3a v2 queued; 0021 and 0014 landed; 0019/0020 being re-cut.",
+   "doing": "",
    "plain": "Write code for queued fix-study tasks"
   },
   {
@@ -342,20 +343,91 @@
    "controlled_by": "ops-director",
    "state": "paused",
    "area": "second code-writer",
-   "doing": "Paused: the managed workspace refuses writes; director to decide retire or reroute."
+   "doing": ""
   },
   {
    "name": "note-reader",
    "role": "lane",
    "host": "omni-fleet",
-   "controlled_by": "director-note",
+   "controlled_by": "note-director",
    "state": "running",
    "area": "note reads",
-   "doing": "No reads since 20 Dec; on call for the note director.",
+   "doing": "",
    "plain": "Read note sections on request"
+  },
+  {
+   "name": "mission-control",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "ops-director",
+   "state": "running",
+   "area": "this status page",
+   "doing": "",
+   "plain": "Redesign this status page",
+   "plain_name": "Page designer",
+   "plain_role": "Designs the page you are looking at."
+  },
+  {
+   "name": "agent-access",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "ops-director",
+   "state": "running",
+   "area": "tools for outside helpers",
+   "doing": "",
+   "plain": "Connect helpers to the team",
+   "plain_name": "Access builder",
+   "plain_role": "Connects the outside helpers to the agent team."
   }
  ],
  "campaigns": [
+  {
+   "name": "Version 2 of the results",
+   "owner": "Director",
+   "now": "The 21 Dec date was missed. The new date is Sunday 27 Dec, 6 PM Pacific, and 25 to 26 Dec is expected. The longest step has not started.",
+   "waits_on": "A validation run, then 2,000 statistical replicas. The NERSC key also has to be renewed by 22 Dec, 3:15 PM Pacific.",
+   "original_utc": "2026-12-13",
+   "end_utc": "2026-12-28T02:00Z",
+   "why_moved": "The list of remaining steps behind the last date was incomplete.",
+   "steps": [
+    {
+     "label": "Systematic variations, main set",
+     "state": "done",
+     "on_utc": "2026-12-21T18:27Z",
+     "note": ""
+    },
+    {
+     "label": "Acceptance checks on the finished sets",
+     "state": "next",
+     "on_utc": "",
+     "note": "The first two are approved and planned for tonight"
+    },
+    {
+     "label": "Statistical replicas",
+     "state": "next",
+     "on_utc": "",
+     "note": "Not started; a validation step comes first. The longest step left, expected to finish on 23 Dec"
+    },
+    {
+     "label": "Detector response set",
+     "state": "next",
+     "on_utc": "",
+     "note": "Not run yet"
+    },
+    {
+     "label": "Rerun of the running-period set",
+     "state": "next",
+     "on_utc": "",
+     "note": "Has a known error; being redone"
+    },
+    {
+     "label": "Assemble, test and merge",
+     "state": "next",
+     "on_utc": "2026-12-28T02:00Z",
+     "note": ""
+    }
+   ]
+  },
   {
    "name": "Estimator choice",
    "owner": "Director; the choice is Joseph's",
@@ -411,123 +483,6 @@
      "label": "Joseph chooses the estimator",
      "state": "next",
      "on_utc": "2027-01-05T18:00Z",
-     "note": ""
-    }
-   ]
-  },
-  {
-   "name": "Version 2 of the results",
-   "owner": "Director",
-   "now": "The 21 Dec date was missed. The new date is Sunday 27 Dec, 6 PM Pacific, and 25 to 26 Dec is expected. The longest step has not started.",
-   "waits_on": "A validation run, then 2,000 statistical replicas. The NERSC key also has to be renewed by 22 Dec, 3:15 PM Pacific.",
-   "original_utc": "2026-12-13",
-   "end_utc": "2026-12-28T02:00Z",
-   "why_moved": "The list of remaining steps behind the last date was incomplete.",
-   "steps": [
-    {
-     "label": "Systematic variations, main set",
-     "state": "done",
-     "on_utc": "2026-12-21T18:27Z",
-     "note": ""
-    },
-    {
-     "label": "Acceptance checks on the finished sets",
-     "state": "next",
-     "on_utc": "",
-     "note": "The first two are approved and planned for tonight"
-    },
-    {
-     "label": "Statistical replicas",
-     "state": "next",
-     "on_utc": "",
-     "note": "Not started; a validation step comes first. The longest step left, expected to finish on 23 Dec"
-    },
-    {
-     "label": "Detector response set",
-     "state": "next",
-     "on_utc": "",
-     "note": "Not run yet"
-    },
-    {
-     "label": "Rerun of the running-period set",
-     "state": "next",
-     "on_utc": "",
-     "note": "Has a known error; being redone"
-    },
-    {
-     "label": "Assemble, test and merge",
-     "state": "next",
-     "on_utc": "2026-12-28T02:00Z",
-     "note": ""
-    }
-   ]
-  },
-  {
-   "name": "Agent access",
-   "owner": "Operations",
-   "now": "Every assistant will read the same project files as others in its role, whichever company made it. The new launcher is built and tested, and is waiting for review.",
-   "waits_on": "A review of the package, then the director installs it.",
-   "original_utc": "2026-12-22T18:00Z",
-   "end_utc": "2026-12-22T18:00Z",
-   "why_moved": "",
-   "steps": [
-    {
-     "label": "Write the rules, the launcher and its tests",
-     "state": "done",
-     "on_utc": "2026-12-22T00:39Z",
-     "note": ""
-    },
-    {
-     "label": "Independent review",
-     "state": "next",
-     "on_utc": "",
-     "note": ""
-    },
-    {
-     "label": "Live for Codex",
-     "state": "next",
-     "on_utc": "2026-12-22T18:00Z",
-     "note": ""
-    },
-    {
-     "label": "Live for agy",
-     "state": "next",
-     "on_utc": "",
-     "note": "Date set after a check of its past sessions"
-    }
-   ]
-  },
-  {
-   "name": "Restricted storage",
-   "owner": "Infrastructure",
-   "now": "Planning a separate, restricted place for files that only some roles use.",
-   "waits_on": "The plan, due Thursday 24 Dec, 10 AM Pacific.",
-   "original_utc": "2026-12-24T18:00Z",
-   "end_utc": "",
-   "why_moved": "",
-   "steps": [
-    {
-     "label": "Plan",
-     "state": "next",
-     "on_utc": "2026-12-24T18:00Z",
-     "note": ""
-    },
-    {
-     "label": "Test with sample files",
-     "state": "next",
-     "on_utc": "",
-     "note": ""
-    },
-    {
-     "label": "Move the first files",
-     "state": "next",
-     "on_utc": "",
-     "note": ""
-    },
-    {
-     "label": "Move the rest, after version 2",
-     "state": "next",
-     "on_utc": "",
      "note": ""
     }
    ]
