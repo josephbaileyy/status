@@ -488,7 +488,7 @@ function bubbleView(box, id, parent, children) {
   if (!project) head.append(el('span', idle(id) ? 'Paused' : 'Running', 'bstate'))
   box.replaceChildren(head, el('p', roles[id][3], 'brole'))
   const w = current === latest && work[id]
-  if (owner && current === latest) owner.agent(box, id)
+  if (owner && current === latest && !inTimeline && !storyMode) owner.agent(box, id)
   const items = w ? tasks(w) : []
   if (items.length) {
     const ul = el('ul', null, 'tasks')
@@ -707,18 +707,19 @@ function placeNames(nodes, w, h) {
   for (const [node, radius, height] of sizes) {
     if (node.classList.contains('auto')) continue
     const [x, y] = position(node.dataset.id)
-    const gap = node.classList.contains('big') ? 48 : 20
+    const gap = Number(node.dataset.gap)
     taken.push([x, y + gap, radius, height], [x, y - gap, gap, 2 * gap])
   }
   for (const [node, radius, height] of sizes) {
     if (!node.classList.contains('auto')) continue
     const id = node.dataset.id
     const [x0, y0] = position(id)
+    const gap = Number(node.dataset.gap)
     function trySpot(x, y) {
       const dot = [x, y - 16, 16, 32]
       if (!fits(dot)) return false
       for (const above of [false, true]) {
-        const name = [x, above ? y - 20 - height : y + 20, radius, height]
+        const name = [x, above ? y - gap - height : y + gap, radius, height]
         if (!fits(name)) continue
         taken.push(dot, name)
         placements.set(id, [x, y])
@@ -744,9 +745,13 @@ function draw() {
   const nodes = $('nodes'),
     focus = nodes.contains(document.activeElement)
   nodes.replaceChildren()
+  const liveOwner = owner && current === latest && !inTimeline && !storyMode
+  const styles = new Map()
   placements.clear()
   for (const id of ids) {
     const [x, y] = position(id), [, , name, , hub] = roles[id], c = colors(id)
+    if (liveOwner && !idle(id) && id !== 'project') styles.set(id, owner.mapStyle(id, hub))
+    const gap = hub ? 48 : liveOwner ? 25 : 20
     const n = button(null, () => select(id), 'node' + (hub ? ' big' : ''), hub)
     n.style.cssText =
       'left:' +
@@ -756,8 +761,9 @@ function draw() {
       '%;--c:' +
       c +
       ';--gap:' +
-      ((hub ? 48 : 20) * 100) / w +
+      (gap * 100) / w +
       'cqw'
+    n.dataset.gap = gap
     if (roles[id].auto) {
       n.classList.add('auto')
       n.classList.toggle('low', y > h * 0.84)
@@ -775,6 +781,7 @@ function draw() {
     n.setAttribute('aria-pressed', id === selected && (bubble || !pop()))
     nodes.append(n)
   }
+  $('legend').classList.toggle('measured', [...styles.values()].some(s => s.factor != null))
   placeNames(nodes, w, h)
   const hubs = ids
     .filter((id) => roles[id][4] && !(id === 'project' && deskHub()))
@@ -828,7 +835,9 @@ function draw() {
       '" stroke-dasharray="' +
       (idle(id) ? '3 6' : '') +
       '"/>'
-    if (active)
+    const count = liveOwner ? styles.get(id)?.dots || 0 : 1
+    const duration = liveOwner ? 5.5 - count * 0.6 : 4 + (i % 4)
+    for (let j = 0; active && j < count; j++)
       svg +=
         '<g>' +
         circle(0, 0, 8, c, 0.11) +
@@ -837,20 +846,27 @@ function draw() {
         '<animateMotion path="' +
         path +
         '" dur="' +
-        (4 + (i % 4)) +
+        duration +
         's" begin="-' +
-        i * 0.77 +
+        (i * 0.77 + j * duration / count) +
         's" repeatCount="indefinite"/></g>'
   }
   for (const id of ids) {
     const [x, y] = position(id),
       hub = roles[id][4],
       c = colors(id),
-      r = hub ? 27 : 8
+      style = styles.get(id),
+      r = (hub ? 27 : 8) * (style?.factor ?? 1)
     const paused = idle(id) && roles[id][4] !== 'human'
     svg +=
       circle(x, y, r + 14, c, paused ? 0.03 : 0.12) +
       ring(x, y, r + 6, c, paused ? 0.35 : 0.5, paused ? '3 3' : '')
+    if (style?.fraction != null) {
+      const percent = style.fraction * 100
+      svg += `<circle class="context-arc" cx="${x}" cy="${y}" r="${r + 6}" fill="none"
+        stroke="${c}" stroke-width="3" pathLength="100" stroke-dasharray="${percent} 100"
+        transform="rotate(-90 ${x} ${y})"/>`
+    }
     if (hub)
       svg +=
         ring(x, y, 43, '#7db3e8', 0.45, '2 6').replace('<circle', '<circle class="orbit"') +
@@ -888,6 +904,7 @@ function updateBars(index) {
 function show(index) {
   if (storyMode || inTimeline) return
   current = frames[index]
+  if (current.tasks) $('legend').classList.remove('measured')
   const slider = $('range')
   history.replaceState(
     null,
@@ -1255,6 +1272,7 @@ function markTime() {
     : chip.dataset.label
 }
 function changeView(active) {
+  if (active !== 'network') $('legend').classList.remove('measured')
   inTimeline = active === 'timeline'
   storyMode = active === 'stories'
   $('timeline').setAttribute('aria-pressed', inTimeline)
