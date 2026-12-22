@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-22T19:23:59Z",
+ "heartbeat_utc": "2026-12-22T20:23:32Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -93,9 +93,9 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 4,
+    "busy": 3,
     "memory": 8,
-    "flow": 4
+    "flow": 3
    }
   },
   {
@@ -116,7 +116,7 @@
    ],
    "activity": {
     "busy": 5,
-    "memory": 10,
+    "memory": 8,
     "flow": 3
    }
   },
@@ -130,9 +130,9 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 2,
-    "memory": 4,
-    "flow": 2
+    "busy": 1,
+    "memory": 6,
+    "flow": 1
    }
   },
   {
@@ -146,7 +146,7 @@
    "plain": "Prepare supercomputer safety checks",
    "activity": {
     "busy": 3,
-    "memory": 6,
+    "memory": 4,
     "flow": 4
    }
   },
@@ -160,9 +160,9 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 4,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -199,8 +199,8 @@
    "doing": "",
    "plain": "Finish a data-package update",
    "activity": {
-    "busy": 3,
-    "memory": 4,
+    "busy": 2,
+    "memory": 8,
     "flow": 2
    }
   },
@@ -259,9 +259,9 @@
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
    "activity": {
-    "busy": 1,
-    "memory": 5,
-    "flow": 2
+    "busy": 0,
+    "memory": 6,
+    "flow": 1
    }
   },
   {
@@ -283,9 +283,9 @@
    "doing": "",
    "plain": "Test a new checking script",
    "activity": {
-    "busy": 4,
-    "memory": 9,
-    "flow": 3
+    "busy": 1,
+    "memory": 10,
+    "flow": 1
    }
   },
   {
@@ -298,9 +298,9 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 2,
-    "memory": 9,
-    "flow": 2
+    "busy": 3,
+    "memory": 7,
+    "flow": 3
    }
   },
   {
@@ -331,9 +331,9 @@
    "doing": "",
    "plain": "Check the note's numbers and citations",
    "activity": {
-    "busy": 3,
-    "memory": 2,
-    "flow": 3
+    "busy": 1,
+    "memory": 3,
+    "flow": 1
    }
   },
   {
@@ -376,9 +376,9 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 3,
-    "memory": 7,
-    "flow": 3
+    "busy": 5,
+    "memory": 10,
+    "flow": 4
    }
   },
   {
@@ -425,7 +425,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "ops-director",
-   "state": "running",
+   "state": "paused",
    "area": "this status page",
    "doing": "",
    "plain": "Redesign this status page",
@@ -451,7 +451,7 @@
    "activity": {
     "busy": 0,
     "memory": 4,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -466,9 +466,9 @@
    "plain_name": "Method planner",
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 5,
-    "flow": 1
+    "flow": 0
    }
   }
  ],
@@ -869,7 +869,7 @@
      "label": "First assistant reads from the supercomputer",
      "state": "next",
      "on_utc": "",
-     "note": "After the plan is approved and a test on made-up files is passed, planned for 24 Dec"
+     "note": "Passed a test on made-up files on 22 Dec, 30 of 30 runs. The first step only reads and is planned for 23 Dec"
     },
     {
      "label": "Second assistant joins",
