@@ -2071,7 +2071,6 @@ function route() {
 async function load() {
   document.body.classList.add('booting')
   const researchP = json('research').catch(() => null),
-    archiveP = json('commits').catch(() => null),
     historyP = json('history').catch(() => [])
   // The live map needs only the small status feed, so on the plain Now view it
   // is drawn first; the replay history and commit archive fill in when they land.
@@ -2106,9 +2105,11 @@ async function load() {
     // The check-in counts and change list stay hidden until the history lands.
     if (frames.length) sessions()
   }
-  const [, archive, snapshots] = await Promise.all([
-    researchReady,
-    archiveP,
+  await researchReady
+  // The commit archive is over half a megabyte, so it waits until the first view
+  // is on screen and the small files have landed; on a phone it would slow them.
+  const [archive, snapshots] = await Promise.all([
+    json('commits').catch(() => null),
     historyP,
   ])
   frames = snapshots
