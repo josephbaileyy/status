@@ -15,6 +15,9 @@ SITE = Path(__file__).resolve().parents[1]
 # Verified against the original fcd2210 unlock block, including its trailing newline.
 AUTH_HASH = "d0a014ec9fde4343c06912b29fb55a65832dcfd3897e401c4c22064a4979327f"
 
+# On the public site this file only sends visitors on to the public page.
+REDIRECT = """<script>if(location.hostname==="josephrbailey.com"&&document.querySelector('meta[name="omnifold-mode"]').content==="public"){location.replace("research.html"+location.search+location.hash)}</script>"""
+
 
 def check(test, message):
     if not test:
@@ -93,6 +96,8 @@ def build(args):
     css += "\n" + source("owner.css")
     check(not re.search(r"url\s*\(|@import|</style", css, re.I), "External stylesheet resource")
     html = re.sub(r'  <link rel="(?:icon|apple-touch-icon)".*?\n', "", html)
+    # Load hints for the public page's separate files; the owner page is one file.
+    html = re.sub(r'(?:  <!-- Fetch the font(?:(?!-->).)*-->\n)?(?:  <link rel="(?:preload|modulepreload)"[^\n]*\n)+', "", html, flags=re.S)
     html = re.sub(r'    <noscript>.*?</noscript>', "", html)
     html = re.sub(r'    <a href="research.json".*?</dialog>', '    <a href="https://josephrbailey.com/status/research.html">Public view ↗</a>\n  </dialog>', html, flags=re.S)
     html = once(html, '  <header>', '''  <body class="owner-locked">
@@ -110,7 +115,7 @@ def build(args):
     <div id="health-s"><h2>Health</h2><div id="health"></div></div>
     <div id="details-panel"><details id="more"><summary>Work log</summary><div id="more-body"></div></details></div>''')
     link, = re.findall(r'<link rel="stylesheet" href="sky.css\?v=[^"]+" />', html)
-    html = once(html, link, '<meta name="omnifold-mode" content="public">\n<style>' + css + '</style>')
+    html = once(html, link, '<meta name="omnifold-mode" content="public">\n' + REDIRECT + '\n<style>' + css + '</style>')
     sky = source("sky.js")
     timeline = source("timeline.js").replace("export function ", "function ").replace("export const ", "const ")
     imports, = re.findall(r"const \{ createTimeline, taskMap, lateHours, lateWords \} = await import\(.*?\n\)", sky, re.S)
@@ -123,6 +128,7 @@ def build(args):
     tag, = re.findall(r'<script type="module" src="sky.js\?v=[^"]+"></script>', html)
     html = once(html, tag, '<script type="module">\n' + sky + '</script>\n</body>')
     check_auth(html)
+    check(html.count(REDIRECT) == 1 and html.index(REDIRECT) < html.index("<style>"), "Missing public redirect")
     check("workers.dev" not in html, "Owner host address in output")
     check(html.count('name="omnifold-mode" content="public"') == 1, "Missing mode switch")
     Resources().feed(html)
