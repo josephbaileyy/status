@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-22T14:10:15Z",
+ "heartbeat_utc": "2026-12-22T14:20:08Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -788,11 +788,11 @@
   {
    "name": "Agent access",
    "owner": "Operations",
-   "now": "Goal: every AI assistant on the project works from the same files and rules, whichever company made it. The first one can now read the project and write code for it, in a sealed workspace. Other agents check everything it writes.",
-   "waits_on": "Safety checks before the second assistant can join.",
+   "now": "Goal: every AI assistant works from the same files and rules, whichever company made it. The first can read the project and write code; others check its work. Not planned: outside assistants merging work or using the supercomputer. Our own agents do both.",
+   "waits_on": "Safety checks before the second assistant can join. Version 2 comes before running several jobs at once.",
    "original_utc": "2026-12-22T18:00Z",
-   "end_utc": "2026-12-30T02:00Z",
-   "why_moved": "The second kind of assistant was given its own, later date.",
+   "end_utc": "2026-12-31T02:00Z",
+   "why_moved": "A step was added: several jobs at once for the first assistant.",
    "steps": [
     {
      "label": "Write the rules and build the tools",
@@ -825,10 +825,22 @@
      "note": "Its first two jobs came back clean"
     },
     {
+     "label": "A helper for the director starts merging approved work",
+     "state": "next",
+     "on_utc": "2026-12-24T18:00Z",
+     "note": "It opens on 22 Dec and only prepares work on its first day"
+    },
+    {
      "label": "Second assistant joins",
      "state": "next",
      "on_utc": "2026-12-30T02:00Z",
-     "note": ""
+     "note": "It reads first. Writing and several jobs at once are decided after a clean first week"
+    },
+    {
+     "label": "First assistant runs several jobs at once",
+     "state": "next",
+     "on_utc": "2026-12-31T02:00Z",
+     "note": "After version 2, because testing shared logins could interrupt its reviews"
     }
    ]
   },
