@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-22T23:25:43Z",
+ "heartbeat_utc": "2026-12-22T23:46:01Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -491,8 +491,8 @@
   {
    "name": "Version 2 of the results",
    "owner": "Director",
-   "now": "The 21 Dec date was missed. The new date is Sunday 27 Dec, 6 PM Pacific, and 25 to 26 Dec is expected. Every finished set has passed its check. 1,330 of 2,000 statistical replicas are done.",
-   "waits_on": "The last 2 of 85 jobs of the final 670 replicas and their check, and the result of the check of the 30 new running-period replicas. The NERSC key is renewed until 23 Dec, 6:13 AM Pacific.",
+   "now": "All 2,000 statistical replicas are made, and the last batch had no failures. The running-period rerun is done and checked. The date is Sunday 27 Dec, 6 PM Pacific; 25 to 26 Dec is expected.",
+   "waits_on": "The check of the last 670 replicas, now in the NERSC queue. Then copying them home and assembling the result. The NERSC key is renewed until 23 Dec, 6:13 AM Pacific.",
    "original_utc": "2026-12-13",
    "end_utc": "2026-12-28T02:00Z",
    "why_moved": "The list of remaining steps behind the last date was incomplete.",
@@ -513,7 +513,7 @@
      "label": "Statistical replicas",
      "state": "running",
      "on_utc": "",
-     "note": "1,330 of 2,000 made and checked. The last 670: 83 of 85 jobs done, none failed. Their check follows"
+     "note": "All 2,000 made, 1,330 of them checked. The check of the last 670 is in the queue"
     },
     {
      "label": "Detector response set",
@@ -523,9 +523,9 @@
     },
     {
      "label": "Rerun of the running-period set",
-     "state": "running",
-     "on_utc": "",
-     "note": "All 30 new replicas are made, none failed. The result of their check is being read"
+     "state": "done",
+     "on_utc": "2026-12-22T23:44Z",
+     "note": "All 30 replicas remade and checked"
     },
     {
      "label": "Assemble, test and merge",
