@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-21T23:54:56Z",
+ "heartbeat_utc": "2026-12-22T00:25:46Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -100,10 +100,10 @@
    "controlled_by": "-",
    "state": "running",
    "area": "status page, quota, idle lanes",
-   "doing": "Running the model comparison study; campaign cards are live.",
-   "plain": "Compare two models on real tasks",
+   "doing": "Model comparison: all 72 runs done, scoring next. Timing the faster merge checks.",
+   "plain": "Score the two-model comparison",
    "plain_done": [
-    "Show each project's progress here"
+    "Run all 72 comparison tests"
    ],
    "plain_next": [
     "Speed up the checks before a merge"
