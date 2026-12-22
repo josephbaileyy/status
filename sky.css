@@ -1390,9 +1390,6 @@ output {
   font-size: 16px;
   font-weight: 560;
 }
-#digest h2 + ol {
-  margin-top: 12px;
-}
 #changes li.record {
   grid-template-columns: 1fr;
 }
@@ -1484,6 +1481,16 @@ output {
 .camp .segs .s-failed {
   background: #ff9d8f;
 }
+/* Keep the progress count, including failed steps, in the accessible name. */
+.compact .camp:not([open]) .step { display: none; }
+.compact .camp:not([open]) .count {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .camp .step {
   font-size: 13px;
   color: #b9c8d6;
@@ -1546,19 +1553,6 @@ output {
 .camp p b {
   color: #dbe6f1;
   font-weight: 560;
-}
-#miles li {
-  border-left: 2px solid #31475c;
-  padding-left: 12px;
-}
-#miles li.done {
-  border-color: var(--cyan);
-}
-#miles li.mine {
-  border-color: #ffbc73;
-}
-#miles li.mine small {
-  color: #ffd29b;
 }
 @media (max-width: 760px) {
   #digest:not([hidden]) {
@@ -1796,9 +1790,6 @@ nav button[hidden] {
   border-radius: 2px;
   background: #ffbe7d;
 }
-#miles li:not(.done):not(.mine) small {
-  color: #b9c8d6;
-}
 
 /* Wide screens: the Now view fits one screen. The digest is the side column,
    and an agent's details open in a bubble beside its node. */
@@ -1825,9 +1816,6 @@ nav button[hidden] {
   }
   body.wide-now #digest h2 {
     font-size: 14px;
-  }
-  body.wide-now #digest h2 + ol {
-    margin-top: 9px;
   }
   body.wide-now #digest ol {
     gap: 7px;
@@ -2546,11 +2534,6 @@ dialog::after {
   #space {
     touch-action: pan-y;
   }
-}
-/* Milestones: a moved date shows the old one struck through */
-#miles small s {
-  color: #6f8396;
-  margin-left: 2px;
 }
 
 /* Wide Research view: when the step card scrolls, its Next button stays in view
