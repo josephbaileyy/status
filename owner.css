@@ -43,7 +43,8 @@
 .bar, .u-track { position: relative; height: 6px; border-radius: 6px; background: var(--line); margin: 7px 0; }
 .bar i, .u-fill { display: block; height: 100%; background: var(--cyan); border-radius: inherit; }
 .u-fill.ahead { background: #ffc580; }
-.u-pace { position: absolute; height: 10px; top: -2px; width: 1px; background: white; }
+.u-pace { position: absolute; height: 12px; top: -3px; width: 2px; margin-left: -1px; background: white; }
+.u-track.out { background: #8f4a42; }
 .dl-h, .u-key, .u-acct { margin-top: 14px; }
 .ndetail p { margin: 5px 0; overflow-wrap: anywhere; }
 @media (max-width: 1000px) {
