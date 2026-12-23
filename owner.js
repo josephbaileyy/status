@@ -285,6 +285,18 @@ function createOwner() {
     const dots = Number.isFinite(u.turns_1h) ? Math.max(0, Math.min(4, Math.ceil(u.turns_1h / 25))) : 0;
     return { dots, dotScale, fraction: contextFraction(u) };
   }
+  // Messages an agent exchanged with each other agent in the last 24 hours, both directions, most first.
+  function talks(id) {
+    const lanes = priv?.lanes || {}, totals = new Map();
+    const received = (name) => {
+      const r = Object.hasOwn(lanes, name) ? lanes[name]?.received_24h : null;
+      return r && Date.parse(r.measured_utc) >= Date.now() - 7200000 ? r.from || {} : {};
+    };
+    const add = (name, n) => { if (name !== id && Number.isFinite(n) && n > 0) totals.set(name, (totals.get(name) || 0) + n); };
+    for (const [name, n] of Object.entries(received(id))) add(name, n);
+    for (const name of Object.keys(lanes)) if (Object.hasOwn(received(name), id)) add(name, received(name)[id]);
+    return [...totals].map(([id, count]) => ({ id, count })).sort((a, b) => b.count - a.count || a.id.localeCompare(b.id));
+  }
   function accountBars(box, account) {
     const accounts = priv.accounts?.meters;
     if (!accounts || !account) return;
@@ -422,6 +434,11 @@ function createOwner() {
       const pct = fraction == null ? "" : " (" + Math.round(fraction * 100) + "%)";
       d.appendChild(el("p", "agent-rate", turns + " turns/h, " + context + " context" + pct + ", " + tokens + " new tokens/h"));
     }
+    const people = talks(x.name);
+    if (people.length) {
+      const more = people.length > 5 ? ", " + (people.length - 5) + " more" : "";
+      d.appendChild(el("p", "agent-rate", "Messages in 24 h: " + people.slice(0, 5).map(t => agentName(t.id) + " " + t.count).join(", ") + more));
+    }
     accountBars(d, p?.account);
     const t = task(x), work = t.text;
     const note = p && ago(p.blurb_utc) && Date.now() - Date.parse(p.blurb_utc) < 172800000 && str(p.blurb).trim();
@@ -531,6 +548,7 @@ function createOwner() {
   function init() {
     document.querySelector(".ring-note").textContent = ", and the ring shows how full it is";
     $("legend").querySelector(".usage-key").replaceChildren("Size and ring: context", el("br"), "Dots: turns/h · Bigger dots: more new tokens/h");
+    $("legend").appendChild(el("span", "talk-key", "Blue lines: messages in 24 h, thicker is more"));
     const phone = matchMedia("(max-width: 660px)");
     function placeAttention() {
       if (phone.matches) $("map").before($("attention"));
@@ -558,5 +576,5 @@ function createOwner() {
       renderConnection();
     }
   }
-  return { init, panels, agent, poll, mapStyle };
+  return { init, panels, agent, poll, mapStyle, talks };
 }

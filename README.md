@@ -37,6 +37,11 @@ the public snapshots. Stop the release on any nonzero exit. No network or
 package installation is needed. Keep the resulting `index.html` with the change.
 Run `python3 tools/test_build_owner.py` to test the builder with synthetic data.
 
+`lanes.<name>.received_24h` in the private file counts the messages an agent
+received from each other agent in 24 hours. The owner's map draws them as blue
+lines for the agent under the mouse or the one whose details are open; counts
+over two hours old are ignored. The public page has neither counts nor lines.
+
 The template is `research.html`. Both pages use `sky.js`, `timeline.js` and
 `sky.css`. Edit those sources and the owner additions in `owner.js` and
 `owner.css`, then rebuild. The builder verifies the original fcd2210 sign-in
