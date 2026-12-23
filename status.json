@@ -94,7 +94,7 @@
    ],
    "activity": {
     "busy": 4,
-    "memory": 8,
+    "memory": 3,
     "flow": 4
    }
   },
@@ -130,9 +130,9 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 2,
-    "memory": 3,
-    "flow": 3
+    "busy": 3,
+    "memory": 7,
+    "flow": 4
    }
   },
   {
@@ -162,7 +162,7 @@
    "activity": {
     "busy": 3,
     "memory": 6,
-    "flow": 4
+    "flow": 3
    }
   },
   {
@@ -175,9 +175,9 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 1,
-    "memory": 5,
-    "flow": 1
+    "busy": 2,
+    "memory": 6,
+    "flow": 2
    }
   },
   {
@@ -216,7 +216,7 @@
    "activity": {
     "busy": 0,
     "memory": 8,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -364,7 +364,7 @@
    "plain": "Check the note's numbers and citations",
    "activity": {
     "busy": 5,
-    "memory": 8,
+    "memory": 5,
     "flow": 4
    }
   },
@@ -378,9 +378,9 @@
    "doing": "",
    "plain": "Run supercomputer jobs and read results",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 9,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -426,7 +426,7 @@
    ],
    "activity": {
     "busy": 2,
-    "memory": 4,
+    "memory": 5,
     "flow": 2
    }
   },
@@ -482,7 +482,7 @@
    "plain_role": "Designs the page you are looking at.",
    "activity": {
     "busy": 2,
-    "memory": 5,
+    "memory": 6,
     "flow": 1
    }
   },
@@ -578,7 +578,7 @@
   {
    "name": "Estimator choice",
    "owner": "Director; the choice is Joseph's",
-   "now": "The short trial run for the first fix's stability test stopped with an error on 22 Dec at 9 PM Pacific. Its log is being read to find the cause. The program that picks the first fix's setting had a second review and gets one repair.",
+   "now": "The short trial run for the first fix's stability test stopped with an error on 22 Dec at 9 PM Pacific. Its log is being read to find the cause. The program that picks the first fix's setting is finished and merged since 22 Dec, 11 PM Pacific.",
    "waits_on": "The cause of the failed trial run; a new trial run comes after 24 Dec. The plan for the first fix's test runs is due on 27 Dec, for the other two on 30 Dec and 3 Jan.",
    "original_utc": "2026-12-11",
    "end_utc": "2027-01-05T18:00Z",
