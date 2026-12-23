@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-23T04:26:10Z",
+ "heartbeat_utc": "2026-12-23T05:24:04Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -17,7 +17,7 @@
    "where": "NERSC",
    "eta_utc": "",
    "back_at_utc": "",
-   "note": "First run failed 21 Dec (out of memory); measuring memory before the rerun"
+   "note": "A short trial run stopped with an error on 22 Dec; its log is being read"
   }
  ],
  "milestones": [
@@ -93,8 +93,8 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 4,
-    "memory": 3,
+    "busy": 5,
+    "memory": 6,
     "flow": 4
    }
   },
@@ -116,7 +116,7 @@
    ],
    "activity": {
     "busy": 5,
-    "memory": 8,
+    "memory": 6,
     "flow": 4
    }
   },
@@ -131,8 +131,8 @@
    "plain": "Keep the analysis note up to date",
    "activity": {
     "busy": 2,
-    "memory": 4,
-    "flow": 1
+    "memory": 8,
+    "flow": 3
    }
   },
   {
@@ -161,7 +161,7 @@
    "plain": "Prepare supercomputer safety checks",
    "activity": {
     "busy": 3,
-    "memory": 8,
+    "memory": 7,
     "flow": 4
    }
   },
@@ -175,9 +175,9 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 2,
-    "memory": 5,
-    "flow": 1
+    "busy": 3,
+    "memory": 6,
+    "flow": 3
    }
   },
   {
@@ -199,8 +199,8 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 2,
-    "memory": 9,
+    "busy": 3,
+    "memory": 6,
     "flow": 3
    }
   },
@@ -214,8 +214,8 @@
    "doing": "",
    "plain": "Finish a data-package update",
    "activity": {
-    "busy": 0,
-    "memory": 8,
+    "busy": 1,
+    "memory": 2,
     "flow": 1
    }
   },
@@ -275,7 +275,7 @@
    "plain": "Relay Joseph's questions and answers",
    "activity": {
     "busy": 1,
-    "memory": 6,
+    "memory": 7,
     "flow": 1
    }
   },
@@ -298,9 +298,9 @@
    "doing": "",
    "plain": "Test a new checking script",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 3,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -313,9 +313,9 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 4,
-    "memory": 6,
-    "flow": 3
+    "busy": 3,
+    "memory": 3,
+    "flow": 2
    }
   },
   {
@@ -330,9 +330,9 @@
    "plain_name": "Estimator builder",
    "plain_role": "Reviews and prepares three candidate methods for the next choice.",
    "activity": {
-    "busy": 3,
-    "memory": 6,
-    "flow": 2
+    "busy": 5,
+    "memory": 9,
+    "flow": 4
    }
   },
   {
@@ -364,8 +364,8 @@
    "plain": "Check the note's numbers and citations",
    "activity": {
     "busy": 2,
-    "memory": 3,
-    "flow": 1
+    "memory": 8,
+    "flow": 2
    }
   },
   {
@@ -379,7 +379,7 @@
    "plain": "Run supercomputer jobs and read results",
    "activity": {
     "busy": 3,
-    "memory": 3,
+    "memory": 4,
     "flow": 3
    }
   },
@@ -395,9 +395,9 @@
    "plain_name": "Test builder",
    "plain_role": "Writes the code for a test of the result's error bars.",
    "activity": {
-    "busy": 4,
-    "memory": 7,
-    "flow": 2
+    "busy": 3,
+    "memory": 9,
+    "flow": 1
    }
   },
   {
@@ -474,7 +474,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "ops-director",
-   "state": "running",
+   "state": "paused",
    "area": "this status page",
    "doing": "",
    "plain": "Redesign this status page",
@@ -499,8 +499,8 @@
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
     "busy": 3,
-    "memory": 8,
-    "flow": 3
+    "memory": 4,
+    "flow": 2
    }
   },
   {
@@ -515,9 +515,9 @@
    "plain_name": "Method planner",
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
-    "busy": 0,
-    "memory": 9,
-    "flow": 0
+    "busy": 2,
+    "memory": 5,
+    "flow": 2
    }
   }
  ],
@@ -525,7 +525,7 @@
   {
    "name": "Version 2 of the results",
    "owner": "Director",
-   "now": "The last assembly step finished without an error, and the values were opened on 22 Dec at 7:35 PM Pacific. They are preliminary. Next come the prepared checks and figures. Date: Sunday 27 Dec, 6 PM Pacific.",
+   "now": "The values were opened on 22 Dec and are preliminary. The programs that assemble version 2 are now merged. The prepared checks and figures are running. Date: Sunday 27 Dec, 6 PM Pacific.",
    "waits_on": "The checks on the opened values, then their merge into the write-up. Releasing version 2 stays Joseph's decision.",
    "original_utc": "2026-12-13",
    "end_utc": "2026-12-28T02:00Z",
@@ -572,8 +572,8 @@
   {
    "name": "Estimator choice",
    "owner": "Director; the choice is Joseph's",
-   "now": "The code that installs all three candidates is merged, and so are the launch scripts for the first fix's stability test. The program that picks the first fix's setting is getting a second review. Two more programs are written and in review.",
-   "waits_on": "A safety check, then the stability test's short trial run. The plan for the first fix's test runs is due on 27 Dec, for the other two on 30 Dec and 3 Jan.",
+   "now": "The short trial run for the first fix's stability test stopped with an error on 22 Dec at 9 PM Pacific. Its log is being read to find the cause. The program that picks the first fix's setting had a second review and gets one repair.",
+   "waits_on": "The cause of the failed trial run. The plan for the first fix's test runs is due on 27 Dec, for the other two on 30 Dec and 3 Jan.",
    "original_utc": "2026-12-11",
    "end_utc": "2027-01-05T18:00Z",
    "why_moved": "No candidate had been tested by the first date. If the first fix passes, the choice could come in late December; that estimate was made before the test failed.",
@@ -592,15 +592,15 @@
     },
     {
      "label": "Trial run with the new job layout",
-     "state": "next",
-     "on_utc": "",
-     "note": "One machine, at most 1.25 node-hours. Due next, once its form is approved"
+     "state": "failed",
+     "on_utc": "2026-12-23T04:59Z",
+     "note": "Stopped with an error after 17 minutes. The cause is being looked for"
     },
     {
      "label": "Stability test, second try",
      "state": "next",
      "on_utc": "",
-     "note": "Follows a good trial run. About 25 node-hours of supercomputer time"
+     "note": "Needs a good trial run first. About 25 node-hours of supercomputer time"
     },
     {
      "label": "Pass or fail for the first fix",
@@ -855,7 +855,7 @@
    "name": "Agent access",
    "owner": "Operations",
    "now": "Goal: every AI assistant works from the same files and rules, whichever company made it. The shared rules are now in the repository. The first assistant reads, searches the web, writes code and opens pull requests.",
-   "waits_on": "The changed start program. It is getting a stricter lock around private files, then a review. After that comes the first supercomputer step by the first assistant.",
+   "waits_on": "A small repair of the changed start program. Its first test run stopped itself, as it should when something is unexpected. After that comes the first supercomputer step by the first assistant.",
    "original_utc": "2026-12-22T18:00Z",
    "end_utc": "2026-12-30T02:00Z",
    "why_moved": "New steps were added this week.",
