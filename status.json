@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-23T10:23:56Z",
+ "heartbeat_utc": "2026-12-23T10:25:21Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -94,7 +94,7 @@
    ],
    "activity": {
     "busy": 4,
-    "memory": 10,
+    "memory": 3,
     "flow": 4
    }
   },
@@ -116,7 +116,7 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 9,
+    "memory": 10,
     "flow": 3
    }
   },
@@ -314,7 +314,7 @@
    "plain": "Build the estimator fix pieces",
    "activity": {
     "busy": 3,
-    "memory": 7,
+    "memory": 8,
     "flow": 1
    }
   },
@@ -395,7 +395,7 @@
    "plain_name": "Test builder",
    "plain_role": "Writes the code for a test of the result's error bars.",
    "activity": {
-    "busy": 1,
+    "busy": 2,
     "memory": 5,
     "flow": 1
    }
