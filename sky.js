@@ -8,6 +8,7 @@ const owner = null
 const snapshots = null
 const $ = (id) => document.getElementById(id)
 const paths = {
+  cross: 'M6 6l12 12M18 6L6 18',
   human: 'M8 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0M4 21v-2a8 6 0 0 1 16 0v2',
   lens: 'M3 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M15 15l6 6',
   check: 'M3 12l6 6L21 6',
@@ -288,11 +289,12 @@ function position(id) {
   }
   return narrow.matches ? vertical[id] : roles[id]
 }
-// Color means status only: Joseph is white, running agents green, paused gray.
+// Color means status, with one exception: gold is always Joseph, the one person here.
+// Running agents are green, paused ones gray.
 // Who an agent is shows through its icon, size and label (roles[id][5] is kept
 // as reference but no longer drawn).
 const colors = (id) =>
-  roles[id]?.[4] === 'human' ? '#e6edf3' : idle(id) ? '#8a96a3' : '#3dd6a3'
+  roles[id]?.[4] === 'human' ? '#f2c14e' : idle(id) ? '#8a96a3' : '#3dd6a3'
 let frames = [],
   current,
   selected = 'compute-director',
@@ -1244,11 +1246,11 @@ let inTimeline = false,
   chapter,
   moment = 0,
   person = null
-// Identity is shown by icon and label, not hue: Joseph is white, agents neutral.
+// Joseph is gold; agents stay neutral and are told apart by icon and label.
 const hue = (name) =>
   chapter.people.includes(name)
     ? /joseph/i.test(name)
-      ? '#e6edf3'
+      ? '#f2c14e'
       : '#a3afbc'
     : '#7db3e8'
 const date = (n) =>
@@ -1352,14 +1354,38 @@ function summary() {
   markTime()
   campaignCards()
 }
-// One card per campaign: where it stands, and on tap its ordered steps, what it waits on and why its date moved.
+// Joseph's own steps start with his name ("Joseph chooses the estimator"); they are drawn in gold.
+const isJosephs = (s) => /^Joseph\b/.test(s.label)
+const stepClass = (s) => 's-' + s.state + (isJosephs(s) ? ' josephs' : '')
+// The circle for one step. It is decoration: the words beside it say the same.
+function stepMark(s) {
+  const m = el('i', null, 'mark ' + stepClass(s))
+  m.setAttribute('aria-hidden', 'true')
+  const name = isJosephs(s) ? 'human' : { done: 'check', failed: 'cross' }[s.state]
+  if (name) m.innerHTML = icon(name)
+  return m
+}
+// One lane per campaign: its steps in order, evenly spaced because most have no date. On tap, the
+// steps by name, what it waits on and why its date moved.
 function campaignCards() {
   $('campsBox').hidden = !campaigns.length
   $('campsBox').querySelector('h2').textContent = owner ? 'Campaigns' : "What they're working on"
   $('campsBox').classList.toggle('compact', !owner)
   const open = new Set([...$('camps').querySelectorAll('details[open]')].map((d) => d.dataset.name))
-  const mark = { done: '✓', running: '▶', failed: '✗', next: '•' }
   const date = (v) => (Number.isFinite(Date.parse(v)) ? ptDay(v) : '')
+  const key = $('campsBox').querySelector('.note')
+  if (!key.childElementCount)
+    key.replaceChildren(
+      ...[['done', 'Done'], ['running', 'Running'], ['failed', 'Failed'], ['next', 'To do'], ['next', 'Joseph']].map(
+        ([state, label]) => {
+          const item = el('span')
+          item.append(stepMark({ state, label }), label)
+          return item
+        },
+      ),
+    )
+  // Every lane shares one column width, so a longer lane means more steps.
+  $('camps').style.setProperty('--cols', Math.max(1, ...campaigns.map((c) => c.steps.length)))
   $('camps').replaceChildren(
     ...campaigns.map((c) => {
       const box = el('details', null, 'camp')
@@ -1368,9 +1394,15 @@ function campaignCards() {
       const head = el('summary')
       const done = c.steps.filter((s) => s.state === 'done').length
       const failed = c.steps.filter((s) => s.state === 'failed').length
-      const bar = el('span', null, 'segs')
-      bar.setAttribute('aria-hidden', 'true')
-      bar.append(...c.steps.map((s) => el('i', null, 's-' + s.state)))
+      const lane = el('span', null, 'lane')
+      lane.setAttribute('aria-hidden', 'true')
+      lane.append(
+        ...c.steps.map((s) => {
+          const cell = el('span', null, stepClass(s))
+          cell.append(stepMark(s))
+          return cell
+        }),
+      )
       const failedStep = c.steps.find((s) => s.state === 'failed')
       const running = c.steps.find((s) => s.state === 'running')
       const next = c.steps.find((s) => s.state === 'next')
@@ -1380,20 +1412,22 @@ function campaignCards() {
         : finished ? 'All steps done' : 'No update yet'
       head.append(
         el('b', c.name),
-        el('small', finished ? 'Complete' : date(c.end_utc) ? 'Expected ' + date(c.end_utc) : 'No end date yet'),
-        bar,
-        el('span', caption, 'step'),
-        el('small', done + ' of ' + c.steps.length + (failed ? ', ' + failed + ' failed' : ''), 'count' + (failed ? ' bad' : '')),
+        el('small', finished ? 'Complete' : date(c.end_utc) ? 'Expected ' + date(c.end_utc) : 'No end date yet', 'end'),
+        ...(c.steps.length ? [lane] : []),
+        el('span', caption, 'step' + (step && step === failedStep ? ' bad' : '')),
+        el('small', done + ' of ' + c.steps.length + (owner ? '' : ' done') + (failed ? ', ' + failed + ' failed' : ''), 'count' + (failed ? ' bad' : '')),
       )
       const list = el('ol')
       for (const s of c.steps) {
-        const li = el('li', null, 's-' + s.state)
+        const li = el('li', null, stepClass(s))
         const on = date(s.on_utc)
         li.append(
-          el('i', mark[s.state] || ''),
+          stepMark(s),
           el('span', s.label),
           el('small', { done: 'Done ' + on, failed: 'Failed ' + on, running: 'In progress' + (on ? ', about ' + on : '') }[s.state] || (on ? 'About ' + on : '')),
         )
+        // The empty circle of a step without a date has no words beside it.
+        if (s.state === 'next' && !on) li.append(el('span', 'To do', 'unseen'))
         if (s.note) li.append(el('span', s.note, 'why'))
         list.append(li)
       }
