@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-23T01:47:48Z",
+ "heartbeat_utc": "2026-12-23T02:15:26Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -821,7 +821,7 @@
    "name": "Agent access",
    "owner": "Operations",
    "now": "Goal: every AI assistant works from the same files and rules, whichever company made it. The first one reads, searches the web, writes code and opens pull requests. The second finished two test tasks on 22 Dec.",
-   "waits_on": "Joseph's OK for installing the program that will guard the supercomputer key. It passed its test and its review. Version 2 doesn't need it.",
+   "waits_on": "A small change that limits what ordinary jobs can open, then a technical test for the first supercomputer step. Version 2 needs neither.",
    "original_utc": "2026-12-22T18:00Z",
    "end_utc": "2026-12-30T02:00Z",
    "why_moved": "New steps were added this week.",
@@ -890,7 +890,7 @@
      "label": "First assistant reads from the supercomputer",
      "state": "next",
      "on_utc": "",
-     "note": "Passed a test on made-up files on 22 Dec, 30 of 30 runs. The first step only reads and is planned for 23 Dec"
+     "note": "Passed its test on 22 Dec, 30 of 30. The first step only reads; its date follows a technical test"
     },
     {
      "label": "Second assistant joins",
