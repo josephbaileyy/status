@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-23T03:37:56Z",
+ "heartbeat_utc": "2026-12-23T04:26:10Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -94,7 +94,7 @@
    ],
    "activity": {
     "busy": 4,
-    "memory": 9,
+    "memory": 3,
     "flow": 4
    }
   },
@@ -131,7 +131,7 @@
    "plain": "Keep the analysis note up to date",
    "activity": {
     "busy": 2,
-    "memory": 3,
+    "memory": 4,
     "flow": 1
    }
   },
@@ -160,8 +160,8 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 4,
-    "memory": 4,
+    "busy": 3,
+    "memory": 8,
     "flow": 4
    }
   },
@@ -176,8 +176,8 @@
    "plain": "Package a physics-model probe",
    "activity": {
     "busy": 2,
-    "memory": 10,
-    "flow": 2
+    "memory": 5,
+    "flow": 1
    }
   },
   {
@@ -199,8 +199,8 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 3,
-    "memory": 5,
+    "busy": 2,
+    "memory": 9,
     "flow": 3
    }
   },
@@ -214,7 +214,7 @@
    "doing": "",
    "plain": "Finish a data-package update",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 8,
     "flow": 1
    }
@@ -274,7 +274,7 @@
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
    "activity": {
-    "busy": 0,
+    "busy": 1,
     "memory": 6,
     "flow": 1
    }
@@ -298,9 +298,9 @@
    "doing": "",
    "plain": "Test a new checking script",
    "activity": {
-    "busy": 0,
+    "busy": 2,
     "memory": 3,
-    "flow": 0
+    "flow": 1
    }
   },
   {
@@ -313,9 +313,9 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 3,
-    "memory": 7,
-    "flow": 2
+    "busy": 4,
+    "memory": 6,
+    "flow": 3
    }
   },
   {
@@ -330,9 +330,9 @@
    "plain_name": "Estimator builder",
    "plain_role": "Reviews and prepares three candidate methods for the next choice.",
    "activity": {
-    "busy": 5,
-    "memory": 7,
-    "flow": 4
+    "busy": 3,
+    "memory": 6,
+    "flow": 2
    }
   },
   {
@@ -363,9 +363,9 @@
    "doing": "",
    "plain": "Check the note's numbers and citations",
    "activity": {
-    "busy": 4,
+    "busy": 2,
     "memory": 3,
-    "flow": 4
+    "flow": 1
    }
   },
   {
@@ -378,9 +378,9 @@
    "doing": "",
    "plain": "Run supercomputer jobs and read results",
    "activity": {
-    "busy": 4,
-    "memory": 8,
-    "flow": 4
+    "busy": 3,
+    "memory": 3,
+    "flow": 3
    }
   },
   {
@@ -395,9 +395,9 @@
    "plain_name": "Test builder",
    "plain_role": "Writes the code for a test of the result's error bars.",
    "activity": {
-    "busy": 5,
-    "memory": 6,
-    "flow": 4
+    "busy": 4,
+    "memory": 7,
+    "flow": 2
    }
   },
   {
@@ -426,8 +426,8 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 9,
-    "flow": 4
+    "memory": 8,
+    "flow": 3
    }
   },
   {
@@ -499,7 +499,7 @@
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
     "busy": 3,
-    "memory": 10,
+    "memory": 8,
     "flow": 3
    }
   },
@@ -515,9 +515,9 @@
    "plain_name": "Method planner",
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
-    "busy": 3,
+    "busy": 0,
     "memory": 9,
-    "flow": 2
+    "flow": 0
    }
   }
  ],
@@ -572,8 +572,8 @@
   {
    "name": "Estimator choice",
    "owner": "Director; the choice is Joseph's",
-   "now": "The code that installs all three candidates is merged. Two more programs for them are written and now go to their review. The stability test of the first fix may start with a short trial run.",
-   "waits_on": "The changed copy script and its tests, then the go-ahead for the trial run. The plan for the first fix's test runs is due on 27 Dec, for the other two on 30 Dec and 3 Jan.",
+   "now": "The code that installs all three candidates is merged, and so are the launch scripts for the first fix's stability test. The program that picks the first fix's setting is getting a second review. Two more programs are written and in review.",
+   "waits_on": "A safety check, then the stability test's short trial run. The plan for the first fix's test runs is due on 27 Dec, for the other two on 30 Dec and 3 Jan.",
    "original_utc": "2026-12-11",
    "end_utc": "2027-01-05T18:00Z",
    "why_moved": "No candidate had been tested by the first date. If the first fix passes, the choice could come in late December; that estimate was made before the test failed.",
@@ -855,7 +855,7 @@
    "name": "Agent access",
    "owner": "Operations",
    "now": "Goal: every AI assistant works from the same files and rules, whichever company made it. The shared rules are now in the repository. The first assistant reads, searches the web, writes code and opens pull requests.",
-   "waits_on": "The review of the changed start program, then the first supercomputer step by the first assistant.",
+   "waits_on": "The changed start program. It is getting a stricter lock around private files, then a review. After that comes the first supercomputer step by the first assistant.",
    "original_utc": "2026-12-22T18:00Z",
    "end_utc": "2026-12-30T02:00Z",
    "why_moved": "New steps were added this week.",
