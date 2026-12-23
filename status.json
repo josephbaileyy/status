@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-23T07:05:52Z",
+ "heartbeat_utc": "2026-12-23T07:12:12Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -131,8 +131,8 @@
    "plain": "Keep the analysis note up to date",
    "activity": {
     "busy": 2,
-    "memory": 9,
-    "flow": 2
+    "memory": 3,
+    "flow": 3
    }
   },
   {
@@ -175,7 +175,7 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 2,
+    "busy": 1,
     "memory": 5,
     "flow": 1
    }
@@ -199,7 +199,7 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 3,
+    "busy": 2,
     "memory": 5,
     "flow": 2
    }
@@ -293,7 +293,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "energy measurement inputs",
    "doing": "",
    "plain": "Test a new checking script",
@@ -313,7 +313,7 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 2,
+    "busy": 1,
     "memory": 8,
     "flow": 1
    }
@@ -364,7 +364,7 @@
    "plain": "Check the note's numbers and citations",
    "activity": {
     "busy": 5,
-    "memory": 6,
+    "memory": 8,
     "flow": 4
    }
   },
@@ -378,7 +378,7 @@
    "doing": "",
    "plain": "Run supercomputer jobs and read results",
    "activity": {
-    "busy": 2,
+    "busy": 1,
     "memory": 9,
     "flow": 1
    }
@@ -425,9 +425,9 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 3,
-    "memory": 3,
-    "flow": 3
+    "busy": 2,
+    "memory": 4,
+    "flow": 2
    }
   },
   {
@@ -482,7 +482,7 @@
    "plain_role": "Designs the page you are looking at.",
    "activity": {
     "busy": 2,
-    "memory": 4,
+    "memory": 5,
     "flow": 1
    }
   },
