@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-23T20:54:49Z",
+ "heartbeat_utc": "2026-12-23T21:24:27Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -94,8 +94,8 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 5,
-    "flow": 2
+    "memory": 10,
+    "flow": 4
    }
   },
   {
@@ -115,9 +115,9 @@
     "Write a plan for running the agents"
    ],
    "activity": {
-    "busy": 2,
-    "memory": 7,
-    "flow": 3
+    "busy": 1,
+    "memory": 8,
+    "flow": 2
    }
   },
   {
@@ -131,8 +131,8 @@
    "plain": "Keep the analysis note up to date",
    "activity": {
     "busy": 3,
-    "memory": 7,
-    "flow": 2
+    "memory": 9,
+    "flow": 3
    }
   },
   {
@@ -160,9 +160,9 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 2,
-    "memory": 8,
-    "flow": 2
+    "busy": 3,
+    "memory": 5,
+    "flow": 3
    }
   },
   {
@@ -176,7 +176,7 @@
    "plain": "Package a physics-model probe",
    "activity": {
     "busy": 3,
-    "memory": 10,
+    "memory": 2,
     "flow": 4
    }
   },
@@ -200,8 +200,8 @@
    "plain": "Plan the estimator fix work",
    "activity": {
     "busy": 2,
-    "memory": 5,
-    "flow": 1
+    "memory": 6,
+    "flow": 2
    }
   },
   {
@@ -214,7 +214,7 @@
    "doing": "",
    "plain": "Finish a data-package update",
    "activity": {
-    "busy": 2,
+    "busy": 1,
     "memory": 5,
     "flow": 1
    }
@@ -293,14 +293,14 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "paused",
+   "state": "running",
    "area": "energy measurement inputs",
    "doing": "",
    "plain": "Test a new checking script",
    "activity": {
-    "busy": 0,
-    "memory": 3,
-    "flow": 0
+    "busy": 2,
+    "memory": 5,
+    "flow": 1
    }
   },
   {
@@ -330,9 +330,9 @@
    "plain_name": "Estimator builder",
    "plain_role": "Reviews and prepares three candidate methods for the next choice.",
    "activity": {
-    "busy": 1,
-    "memory": 7,
-    "flow": 1
+    "busy": 2,
+    "memory": 9,
+    "flow": 2
    }
   },
   {
@@ -426,7 +426,7 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 5,
+    "memory": 9,
     "flow": 2
    }
   },
@@ -482,7 +482,7 @@
    "plain_role": "Designs the page you are looking at.",
    "activity": {
     "busy": 1,
-    "memory": 2,
+    "memory": 3,
     "flow": 1
    }
   },
@@ -499,7 +499,7 @@
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
     "busy": 4,
-    "memory": 8,
+    "memory": 6,
     "flow": 4
    }
   },
@@ -515,9 +515,9 @@
    "plain_name": "Method planner",
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
-    "busy": 2,
-    "memory": 4,
-    "flow": 1
+    "busy": 4,
+    "memory": 6,
+    "flow": 3
    }
   },
   {
@@ -532,9 +532,9 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 3,
-    "memory": 7,
-    "flow": 3
+    "busy": 5,
+    "memory": 8,
+    "flow": 4
    }
   },
   {
@@ -549,8 +549,8 @@
    "plain_name": "Science director",
    "plain_role": "Finds out if a difference comes from a model, the method, physics or the detector.",
    "activity": {
-    "busy": 4,
-    "memory": 4,
+    "busy": 5,
+    "memory": 5,
     "flow": 4
    }
   },
@@ -566,9 +566,9 @@
    "plain_name": "Shared tools",
    "plain_role": "Works out which parts of preparing a computer job can be shared by all jobs.",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 4,
-    "flow": 1
+    "flow": 0
    }
   }
  ],
