@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-23T10:25:21Z",
+ "heartbeat_utc": "2026-12-23T10:27:24Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -94,7 +94,7 @@
    ],
    "activity": {
     "busy": 4,
-    "memory": 3,
+    "memory": 4,
     "flow": 4
    }
   },
@@ -175,8 +175,8 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 4,
-    "memory": 9,
+    "busy": 5,
+    "memory": 10,
     "flow": 3
    }
   },
@@ -314,8 +314,8 @@
    "plain": "Build the estimator fix pieces",
    "activity": {
     "busy": 3,
-    "memory": 8,
-    "flow": 1
+    "memory": 9,
+    "flow": 2
    }
   },
   {
@@ -736,8 +736,8 @@
   {
    "name": "Proton multiplicity",
    "owner": "Design agent",
-   "now": "Can the number of protons in a collision be measured as a new quantity? The plan and the code for a first data check are written. No test has run yet.",
-   "waits_on": "The director's review of the data-check code, due 23 December.",
+   "now": "Can the number of protons in a collision be measured as a new quantity? The review of the data-check code found one mistake: some events are matched to the wrong record. It's being fixed.",
+   "waits_on": "The fix and its review, due 26 December. It doesn't wait for version 2.",
    "original_utc": "",
    "end_utc": "",
    "why_moved": "",
@@ -752,25 +752,31 @@
      "label": "Build the data-check code",
      "state": "done",
      "on_utc": "2026-12-22",
-     "note": "Under review"
+     "note": "Reviewed on 23 Dec; one mistake to fix"
+    },
+    {
+     "label": "Fix the matching of events and review it",
+     "state": "running",
+     "on_utc": "2026-12-26T18:00Z",
+     "note": ""
     },
     {
      "label": "Check that the proton data are usable",
      "state": "next",
-     "on_utc": "",
-     "note": ""
+     "on_utc": "2026-12-28T18:00Z",
+     "note": "Runs at NERSC with the first key from 27 Dec"
     },
     {
      "label": "First test",
      "state": "next",
-     "on_utc": "",
-     "note": ""
+     "on_utc": "2027-01-09T18:00Z",
+     "note": "If the data check passes"
     },
     {
      "label": "Full run, if the first test passes",
      "state": "next",
      "on_utc": "",
-     "note": "Starts by itself"
+     "note": "Starts by itself; no date yet"
     },
     {
      "label": "Joseph decides if the paper reports it",
