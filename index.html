@@ -5262,6 +5262,7 @@ const paths = {
   ops: 'M2 12h5l3-8 4 16 3-8h5',
   pen: 'M4 20l1-5L17 3l4 4L9 19zM14 6l4 4',
   atom: 'M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10',
+  flask: 'M9 3h6M10 3v6L4.6 18.6A1.6 1.6 0 0 0 6 21h12a1.6 1.6 0 0 0 1.4-2.4L14 9V3M7.4 14.5h9.2',
   server: 'M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01',
 }
 const icon = (k) =>
@@ -5332,6 +5333,14 @@ const roles = {
     'Keeps the agents running and posts the updates on this page.',
     'ops',
     '#ffbc73',
+  ],
+  science: [
+    428,
+    214,
+    'Science director',
+    'Finds out whether a difference comes from a model, the method, physics or the detector.',
+    'flask',
+    '#59e7db',
   ],
   desk: [
     526,
@@ -5445,7 +5454,7 @@ const roles = {
   'writer-1': [885, 398, 'Code writer', 'Writes new code to order, for other agents to check.'],
   'writer-2': [905, 506, 'Second writer', 'A second code writer, for busy days.'],
   'note-reader': [928, 200, 'Test reader', 'Reads parts of the write-up with fresh eyes and reports what is unclear.'],
-  'code-audit': [491, 508, 'Code review', 'Reviews the research code for mistakes.'],
+  'code-audit': [500, 500, 'Code review', 'Reviews the research code for mistakes.'],
 }
 roles.director = [...roles['compute-director']]
 roles.director[2] = 'Director'
@@ -5466,16 +5475,17 @@ const vertical = {
   'codex-b': [482, 365],
   'compute-director': [290, 167],
   director: [290, 167],
-  cov2d: [90, 55],
+  cov2d: [93, 67],
   'tier3-design': [283, 39],
   'limitation-resolver': [487, 61],
   'ibu-chi': [92, 182],
   eav139: [103, 276],
-  'ens-build': [468, 270],
+  'ens-build': [470, 250],
   'fs4-readout': [506, 168],
   'note-director': [175, 492],
   'director-note': [175, 492],
   'ops-director': [435, 502],
+  science: [204, 283],
   'journal-editor': [91, 648],
   'rewrite-helper': [286, 641],
   'note-exec': [298, 540],
@@ -6688,7 +6698,7 @@ function campaignCards() {
   $('campsBox').classList.toggle('compact', !owner)
   const open = new Set([...$('camps').querySelectorAll('details[open]')].map((d) => d.dataset.name))
   const date = (v) => (Number.isFinite(Date.parse(v)) ? ptDay(v) : '')
-  // The date we expect and, below it, the latest one. A card with only a latest date shows that one alone.
+  // The date we expect and, below it, the latest one. A card with only a latest date says "By" that date.
   // Once the expected date has passed, the card says so. A date without a time lasts until that day is over in Pacific time.
   const ends = (c, finished) => {
     const likely = date(c.expected_utc), latest = date(c.end_utc)
@@ -6697,7 +6707,7 @@ function campaignCards() {
     if (finished) box.append('Complete')
     else if (!likely && !latest) box.append('No end date yet')
     else {
-      box.append(el('span', (passed ? 'Was expected ' : 'Expected ') + (likely || latest)))
+      box.append(el('span', (!likely ? 'By ' : passed ? 'Was expected ' : 'Expected ') + (likely || latest)))
       if (likely && latest && (passed || latest !== likely)) {
         const [d1, m1] = likely.split(' '), [, m2] = latest.split(' ')
         // One short line for the public side column, which has no room for two until the card is open.

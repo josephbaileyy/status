@@ -24,7 +24,7 @@ and movies, and rewrite them in every hourly update so they match `doing`.
   Progress numbers are fine, like "31 of 33".
 - A campaign's `end_utc` is the latest date. The optional `expected_utc` is the
   date we expect, never later than `end_utc`; once it has passed, the card says
-  "Was expected". Without it, the card shows `end_utc` alone, as "Expected".
+  "Was expected". Without it, the card says "By" and `end_utc`.
 - Campaign steps that are Joseph's own start with his name, like "Joseph
   chooses the estimator". The page draws those steps in gold.
 - Leave a field out rather than guess. An agent without to-dos shows only
