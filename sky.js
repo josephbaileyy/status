@@ -884,7 +884,8 @@ function draw() {
     svg +=
       circle(x, y, r + 14, c, paused ? 0.03 : 0.12) +
       ring(x, y, r + 6, c, paused ? 0.35 : 0.5, paused ? '3 3' : '')
-    if (style?.fraction != null) {
+    // Visitors read memory from the circle's size alone; the owner's map adds the ring.
+    if (owner && style?.fraction != null) {
       const percent = style.fraction * 100
       svg += `<circle class="context-arc" cx="${x}" cy="${y}" r="${r + 6}" fill="none"
         stroke="${c}" stroke-width="3" pathLength="100" stroke-dasharray="${percent} 100"

@@ -526,6 +526,7 @@ function createOwner() {
   }
 
   function init() {
+    document.querySelector(".ring-note").textContent = ", and the ring shows how full it is";
     $("legend").querySelector(".usage-key").replaceChildren("Size and ring: context", el("br"), "Dots: turns/h · Bigger dots: more new tokens/h");
     const phone = matchMedia("(max-width: 660px)");
     function placeAttention() {
