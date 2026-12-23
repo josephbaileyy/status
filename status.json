@@ -578,8 +578,8 @@
   {
    "name": "Estimator choice",
    "owner": "Director; the choice is Joseph's",
-   "now": "The short trial run for the first fix's stability test stopped with an error on 22 Dec at 9 PM Pacific. Its log is being read to find the cause. The program that picks the first fix's setting is finished and merged since 22 Dec, 11 PM Pacific.",
-   "waits_on": "The cause of the failed trial run; a new trial run comes after 24 Dec. The plan for the first fix's test runs is due on 27 Dec, for the other two on 30 Dec and 3 Jan.",
+   "now": "The trial run for the first fix's stability test failed on 22 Dec at 9 PM Pacific: it needed 43 GB of memory per run, and we had planned 16. The repair is written, not yet reviewed. The program that picks the fix's setting is merged.",
+   "waits_on": "A second trial run with the right memory, after 24 Dec. The plan for the first fix's test runs is due on 27 Dec, for the other two on 30 Dec and 3 Jan.",
    "original_utc": "2026-12-11",
    "end_utc": "2027-01-05T18:00Z",
    "why_moved": "No candidate had been tested by the first date. If the first fix passes, the choice could come in late December; that estimate was made before the test failed.",
@@ -600,7 +600,7 @@
      "label": "Trial run with the new job layout",
      "state": "failed",
      "on_utc": "2026-12-23T04:59Z",
-     "note": "Stopped with an error after 17 minutes. The cause is being looked for"
+     "note": "Ran out of memory after 17 minutes"
     },
     {
      "label": "Stability test, second try",
