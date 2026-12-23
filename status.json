@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-23T11:23:21Z",
+ "heartbeat_utc": "2026-12-23T11:25:26Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -500,7 +500,7 @@
    "activity": {
     "busy": 4,
     "memory": 8,
-    "flow": 3
+    "flow": 4
    }
   },
   {
@@ -982,8 +982,8 @@
     {
      "label": "Second assistant joins",
      "state": "next",
-     "on_utc": "2026-12-27T02:00Z",
-     "note": "Moved up from 29 Dec. It first has to pass the test of our written rules"
+     "on_utc": "2026-12-25T02:00Z",
+     "note": "Moved up again, from 26 Dec, if its review finds nothing. First it has to pass the test of our written rules"
     }
    ]
   },
