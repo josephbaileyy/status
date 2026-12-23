@@ -1519,16 +1519,16 @@ output {
 .mark.josephs {
   --size: 23px;
   border: 2px solid var(--joseph);
-  background: #1d170a;
+  background: #1d190a;
   color: var(--joseph);
-  box-shadow: 0 0 10px #f2c14e55;
+  box-shadow: 0 0 10px #fedd4d55;
 }
 .mark.josephs svg {
   stroke-width: 2;
 }
 .mark.josephs.s-done {
   background: var(--joseph);
-  color: #1a1405;
+  color: #1a1705;
 }
 /* His running or failed step keeps the gold figure; the ring carries the status. */
 .mark.josephs.s-running {
@@ -2343,7 +2343,7 @@ aside .tasks li.next::before {
   --cyan: #7db3e8;
   --running: #3dd6a3;
   --paused: #8a96a3;
-  --joseph: #f2c14e;
+  --joseph: #fedd4d;
   --closed: #5b6673;
   --alert: #f27a72;
   --line: #26303c;
@@ -2478,7 +2478,7 @@ aside::after {
 .k-dot.big {
   background: #0c1118;
   border-color: var(--joseph);
-  box-shadow: 0 0 8px #f2c14e66;
+  box-shadow: 0 0 8px #fedd4d66;
 }
 .k-line {
   background: var(--dim);
@@ -3137,7 +3137,7 @@ dialog::after {
   display: none;
 }
 .beat.me {
-  border-color: #6b5727;
+  border-color: #6b5f27;
 }
 .beat.me .route b {
   color: var(--joseph);
@@ -3172,7 +3172,7 @@ dialog::after {
   .beat.me {
     align-self: flex-end;
     border-radius: 18px 4px 18px 18px;
-    background: #221c0e;
+    background: #221f0e;
   }
   .beat .meta {
     flex-wrap: nowrap;
@@ -3190,7 +3190,7 @@ dialog::after {
     color: var(--running);
   }
   .beat.me .meta .av {
-    border-color: #8a7033;
+    border-color: #8a7a33;
     color: var(--joseph);
   }
   .beat .meta .av svg {
@@ -3342,14 +3342,24 @@ dialog::after {
 #legend.measured { height: auto; padding: 2px 10px; flex-wrap: wrap; gap: 0 12px; line-height: 1.5; max-width: min(90%, 420px); }
 #legend.measured .usage-key { flex-basis: 100%; white-space: normal; text-wrap: balance; }
 
+/* Smaller desktop screens: less space around the side column's headings, so seven projects fit. */
+@media (min-width: 1101px) and (max-height: 920px) {
+  body.wide-now .compact h2,
+  body.wide-now #strip h2 {
+    margin: 0 0 6px;
+  }
+}
 /* Short or narrow desktop screens: tighter lanes, so the side column still fits without scrolling. */
 @media (min-width: 1101px) and (max-width: 1400px), (min-width: 1101px) and (max-height: 860px) {
   body.wide-now .compact .camp summary {
-    padding: 4px 0;
+    padding: 3px 0;
     gap: 0 8px;
   }
   body.wide-now .compact .lane {
-    height: 26px;
+    height: 23px;
+  }
+  body.wide-now .compact .lane .mark.josephs {
+    --size: min(21px, 95cqw / var(--cols));
   }
   body.wide-now .compact .camp .end {
     letter-spacing: 0.4px;

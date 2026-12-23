@@ -9,6 +9,7 @@ const snapshots = null
 const $ = (id) => document.getElementById(id)
 const paths = {
   cross: 'M6 6l12 12M18 6L6 18',
+  warn: 'M12 3L2 20h20zM12 10v4M12 17h.01',
   human: 'M8 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0M4 21v-2a8 6 0 0 1 16 0v2',
   lens: 'M3 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M15 15l6 6',
   check: 'M3 12l6 6L21 6',
@@ -294,7 +295,7 @@ function position(id) {
 // Who an agent is shows through its icon, size and label (roles[id][5] is kept
 // as reference but no longer drawn).
 const colors = (id) =>
-  roles[id]?.[4] === 'human' ? '#f2c14e' : idle(id) ? '#8a96a3' : '#3dd6a3'
+  roles[id]?.[4] === 'human' ? '#fedd4d' : idle(id) ? '#8a96a3' : '#3dd6a3'
 let frames = [],
   current,
   selected = 'compute-director',
@@ -1251,7 +1252,7 @@ let inTimeline = false,
 const hue = (name) =>
   chapter.people.includes(name)
     ? /joseph/i.test(name)
-      ? '#f2c14e'
+      ? '#fedd4d'
       : '#a3afbc'
     : '#7db3e8'
 const date = (n) =>

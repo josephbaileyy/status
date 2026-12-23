@@ -1528,16 +1528,16 @@ output {
 .mark.josephs {
   --size: 23px;
   border: 2px solid var(--joseph);
-  background: #1d170a;
+  background: #1d190a;
   color: var(--joseph);
-  box-shadow: 0 0 10px #f2c14e55;
+  box-shadow: 0 0 10px #fedd4d55;
 }
 .mark.josephs svg {
   stroke-width: 2;
 }
 .mark.josephs.s-done {
   background: var(--joseph);
-  color: #1a1405;
+  color: #1a1705;
 }
 /* His running or failed step keeps the gold figure; the ring carries the status. */
 .mark.josephs.s-running {
@@ -2352,7 +2352,7 @@ aside .tasks li.next::before {
   --cyan: #7db3e8;
   --running: #3dd6a3;
   --paused: #8a96a3;
-  --joseph: #f2c14e;
+  --joseph: #fedd4d;
   --closed: #5b6673;
   --alert: #f27a72;
   --line: #26303c;
@@ -2487,7 +2487,7 @@ aside::after {
 .k-dot.big {
   background: #0c1118;
   border-color: var(--joseph);
-  box-shadow: 0 0 8px #f2c14e66;
+  box-shadow: 0 0 8px #fedd4d66;
 }
 .k-line {
   background: var(--dim);
@@ -3146,7 +3146,7 @@ dialog::after {
   display: none;
 }
 .beat.me {
-  border-color: #6b5727;
+  border-color: #6b5f27;
 }
 .beat.me .route b {
   color: var(--joseph);
@@ -3181,7 +3181,7 @@ dialog::after {
   .beat.me {
     align-self: flex-end;
     border-radius: 18px 4px 18px 18px;
-    background: #221c0e;
+    background: #221f0e;
   }
   .beat .meta {
     flex-wrap: nowrap;
@@ -3199,7 +3199,7 @@ dialog::after {
     color: var(--running);
   }
   .beat.me .meta .av {
-    border-color: #8a7033;
+    border-color: #8a7a33;
     color: var(--joseph);
   }
   .beat .meta .av svg {
@@ -3351,14 +3351,24 @@ dialog::after {
 #legend.measured { height: auto; padding: 2px 10px; flex-wrap: wrap; gap: 0 12px; line-height: 1.5; max-width: min(90%, 420px); }
 #legend.measured .usage-key { flex-basis: 100%; white-space: normal; text-wrap: balance; }
 
+/* Smaller desktop screens: less space around the side column's headings, so seven projects fit. */
+@media (min-width: 1101px) and (max-height: 920px) {
+  body.wide-now .compact h2,
+  body.wide-now #strip h2 {
+    margin: 0 0 6px;
+  }
+}
 /* Short or narrow desktop screens: tighter lanes, so the side column still fits without scrolling. */
 @media (min-width: 1101px) and (max-width: 1400px), (min-width: 1101px) and (max-height: 860px) {
   body.wide-now .compact .camp summary {
-    padding: 4px 0;
+    padding: 3px 0;
     gap: 0 8px;
   }
   body.wide-now .compact .lane {
-    height: 26px;
+    height: 23px;
+  }
+  body.wide-now .compact .lane .mark.josephs {
+    --size: min(21px, 95cqw / var(--cols));
   }
   body.wide-now .compact .camp .end {
     letter-spacing: 0.4px;
@@ -3403,7 +3413,7 @@ dialog::after {
 #attention, #running-s, #health-s, #usage-s, #details-panel, .ndetail {
   font-size: 13px; line-height: 1.5; overflow-wrap: anywhere;
 }
-#attention h2 { color: #ffce8b; font-size: 15px; }
+#attention h2 { color: var(--joseph); font-size: 15px; }
 #attention ul { padding: 0; list-style: none; margin: 6px 0; }
 #attention li { display: block; margin-top: 5px; line-height: 1.35; }
 #attention details, #more { border: 0; margin: 0; }
@@ -3413,9 +3423,13 @@ dialog::after {
 #alerts:not([hidden]) { margin-bottom: 10px; }
 #more > summary { font-weight: 560; font-size: 14px; }
 #attention .what, .run-label, .ac-n, .u-acct, .dl-h { font-weight: 620; }
-#attention .by, .sev2 .ac-v { color: #ffc580; }
+/* Gold is Joseph's, so what waits on him is gold. A usage warning is white with a triangle: white stays
+   clear of gold, blue and red for color-blind readers too. */
+#attention .by { color: var(--joseph); }
 #attention .else, .need-h, .u-key, .ac-v, .u-sub, .run-meta, .where { color: var(--dim); }
 #alerts .alert, .hl.act, .sev3 .ac-v { color: #ff9d8f; }
+.sev2 .ac-v { color: #e6edf3; }
+.ac-v svg { width: 14px; height: 14px; margin-right: 5px; vertical-align: -2px; }
 #alerts .alert { padding-left: 10px; border-left: 2px solid; margin-top: 8px; }
 #usage-age, #agent-age { float: right; font-size: 11px; font-weight: 400; }
 .run, .hl, .ac, .log-entry, .ndetail { margin-top: 7px; padding-top: 7px; border-top: 1px solid var(--line); }
@@ -3425,7 +3439,7 @@ dialog::after {
 .u-pct { text-align: right; font-variant-numeric: tabular-nums; }
 .bar, .u-track { position: relative; height: 6px; border-radius: 6px; background: var(--line); margin: 7px 0; }
 .bar i, .u-fill { display: block; height: 100%; background: var(--cyan); border-radius: inherit; }
-.u-fill.ahead { background: #ffc580; }
+.u-fill.ahead { background: #e6edf3; }
 .u-pace { position: absolute; height: 12px; top: -3px; width: 2px; margin-left: -1px; background: white; }
 .u-track.out { background: #8f4a42; }
 .dl-h, .u-key, .u-acct { margin-top: 14px; }
@@ -4872,7 +4886,10 @@ function createOwner() {
       if (worst) {
         const message = (severity === 3 ? "out now" : worst.cap < now ? "may be out" : "runs out " + at(worst.cap)) +
           (Number.isFinite(worst.reset) ? ", back " + at(worst.reset) : "");
-        row.appendChild(el("div", "ac-v", worst.name + " · " + message));
+        const warning = el("div", "ac-v");
+        warning.innerHTML = icon("warn");
+        warning.append(worst.name + " · " + message);
+        row.appendChild(warning);
       }
       box.appendChild(row);
       all.appendChild(el("div", "u-acct", account));
@@ -4887,7 +4904,7 @@ function createOwner() {
     const credits = [];
     for (const [name, entries] of Object.entries(a.credits || {}))
       for (const value of Object.values(entries)) if (value > 0) credits.push(name + " " + value);
-    box.appendChild(el("div", "u-key", "The line shows what even use would leave by now. Amber: less than that is left. Red: used up."));
+    box.appendChild(el("div", "u-key", "The line shows what even use would leave by now. White: less than that is left. Red: used up."));
     if (credits.length) all.appendChild(el("div", "u-key", "Limit-reset credits · " + credits.join(", ")));
     box.appendChild(all);
   }
@@ -5199,6 +5216,7 @@ const snapshots = {"research":{"schema":2,"projects":[{"id":"minerva","title":"M
 const $ = (id) => document.getElementById(id)
 const paths = {
   cross: 'M6 6l12 12M18 6L6 18',
+  warn: 'M12 3L2 20h20zM12 10v4M12 17h.01',
   human: 'M8 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0M4 21v-2a8 6 0 0 1 16 0v2',
   lens: 'M3 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M15 15l6 6',
   check: 'M3 12l6 6L21 6',
@@ -5484,7 +5502,7 @@ function position(id) {
 // Who an agent is shows through its icon, size and label (roles[id][5] is kept
 // as reference but no longer drawn).
 const colors = (id) =>
-  roles[id]?.[4] === 'human' ? '#f2c14e' : idle(id) ? '#8a96a3' : '#3dd6a3'
+  roles[id]?.[4] === 'human' ? '#fedd4d' : idle(id) ? '#8a96a3' : '#3dd6a3'
 let frames = [],
   current,
   selected = 'compute-director',
@@ -6441,7 +6459,7 @@ let inTimeline = false,
 const hue = (name) =>
   chapter.people.includes(name)
     ? /joseph/i.test(name)
-      ? '#f2c14e'
+      ? '#fedd4d'
       : '#a3afbc'
     : '#7db3e8'
 const date = (n) =>

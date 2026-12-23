@@ -236,7 +236,10 @@ function createOwner() {
       if (worst) {
         const message = (severity === 3 ? "out now" : worst.cap < now ? "may be out" : "runs out " + at(worst.cap)) +
           (Number.isFinite(worst.reset) ? ", back " + at(worst.reset) : "");
-        row.appendChild(el("div", "ac-v", worst.name + " · " + message));
+        const warning = el("div", "ac-v");
+        warning.innerHTML = icon("warn");
+        warning.append(worst.name + " · " + message);
+        row.appendChild(warning);
       }
       box.appendChild(row);
       all.appendChild(el("div", "u-acct", account));
@@ -251,7 +254,7 @@ function createOwner() {
     const credits = [];
     for (const [name, entries] of Object.entries(a.credits || {}))
       for (const value of Object.values(entries)) if (value > 0) credits.push(name + " " + value);
-    box.appendChild(el("div", "u-key", "The line shows what even use would leave by now. Amber: less than that is left. Red: used up."));
+    box.appendChild(el("div", "u-key", "The line shows what even use would leave by now. White: less than that is left. Red: used up."));
     if (credits.length) all.appendChild(el("div", "u-key", "Limit-reset credits · " + credits.join(", ")));
     box.appendChild(all);
   }
