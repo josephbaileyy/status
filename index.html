@@ -3258,6 +3258,9 @@ dialog::after {
 .agent-limits { display: flex; gap: 14px; margin: 6px 0; }
 .agent-limit { flex: 1; font-size: 12px; color: #c5dcf2; }
 .agent-limit .u-track { margin: 4px 0; }
+.bname { color: var(--dim); font-size: 13px; }
+#map aside .btask { font-size: 17px; line-height: 1.35; margin: 8px 0 4px; overflow-wrap: anywhere; }
+#map aside .bage { font-size: 12px; margin: 0 0 8px; }
 </style>
   <body class="owner-locked">
   <header>
@@ -4816,6 +4819,26 @@ function createOwner() {
   /* ---------- 6. agents ---------- */
   var HOSTS = { laptop: "laptop", "hub-vm": "hub VM", cloud: "cloud" };
   function doing(x) { var p = priv && priv.lanes && priv.lanes[x.name]; return str((p && p.doing) || x.doing); }
+  // These notes are written by hand, so one leads the panel only while its date shows it's recent.
+  const DOING_MAX_AGE = 24 * 3600000;
+  function task(x) {
+    const p = priv?.lanes?.[x.name], text = doing(x).trim();
+    const utc = p?.doing_utc || (text && text === str(p?.blurb).trim() ? p.blurb_utc : null);
+    const age = Date.now() - Date.parse(utc);
+    return { text, utc, current: !!text && age > -300000 && age < DOING_MAX_AGE };
+  }
+  // The current task becomes the heading, or the agent's role when no recent task is known.
+  function headline(box, x) {
+    const head = box.querySelector(".bhead"), title = head?.querySelector("h2"), role = box.querySelector(".brole");
+    if (!title || !role) return;
+    const t = task(x);
+    title.replaceWith(el("span", "bname", title.textContent));
+    title.className = "btask";
+    title.textContent = t.current ? t.text : role.textContent;
+    head.after(title);
+    if (t.current) title.after(el("p", "m bage", "Task noted " + ago(t.utc)));
+    else role.remove();
+  }
   function detail(x) {
     var d = el("div", "ndetail"), p = priv && priv.lanes && priv.lanes[x.name];
     const u = reading(p);
@@ -4826,10 +4849,12 @@ function createOwner() {
       d.appendChild(el("p", "agent-rate", turns + " turns/h, " + context + " context" + pct + ", " + tokens + " new tokens/h"));
     }
     accountBars(d, p?.account);
-    const work = doing(x).trim();
+    const t = task(x), work = t.text;
     const note = p && Date.now() - Date.parse(p.blurb_utc) < 172800000 && str(p.blurb).trim();
-    if (work && work !== note) d.appendChild(el("p", null, work));
-    if (note) d.appendChild(el("p", null, note + " (" + ago(p.blurb_utc) + ")"));
+    // A task in the heading isn't repeated here. An old or undated one is.
+    if (work && !t.current && work !== note)
+      d.appendChild(el("p", "m", (ago(t.utc) ? "Earlier task: " + work + " (" + ago(t.utc) : "Task: " + work + " (date not recorded") + ")"));
+    if (note && !(t.current && note === work)) d.appendChild(el("p", null, note + " (" + ago(p.blurb_utc) + ")"));
     d.appendChild(el("p", "m", [str(p && p.area) || str(x.area), x.state, HOSTS[x.host] || str(x.host), p && p.account, p && p.model, p && p.effort && !/^(-|unrecorded)$/.test(p.effort) ? p.effort + " effort" : ""].filter(function (v) { return v && v !== "-"; }).join(" · ")));
     return d;
   }
@@ -4924,7 +4949,9 @@ function createOwner() {
   function agent(box, id) {
     if (!priv || !pub) return;
     const lane = pub.hierarchy.find(x => x.name === id);
-    if (lane) box.appendChild(detail(lane));
+    if (!lane) return;
+    headline(box, lane);
+    box.appendChild(detail(lane));
   }
 
   function init() {
