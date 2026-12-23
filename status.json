@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-23T02:15:26Z",
+ "heartbeat_utc": "2026-12-23T02:22:55Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -94,7 +94,7 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 9,
+    "memory": 10,
     "flow": 3
    }
   },
@@ -115,9 +115,9 @@
     "Write a plan for running the agents"
    ],
    "activity": {
-    "busy": 4,
+    "busy": 3,
     "memory": 4,
-    "flow": 3
+    "flow": 4
    }
   },
   {
@@ -130,8 +130,8 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 0,
-    "memory": 9,
+    "busy": 1,
+    "memory": 2,
     "flow": 1
    }
   },
@@ -145,9 +145,9 @@
    "doing": "",
    "plain": "List what is ready to merge",
    "activity": {
-    "busy": 0,
-    "memory": 7,
-    "flow": 0
+    "busy": 3,
+    "memory": 9,
+    "flow": 1
    }
   },
   {
@@ -160,9 +160,9 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 1,
-    "memory": 7,
-    "flow": 1
+    "busy": 3,
+    "memory": 5,
+    "flow": 2
    }
   },
   {
@@ -175,8 +175,8 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 0,
-    "memory": 5,
+    "busy": 3,
+    "memory": 8,
     "flow": 1
    }
   },
@@ -199,9 +199,9 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 1,
-    "memory": 8,
-    "flow": 1
+    "busy": 2,
+    "memory": 5,
+    "flow": 2
    }
   },
   {
@@ -214,9 +214,9 @@
    "doing": "",
    "plain": "Finish a data-package update",
    "activity": {
-    "busy": 3,
+    "busy": 1,
     "memory": 7,
-    "flow": 3
+    "flow": 1
    }
   },
   {
@@ -274,9 +274,9 @@
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
    "activity": {
-    "busy": 1,
-    "memory": 2,
-    "flow": 1
+    "busy": 2,
+    "memory": 5,
+    "flow": 2
    }
   },
   {
@@ -298,9 +298,9 @@
    "doing": "",
    "plain": "Test a new checking script",
    "activity": {
-    "busy": 0,
-    "memory": 6,
-    "flow": 0
+    "busy": 2,
+    "memory": 3,
+    "flow": 1
    }
   },
   {
@@ -313,9 +313,9 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 5,
-    "memory": 4,
-    "flow": 4
+    "busy": 2,
+    "memory": 7,
+    "flow": 2
    }
   },
   {
@@ -346,9 +346,9 @@
    "doing": "",
    "plain": "Check the note's numbers and citations",
    "activity": {
-    "busy": 0,
-    "memory": 8,
-    "flow": 0
+    "busy": 3,
+    "memory": 9,
+    "flow": 2
    }
   },
   {
@@ -356,14 +356,14 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "paused",
+   "state": "running",
    "area": "reading job results",
    "doing": "",
    "plain": "Run supercomputer jobs and read results",
    "activity": {
-    "busy": 0,
-    "memory": 4,
-    "flow": 0
+    "busy": 5,
+    "memory": 7,
+    "flow": 2
    }
   },
   {
@@ -391,9 +391,9 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 5,
-    "memory": 10,
-    "flow": 4
+    "busy": 3,
+    "memory": 7,
+    "flow": 3
    }
   },
   {
@@ -447,8 +447,8 @@
    "plain_name": "Page designer",
    "plain_role": "Designs the page you are looking at.",
    "activity": {
-    "busy": 1,
-    "memory": 1,
+    "busy": 2,
+    "memory": 4,
     "flow": 1
    }
   },
@@ -464,9 +464,9 @@
    "plain_name": "Access builder",
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
-    "busy": 2,
+    "busy": 3,
     "memory": 9,
-    "flow": 2
+    "flow": 3
    }
   },
   {
@@ -821,7 +821,7 @@
    "name": "Agent access",
    "owner": "Operations",
    "now": "Goal: every AI assistant works from the same files and rules, whichever company made it. The first one reads, searches the web, writes code and opens pull requests. The second finished two test tasks on 22 Dec.",
-   "waits_on": "A small change that limits what ordinary jobs can open, then a technical test for the first supercomputer step. Version 2 needs neither.",
+   "waits_on": "A technical test for the first supercomputer step, and a short rules text that all assistants share. Version 2 needs neither.",
    "original_utc": "2026-12-22T18:00Z",
    "end_utc": "2026-12-30T02:00Z",
    "why_moved": "New steps were added this week.",
