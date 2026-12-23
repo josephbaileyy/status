@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-23T09:25:22Z",
+ "heartbeat_utc": "2026-12-23T09:45:31Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -94,8 +94,8 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 5,
-    "flow": 4
+    "memory": 6,
+    "flow": 3
    }
   },
   {
@@ -116,8 +116,8 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 6,
-    "flow": 3
+    "memory": 7,
+    "flow": 2
    }
   },
   {
@@ -130,9 +130,9 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 4,
-    "memory": 3,
-    "flow": 4
+    "busy": 3,
+    "memory": 5,
+    "flow": 3
    }
   },
   {
@@ -140,14 +140,14 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "paused",
+   "state": "running",
    "area": "preparing merges and forms",
    "doing": "",
    "plain": "List what is ready to merge",
    "activity": {
-    "busy": 0,
-    "memory": 9,
-    "flow": 0
+    "busy": 1,
+    "memory": 3,
+    "flow": 1
    }
   },
   {
@@ -162,7 +162,7 @@
    "activity": {
     "busy": 1,
     "memory": 9,
-    "flow": 2
+    "flow": 1
    }
   },
   {
@@ -175,8 +175,8 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 1,
-    "memory": 6,
+    "busy": 3,
+    "memory": 7,
     "flow": 1
    }
   },
@@ -215,8 +215,8 @@
    "plain": "Finish a data-package update",
    "activity": {
     "busy": 3,
-    "memory": 9,
-    "flow": 1
+    "memory": 3,
+    "flow": 2
    }
   },
   {
@@ -313,9 +313,9 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 0,
-    "memory": 3,
-    "flow": 0
+    "busy": 2,
+    "memory": 4,
+    "flow": 1
    }
   },
   {
@@ -332,7 +332,7 @@
    "activity": {
     "busy": 2,
     "memory": 10,
-    "flow": 2
+    "flow": 1
    }
   },
   {
@@ -364,7 +364,7 @@
    "plain": "Check the note's numbers and citations",
    "activity": {
     "busy": 4,
-    "memory": 7,
+    "memory": 9,
     "flow": 4
    }
   },
@@ -425,9 +425,9 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 6,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -498,9 +498,9 @@
    "plain_name": "Access builder",
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
-    "busy": 3,
+    "busy": 2,
     "memory": 8,
-    "flow": 2
+    "flow": 1
    }
   },
   {
@@ -515,7 +515,7 @@
    "plain_name": "Method planner",
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
-    "busy": 3,
+    "busy": 2,
     "memory": 10,
     "flow": 2
    }
