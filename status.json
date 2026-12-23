@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-22T23:46:01Z",
+ "heartbeat_utc": "2026-12-23T00:23:42Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -93,9 +93,9 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 3,
-    "memory": 7,
-    "flow": 3
+    "busy": 4,
+    "memory": 10,
+    "flow": 4
    }
   },
   {
@@ -116,8 +116,8 @@
    ],
    "activity": {
     "busy": 5,
-    "memory": 10,
-    "flow": 4
+    "memory": 8,
+    "flow": 3
    }
   },
   {
@@ -130,9 +130,9 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 3,
-    "memory": 7,
-    "flow": 2
+    "busy": 4,
+    "memory": 9,
+    "flow": 3
    }
   },
   {
@@ -145,9 +145,9 @@
    "doing": "",
    "plain": "List what is ready to merge",
    "activity": {
-    "busy": 1,
-    "memory": 3,
-    "flow": 1
+    "busy": 3,
+    "memory": 7,
+    "flow": 2
    }
   },
   {
@@ -160,9 +160,9 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 2,
-    "memory": 10,
-    "flow": 2
+    "busy": 3,
+    "memory": 6,
+    "flow": 3
    }
   },
   {
@@ -176,7 +176,7 @@
    "plain": "Package a physics-model probe",
    "activity": {
     "busy": 2,
-    "memory": 9,
+    "memory": 5,
     "flow": 2
    }
   },
@@ -199,9 +199,9 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 1,
-    "memory": 10,
-    "flow": 1
+    "busy": 3,
+    "memory": 6,
+    "flow": 2
    }
   },
   {
@@ -214,8 +214,8 @@
    "doing": "",
    "plain": "Finish a data-package update",
    "activity": {
-    "busy": 1,
-    "memory": 5,
+    "busy": 2,
+    "memory": 7,
     "flow": 1
    }
   },
@@ -274,9 +274,9 @@
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 2,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -299,7 +299,7 @@
    "plain": "Test a new checking script",
    "activity": {
     "busy": 2,
-    "memory": 3,
+    "memory": 6,
     "flow": 2
    }
   },
@@ -313,9 +313,9 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 2,
-    "memory": 4,
-    "flow": 1
+    "busy": 3,
+    "memory": 9,
+    "flow": 3
    }
   },
   {
@@ -356,7 +356,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "reading job results",
    "doing": "",
    "plain": "Run supercomputer jobs and read results",
@@ -380,7 +380,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "ops-director",
-   "state": "paused",
+   "state": "running",
    "area": "machines and tool reviews",
    "doing": "",
    "plain": "Speed up the automatic checks",
@@ -392,7 +392,7 @@
    ],
    "activity": {
     "busy": 5,
-    "memory": 6,
+    "memory": 7,
     "flow": 4
    }
   },
@@ -464,9 +464,9 @@
    "plain_name": "Access builder",
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
-    "busy": 5,
-    "memory": 8,
-    "flow": 4
+    "busy": 3,
+    "memory": 4,
+    "flow": 2
    }
   },
   {
@@ -482,7 +482,7 @@
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
     "busy": 1,
-    "memory": 3,
+    "memory": 4,
     "flow": 1
    }
   }
@@ -491,8 +491,8 @@
   {
    "name": "Version 2 of the results",
    "owner": "Director",
-   "now": "All 2,000 statistical replicas are made, and the last batch had no failures. The running-period rerun is done and checked. The date is Sunday 27 Dec, 6 PM Pacific; 25 to 26 Dec is expected.",
-   "waits_on": "The check of the last 670 replicas, now in the NERSC queue. Then copying them home and assembling the result. The NERSC key is renewed until 23 Dec, 6:13 AM Pacific.",
+   "now": "Every simulation run for version 2 is made and checked, all 2,000 statistical replicas included. A rehearsal of the assembly passed. The date is Sunday 27 Dec, 6 PM Pacific; 25 to 26 Dec is expected.",
+   "waits_on": "Copying the last results home from NERSC, the final programs on main, then the real assembly. The NERSC key is renewed until 23 Dec, 6:13 AM Pacific.",
    "original_utc": "2026-12-13",
    "end_utc": "2026-12-28T02:00Z",
    "why_moved": "The list of remaining steps behind the last date was incomplete.",
@@ -511,9 +511,9 @@
     },
     {
      "label": "Statistical replicas",
-     "state": "running",
-     "on_utc": "",
-     "note": "All 2,000 made, 1,330 of them checked. The check of the last 670 is in the queue"
+     "state": "done",
+     "on_utc": "2026-12-23T00:07Z",
+     "note": "All 2,000 made and checked"
     },
     {
      "label": "Detector response set",
@@ -529,9 +529,9 @@
     },
     {
      "label": "Assemble, test and merge",
-     "state": "next",
+     "state": "running",
      "on_utc": "2026-12-28T02:00Z",
-     "note": ""
+     "note": "The rehearsal passed on 22 Dec"
     }
    ]
   },
