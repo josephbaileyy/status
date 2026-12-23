@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-23T09:45:31Z",
+ "heartbeat_utc": "2026-12-23T10:16:11Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -95,7 +95,7 @@
    "activity": {
     "busy": 3,
     "memory": 6,
-    "flow": 3
+    "flow": 4
    }
   },
   {
@@ -116,8 +116,8 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 7,
-    "flow": 2
+    "memory": 8,
+    "flow": 3
    }
   },
   {
@@ -130,9 +130,9 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 3,
-    "memory": 5,
-    "flow": 3
+    "busy": 2,
+    "memory": 7,
+    "flow": 2
    }
   },
   {
@@ -145,7 +145,7 @@
    "doing": "",
    "plain": "List what is ready to merge",
    "activity": {
-    "busy": 1,
+    "busy": 2,
     "memory": 3,
     "flow": 1
    }
@@ -160,9 +160,9 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 1,
-    "memory": 9,
-    "flow": 1
+    "busy": 3,
+    "memory": 8,
+    "flow": 3
    }
   },
   {
@@ -176,8 +176,8 @@
    "plain": "Package a physics-model probe",
    "activity": {
     "busy": 3,
-    "memory": 7,
-    "flow": 1
+    "memory": 2,
+    "flow": 2
    }
   },
   {
@@ -199,8 +199,8 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 2,
-    "memory": 5,
+    "busy": 1,
+    "memory": 6,
     "flow": 1
    }
   },
@@ -215,7 +215,7 @@
    "plain": "Finish a data-package update",
    "activity": {
     "busy": 3,
-    "memory": 3,
+    "memory": 5,
     "flow": 2
    }
   },
@@ -274,9 +274,9 @@
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
    "activity": {
-    "busy": 0,
+    "busy": 2,
     "memory": 4,
-    "flow": 0
+    "flow": 1
    }
   },
   {
@@ -330,9 +330,9 @@
    "plain_name": "Estimator builder",
    "plain_role": "Reviews and prepares three candidate methods for the next choice.",
    "activity": {
-    "busy": 2,
-    "memory": 10,
-    "flow": 1
+    "busy": 3,
+    "memory": 6,
+    "flow": 3
    }
   },
   {
@@ -364,8 +364,8 @@
    "plain": "Check the note's numbers and citations",
    "activity": {
     "busy": 4,
-    "memory": 9,
-    "flow": 4
+    "memory": 6,
+    "flow": 3
    }
   },
   {
@@ -378,9 +378,9 @@
    "doing": "",
    "plain": "Run supercomputer jobs and read results",
    "activity": {
-    "busy": 0,
+    "busy": 2,
     "memory": 4,
-    "flow": 0
+    "flow": 1
    }
   },
   {
@@ -425,9 +425,9 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 0,
-    "memory": 6,
-    "flow": 0
+    "busy": 3,
+    "memory": 9,
+    "flow": 2
    }
   },
   {
@@ -498,9 +498,9 @@
    "plain_name": "Access builder",
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
-    "busy": 2,
-    "memory": 8,
-    "flow": 1
+    "busy": 3,
+    "memory": 7,
+    "flow": 2
    }
   },
   {
@@ -516,8 +516,8 @@
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
     "busy": 2,
-    "memory": 10,
-    "flow": 2
+    "memory": 3,
+    "flow": 3
    }
   }
  ],
