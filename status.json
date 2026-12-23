@@ -1,11 +1,11 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-23T10:41:19Z",
+ "heartbeat_utc": "2026-12-23T10:47:47Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
   "state": "slipping",
-  "sentence": "Version 2's results and text are merged as preliminary. Date for the rest: Sun 27 Dec, 6 PM Pacific. The estimator stability test needs a rerun."
+  "sentence": "Version 2's results and text are merged as preliminary. The rest is expected Sat 26 Dec, 4 PM Pacific, at the latest Sun 27 Dec, 6 PM."
  },
  "running": [
   {
@@ -93,8 +93,8 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 4,
-    "memory": 6,
+    "busy": 5,
+    "memory": 7,
     "flow": 4
    }
   },
@@ -131,8 +131,8 @@
    "plain": "Keep the analysis note up to date",
    "activity": {
     "busy": 3,
-    "memory": 3,
-    "flow": 3
+    "memory": 5,
+    "flow": 4
    }
   },
   {
@@ -146,7 +146,7 @@
    "plain": "List what is ready to merge",
    "activity": {
     "busy": 1,
-    "memory": 3,
+    "memory": 4,
     "flow": 1
    }
   },
@@ -176,7 +176,7 @@
    "plain": "Package a physics-model probe",
    "activity": {
     "busy": 5,
-    "memory": 5,
+    "memory": 9,
     "flow": 4
    }
   },
@@ -214,7 +214,7 @@
    "doing": "",
    "plain": "Finish a data-package update",
    "activity": {
-    "busy": 3,
+    "busy": 2,
     "memory": 7,
     "flow": 2
    }
@@ -274,8 +274,8 @@
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
    "activity": {
-    "busy": 2,
-    "memory": 5,
+    "busy": 3,
+    "memory": 6,
     "flow": 2
    }
   },
@@ -313,9 +313,9 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 4,
-    "memory": 10,
-    "flow": 3
+    "busy": 5,
+    "memory": 6,
+    "flow": 4
    }
   },
   {
@@ -364,7 +364,7 @@
    "plain": "Check the note's numbers and citations",
    "activity": {
     "busy": 3,
-    "memory": 9,
+    "memory": 10,
     "flow": 3
    }
   },
@@ -426,7 +426,7 @@
    ],
    "activity": {
     "busy": 4,
-    "memory": 4,
+    "memory": 5,
     "flow": 3
    }
   },
@@ -482,7 +482,7 @@
    "plain_role": "Designs the page you are looking at.",
    "activity": {
     "busy": 1,
-    "memory": 2,
+    "memory": 3,
     "flow": 1
    }
   },
@@ -499,7 +499,7 @@
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
     "busy": 4,
-    "memory": 9,
+    "memory": 10,
     "flow": 3
    }
   },
@@ -532,8 +532,8 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 2,
-    "memory": 6,
+    "busy": 3,
+    "memory": 7,
     "flow": 2
    }
   }
@@ -542,8 +542,8 @@
   {
    "name": "Version 2 of the results",
    "owner": "Director",
-   "now": "The results and the text of the write-up are merged, both marked as preliminary. Follow-up figures and checks are going in now. Everything is due Sunday 27 Dec, 6 PM Pacific.",
-   "waits_on": "The follow-up figures, the last checks and the release package. Releasing version 2 stays Joseph's decision.",
+   "now": "The results and the text of the write-up are merged, both marked as preliminary. Follow-up figures and checks are going in now. Expected Saturday 26 Dec, 4 PM Pacific; at the latest Sunday 27 Dec, 6 PM.",
+   "waits_on": "Joseph's yes to a shorter text, then one last round of text and checks. Releasing version 2 stays Joseph's decision.",
    "original_utc": "2026-12-13",
    "end_utc": "2026-12-28T02:00Z",
    "why_moved": "The list of remaining steps behind the last date was incomplete.",
