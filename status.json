@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-23T16:44:55Z",
+ "heartbeat_utc": "2026-12-23T16:46:47Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -94,7 +94,7 @@
    ],
    "activity": {
     "busy": 2,
-    "memory": 9,
+    "memory": 10,
     "flow": 3
    }
   },
@@ -131,7 +131,7 @@
    "plain": "Keep the analysis note up to date",
    "activity": {
     "busy": 2,
-    "memory": 8,
+    "memory": 9,
     "flow": 2
    }
   },
@@ -176,7 +176,7 @@
    "plain": "Package a physics-model probe",
    "activity": {
     "busy": 1,
-    "memory": 6,
+    "memory": 7,
     "flow": 1
    }
   },
@@ -214,9 +214,9 @@
    "doing": "",
    "plain": "Finish a data-package update",
    "activity": {
-    "busy": 0,
+    "busy": 1,
     "memory": 2,
-    "flow": 0
+    "flow": 1
    }
   },
   {
@@ -499,7 +499,7 @@
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
     "busy": 3,
-    "memory": 6,
+    "memory": 7,
     "flow": 2
    }
   },
