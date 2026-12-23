@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-23T14:16:03Z",
+ "heartbeat_utc": "2026-12-23T14:18:11Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -94,7 +94,7 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 5,
+    "memory": 6,
     "flow": 3
    }
   },
@@ -116,7 +116,7 @@
    ],
    "activity": {
     "busy": 2,
-    "memory": 7,
+    "memory": 8,
     "flow": 3
    }
   },
@@ -177,7 +177,7 @@
    "activity": {
     "busy": 2,
     "memory": 9,
-    "flow": 2
+    "flow": 1
    }
   },
   {
@@ -214,7 +214,7 @@
    "doing": "",
    "plain": "Finish a data-package update",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 6,
     "flow": 1
    }
@@ -314,7 +314,7 @@
    "plain": "Build the estimator fix pieces",
    "activity": {
     "busy": 1,
-    "memory": 2,
+    "memory": 3,
     "flow": 1
    }
   },
@@ -331,7 +331,7 @@
    "plain_role": "Reviews and prepares three candidate methods for the next choice.",
    "activity": {
     "busy": 2,
-    "memory": 5,
+    "memory": 6,
     "flow": 3
    }
   },
@@ -378,9 +378,9 @@
    "doing": "",
    "plain": "Run supercomputer jobs and read results",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 4,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -425,7 +425,7 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 2,
+    "busy": 1,
     "memory": 9,
     "flow": 1
    }
@@ -481,7 +481,7 @@
    "plain_name": "Page designer",
    "plain_role": "Designs the page you are looking at.",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 5,
     "flow": 1
    }
@@ -533,7 +533,7 @@
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
     "busy": 2,
-    "memory": 3,
+    "memory": 5,
     "flow": 1
    }
   },
@@ -636,8 +636,8 @@
   {
    "name": "Estimator choice",
    "owner": "Director; the choice is Joseph's",
-   "now": "The trial run for the first fix's stability test failed on 22 Dec at 9 PM Pacific: it needed 43 GB of memory per run, and we had planned 16. The repair is written, not yet reviewed. The program that picks the fix's setting is merged.",
-   "waits_on": "A second trial run with the right memory, after 24 Dec. The plan for the first fix's test runs is due on 27 Dec, for the other two on 30 Dec and 3 Jan.",
+   "now": "The second fix is out: none of its nine settings passed the first test on 23 Dec. The first fix's trial run failed on 22 Dec for lack of memory; its repair is written, not yet reviewed. The code for the third and fourth candidates is next.",
+   "waits_on": "A second trial run of the first fix with enough memory, after 24 Dec. The plan for the third candidate's test runs is due on 27 Dec, for the fourth on 3 Jan.",
    "original_utc": "2026-12-11",
    "end_utc": "2027-01-05T18:00Z",
    "why_moved": "No candidate had been tested by the first date. If the first fix passes, the choice could come in late December; that estimate was made before the test failed.",
@@ -679,10 +679,10 @@
      "note": "Was 27 to 28 Dec before the failure"
     },
     {
-     "label": "If it fails: test the second fix",
-     "state": "next",
-     "on_utc": "",
-     "note": "Its code is reviewed. A short trial at NERSC was submitted on 23 Dec. A third candidate is ready too"
+     "label": "Test of the second fix",
+     "state": "failed",
+     "on_utc": "2026-12-23T14:16Z",
+     "note": "None of nine settings passed. Two more candidates follow"
     },
     {
      "label": "Joseph chooses the estimator",
