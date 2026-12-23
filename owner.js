@@ -370,7 +370,7 @@ function createOwner() {
     var errs = [], idle = [];
     (Array.isArray(sl.names) ? sl.names : []).forEach(function (v) { var m = /^(.*?) \(idle ([\d.]+) h\)$/.exec(str(v)); if (m) idle.push({ id: m[1], hours: +m[2] }); else errs.push(str(v)); });
     idle = idle.filter(function (x) { return errs.indexOf(x.id) < 0; }).sort(function (a, b) { return b.hours - a.hours; });
-    if (errs.length) line(true, errs.length + (errs.length === 1 ? " agent" : " agents") + " stopped on an error: " + errs.join(", "), "In the last 3 hours.", str(sl.basis));
+    if (errs.length) line(true, errs.length + (errs.length === 1 ? " agent" : " agents") + " stopped on an error: " + errs.map(agentName).join(", "), "In the last 3 hours.", str(sl.basis));
     if (idle.length) line(idle.length >= ACT.stalled, idle.length + (idle.length === 1 ? " agent" : " agents") + " silent: " + idle.map(function (x) { return agentName(x.id) + ", " + (Math.round(x.hours * 10) / 10) + " h"; }).join("; "), "", str(sl.basis));
     if (!errs.length && !idle.length) line(false, "No agent has stalled", "", str(sl.basis));
     var now = Date.now(), waits = usageGroups(h.waiting_for_usage, now);

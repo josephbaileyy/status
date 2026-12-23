@@ -1625,6 +1625,15 @@ output {
 .camp summary > small {
   justify-self: end;
 }
+.camp .end {
+  text-align: right;
+}
+.camp .end span + span {
+  display: block;
+}
+.camp .end .brief {
+  display: none;
+}
 .camp small.bad {
   color: #ff9d8f;
 }
@@ -1985,9 +1994,21 @@ nav button[hidden] {
     content: " ▾" / "";
     color: var(--cyan);
   }
-  body.wide-now .compact .camp[open] .end::after {
+  /* No room for two date lines on a closed card here: one short line, and both once it is open. */
+  body.wide-now .compact .camp:not([open]) .end.two span {
+    display: none;
+  }
+  body.wide-now .compact .camp:not([open]) .end.two .brief {
+    display: inline;
+  }
+  body.wide-now .compact .camp[open] .end:not(.two)::after,
+  body.wide-now .compact .camp[open] .end.two span:nth-child(2)::after {
     content: " ▴";
     content: " ▴" / "";
+    color: var(--cyan);
+  }
+  body.wide-now .compact .camp[open] .end.two::after {
+    content: none;
   }
   body.wide-now #changes li:nth-child(n + 5) {
     display: none;
