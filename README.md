@@ -22,6 +22,8 @@ and movies, and rewrite them in every hourly update so they match `doing`.
 - Everyday words only: no code names, PR or issue numbers, machine names or
   abbreviations. Say "supercomputer", not NERSC, and "agent", not lane.
   Progress numbers are fine, like "31 of 33".
+- Campaign steps that are Joseph's own start with his name, like "Joseph
+  chooses the estimator". The page draws those steps in gold.
 - Leave a field out rather than guess. An agent without to-dos shows only
   its duty; a milestone without `plain` shows its `label`.
 

@@ -31,11 +31,11 @@
   <!-- GitHub Pages lets browsers keep files for 10 minutes. Change v in both
        lines below whenever sky.css, sky.js or timeline.js changes, so a reload
        picks up the new files at once. -->
-  <link rel="stylesheet" href="sky.css?v=2026-12-23a" />
+  <link rel="stylesheet" href="sky.css?v=2026-12-23b" />
   <!-- Fetch the font and the second script alongside the stylesheet, instead of
        waiting for sky.css and sky.js to ask for them. -->
   <link rel="preload" href="inter-variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="modulepreload" href="timeline.js?v=2026-12-23a" />
+  <link rel="modulepreload" href="timeline.js?v=2026-12-23b" />
   <header>
     <a href="/" class="brand"
       ><svg
@@ -142,7 +142,7 @@
   <section id="digest" hidden aria-label="Campaigns and recent changes">
     <div id="campsBox" hidden>
       <h2>What they're working on</h2>
-      <p class="note">Select a campaign to see its steps.</p>
+      <p class="note" aria-hidden="true"></p>
       <div id="camps"></div>
     </div>
     <div id="strip">
@@ -163,10 +163,11 @@
     </p>
     <h3>Now</h3>
     <p>
-      Lines show who reports to whom. Dashed circles are paused. Press play to
+      Lines show who reports to whom. The gold circle is Joseph, and dashed circles are paused. Press play to
       replay every update since 1 December. Replay times are UTC; the other dates are Pacific.
     </p>
     <p>Bigger circles are agents holding more in their working memory, and the ring shows how full it is. When it fills up, the agent sums up its work and carries on. Dots leave an agent while it works: the more it does, such as opening files or running tests, the more dots. They don't show messages between agents. Bigger dots mean it is reading and writing more.</p>
+    <p>In the project list, each row is a project and each circle one of its steps, in order. Gold steps are Joseph's. Open a row to read the steps.</p>
     <h3>Research</h3>
     <p>
       Each story shows agents finding and fixing a real problem. The link
@@ -177,5 +178,5 @@
     <a href="research.json">Evidence data ↗</a> ·
     <a href="https://omnifold-status.josephbailey.workers.dev/">Private view ↗</a>
   </dialog>
-  <script type="module" src="sky.js?v=2026-12-23a"></script>
+  <script type="module" src="sky.js?v=2026-12-23b"></script>
 </html>
