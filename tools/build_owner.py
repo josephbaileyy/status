@@ -75,7 +75,11 @@ def inputs(args):
         check(days and all(datetime.date.fromisoformat(d).isoformat() == d and
                            type(n) is int and n > 0 for d, n in days.items())
               and daily["total"] == sum(days.values()), "Invalid daily counts")
-    data = dict(research=research, history=history or [], daily=daily)
+    # Without it the page shows the old map, so a missing file never stops a release. A bad one does.
+    replay = snapshot(SITE / "replay.json", False)
+    if replay is not None:
+        check(replay.get("schema") == "omnifold-replay/1", "Bad replay file")
+    data = dict(research=research, history=history or [], daily=daily, replay=replay)
     return json.dumps(data, separators=(",", ":"), allow_nan=False).replace("<", r"\u003c")
 
 
@@ -122,6 +126,9 @@ def build(args):
     imports, = re.findall(r"const \{ createTimeline, taskMap, lateHours, lateWords \} = await import\(.*?\n\)", sky, re.S)
     sky = once(sky, imports, "const { createTimeline, taskMap, lateHours, lateWords } = (() => {\n" + timeline +
                "\nreturn {createTimeline, taskMap, lateHours, lateWords}\n})()")
+    particles = source("particles.js").replace("export function ", "function ")
+    imports, = re.findall(r"const \{ particleMap \} = await import\(.*?\n\)", sky, re.S)
+    sky = once(sky, imports, "const { particleMap } = (() => {\n" + particles + "\nreturn {particleMap}\n})()")
     sky = once(sky, "const owner = null", source("owner.js") + "\nconst owner = createOwner()")
     sky = once(sky, "const snapshots = null", "const snapshots = " + inputs(args))
     check("</script" not in sky.lower() and not re.search(r"\bimport\s*\(", sky),

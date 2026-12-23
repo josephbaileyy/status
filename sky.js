@@ -3,6 +3,9 @@
 const { createTimeline, taskMap, lateHours, lateWords } = await import(
   './timeline.js' + new URL(import.meta.url).search
 )
+const { particleMap } = await import(
+  './particles.js' + new URL(import.meta.url).search
+)
 // The offline build supplies these two values at the same entry point.
 const owner = null
 const snapshots = null
@@ -1399,14 +1402,87 @@ function markTime() {
   const chip = $('pulse').querySelector('.live'),
     now = latest || frames.at(-1),
     past = !storyMode && !inTimeline && current && now && !current.tasks && current.time !== now.time
+  mapMode()
   $('map').classList.toggle('past', !!past)
   $('pulse').classList.toggle('past', !!past)
   if (!chip) return
   chip.dataset.label ??= chip.textContent
+  if (document.body.classList.contains('particles')) return markMode(chip)
   chip.classList.toggle('past', !!past)
   chip.textContent = past
     ? 'Replay · ' + day(current.time) + ' ' + current.time.slice(11, 16) + ' UTC'
     : chip.dataset.label
+}
+// The map of agents and their messages (particles.js). It shows the last 24 hours from replay.json. An older
+// check-in opened by its link, or a missing replay file, shows the drawn map of who reports to whom.
+let agentMap = null, replay = null, mapState = 'live'
+function mapMode() {
+  const on = !!agentMap && !storyMode && !inTimeline && (!current || !latest || current === latest)
+  if (document.body.classList.contains('particles') === on) return
+  document.body.classList.toggle('particles', on)
+  agentMap?.show(on)
+}
+// Live at the newest moment, otherwise what the map is doing. The update time beside it stays as it is.
+function markMode(chip) {
+  const old = Date.now() - (replay.start + replay.end) * 1000 > 7200000
+  chip.classList.remove('past', 'paused')
+  if (mapState === 'live') chip.textContent = old && chip.dataset.label === 'Live' ? 'Latest' : chip.dataset.label
+  else {
+    chip.textContent = mapState
+    chip.classList.add(mapState === 'Paused' ? 'paused' : 'past')
+  }
+}
+function openMap(data, atEnd) {
+  if (data?.schema !== 'omnifold-replay/1') throw Error('No replay')
+  agentMap?.close()
+  replay = data
+  const find = (name) => Object.keys(latest?.agents || {}).find((id) => label(id) === name)
+  agentMap = particleMap($('pm'), data, {
+    still: atEnd || still,
+    mode(state) {
+      mapState = state
+      markTime()
+    },
+    role: (name) => (name === 'Joseph' ? roles.project[3] : roles[find(name)]?.[3]),
+    // What an agent is doing now and who it works with; signed in, also the owner's details.
+    details(box, name, pick) {
+      const id = name === 'Joseph' ? 'project' : find(name)
+      if (!id) return
+      if (owner && id !== 'project') {
+        const head = el('div', null, 'bhead')
+        head.append(el('h2', label(id)))
+        box.append(head, el('p', roles[id][3], 'brole'))
+        owner.agent(box, id)
+      }
+      const items = work[id] ? tasks(work[id]) : []
+      if (items.length) {
+        const ul = el('ul', null, 'tasks')
+        ul.append(...items.map(([kind, t]) => el('li', t, kind)))
+        box.append(ul)
+      }
+      const people = (title, ids) => {
+        if (!ids.length) return
+        const row = el('div', null, 'bpeople')
+        row.append(el('small', title), ...ids.map((k) => {
+          const b = button(k === 'project' ? 'Joseph' : label(k), () => pick(k === 'project' ? 'Joseph' : label(k)), 'chip')
+          b.style.setProperty('--c', colors(k))
+          return b
+        }))
+        box.append(row)
+      }
+      const boss = latest.agents[id]?.[0]
+      if (boss) people('Reports to', [latest.agents[boss] ? boss : 'project'])
+      const team = Object.keys(latest.agents).filter((k) => (latest.agents[k][0] === 'Joseph' ? 'project' : latest.agents[k][0]) === id)
+      people((id === 'project' ? 'Directs ' : 'Leads ') + team.length, team)
+      if (box.childElementCount) box.prepend(el('h3', 'Now'))
+    },
+  })
+}
+// While the page stays open at the newest moment, it takes up newer data by itself.
+async function renewMap() {
+  if (owner || snapshots || !agentMap?.idle() || !document.body.classList.contains('particles')) return
+  const data = await json('replay').catch(() => null)
+  if (data && data.start > replay.start && agentMap.idle()) openMap(data, true)
 }
 function changeView(active) {
   if (active !== 'network') $('legend').classList.remove('measured')
@@ -2384,6 +2460,9 @@ async function load() {
   document.body.classList.add('booting')
   const researchP = json('research').catch(() => null),
     historyP = json('history').catch(() => [])
+  // The old map stays out of sight until the replay file is here or known to be missing.
+  document.body.classList.add('particles')
+  const mapReady = json('replay').catch(() => null)
   // The live map needs only the small status feed, so on the plain Now view it
   // is drawn first; the replay history and commit archive fill in when they land.
   const hash = location.hash.slice(1)
@@ -2412,8 +2491,15 @@ async function load() {
       }
     } else $('stories').disabled = true
   })
+  if (early) await refresh()
+  try {
+    openMap(await mapReady)
+  } catch (err) {
+    console.warn('Showing the old map: ' + err.message)
+    agentMap = null
+  }
+  mapMode()
   if (early) {
-    await refresh()
     // The check-in counts and change list stay hidden until the history lands.
     if (frames.length) sessions()
   }
@@ -2462,7 +2548,7 @@ async function load() {
   }
   document.body.classList.remove('booting')
   window.__statusRendered = true
-  setInterval(owner ? owner.poll : refresh, 120000)
+  setInterval(owner ? owner.poll : () => refresh().then(renewMap), 120000)
 }
 function startDashboard() {
   load().catch((err) => {
