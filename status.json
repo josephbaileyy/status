@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-23T11:14:34Z",
+ "heartbeat_utc": "2026-12-23T11:23:21Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -93,8 +93,8 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 4,
-    "memory": 9,
+    "busy": 3,
+    "memory": 10,
     "flow": 4
    }
   },
@@ -116,7 +116,7 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 7,
+    "memory": 8,
     "flow": 4
    }
   },
@@ -146,7 +146,7 @@
    "plain": "List what is ready to merge",
    "activity": {
     "busy": 1,
-    "memory": 4,
+    "memory": 5,
     "flow": 1
    }
   },
@@ -175,7 +175,7 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 5,
+    "busy": 4,
     "memory": 5,
     "flow": 4
    }
@@ -199,9 +199,9 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 2,
+    "busy": 1,
     "memory": 9,
-    "flow": 2
+    "flow": 1
    }
   },
   {
@@ -330,7 +330,7 @@
    "plain_name": "Estimator builder",
    "plain_role": "Reviews and prepares three candidate methods for the next choice.",
    "activity": {
-    "busy": 3,
+    "busy": 2,
     "memory": 8,
     "flow": 2
    }
@@ -364,7 +364,7 @@
    "plain": "Check the note's numbers and citations",
    "activity": {
     "busy": 3,
-    "memory": 3,
+    "memory": 4,
     "flow": 3
    }
   },
@@ -395,9 +395,9 @@
    "plain_name": "Test builder",
    "plain_role": "Writes the code for a test of the result's error bars.",
    "activity": {
-    "busy": 2,
+    "busy": 1,
     "memory": 6,
-    "flow": 2
+    "flow": 1
    }
   },
   {
@@ -426,8 +426,8 @@
    ],
    "activity": {
     "busy": 4,
-    "memory": 5,
-    "flow": 3
+    "memory": 8,
+    "flow": 4
    }
   },
   {
@@ -481,9 +481,9 @@
    "plain_name": "Page designer",
    "plain_role": "Designs the page you are looking at.",
    "activity": {
-    "busy": 2,
+    "busy": 1,
     "memory": 4,
-    "flow": 2
+    "flow": 1
    }
   },
   {
@@ -498,8 +498,8 @@
    "plain_name": "Access builder",
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
-    "busy": 3,
-    "memory": 7,
+    "busy": 4,
+    "memory": 8,
     "flow": 3
    }
   },
@@ -534,7 +534,7 @@
    "activity": {
     "busy": 4,
     "memory": 7,
-    "flow": 4
+    "flow": 3
    }
   },
   {
@@ -549,9 +549,9 @@
    "plain_name": "Science lead",
    "plain_role": "Finds out if a difference comes from a model, the method, physics or the detector.",
    "activity": {
-    "busy": 1,
-    "memory": 2,
-    "flow": 1
+    "busy": 2,
+    "memory": 6,
+    "flow": 2
    }
   }
  ],
