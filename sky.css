@@ -3381,3 +3381,11 @@ dialog::after {
     width: min(calc(100% - var(--side)), max(580px, calc((100svh - 389px) * 1.6667)));
   }
 }
+.usage-key svg {
+  width: 24px;
+  height: 14px;
+  margin-right: 5px;
+  vertical-align: -3px;
+  fill: #3dd6a333;
+  stroke: #3dd6a3;
+}

@@ -198,8 +198,8 @@ const roles = {
     'Checks the servers are healthy before any supercomputer job starts.',
   ],
   'infra-247': [
-    655,
-    375,
+    590,
+    414,
     'Infrastructure',
     'Keeps the servers and logins running around the clock.',
   ],
@@ -247,14 +247,14 @@ const vertical = {
   'rc12-rewrite': [350, 270],
   'infra-readers': [250, 286],
   'power-predicate': [185, 115],
-  'infra-247': [390, 425],
+  'infra-247': [445, 405],
   'lane-tooling': [517, 620],
   'mission-control': [302, 466],
   'agent-access': [424, 594],
   'writer-1': [332, 634],
-  'writer-2': [505, 385],
+  'writer-2': [530, 440],
   'note-reader': [85, 580],
-  'code-audit': [210, 625],
+  'code-audit': [385, 335],
 }
 // A lane the tables above do not name yet still gets a place: a default label, description and a free slot, so lanes
 // are added and removed from the live list without breaking the views. Hand-written entries above always win.
@@ -694,14 +694,82 @@ function backdrop(hubs) {
   }
   return { svg, circle, ring }
 }
-// Measure labels in map coordinates. Keep a name next to its own dot,
-// moving the entire node (including its links) when both sides are busy.
+// The agent a link starts from: its lead when that lead is on the map, otherwise the hub.
+function leadOf(id) {
+  const parent = current.agents[id][0]
+  return current.agents[parent] ? parent : parent === 'Joseph' && deskHub() ? 'project' : hubId()
+}
+const control = ([x, y], [a, b], bend) => [(x + a) / 2 - (b - y) * bend, (y + b) / 2 + (a - x) * bend]
+const usualBend = (p, q) => (q[0] > p[0] ? 0.19 : -0.19)
+function trace(p, q, bend) {
+  const [cx, cy] = control(p, q, bend), points = []
+  for (let i = 0; i <= 16; i++) {
+    const t = i / 16, u = 1 - t
+    points.push([u * u * p[0] + 2 * u * t * cx + t * t * q[0], u * u * p[1] + 2 * u * t * cy + t * t * q[1]])
+  }
+  return points
+}
+const apart = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1])
+const side = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+const crosses = (a, b, c, d) => side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0
+// How badly two links get in each other's way. Links that share a lead may touch near it.
+function clash(one, two) {
+  const shared = [one.line[0], one.line[16]].find((p) => apart(p, two.line[0]) < 1 || apart(p, two.line[16]) < 1)
+  const clear = (p) => !shared || apart(p, shared) > 60
+  let close = 0
+  for (let i = 0; i < 16; i++)
+    for (let j = 0; j < 16; j++) {
+      const a = one.line[i], c = two.line[j]
+      if (Math.abs(a[0] - c[0]) > 90 || Math.abs(a[1] - c[1]) > 90) continue
+      if (clear(a) && crosses(a, one.line[i + 1], c, two.line[j + 1])) return 10
+      if (clear(a) && clear(c) && apart(a, c) < 9) close = 4
+    }
+  return close
+}
+// A link should also stay clear of other agents' circles, and of names where it can.
+function covers({ line, ends }, boxes) {
+  let cost = 0
+  for (const { id, name, box: [x, y, r, t] } of boxes) {
+    const own = ends.includes(id)
+    if (own && !name) continue
+    if (line.some(([a, b]) => Math.abs(a - x) < r + 3 && b > y - 3 && b < y + t + 3)) cost += name ? (own ? 0.5 : 5) : 8
+  }
+  return cost
+}
+const BENDS = [1, 0.5, 0, -0.5, -1, 1.7, -1.7]
+function bestLink(id, from, q, links, boxes, enough = Infinity) {
+  const p = position(from)
+  let best = { cost: enough }
+  for (const [i, k] of BENDS.entries()) {
+    const bend = usualBend(p, q) * k, link = { id, ends: [from, id], bend, line: trace(p, q, bend) }
+    link.cost = i * 0.1 + covers(link, boxes)
+    for (const other of links) {
+      if (link.cost >= best.cost) break
+      if (other.id !== id) link.cost += clash(link, other)
+    }
+    if (link.cost < best.cost) best = link
+  }
+  return best
+}
+// Chooses each link's curve so that links cross as little as possible.
+function routeLinks(ids, boxes) {
+  let links = ids.map((id) => {
+    const from = leadOf(id), p = position(from), q = position(id), bend = usualBend(p, q)
+    return { id, ends: [from, id], bend, line: trace(p, q, bend) }
+  })
+  for (let pass = 0; pass < 3; pass++)
+    for (const [i, { id, ends }] of links.entries()) links[i] = bestLink(id, ends[0], position(id), links, boxes)
+  return links
+}
+// Finds a free spot for each agent the tables above don't place: near its lead, where its
+// link and circle stay clear of the others. Returns the circles and names on the map.
+// Labels are measured in map coordinates. A name sits below its circle, or above when that is clearer.
 function placeNames(nodes, w, h) {
-  if (!nodes.querySelector('.auto') || !world.clientWidth) return
+  if (!world.clientWidth) return []
   const unit = w / world.clientWidth
-  const taken = []
+  const boxes = []
   const fits = ([x, y, r, t]) => x >= r && x + r <= w && y >= 0 && y + t <= h &&
-    taken.every(([a, b, s, u]) => Math.abs(x - a) > r + s + 5 || y > b + u + 4 || b > y + t + 4)
+    boxes.every(({ box: [a, b, s, u] }) => Math.abs(x - a) > r + s + 5 || y > b + u + 4 || b > y + t + 4)
   const sizes = [...nodes.children].map(node => {
     const span = node.querySelector('span')
     return [node, span.offsetWidth * unit / 2, span.offsetHeight * unit]
@@ -710,35 +778,47 @@ function placeNames(nodes, w, h) {
     if (node.classList.contains('auto')) continue
     const [x, y] = position(node.dataset.id)
     const gap = Number(node.dataset.gap)
-    taken.push([x, y + gap, radius, height], [x, y - gap, gap, 2 * gap])
-  }
-  for (const [node, radius, height] of sizes) {
-    if (!node.classList.contains('auto')) continue
     const id = node.dataset.id
-    const [x0, y0] = position(id)
-    const gap = Number(node.dataset.gap)
-    function trySpot(x, y) {
+    boxes.push({ id, name: true, box: [x, y + gap, radius, height] }, { id, box: [x, y - gap, gap, 2 * gap] })
+  }
+  const auto = sizes.filter(([node]) => node.classList.contains('auto'))
+  if (!auto.length) return boxes
+  const links = routeLinks(channels().filter((id) => !roles[id].auto && !roles[leadOf(id)].auto), boxes)
+  for (const [node, radius, height] of auto) {
+    const id = node.dataset.id, from = leadOf(id), lead = position(from), gap = Number(node.dataset.gap)
+    const spots = []
+    for (let x = 24; x < w; x += 16)
+      for (let y = 24; y < h; y += 16) {
+        const away = apart([x, y], lead)
+        if (away > 100) spots.push([x, y, away / 90])
+      }
+    spots.sort((a, b) => a[2] - b[2])
+    let best = { cost: Infinity }
+    for (const [x, y, far] of spots) {
+      if (far >= best.cost) break
       const dot = [x, y - 16, 16, 32]
-      if (!fits(dot)) return false
+      if (!fits(dot)) continue
       for (const above of [false, true]) {
         const name = [x, above ? y - gap - height : y + gap, radius, height]
         if (!fits(name)) continue
-        taken.push(dot, name)
-        placements.set(id, [x, y])
-        node.style.left = x * 100 / w + '%'
-        node.style.top = y * 100 / h + '%'
-        node.style.setProperty('--anchor', x * 100 / w + 'cqw')
-        node.classList.toggle('low', above)
-        return true
+        const own = [{ id, name: true, box: name }, { id, box: dot }]
+        const start = far + (above ? 0.2 : 0) + links.reduce((sum, link) => sum + covers(link, own), 0)
+        if (start >= best.cost) continue
+        const link = bestLink(id, from, [x, y], links, boxes.concat(own), best.cost - start)
+        if (link.line) best = { cost: start + link.cost, link, own, above, x, y }
       }
-      return false
     }
-    if (trySpot(x0, y0)) continue
-    const grid = []
-    for (let x = 24; x < w; x += 24)
-      for (let y = 24; y < h; y += 24) grid.push([x, y, Math.hypot(x - x0, y - y0)])
-    grid.sort((a, b) => a[2] - b[2]).some(([x, y]) => trySpot(x, y))
+    if (!best.link) continue
+    const { x, y } = best
+    boxes.push(...best.own)
+    links.push(best.link)
+    placements.set(id, [x, y])
+    node.style.left = x * 100 / w + '%'
+    node.style.top = y * 100 / h + '%'
+    node.style.setProperty('--anchor', x * 100 / w + 'cqw')
+    node.classList.toggle('low', best.above)
   }
+  return boxes
 }
 // Public readings are discrete levels, kept separate from recorded frames.
 let activity = new Map()
@@ -805,7 +885,7 @@ function draw() {
     nodes.append(n)
   }
   $('legend').classList.toggle('measured', measured)
-  placeNames(nodes, w, h)
+  const bends = new Map(routeLinks(channels(), placeNames(nodes, w, h)).map((link) => [link.id, link.bend]))
   const hubs = ids
     .filter((id) => roles[id][4] && !(id === 'project' && deskHub()))
     .map((id) => [
@@ -830,12 +910,9 @@ function draw() {
       `<animateMotion path="${path}" dur="${duration}s" begin="-${offset}s" repeatCount="indefinite"/></g>`
   }
   for (const [i, id] of channels().entries()) {
-    const parent = current.agents[id][0],
-      lead = parent === 'Joseph' && deskHub()
-    const from = current.agents[parent] ? parent : lead ? 'project' : hubId()
+    const from = leadOf(id)
     const [x, y] = position(from), [a, b] = position(id)
-    const bend = a > x ? 0.19 : -0.19
-    const cx = (x + a) / 2 - (b - y) * bend, cy = (y + b) / 2 + (a - x) * bend
+    const [cx, cy] = control([x, y], [a, b], bends.get(id))
     const path = `M${x} ${y} Q${cx} ${cy} ${a} ${b}`
     // Dashes mean paused, as on the nodes and in the key; every other link reads as "reports to".
     const active = !idle(id) && !idle(from)
