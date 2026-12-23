@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-23T16:46:47Z",
+ "heartbeat_utc": "2026-12-23T17:02:38Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -93,8 +93,8 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 2,
-    "memory": 10,
+    "busy": 3,
+    "memory": 4,
     "flow": 3
    }
   },
@@ -116,7 +116,7 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 10,
+    "memory": 6,
     "flow": 4
    }
   },
@@ -130,9 +130,9 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 2,
-    "memory": 9,
-    "flow": 2
+    "busy": 4,
+    "memory": 8,
+    "flow": 3
    }
   },
   {
@@ -175,9 +175,9 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 1,
-    "memory": 7,
-    "flow": 1
+    "busy": 3,
+    "memory": 3,
+    "flow": 2
    }
   },
   {
@@ -200,7 +200,7 @@
    "plain": "Plan the estimator fix work",
    "activity": {
     "busy": 2,
-    "memory": 7,
+    "memory": 8,
     "flow": 2
    }
   },
@@ -274,8 +274,8 @@
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
    "activity": {
-    "busy": 2,
-    "memory": 3,
+    "busy": 1,
+    "memory": 4,
     "flow": 2
    }
   },
@@ -426,7 +426,7 @@
    ],
    "activity": {
     "busy": 2,
-    "memory": 9,
+    "memory": 10,
     "flow": 2
    }
   },
@@ -482,7 +482,7 @@
    "plain_role": "Designs the page you are looking at.",
    "activity": {
     "busy": 4,
-    "memory": 4,
+    "memory": 8,
     "flow": 2
    }
   },
@@ -499,7 +499,7 @@
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
     "busy": 3,
-    "memory": 7,
+    "memory": 8,
     "flow": 2
    }
   },
@@ -532,7 +532,7 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 7,
     "flow": 1
    }
