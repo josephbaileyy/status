@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-23T11:58:45Z",
+ "heartbeat_utc": "2026-12-23T12:04:37Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -115,9 +115,9 @@
     "Write a plan for running the agents"
    ],
    "activity": {
-    "busy": 2,
-    "memory": 9,
-    "flow": 3
+    "busy": 3,
+    "memory": 4,
+    "flow": 4
    }
   },
   {
@@ -132,7 +132,7 @@
    "activity": {
     "busy": 2,
     "memory": 8,
-    "flow": 3
+    "flow": 2
    }
   },
   {
@@ -176,8 +176,8 @@
    "plain": "Package a physics-model probe",
    "activity": {
     "busy": 3,
-    "memory": 10,
-    "flow": 2
+    "memory": 3,
+    "flow": 3
    }
   },
   {
@@ -276,7 +276,7 @@
    "activity": {
     "busy": 1,
     "memory": 6,
-    "flow": 1
+    "flow": 2
    }
   },
   {
@@ -313,9 +313,9 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 3,
+    "busy": 1,
     "memory": 7,
-    "flow": 2
+    "flow": 1
    }
   },
   {
@@ -330,7 +330,7 @@
    "plain_name": "Estimator builder",
    "plain_role": "Reviews and prepares three candidate methods for the next choice.",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 8,
     "flow": 1
    }
@@ -363,8 +363,8 @@
    "doing": "",
    "plain": "Check the note's numbers and citations",
    "activity": {
-    "busy": 2,
-    "memory": 5,
+    "busy": 3,
+    "memory": 7,
     "flow": 2
    }
   },
@@ -426,7 +426,7 @@
    ],
    "activity": {
     "busy": 4,
-    "memory": 4,
+    "memory": 5,
     "flow": 4
    }
   },
@@ -481,9 +481,9 @@
    "plain_name": "Page designer",
    "plain_role": "Designs the page you are looking at.",
    "activity": {
-    "busy": 1,
-    "memory": 5,
-    "flow": 1
+    "busy": 2,
+    "memory": 7,
+    "flow": 2
    }
   },
   {
@@ -499,7 +499,7 @@
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
     "busy": 3,
-    "memory": 10,
+    "memory": 3,
     "flow": 3
    }
   },
@@ -534,7 +534,7 @@
    "activity": {
     "busy": 3,
     "memory": 8,
-    "flow": 1
+    "flow": 2
    }
   },
   {
