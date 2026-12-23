@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-23T07:42:17Z",
+ "heartbeat_utc": "2026-12-23T08:06:46Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -93,8 +93,8 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 3,
-    "memory": 4,
+    "busy": 4,
+    "memory": 7,
     "flow": 4
    }
   },
@@ -115,9 +115,9 @@
     "Write a plan for running the agents"
    ],
    "activity": {
-    "busy": 3,
-    "memory": 6,
-    "flow": 4
+    "busy": 4,
+    "memory": 8,
+    "flow": 3
    }
   },
   {
@@ -131,7 +131,7 @@
    "plain": "Keep the analysis note up to date",
    "activity": {
     "busy": 5,
-    "memory": 8,
+    "memory": 3,
     "flow": 4
    }
   },
@@ -161,8 +161,8 @@
    "plain": "Prepare supercomputer safety checks",
    "activity": {
     "busy": 2,
-    "memory": 7,
-    "flow": 2
+    "memory": 8,
+    "flow": 1
    }
   },
   {
@@ -175,9 +175,9 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 2,
-    "memory": 8,
-    "flow": 2
+    "busy": 3,
+    "memory": 3,
+    "flow": 3
    }
   },
   {
@@ -199,9 +199,9 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 2,
+    "busy": 1,
     "memory": 5,
-    "flow": 2
+    "flow": 1
    }
   },
   {
@@ -275,8 +275,8 @@
    "plain": "Relay Joseph's questions and answers",
    "activity": {
     "busy": 2,
-    "memory": 3,
-    "flow": 2
+    "memory": 4,
+    "flow": 1
    }
   },
   {
@@ -313,8 +313,8 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 1,
-    "memory": 8,
+    "busy": 2,
+    "memory": 3,
     "flow": 1
    }
   },
@@ -331,8 +331,8 @@
    "plain_role": "Reviews and prepares three candidate methods for the next choice.",
    "activity": {
     "busy": 3,
-    "memory": 4,
-    "flow": 2
+    "memory": 8,
+    "flow": 3
    }
   },
   {
@@ -363,8 +363,8 @@
    "doing": "",
    "plain": "Check the note's numbers and citations",
    "activity": {
-    "busy": 5,
-    "memory": 8,
+    "busy": 4,
+    "memory": 3,
     "flow": 4
    }
   },
@@ -378,8 +378,8 @@
    "doing": "",
    "plain": "Run supercomputer jobs and read results",
    "activity": {
-    "busy": 1,
-    "memory": 2,
+    "busy": 2,
+    "memory": 4,
     "flow": 1
    }
   },
@@ -481,9 +481,9 @@
    "plain_name": "Page designer",
    "plain_role": "Designs the page you are looking at.",
    "activity": {
-    "busy": 2,
+    "busy": 1,
     "memory": 6,
-    "flow": 2
+    "flow": 1
    }
   },
   {
@@ -498,9 +498,9 @@
    "plain_name": "Access builder",
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
-    "busy": 1,
-    "memory": 2,
-    "flow": 1
+    "busy": 3,
+    "memory": 8,
+    "flow": 2
    }
   },
   {
@@ -515,8 +515,8 @@
    "plain_name": "Method planner",
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
-    "busy": 0,
-    "memory": 8,
+    "busy": 2,
+    "memory": 4,
     "flow": 1
    }
   }
@@ -861,7 +861,7 @@
    "name": "Agent access",
    "owner": "Operations",
    "now": "Goal: every AI assistant works from the same files and rules, whichever company made it. The first assistant reads, uses the web, writes code and opens pull requests. Since 22 Dec it also reads from the supercomputer; its first look went well.",
-   "waits_on": "An open setup for assistants that stay running, with web access and messages; its plan is being written. The second assistant follows after version 2.",
+   "waits_on": "An open setup for assistants that stay running, with web access and messages. It's being built for the first assistant now; the second one gets the same setup after it.",
    "original_utc": "2026-12-22T18:00Z",
    "end_utc": "2026-12-30T02:00Z",
    "why_moved": "New steps were added this week.",
@@ -935,8 +935,8 @@
     {
      "label": "Second assistant joins",
      "state": "next",
-     "on_utc": "2026-12-30T02:00Z",
-     "note": "It reads first. Writing and several jobs at once are decided after a clean first week"
+     "on_utc": "2026-12-27T02:00Z",
+     "note": "Moved up from 29 Dec. It first has to pass the test of our written rules"
     }
    ]
   },
