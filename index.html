@@ -573,6 +573,21 @@ dialog p {
     font-size: 0;
     gap: 0;
   }
+  /* The icon stays small; the area that takes the tap is 44px. */
+  #latest,
+  #play {
+    position: relative;
+  }
+  #latest::after,
+  #play::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    transform: translate(-50%, -50%);
+  }
   #play {
     width: 34px;
     height: 34px;
@@ -1490,14 +1505,13 @@ output {
 .camp .segs .s-failed {
   background: #ff9d8f;
 }
-/* Keep the progress count, including failed steps, in the accessible name. */
+/* A closed row keeps its step count and arrow beside the bar, so it reads as something to open. */
 .compact .camp:not([open]) .step { display: none; }
+.compact .camp:not([open]) .segs {
+  grid-column: 1;
+  align-self: center;
+}
 .compact .camp:not([open]) .count {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
   white-space: nowrap;
 }
 .camp .step {
@@ -2093,6 +2107,16 @@ aside .tasks li.next::before {
 @media (min-width: 961px) {
   #pulse .count {
     display: none;
+  }
+}
+/* On phones the agent count takes its own line, so it needs no separator dot. */
+@media (max-width: 480px) {
+  #pulse > .count {
+    flex-basis: 100%;
+    padding-top: 0;
+  }
+  #pulse > .count::before {
+    content: none;
   }
 }
 .booting #pulse,
