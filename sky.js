@@ -919,6 +919,7 @@ function draw() {
       circle(0, 0, 4 * size, color, 0.37) + circle(0, 0, 2 * size, 'white') +
       `<animateMotion path="${path}" dur="${duration}s" begin="-${offset}s" repeatCount="indefinite"/></g>`
   }
+  svg += '<g class="links">'
   for (const [i, id] of channels().entries()) {
     const from = leadOf(id)
     const [x, y] = position(from), [a, b] = position(id)
@@ -961,6 +962,7 @@ function draw() {
       svg += dot(path, colors(id), dotScale, 4.5, 4.5 * (j + 0.5) / dots)
     }
   }
+  svg += '</g><g class="talks"></g>'
   for (const id of ids) {
     const [x, y] = position(id),
       hub = roles[id][4],
@@ -996,7 +998,32 @@ function draw() {
     nodes.querySelector('[data-id="' + selected + '"]')?.focus({ preventScroll: true })
   $('sky').innerHTML = svg
   $('sky').setCurrentTime(0)
+  showTalks()
   motion()
+}
+// The owner's map shows who an agent exchanged messages with: the one under the mouse, or the one whose
+// details are open. The other links step back meanwhile.
+function showTalks(id = bubble ? selected : null) {
+  const layer = $('sky').querySelector('.talks')
+  if (!owner || !layer) return
+  const live = id && current === latest && !inTimeline && !storyMode
+  const talks = live ? owner.talks(id).filter((t) => t.id === 'project' || current.agents[t.id]) : []
+  layer.innerHTML = talks.map((t) => {
+    const p = position(id), q = position(t.id), [cx, cy] = control(p, q, usualBend(p, q) * 0.4)
+    const width = 0.8 + 3.4 * Math.sqrt(Math.min(1, t.count / 200))
+    return `<path fill="none" d="M${p[0]} ${p[1]} Q${cx} ${cy} ${q[0]} ${q[1]}" stroke-width="${width.toFixed(2)}"/>`
+  }).join('')
+  $('sky').classList.toggle('talking', talks.length > 0)
+  $('legend').classList.toggle('talking', talks.length > 0)
+}
+if (owner) {
+  $('nodes').addEventListener('pointerover', (e) => {
+    const node = e.target.closest('.node')
+    if (node && e.pointerType === 'mouse') showTalks(node.dataset.id)
+  })
+  $('nodes').addEventListener('pointerout', (e) => {
+    if (e.pointerType === 'mouse' && !e.relatedTarget?.closest?.('.node')) showTalks()
+  })
 }
 // The bars behind the update slider. With more updates than the track has room
 // for, neighbouring updates share one bar (its height is their busiest moment),

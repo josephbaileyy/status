@@ -88,3 +88,10 @@
 .bname { color: var(--dim); font-size: 13px; }
 #map aside .btask { font-size: 17px; line-height: 1.35; margin: 8px 0 4px; overflow-wrap: anywhere; }
 #map aside .bage { font-size: 12px; margin: 0 0 8px; }
+#legend .talk-key { display: none; color: #8ebdff; }
+#legend.talking .talk-key { display: flex; flex-basis: 100%; white-space: normal; }
+#sky .talks { stroke: #8ebdff; stroke-opacity: .8; stroke-linecap: round; }
+#sky.talking .links { opacity: .3; }
+/* The blue line's key takes the place of the first row, so the key grows no taller over the map. */
+#map:not(.story) #legend.talking .k-now { display: none; }
+.story #legend .talk-key { display: none; }

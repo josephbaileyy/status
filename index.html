@@ -3510,6 +3510,13 @@ dialog::after {
 .bname { color: var(--dim); font-size: 13px; }
 #map aside .btask { font-size: 17px; line-height: 1.35; margin: 8px 0 4px; overflow-wrap: anywhere; }
 #map aside .bage { font-size: 12px; margin: 0 0 8px; }
+#legend .talk-key { display: none; color: #8ebdff; }
+#legend.talking .talk-key { display: flex; flex-basis: 100%; white-space: normal; }
+#sky .talks { stroke: #8ebdff; stroke-opacity: .8; stroke-linecap: round; }
+#sky.talking .links { opacity: .3; }
+/* The blue line's key takes the place of the first row, so the key grows no taller over the map. */
+#map:not(.story) #legend.talking .k-now { display: none; }
+.story #legend .talk-key { display: none; }
 </style>
   <body class="owner-locked">
   <header>
@@ -4964,6 +4971,18 @@ function createOwner() {
     const dots = Number.isFinite(u.turns_1h) ? Math.max(0, Math.min(4, Math.ceil(u.turns_1h / 25))) : 0;
     return { dots, dotScale, fraction: contextFraction(u) };
   }
+  // Messages an agent exchanged with each other agent in the last 24 hours, both directions, most first.
+  function talks(id) {
+    const lanes = priv?.lanes || {}, totals = new Map();
+    const received = (name) => {
+      const r = Object.hasOwn(lanes, name) ? lanes[name]?.received_24h : null;
+      return r && Date.parse(r.measured_utc) >= Date.now() - 7200000 ? r.from || {} : {};
+    };
+    const add = (name, n) => { if (name !== id && Number.isFinite(n) && n > 0) totals.set(name, (totals.get(name) || 0) + n); };
+    for (const [name, n] of Object.entries(received(id))) add(name, n);
+    for (const name of Object.keys(lanes)) if (Object.hasOwn(received(name), id)) add(name, received(name)[id]);
+    return [...totals].map(([id, count]) => ({ id, count })).sort((a, b) => b.count - a.count || a.id.localeCompare(b.id));
+  }
   function accountBars(box, account) {
     const accounts = priv.accounts?.meters;
     if (!accounts || !account) return;
@@ -5101,6 +5120,11 @@ function createOwner() {
       const pct = fraction == null ? "" : " (" + Math.round(fraction * 100) + "%)";
       d.appendChild(el("p", "agent-rate", turns + " turns/h, " + context + " context" + pct + ", " + tokens + " new tokens/h"));
     }
+    const people = talks(x.name);
+    if (people.length) {
+      const more = people.length > 5 ? ", " + (people.length - 5) + " more" : "";
+      d.appendChild(el("p", "agent-rate", "Messages in 24 h: " + people.slice(0, 5).map(t => agentName(t.id) + " " + t.count).join(", ") + more));
+    }
     accountBars(d, p?.account);
     const t = task(x), work = t.text;
     const note = p && ago(p.blurb_utc) && Date.now() - Date.parse(p.blurb_utc) < 172800000 && str(p.blurb).trim();
@@ -5210,6 +5234,7 @@ function createOwner() {
   function init() {
     document.querySelector(".ring-note").textContent = ", and the ring shows how full it is";
     $("legend").querySelector(".usage-key").replaceChildren("Size and ring: context", el("br"), "Dots: turns/h · Bigger dots: more new tokens/h");
+    $("legend").appendChild(el("span", "talk-key", "Blue lines: messages in 24 h, thicker is more"));
     const phone = matchMedia("(max-width: 660px)");
     function placeAttention() {
       if (phone.matches) $("map").before($("attention"));
@@ -5237,7 +5262,7 @@ function createOwner() {
       renderConnection();
     }
   }
-  return { init, panels, agent, poll, mapStyle };
+  return { init, panels, agent, poll, mapStyle, talks };
 }
 
 const owner = createOwner()
@@ -6155,6 +6180,7 @@ function draw() {
       circle(0, 0, 4 * size, color, 0.37) + circle(0, 0, 2 * size, 'white') +
       `<animateMotion path="${path}" dur="${duration}s" begin="-${offset}s" repeatCount="indefinite"/></g>`
   }
+  svg += '<g class="links">'
   for (const [i, id] of channels().entries()) {
     const from = leadOf(id)
     const [x, y] = position(from), [a, b] = position(id)
@@ -6197,6 +6223,7 @@ function draw() {
       svg += dot(path, colors(id), dotScale, 4.5, 4.5 * (j + 0.5) / dots)
     }
   }
+  svg += '</g><g class="talks"></g>'
   for (const id of ids) {
     const [x, y] = position(id),
       hub = roles[id][4],
@@ -6232,7 +6259,32 @@ function draw() {
     nodes.querySelector('[data-id="' + selected + '"]')?.focus({ preventScroll: true })
   $('sky').innerHTML = svg
   $('sky').setCurrentTime(0)
+  showTalks()
   motion()
+}
+// The owner's map shows who an agent exchanged messages with: the one under the mouse, or the one whose
+// details are open. The other links step back meanwhile.
+function showTalks(id = bubble ? selected : null) {
+  const layer = $('sky').querySelector('.talks')
+  if (!owner || !layer) return
+  const live = id && current === latest && !inTimeline && !storyMode
+  const talks = live ? owner.talks(id).filter((t) => t.id === 'project' || current.agents[t.id]) : []
+  layer.innerHTML = talks.map((t) => {
+    const p = position(id), q = position(t.id), [cx, cy] = control(p, q, usualBend(p, q) * 0.4)
+    const width = 0.8 + 3.4 * Math.sqrt(Math.min(1, t.count / 200))
+    return `<path fill="none" d="M${p[0]} ${p[1]} Q${cx} ${cy} ${q[0]} ${q[1]}" stroke-width="${width.toFixed(2)}"/>`
+  }).join('')
+  $('sky').classList.toggle('talking', talks.length > 0)
+  $('legend').classList.toggle('talking', talks.length > 0)
+}
+if (owner) {
+  $('nodes').addEventListener('pointerover', (e) => {
+    const node = e.target.closest('.node')
+    if (node && e.pointerType === 'mouse') showTalks(node.dataset.id)
+  })
+  $('nodes').addEventListener('pointerout', (e) => {
+    if (e.pointerType === 'mouse' && !e.relatedTarget?.closest?.('.node')) showTalks()
+  })
 }
 // The bars behind the update slider. With more updates than the track has room
 // for, neighbouring updates share one bar (its height is their busiest moment),
