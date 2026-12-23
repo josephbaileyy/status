@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-23T05:24:04Z",
+ "heartbeat_utc": "2026-12-23T05:29:47Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -966,6 +966,53 @@
      "state": "next",
      "on_utc": "",
      "note": "From 28 Dec"
+    }
+   ]
+  },
+  {
+   "name": "Missed-event test at 139.57 MeV",
+   "owner": "Bias agent",
+   "now": "The correction adds back events that the detector misses. The test asks how much it depends on the simulation used. Its plan and code are finished, and the short first run at NERSC is approved.",
+   "waits_on": "A smaller job at NERSC that reads the same input files. The first run starts after it, on 23 Dec by 2:30 PM Pacific at the latest.",
+   "original_utc": "",
+   "end_utc": "2026-12-29T02:00Z",
+   "why_moved": "",
+   "steps": [
+    {
+     "label": "Write the plan and the rules for reading it",
+     "state": "done",
+     "on_utc": "2026-12-22T20:36Z",
+     "note": "The rules were fixed before any result exists"
+    },
+    {
+     "label": "Write and review the code",
+     "state": "done",
+     "on_utc": "2026-12-23T05:25Z",
+     "note": "Three separate reviews"
+    },
+    {
+     "label": "First run: a short trial at NERSC",
+     "state": "next",
+     "on_utc": "2026-12-24T01:15Z",
+     "note": "8 of the 89 parts, at most 0.75 node-hours. If it misses the time window, it waits for the next key"
+    },
+    {
+     "label": "Main run: the other 81 parts",
+     "state": "next",
+     "on_utc": "2026-12-27T02:00Z",
+     "note": "Between 24 and 26 Dec, after a good first run and its own go-ahead. At most 3 node-hours"
+    },
+    {
+     "label": "Second part: the uncertainties",
+     "state": "next",
+     "on_utc": "2026-12-27T02:00Z",
+     "note": "Between 24 and 26 Dec. At most 1 node-hour"
+    },
+    {
+     "label": "Result",
+     "state": "next",
+     "on_utc": "2026-12-29T02:00Z",
+     "note": "Best estimate 28 Dec, 25 Dec at the earliest. No result by 4 Jan: the director looks at it again"
     }
    ]
   }
