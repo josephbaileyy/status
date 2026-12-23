@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-23T18:23:24Z",
+ "heartbeat_utc": "2026-12-23T18:49:01Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -93,9 +93,9 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 1,
-    "memory": 6,
-    "flow": 1
+    "busy": 2,
+    "memory": 7,
+    "flow": 2
    }
   },
   {
@@ -116,8 +116,8 @@
    ],
    "activity": {
     "busy": 1,
-    "memory": 9,
-    "flow": 2
+    "memory": 10,
+    "flow": 1
    }
   },
   {
@@ -130,7 +130,7 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 3,
     "flow": 1
    }
@@ -161,7 +161,7 @@
    "plain": "Prepare supercomputer safety checks",
    "activity": {
     "busy": 2,
-    "memory": 6,
+    "memory": 7,
     "flow": 1
    }
   },
@@ -175,9 +175,9 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 1,
-    "memory": 10,
-    "flow": 2
+    "busy": 2,
+    "memory": 4,
+    "flow": 3
    }
   },
   {
@@ -199,8 +199,8 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 0,
-    "memory": 8,
+    "busy": 1,
+    "memory": 2,
     "flow": 1
    }
   },
@@ -323,16 +323,16 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "paused",
+   "state": "running",
    "area": "candidate estimators",
    "doing": "",
    "plain": "Prepare three new candidate methods",
    "plain_name": "Estimator builder",
    "plain_role": "Reviews and prepares three candidate methods for the next choice.",
    "activity": {
-    "busy": 0,
-    "memory": 9,
-    "flow": 0
+    "busy": 2,
+    "memory": 6,
+    "flow": 1
    }
   },
   {
@@ -425,8 +425,8 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 1,
-    "memory": 5,
+    "busy": 2,
+    "memory": 6,
     "flow": 1
    }
   },
@@ -498,9 +498,9 @@
    "plain_name": "Access builder",
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 5,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -533,7 +533,7 @@
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
     "busy": 2,
-    "memory": 8,
+    "memory": 10,
     "flow": 1
    }
   },
@@ -542,16 +542,16 @@
    "role": "director",
    "host": "omni-fleet",
    "controlled_by": "-",
-   "state": "paused",
+   "state": "running",
    "area": "why results look the way they do",
    "doing": "",
    "plain": "Find out why results look as they do",
    "plain_name": "Science director",
    "plain_role": "Finds out if a difference comes from a model, the method, physics or the detector.",
    "activity": {
-    "busy": 0,
-    "memory": 1,
-    "flow": 0
+    "busy": 3,
+    "memory": 7,
+    "flow": 2
    }
   },
   {
@@ -636,7 +636,7 @@
   {
    "name": "Estimator choice",
    "owner": "Director; the choice is Joseph's",
-   "now": "The second fix is out: none of its nine settings passed the first test on 23 Dec. The first fix's trial run failed on 22 Dec for lack of memory; its repair is written, not yet reviewed. The code for the third and fourth candidates is next.",
+   "now": "The second fix is out: none of its nine settings passed. The first fix's trial run failed for lack of memory; its repair is written and reviewed. The code for the third and fourth candidates was written on 23 Dec and is being read.",
    "waits_on": "A second trial run of the first fix with enough memory, after 24 Dec. The plan for the third candidate's test runs is due on 27 Dec, for the fourth on 3 Jan.",
    "original_utc": "2026-12-11",
    "end_utc": "2027-01-05T18:00Z",
@@ -683,6 +683,12 @@
      "state": "failed",
      "on_utc": "2026-12-23T14:16Z",
      "note": "None of nine settings passed. Two more candidates follow"
+    },
+    {
+     "label": "Code for the third and fourth candidates",
+     "state": "next",
+     "on_utc": "2026-12-25T12:00Z",
+     "note": "Written on 23 Dec by an outside assistant. The agent that asked for it reads and tests it"
     },
     {
      "label": "Joseph chooses the estimator",
