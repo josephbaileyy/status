@@ -20,7 +20,7 @@
 #attention, #running-s, #health-s, #usage-s, #details-panel, .ndetail {
   font-size: 13px; line-height: 1.5; overflow-wrap: anywhere;
 }
-#attention h2 { color: #ffce8b; font-size: 15px; }
+#attention h2 { color: var(--joseph); font-size: 15px; }
 #attention ul { padding: 0; list-style: none; margin: 6px 0; }
 #attention li { display: block; margin-top: 5px; line-height: 1.35; }
 #attention details, #more { border: 0; margin: 0; }
@@ -30,9 +30,13 @@
 #alerts:not([hidden]) { margin-bottom: 10px; }
 #more > summary { font-weight: 560; font-size: 14px; }
 #attention .what, .run-label, .ac-n, .u-acct, .dl-h { font-weight: 620; }
-#attention .by, .sev2 .ac-v { color: #ffc580; }
+/* Gold is Joseph's, so what waits on him is gold. A usage warning is white with a triangle: white stays
+   clear of gold, blue and red for color-blind readers too. */
+#attention .by { color: var(--joseph); }
 #attention .else, .need-h, .u-key, .ac-v, .u-sub, .run-meta, .where { color: var(--dim); }
 #alerts .alert, .hl.act, .sev3 .ac-v { color: #ff9d8f; }
+.sev2 .ac-v { color: #e6edf3; }
+.ac-v svg { width: 14px; height: 14px; margin-right: 5px; vertical-align: -2px; }
 #alerts .alert { padding-left: 10px; border-left: 2px solid; margin-top: 8px; }
 #usage-age, #agent-age { float: right; font-size: 11px; font-weight: 400; }
 .run, .hl, .ac, .log-entry, .ndetail { margin-top: 7px; padding-top: 7px; border-top: 1px solid var(--line); }
@@ -42,7 +46,7 @@
 .u-pct { text-align: right; font-variant-numeric: tabular-nums; }
 .bar, .u-track { position: relative; height: 6px; border-radius: 6px; background: var(--line); margin: 7px 0; }
 .bar i, .u-fill { display: block; height: 100%; background: var(--cyan); border-radius: inherit; }
-.u-fill.ahead { background: #ffc580; }
+.u-fill.ahead { background: #e6edf3; }
 .u-pace { position: absolute; height: 12px; top: -3px; width: 2px; margin-left: -1px; background: white; }
 .u-track.out { background: #8f4a42; }
 .dl-h, .u-key, .u-acct { margin-top: 14px; }
