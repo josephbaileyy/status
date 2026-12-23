@@ -1,11 +1,11 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-23T03:23:41Z",
+ "heartbeat_utc": "2026-12-23T03:37:56Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
   "state": "slipping",
-  "sentence": "Version 2 now has a date: Sun 27 Dec, 6 PM Pacific. The estimator stability test failed on 21 Dec (out of memory); a rerun is planned."
+  "sentence": "Version 2's values are open and being tested. Date: Sun 27 Dec, 6 PM Pacific. The estimator stability test failed on 21 Dec; a rerun is planned."
  },
  "running": [
   {
@@ -94,7 +94,7 @@
    ],
    "activity": {
     "busy": 4,
-    "memory": 7,
+    "memory": 9,
     "flow": 4
    }
   },
@@ -116,7 +116,7 @@
    ],
    "activity": {
     "busy": 5,
-    "memory": 6,
+    "memory": 8,
     "flow": 4
    }
   },
@@ -130,9 +130,9 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 0,
-    "memory": 2,
-    "flow": 0
+    "busy": 2,
+    "memory": 3,
+    "flow": 1
    }
   },
   {
@@ -161,7 +161,7 @@
    "plain": "Prepare supercomputer safety checks",
    "activity": {
     "busy": 4,
-    "memory": 8,
+    "memory": 4,
     "flow": 4
    }
   },
@@ -175,9 +175,9 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 3,
-    "memory": 9,
-    "flow": 3
+    "busy": 2,
+    "memory": 10,
+    "flow": 2
    }
   },
   {
@@ -200,7 +200,7 @@
    "plain": "Plan the estimator fix work",
    "activity": {
     "busy": 3,
-    "memory": 4,
+    "memory": 5,
     "flow": 3
    }
   },
@@ -274,7 +274,7 @@
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 6,
     "flow": 1
    }
@@ -314,7 +314,7 @@
    "plain": "Build the estimator fix pieces",
    "activity": {
     "busy": 3,
-    "memory": 4,
+    "memory": 7,
     "flow": 2
    }
   },
@@ -331,7 +331,7 @@
    "plain_role": "Reviews and prepares three candidate methods for the next choice.",
    "activity": {
     "busy": 5,
-    "memory": 5,
+    "memory": 7,
     "flow": 4
    }
   },
@@ -363,8 +363,8 @@
    "doing": "",
    "plain": "Check the note's numbers and citations",
    "activity": {
-    "busy": 5,
-    "memory": 10,
+    "busy": 4,
+    "memory": 3,
     "flow": 4
    }
   },
@@ -379,7 +379,7 @@
    "plain": "Run supercomputer jobs and read results",
    "activity": {
     "busy": 4,
-    "memory": 7,
+    "memory": 8,
     "flow": 4
    }
   },
@@ -396,7 +396,7 @@
    "plain_role": "Writes the code for a test of the result's error bars.",
    "activity": {
     "busy": 5,
-    "memory": 3,
+    "memory": 6,
     "flow": 4
    }
   },
@@ -425,7 +425,7 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 4,
+    "busy": 3,
     "memory": 9,
     "flow": 4
    }
@@ -499,8 +499,8 @@
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
     "busy": 3,
-    "memory": 8,
-    "flow": 4
+    "memory": 10,
+    "flow": 3
    }
   },
   {
@@ -525,8 +525,8 @@
   {
    "name": "Version 2 of the results",
    "owner": "Director",
-   "now": "Version 2 is assembled and checked. A later step stopped at its own check: rounding in three small shares. The repair passed a full-size rehearsal and an independent check. The values are still closed. Date: Sunday 27 Dec, 6 PM Pacific.",
-   "waits_on": "The repair's review and the repeated step, then the director's release. Then the values are opened and tested, and version 2 is merged.",
+   "now": "The last assembly step finished without an error, and the values were opened on 22 Dec at 7:35 PM Pacific. They are preliminary. Next come the prepared checks and figures. Date: Sunday 27 Dec, 6 PM Pacific.",
+   "waits_on": "The checks on the opened values, then their merge into the write-up. Releasing version 2 stays Joseph's decision.",
    "original_utc": "2026-12-13",
    "end_utc": "2026-12-28T02:00Z",
    "why_moved": "The list of remaining steps behind the last date was incomplete.",
@@ -565,15 +565,15 @@
      "label": "Assemble, test and merge",
      "state": "running",
      "on_utc": "2026-12-28T02:00Z",
-     "note": "Assembled and checked on 22 Dec. Tests and merge follow"
+     "note": "Assembled, checked and opened on 22 Dec. Tests and merge follow"
     }
    ]
   },
   {
    "name": "Estimator choice",
    "owner": "Director; the choice is Joseph's",
-   "now": "The stability test of the first fix may run again, starting with a short trial run on one machine. A new agent now reviews the code of the first fix and two more candidates, without waiting for version 2.",
-   "waits_on": "The changed copy script and its tests, then the go-ahead for the trial run. New dates for the candidates come by 23 Dec, 10 AM Pacific.",
+   "now": "The code that installs all three candidates is merged. Two more programs for them are written and now go to their review. The stability test of the first fix may start with a short trial run.",
+   "waits_on": "The changed copy script and its tests, then the go-ahead for the trial run. The first fix is due for its final code check on 27 Dec, the other two on 30 Dec and 3 Jan.",
    "original_utc": "2026-12-11",
    "end_utc": "2027-01-05T18:00Z",
    "why_moved": "No candidate had been tested by the first date. If the first fix passes, the choice could come in late December; that estimate was made before the test failed.",
@@ -854,8 +854,8 @@
   {
    "name": "Agent access",
    "owner": "Operations",
-   "now": "Goal: every AI assistant works from the same files and rules, whichever company made it. The first one reads, searches the web, writes code and opens pull requests. The second finished two test tasks on 22 Dec.",
-   "waits_on": "The review of a short rules text that all assistants share, and of the changed start program. Version 2 needs neither.",
+   "now": "Goal: every AI assistant works from the same files and rules, whichever company made it. The shared rules are now in the repository. The first assistant reads, searches the web, writes code and opens pull requests.",
+   "waits_on": "The review of the changed start program, then the first supercomputer step by the first assistant.",
    "original_utc": "2026-12-22T18:00Z",
    "end_utc": "2026-12-30T02:00Z",
    "why_moved": "New steps were added this week.",
