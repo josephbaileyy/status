@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-23T02:22:55Z",
+ "heartbeat_utc": "2026-12-23T02:29:38Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -93,9 +93,9 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 3,
-    "memory": 10,
-    "flow": 3
+    "busy": 4,
+    "memory": 5,
+    "flow": 4
    }
   },
   {
@@ -115,8 +115,8 @@
     "Write a plan for running the agents"
    ],
    "activity": {
-    "busy": 3,
-    "memory": 4,
+    "busy": 4,
+    "memory": 6,
     "flow": 4
    }
   },
@@ -161,8 +161,8 @@
    "plain": "Prepare supercomputer safety checks",
    "activity": {
     "busy": 3,
-    "memory": 5,
-    "flow": 2
+    "memory": 8,
+    "flow": 3
    }
   },
   {
@@ -176,8 +176,8 @@
    "plain": "Package a physics-model probe",
    "activity": {
     "busy": 3,
-    "memory": 8,
-    "flow": 1
+    "memory": 10,
+    "flow": 2
    }
   },
   {
@@ -199,8 +199,8 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 2,
-    "memory": 5,
+    "busy": 3,
+    "memory": 7,
     "flow": 2
    }
   },
@@ -215,7 +215,7 @@
    "plain": "Finish a data-package update",
    "activity": {
     "busy": 1,
-    "memory": 7,
+    "memory": 8,
     "flow": 1
    }
   },
@@ -313,9 +313,9 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 2,
-    "memory": 7,
-    "flow": 2
+    "busy": 3,
+    "memory": 10,
+    "flow": 3
    }
   },
   {
@@ -346,9 +346,9 @@
    "doing": "",
    "plain": "Check the note's numbers and citations",
    "activity": {
-    "busy": 3,
-    "memory": 9,
-    "flow": 2
+    "busy": 4,
+    "memory": 4,
+    "flow": 3
    }
   },
   {
@@ -362,9 +362,21 @@
    "plain": "Run supercomputer jobs and read results",
    "activity": {
     "busy": 5,
-    "memory": 7,
-    "flow": 2
+    "memory": 5,
+    "flow": 3
    }
+  },
+  {
+   "name": "test-code",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "compute-director",
+   "state": "closed",
+   "area": "code for a new test",
+   "doing": "",
+   "plain": "Write the code for a new test",
+   "plain_name": "Test builder",
+   "plain_role": "Writes the code for a test of the result's error bars."
   },
   {
    "name": "power-predicate",
@@ -392,7 +404,7 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 7,
+    "memory": 9,
     "flow": 3
    }
   },
@@ -481,7 +493,7 @@
    "plain_name": "Method planner",
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
-    "busy": 2,
+    "busy": 1,
     "memory": 5,
     "flow": 1
    }
@@ -491,8 +503,8 @@
   {
    "name": "Version 2 of the results",
    "owner": "Director",
-   "now": "Version 2 is assembled, and the independent checker accepted it on 22 Dec, 5:11 PM Pacific. Nobody has opened the values yet. The date is Sunday 27 Dec, 6 PM Pacific; 25 to 26 Dec is expected.",
-   "waits_on": "The last processing steps, each released by the director. Then the values are opened and tested, and version 2 is merged.",
+   "now": "Version 2 is assembled and checked. Tonight a later step stopped at its own check: rounding in three small shares. The repair is being tested at full size. The values are still closed. Date: Sunday 27 Dec, 6 PM Pacific.",
+   "waits_on": "The repaired step, then the director's release. Then the values are opened and tested, and version 2 is merged.",
    "original_utc": "2026-12-13",
    "end_utc": "2026-12-28T02:00Z",
    "why_moved": "The list of remaining steps behind the last date was incomplete.",
@@ -538,8 +550,8 @@
   {
    "name": "Estimator choice",
    "owner": "Director; the choice is Joseph's",
-   "now": "The first of up to four candidate fixes is in testing. Its stability test failed on 21 Dec: four of eight machines ran out of memory. The cause is known and a rerun is being set up. Version 2 uses the current estimator.",
-   "waits_on": "Memory measurements from the failed run, which set how many tests fit on one machine.",
+   "now": "The stability test of the first fix may run again, starting with a short trial run on one machine. Code for two more candidates is written and reviewed; it goes in once version 2 is out. Version 2 uses the current estimator.",
+   "waits_on": "The changed copy script and its tests, then the go-ahead for the trial run.",
    "original_utc": "2026-12-11",
    "end_utc": "2027-01-05T18:00Z",
    "why_moved": "No candidate had been tested by the first date. If the first fix passes, the choice could come in late December; that estimate was made before the test failed.",
@@ -557,16 +569,16 @@
      "note": "Out of memory; 32 of 32 jobs on the other four machines finished"
     },
     {
-     "label": "Measure memory use, set the new job layout",
+     "label": "Trial run with the new job layout",
      "state": "next",
      "on_utc": "",
-     "note": "Uses files that already exist, no new computing"
+     "note": "One machine, at most 1.25 node-hours. Due next, once its form is approved"
     },
     {
      "label": "Stability test, second try",
      "state": "next",
      "on_utc": "",
-     "note": "About 25 node-hours of supercomputer time"
+     "note": "Follows a good trial run. About 25 node-hours of supercomputer time"
     },
     {
      "label": "Pass or fail for the first fix",
@@ -584,7 +596,7 @@
      "label": "If it fails: test the second fix",
      "state": "next",
      "on_utc": "",
-     "note": "Its code is being prepared in parallel"
+     "note": "Its code is written and reviewed. A third candidate is ready too"
     },
     {
      "label": "Joseph chooses the estimator",
