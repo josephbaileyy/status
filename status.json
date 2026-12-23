@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-23T11:56:48Z",
+ "heartbeat_utc": "2026-12-23T11:58:45Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -175,8 +175,8 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 2,
-    "memory": 9,
+    "busy": 3,
+    "memory": 10,
     "flow": 2
    }
   },
@@ -201,7 +201,7 @@
    "activity": {
     "busy": 0,
     "memory": 9,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -397,7 +397,7 @@
    "activity": {
     "busy": 0,
     "memory": 6,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -532,8 +532,8 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 2,
-    "memory": 6,
+    "busy": 3,
+    "memory": 8,
     "flow": 1
    }
   },
@@ -541,7 +541,7 @@
    "name": "science",
    "role": "director",
    "host": "omni-fleet",
-   "controlled_by": "compute-director",
+   "controlled_by": "-",
    "state": "running",
    "area": "why results look the way they do",
    "doing": "",
