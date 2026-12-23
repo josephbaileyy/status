@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-23T08:24:11Z",
+ "heartbeat_utc": "2026-12-23T08:44:31Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -94,7 +94,7 @@
    ],
    "activity": {
     "busy": 5,
-    "memory": 4,
+    "memory": 8,
     "flow": 4
    }
   },
@@ -116,7 +116,7 @@
    ],
    "activity": {
     "busy": 4,
-    "memory": 9,
+    "memory": 4,
     "flow": 3
    }
   },
@@ -131,7 +131,7 @@
    "plain": "Keep the analysis note up to date",
    "activity": {
     "busy": 5,
-    "memory": 5,
+    "memory": 9,
     "flow": 4
    }
   },
@@ -160,8 +160,8 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 2,
-    "memory": 8,
+    "busy": 1,
+    "memory": 9,
     "flow": 1
    }
   },
@@ -199,9 +199,9 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 5,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -274,7 +274,7 @@
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
    "activity": {
-    "busy": 2,
+    "busy": 1,
     "memory": 4,
     "flow": 1
    }
@@ -330,7 +330,7 @@
    "plain_name": "Estimator builder",
    "plain_role": "Reviews and prepares three candidate methods for the next choice.",
    "activity": {
-    "busy": 3,
+    "busy": 2,
     "memory": 8,
     "flow": 2
    }
@@ -364,7 +364,7 @@
    "plain": "Check the note's numbers and citations",
    "activity": {
     "busy": 4,
-    "memory": 9,
+    "memory": 6,
     "flow": 4
    }
   },
@@ -378,7 +378,7 @@
    "doing": "",
    "plain": "Run supercomputer jobs and read results",
    "activity": {
-    "busy": 2,
+    "busy": 1,
     "memory": 4,
     "flow": 1
    }
@@ -426,7 +426,7 @@
    ],
    "activity": {
     "busy": 1,
-    "memory": 5,
+    "memory": 6,
     "flow": 1
    }
   },
@@ -481,9 +481,9 @@
    "plain_name": "Page designer",
    "plain_role": "Designs the page you are looking at.",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 6,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -499,8 +499,8 @@
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
     "busy": 4,
-    "memory": 3,
-    "flow": 3
+    "memory": 6,
+    "flow": 4
    }
   },
   {
@@ -515,9 +515,9 @@
    "plain_name": "Method planner",
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
-    "busy": 2,
-    "memory": 4,
-    "flow": 1
+    "busy": 3,
+    "memory": 7,
+    "flow": 2
    }
   }
  ],
