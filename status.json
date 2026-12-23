@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-23T12:37:00Z",
+ "heartbeat_utc": "2026-12-23T13:07:50Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -94,7 +94,7 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 5,
+    "memory": 7,
     "flow": 4
    }
   },
@@ -116,8 +116,8 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 8,
-    "flow": 3
+    "memory": 3,
+    "flow": 4
    }
   },
   {
@@ -147,7 +147,7 @@
    "activity": {
     "busy": 0,
     "memory": 5,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -161,7 +161,7 @@
    "plain": "Prepare supercomputer safety checks",
    "activity": {
     "busy": 3,
-    "memory": 10,
+    "memory": 7,
     "flow": 4
    }
   },
@@ -175,9 +175,9 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 3,
-    "memory": 5,
-    "flow": 3
+    "busy": 2,
+    "memory": 6,
+    "flow": 2
    }
   },
   {
@@ -274,8 +274,8 @@
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
    "activity": {
-    "busy": 1,
-    "memory": 8,
+    "busy": 2,
+    "memory": 9,
     "flow": 2
    }
   },
@@ -364,7 +364,7 @@
    "plain": "Check the note's numbers and citations",
    "activity": {
     "busy": 3,
-    "memory": 2,
+    "memory": 6,
     "flow": 3
    }
   },
@@ -396,8 +396,8 @@
    "plain_role": "Writes the code for a test of the result's error bars.",
    "activity": {
     "busy": 3,
-    "memory": 7,
-    "flow": 2
+    "memory": 9,
+    "flow": 3
    }
   },
   {
@@ -425,9 +425,9 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 4,
-    "memory": 2,
-    "flow": 3
+    "busy": 3,
+    "memory": 6,
+    "flow": 4
    }
   },
   {
@@ -481,8 +481,8 @@
    "plain_name": "Page designer",
    "plain_role": "Designs the page you are looking at.",
    "activity": {
-    "busy": 2,
-    "memory": 9,
+    "busy": 3,
+    "memory": 4,
     "flow": 2
    }
   },
@@ -499,8 +499,8 @@
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
     "busy": 2,
-    "memory": 5,
-    "flow": 2
+    "memory": 6,
+    "flow": 3
    }
   },
   {
@@ -532,8 +532,8 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 4,
-    "memory": 5,
+    "busy": 3,
+    "memory": 9,
     "flow": 3
    }
   },
@@ -551,6 +551,23 @@
    "activity": {
     "busy": 1,
     "memory": 7,
+    "flow": 1
+   }
+  },
+  {
+   "name": "launch-kit",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "compute-director",
+   "state": "running",
+   "area": "shared code",
+   "doing": "",
+   "plain": "Find out which code all jobs can share",
+   "plain_name": "Shared tools",
+   "plain_role": "Works out which parts of preparing a computer job can be shared by all jobs.",
+   "activity": {
+    "busy": 2,
+    "memory": 4,
     "flow": 1
    }
   }
