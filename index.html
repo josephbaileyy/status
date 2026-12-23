@@ -4495,7 +4495,7 @@ function createOwner() {
   }
   function slipped(o, e) { return !o || !e ? 0 : e.timed && o.timed ? (e.ms - o.ms) / 3600000 : (e.date > o.date ? (e.end - o.end) / 3600000 : 0); }
   function ago(iso) {
-    var s = (Date.now() - Date.parse(iso)) / 1000; if (!isFinite(s)) return "";
+    var s = (Date.now() - Date.parse(iso)) / 1000; if (!isFinite(s) || s <= -300) return "";
     return s < 90 ? "just now" : s < 5400 ? Math.round(s / 60) + " min ago" : s < 129600 ? Math.round(s / 3600) + " h ago" : Math.round(s / 86400) + " days ago";
   }
 
@@ -4850,7 +4850,7 @@ function createOwner() {
     }
     accountBars(d, p?.account);
     const t = task(x), work = t.text;
-    const note = p && Date.now() - Date.parse(p.blurb_utc) < 172800000 && str(p.blurb).trim();
+    const note = p && ago(p.blurb_utc) && Date.now() - Date.parse(p.blurb_utc) < 172800000 && str(p.blurb).trim();
     // A task in the heading isn't repeated here. An old or undated one is.
     if (work && !t.current && work !== note)
       d.appendChild(el("p", "m", (ago(t.utc) ? "Earlier task: " + work + " (" + ago(t.utc) : "Task: " + work + " (date not recorded") + ")"));
