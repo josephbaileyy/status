@@ -5480,6 +5480,7 @@ const roles = {
   'writer-2': [905, 506, 'Second writer', 'A second code writer, for busy days.'],
   'note-reader': [928, 200, 'Test reader', 'Reads parts of the write-up with fresh eyes and reports what is unclear.'],
   'code-audit': [500, 500, 'Code review', 'Reviews the research code for mistakes.'],
+  'launch-kit': [80, 96, 'Shared tools', 'Works out which parts of preparing a computer job can be shared by all jobs.'],
 }
 roles.director = [...roles['compute-director']]
 roles.director[2] = 'Director'
@@ -5525,7 +5526,8 @@ const vertical = {
   'writer-1': [332, 634],
   'writer-2': [530, 440],
   'note-reader': [85, 580],
-  'code-audit': [385, 335],
+  'code-audit': [50, 480],
+  'launch-kit': [385, 335],
 }
 // A lane the tables above do not name yet still gets a place: a default label, description and a free slot, so lanes
 // are added and removed from the live list without breaking the views. Hand-written entries above always win.
