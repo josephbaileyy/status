@@ -1452,6 +1452,26 @@ function campaignCards() {
   $('campsBox').classList.toggle('compact', !owner)
   const open = new Set([...$('camps').querySelectorAll('details[open]')].map((d) => d.dataset.name))
   const date = (v) => (Number.isFinite(Date.parse(v)) ? ptDay(v) : '')
+  // The date we expect and, below it, the latest one. A card with only a latest date shows that one alone.
+  // Once the expected date has passed, the card says so. A date without a time lasts until that day is over in Pacific time.
+  const ends = (c, finished) => {
+    const likely = date(c.expected_utc), latest = date(c.end_utc)
+    const passed = likely && Date.parse(c.expected_utc) + (c.expected_utc.length === 10 ? 32 * 3600000 : 0) < Date.now()
+    const box = el('small', null, 'end')
+    if (finished) box.append('Complete')
+    else if (!likely && !latest) box.append('No end date yet')
+    else {
+      box.append(el('span', (passed ? 'Was expected ' : 'Expected ') + (likely || latest)))
+      if (likely && latest && (passed || latest !== likely)) {
+        const [d1, m1] = likely.split(' '), [, m2] = latest.split(' ')
+        // One short line for the public side column, which has no room for two until the card is open.
+        const short = passed ? 'Late, by ' + latest : 'Due ' + (m1 === m2 ? d1 : likely) + '–' + latest
+        box.append(' ', el('span', 'Latest ' + latest), el('span', short, 'brief'))
+        box.classList.add('two')
+      }
+    }
+    return box
+  }
   const key = $('campsBox').querySelector('.note')
   if (!key.childElementCount)
     key.replaceChildren(
@@ -1491,7 +1511,7 @@ function campaignCards() {
         : finished ? 'All steps done' : 'No update yet'
       head.append(
         el('b', c.name),
-        el('small', finished ? 'Complete' : date(c.end_utc) ? 'Expected ' + date(c.end_utc) : 'No end date yet', 'end'),
+        ends(c, finished),
         ...(c.steps.length ? [lane] : []),
         el('span', caption, 'step' + (step && step === failedStep ? ' bad' : '')),
         el('small', done + ' of ' + c.steps.length + (owner ? '' : ' done') + (failed ? ', ' + failed + ' failed' : ''), 'count' + (failed ? ' bad' : '')),
