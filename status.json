@@ -1,11 +1,11 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-23T20:23:33Z",
+ "heartbeat_utc": "2026-12-23T20:54:49Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
   "state": "slipping",
-  "sentence": "Version 2's results and text are merged as preliminary. The rest is expected Sat 26 Dec, 4 PM Pacific, at the latest Sun 27 Dec, 6 PM."
+  "sentence": "Version 2's results and text are merged as preliminary. The finished text is expected 26 Dec, at the latest 27 Dec. The release date is being re-estimated."
  },
  "running": [
   {
@@ -93,9 +93,9 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 1,
-    "memory": 9,
-    "flow": 1
+    "busy": 3,
+    "memory": 5,
+    "flow": 2
    }
   },
   {
@@ -130,9 +130,9 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 0,
-    "memory": 3,
-    "flow": 0
+    "busy": 3,
+    "memory": 7,
+    "flow": 2
    }
   },
   {
@@ -161,8 +161,8 @@
    "plain": "Prepare supercomputer safety checks",
    "activity": {
     "busy": 2,
-    "memory": 4,
-    "flow": 1
+    "memory": 8,
+    "flow": 2
    }
   },
   {
@@ -175,9 +175,9 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 2,
-    "memory": 4,
-    "flow": 1
+    "busy": 3,
+    "memory": 10,
+    "flow": 4
    }
   },
   {
@@ -199,8 +199,8 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 1,
-    "memory": 2,
+    "busy": 2,
+    "memory": 5,
     "flow": 1
    }
   },
@@ -215,7 +215,7 @@
    "plain": "Finish a data-package update",
    "activity": {
     "busy": 2,
-    "memory": 4,
+    "memory": 5,
     "flow": 1
    }
   },
@@ -269,14 +269,14 @@
    "role": "desk",
    "host": "omni-fleet",
    "controlled_by": "Joseph",
-   "state": "paused",
+   "state": "running",
    "area": "Joseph's front door",
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
    "activity": {
-    "busy": 0,
+    "busy": 2,
     "memory": 4,
-    "flow": 0
+    "flow": 1
    }
   },
   {
@@ -330,9 +330,9 @@
    "plain_name": "Estimator builder",
    "plain_role": "Reviews and prepares three candidate methods for the next choice.",
    "activity": {
-    "busy": 2,
-    "memory": 6,
-    "flow": 2
+    "busy": 1,
+    "memory": 7,
+    "flow": 1
    }
   },
   {
@@ -373,7 +373,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "reading job results",
    "doing": "",
    "plain": "Run supercomputer jobs and read results",
@@ -426,7 +426,7 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 3,
+    "memory": 5,
     "flow": 2
    }
   },
@@ -481,9 +481,9 @@
    "plain_name": "Page designer",
    "plain_role": "Designs the page you are looking at.",
    "activity": {
-    "busy": 0,
-    "memory": 8,
-    "flow": 0
+    "busy": 1,
+    "memory": 2,
+    "flow": 1
    }
   },
   {
@@ -498,9 +498,9 @@
    "plain_name": "Access builder",
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
-    "busy": 3,
-    "memory": 9,
-    "flow": 2
+    "busy": 4,
+    "memory": 8,
+    "flow": 4
    }
   },
   {
@@ -515,9 +515,9 @@
    "plain_name": "Method planner",
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
-    "busy": 0,
-    "memory": 6,
-    "flow": 0
+    "busy": 2,
+    "memory": 4,
+    "flow": 1
    }
   },
   {
@@ -534,7 +534,7 @@
    "activity": {
     "busy": 3,
     "memory": 7,
-    "flow": 2
+    "flow": 3
    }
   },
   {
@@ -549,9 +549,9 @@
    "plain_name": "Science director",
    "plain_role": "Finds out if a difference comes from a model, the method, physics or the detector.",
    "activity": {
-    "busy": 2,
+    "busy": 4,
     "memory": 4,
-    "flow": 2
+    "flow": 4
    }
   },
   {
@@ -576,7 +576,7 @@
   {
    "name": "Version 2 of the results",
    "owner": "Director",
-   "now": "The results and the text of the write-up are merged, both marked as preliminary. Follow-up figures and checks are going in now. Expected Saturday 26 Dec, 4 PM Pacific; at the latest Sunday 27 Dec, 6 PM.",
+   "now": "The results and the text of the write-up are merged, both marked as preliminary. Follow-up figures and checks are going in now. The finished text is expected Sat 26 Dec, 4 PM Pacific; at the latest Sun 27 Dec, 6 PM. The release date is being re-estimated.",
    "waits_on": "Joseph's yes to a shorter text, then one last round of text and checks. Releasing version 2 stays Joseph's decision.",
    "original_utc": "2026-12-13",
    "expected_utc": "2026-12-27T00:00Z",
@@ -626,10 +626,16 @@
      "note": "Merged"
     },
     {
-     "label": "Follow-up figures, last checks and release package",
+     "label": "Follow-up figures, last checks and finished text on main",
      "state": "running",
      "on_utc": "2026-12-28T02:00Z",
      "note": ""
+    },
+    {
+     "label": "Release package and release of version 2",
+     "state": "next",
+     "on_utc": "",
+     "note": "Date being re-estimated"
     }
    ]
   },
