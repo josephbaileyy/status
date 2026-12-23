@@ -14,7 +14,7 @@ class Build(unittest.TestCase):
         self.addCleanup(d.cleanup)
         self.site = Path(d.name)
         root = Path(__file__).resolve().parents[1]
-        for name in ('research.html', 'sky.js', 'sky.css', 'timeline.js', 'owner.css',
+        for name in ('research.html', 'sky.js', 'sky.css', 'timeline.js', 'particles.js', 'owner.css',
                      'owner.js', 'tools/build_owner.py', 'tools/daily_counts.py'):
             (self.site / name).parent.mkdir(exist_ok=True)
             shutil.copyfile(root / name, self.site / name)
@@ -59,6 +59,13 @@ class Build(unittest.TestCase):
             p.write_text('null')
             self.build('--strict', fails=True)
             p.write_bytes(original)
+
+    def test_replay(self):
+        self.assertIn('"replay":null', self.build('--strict'))
+        self.data('replay', {'schema': 'omnifold-replay/1', 'agents': []})
+        self.assertIn('"replay":{"schema":"omnifold-replay/1"', self.build('--strict'))
+        self.data('replay', {'schema': 'other'})
+        self.build('--strict', fails=True)
 
     def test_counts(self):
         self.data('counts', {'total': 1, 'days': {'2026-01-01': 1}})

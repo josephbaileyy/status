@@ -28,14 +28,15 @@
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <!-- GitHub Pages lets browsers keep files for 10 minutes. Change v in both
-       lines below whenever sky.css, sky.js or timeline.js changes, so a reload
+  <!-- GitHub Pages lets browsers keep files for 10 minutes. Change v in the
+       lines below whenever sky.css, sky.js, timeline.js or particles.js changes, so a reload
        picks up the new files at once. -->
-  <link rel="stylesheet" href="sky.css?v=2026-12-23i" />
+  <link rel="stylesheet" href="sky.css?v=2026-12-23j" />
   <!-- Fetch the font and the second script alongside the stylesheet, instead of
        waiting for sky.css and sky.js to ask for them. -->
   <link rel="preload" href="inter-variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="modulepreload" href="timeline.js?v=2026-12-23i" />
+  <link rel="modulepreload" href="timeline.js?v=2026-12-23j" />
+  <link rel="modulepreload" href="particles.js?v=2026-12-23j" />
   <header>
     <a href="/" class="brand"
       ><svg
@@ -94,6 +95,14 @@
           <div id="nodes"></div>
         </div>
       </section>
+      <div id="pm">
+        <canvas class="p-c" aria-label="Agents as glowing circles; messages travel between them"></canvas>
+        <div class="p-tools"><button class="p-plus" aria-label="Zoom in">+</button><button class="p-minus" aria-label="Zoom out">−</button><button class="p-full" aria-label="Full screen"></button><button class="p-gear" aria-label="Map settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9m5 0h2M4 17h2m5 0h9M13 7a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M6 17a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0"/></svg></button></div>
+        <div class="p-key" aria-hidden="true"><span><svg viewBox="0 0 26 14" fill="none" stroke="#7fb3ec"><circle cx="4" cy="7" r="2.6"/><circle cx="18" cy="7" r="6"/></svg>Bigger: more memory</span><span><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="#7fb3ec33"/><circle cx="7" cy="7" r="2.4" fill="#fff"/></svg>Brighter: busier</span><span><svg viewBox="0 0 26 14" fill="none" stroke="#7fb3ec"><path d="M1 11Q13 0 25 7"/></svg>Recent messages</span></div>
+        <div class="p-pop" hidden><p>Names</p><span class="p-names"></span></div>
+        <div class="p-side" role="region" aria-label="Details" hidden></div>
+        <div class="p-bar"><button class="p-play"></button><div class="p-when"><span></span><small></small></div><canvas class="p-line" tabindex="0" role="slider" aria-label="Time; arrow keys move five minutes"></canvas><span class="p-speed"></span><button class="p-latest">Latest</button></div>
+      </div>
       <div class="controls">
         <button id="plus" aria-label="Zoom in">+</button
         ><button id="minus" aria-label="Zoom out">−</button
@@ -162,11 +171,9 @@
       neutrino did.
     </p>
     <h3>Now</h3>
-    <p>
-      Lines show who reports to whom. The gold circle is Joseph, and dashed circles are paused. Press play to
-      replay every update since 1 December. Replay times are UTC; the other dates are Pacific.
-    </p>
-    <p>Bigger circles are agents holding more in their working memory<span class="ring-note"></span>. When it fills up, the agent sums up its work and carries on. Dots leave an agent while it works: the more it does, such as opening files or running tests, the more dots. They don't show messages between agents. Bigger dots mean it is reading and writing more.</p>
+    <p>Each circle is an AI agent, and its color is its team. The bigger the circle, the more it holds in its working memory<span class="ring-note" hidden></span>. When that fills up, the agent sums up its work and carries on. The brighter its center, the busier it is. Icons mark the directors, gold is Joseph, and dashed circles are paused.</p>
+    <p>Moving lights are messages between agents. Each leaves a line that fades within minutes. Agents that talk a lot drift together, so the groups show who works with whom.</p>
+    <p>Press play to replay the last 24 hours. Times are Pacific.</p>
     <p>In the project list, each row is a project and each circle one of its steps, in order. Gold steps are Joseph's. Open a row to read the steps.</p>
     <h3>Research</h3>
     <p>
@@ -178,5 +185,5 @@
     <a href="research.json">Evidence data ↗</a> ·
     <a href="https://omnifold-status.josephbailey.workers.dev/">Private view ↗</a>
   </dialog>
-  <script type="module" src="sky.js?v=2026-12-23i"></script>
+  <script type="module" src="sky.js?v=2026-12-23j"></script>
 </html>

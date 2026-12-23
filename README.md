@@ -42,8 +42,19 @@ received from each other agent in 24 hours. The owner's map draws them as blue
 lines for the agent under the mouse or the one whose details are open; counts
 over two hours old are ignored. The public page has neither counts nor lines.
 
-The template is `research.html`. Both pages use `sky.js`, `timeline.js` and
-`sky.css`. Edit those sources and the owner additions in `owner.js` and
+## The map of agents
+
+`particles.js` draws the map on both pages from `replay.json`, the last 24
+hours. That file is public. It holds each agent's display name, team, start,
+pause and close times and context rounded to 10,000 tokens, and for each
+message who sent it, to whom, when and its approximate size. It holds no
+message text. The hourly update writes it; positions are saved as time passes
+and never worked out again, so an update cannot move the past. Without
+`replay.json` the pages show the older map of who reports to whom, which also
+opens for an older check-in ("Agents that day").
+
+The template is `research.html`. Both pages use `sky.js`, `timeline.js`,
+`particles.js` and `sky.css`. Edit those sources and the owner additions in `owner.js` and
 `owner.css`, then rebuild. The builder verifies the original fcd2210 sign-in
 block and packs one page with system fonts, public research, replay history
 and UTC counts computed from `commits.json`. Only public data belongs in
