@@ -302,6 +302,11 @@ function createOwner() {
     });
     if (line.childElementCount) box.appendChild(line);
   }
+  function agentName(id) {
+    const entry = pub.hierarchy.find(x => x.name === id);
+    return Object.hasOwn(roles, id) && !roles[id].auto ? label(id) :
+      plain(entry?.plain_name) || roles[id]?.[2] || id.replaceAll("-", " ");
+  }
   function renderAgentUsage() {
     const box = $("agent-usage");
     box.replaceChildren();
@@ -309,10 +314,7 @@ function createOwner() {
     for (const [id, lane] of Object.entries(priv.lanes || {})) {
       const u = reading(lane);
       if (!u) continue;
-      const entry = pub.hierarchy.find(x => x.name === id);
-      const name = Object.hasOwn(roles, id) && !roles[id].auto ? label(id) :
-        plain(entry?.plain_name) || roles[id]?.[2] || id.replaceAll("-", " ");
-      rows.push({ name, u });
+      rows.push({ name: agentName(id), u });
     }
     $("agent-usage-s").hidden = !rows.length;
     if (!rows.length) return;
@@ -363,16 +365,14 @@ function createOwner() {
     var h = priv.health || {}, ea = h.estimate_accuracy || {}, sl = h.stalled_lanes || {}, dk = h.disk_free_gb || {}, cw = h.cert_watcher || {};
     var rows = [];
     function line(act, text, sub, title) { var d = el("div", "hl" + (act ? " act" : ""), text); if (sub) d.appendChild(el("div", "m", sub)); if (title) d.title = title; rows.push({ a: act, d: d }); }
-    // A bare name is an error. Only a running agent should be flagged for inactivity.
-    var state = {}; (pub.hierarchy || []).forEach(function (x) { state[x.name] = x.state; });
-    var errs = [], idle = [], quiet = [];
-    (Array.isArray(sl.names) ? sl.names : []).forEach(function (v) { var m = /^(.*?) \(idle [\d.]+ h\)$/.exec(str(v)); if (!m) errs.push(str(v)); else if (state[m[1]] === "running") idle.push(m[1]); else if (state[m[1]] === "paused") quiet.push(m[1]); });
-    function rest(xs) { return xs.filter(function (x) { return errs.indexOf(x) < 0; }); }
-    idle = rest(idle); quiet = rest(quiet);
+    // A bare name is an error. "name (idle N h)" is an agent gone silent, whatever its state:
+    // the script pauses an agent after three silent hours. Agents quiet on purpose aren't in this list.
+    var errs = [], idle = [];
+    (Array.isArray(sl.names) ? sl.names : []).forEach(function (v) { var m = /^(.*?) \(idle ([\d.]+) h\)$/.exec(str(v)); if (m) idle.push({ id: m[1], hours: +m[2] }); else errs.push(str(v)); });
+    idle = idle.filter(function (x) { return errs.indexOf(x.id) < 0; }).sort(function (a, b) { return b.hours - a.hours; });
     if (errs.length) line(true, errs.length + (errs.length === 1 ? " agent" : " agents") + " stopped on an error: " + errs.join(", "), "In the last 3 hours.", str(sl.basis));
-    if (idle.length) line(idle.length >= ACT.stalled, idle.length + " working " + (idle.length === 1 ? "agent" : "agents") + " idle over 90 minutes: " + idle.join(", "), "", str(sl.basis));
+    if (idle.length) line(idle.length >= ACT.stalled, idle.length + (idle.length === 1 ? " agent" : " agents") + " silent: " + idle.map(function (x) { return agentName(x.id) + ", " + (Math.round(x.hours * 10) / 10) + " h"; }).join("; "), "", str(sl.basis));
     if (!errs.length && !idle.length) line(false, "No agent has stalled", "", str(sl.basis));
-    if (quiet.length) line(false, quiet.length + " paused and quiet", quiet.join(", "), str(sl.basis));
     var now = Date.now(), waits = usageGroups(h.waiting_for_usage, now);
     waits.forEach(function (group) {
       var back = group[0], date = ptDate(back);
