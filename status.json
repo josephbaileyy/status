@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-23T05:29:47Z",
+ "heartbeat_utc": "2026-12-23T05:47:13Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -93,8 +93,8 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 5,
-    "memory": 6,
+    "busy": 4,
+    "memory": 9,
     "flow": 4
    }
   },
@@ -115,8 +115,8 @@
     "Write a plan for running the agents"
    ],
    "activity": {
-    "busy": 5,
-    "memory": 6,
+    "busy": 4,
+    "memory": 8,
     "flow": 4
    }
   },
@@ -130,9 +130,9 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 2,
-    "memory": 8,
-    "flow": 3
+    "busy": 3,
+    "memory": 4,
+    "flow": 2
    }
   },
   {
@@ -140,7 +140,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "preparing merges and forms",
    "doing": "",
    "plain": "List what is ready to merge",
@@ -160,8 +160,8 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 3,
-    "memory": 7,
+    "busy": 4,
+    "memory": 6,
     "flow": 4
    }
   },
@@ -175,8 +175,8 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 3,
-    "memory": 6,
+    "busy": 4,
+    "memory": 9,
     "flow": 3
    }
   },
@@ -199,9 +199,9 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 3,
-    "memory": 6,
-    "flow": 3
+    "busy": 2,
+    "memory": 7,
+    "flow": 2
    }
   },
   {
@@ -214,8 +214,8 @@
    "doing": "",
    "plain": "Finish a data-package update",
    "activity": {
-    "busy": 1,
-    "memory": 2,
+    "busy": 2,
+    "memory": 4,
     "flow": 1
    }
   },
@@ -275,7 +275,7 @@
    "plain": "Relay Joseph's questions and answers",
    "activity": {
     "busy": 1,
-    "memory": 7,
+    "memory": 8,
     "flow": 1
    }
   },
@@ -313,8 +313,8 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 3,
-    "memory": 3,
+    "busy": 2,
+    "memory": 4,
     "flow": 2
    }
   },
@@ -330,9 +330,9 @@
    "plain_name": "Estimator builder",
    "plain_role": "Reviews and prepares three candidate methods for the next choice.",
    "activity": {
-    "busy": 5,
-    "memory": 9,
-    "flow": 4
+    "busy": 4,
+    "memory": 5,
+    "flow": 3
    }
   },
   {
@@ -363,8 +363,8 @@
    "doing": "",
    "plain": "Check the note's numbers and citations",
    "activity": {
-    "busy": 2,
-    "memory": 8,
+    "busy": 3,
+    "memory": 10,
     "flow": 2
    }
   },
@@ -378,8 +378,8 @@
    "doing": "",
    "plain": "Run supercomputer jobs and read results",
    "activity": {
-    "busy": 3,
-    "memory": 4,
+    "busy": 4,
+    "memory": 7,
     "flow": 3
    }
   },
@@ -396,8 +396,8 @@
    "plain_role": "Writes the code for a test of the result's error bars.",
    "activity": {
     "busy": 3,
-    "memory": 9,
-    "flow": 1
+    "memory": 8,
+    "flow": 3
    }
   },
   {
@@ -426,7 +426,7 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 8,
+    "memory": 9,
     "flow": 3
    }
   },
@@ -498,7 +498,7 @@
    "plain_name": "Access builder",
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
-    "busy": 3,
+    "busy": 2,
     "memory": 4,
     "flow": 2
    }
@@ -516,7 +516,7 @@
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
     "busy": 2,
-    "memory": 5,
+    "memory": 7,
     "flow": 2
    }
   }
@@ -525,8 +525,8 @@
   {
    "name": "Version 2 of the results",
    "owner": "Director",
-   "now": "The values were opened on 22 Dec and are preliminary. The programs that assemble version 2 are now merged. The prepared checks and figures are running. Date: Sunday 27 Dec, 6 PM Pacific.",
-   "waits_on": "The checks on the opened values, then their merge into the write-up. Releasing version 2 stays Joseph's decision.",
+   "now": "The results are merged since the evening of 22 Dec, marked as preliminary. The checks on them, the figures and the write-up follow. Everything is due Sunday 27 Dec, 6 PM Pacific.",
+   "waits_on": "The checks and figures that are running now, then the write-up. Releasing version 2 stays Joseph's decision.",
    "original_utc": "2026-12-13",
    "end_utc": "2026-12-28T02:00Z",
    "why_moved": "The list of remaining steps behind the last date was incomplete.",
@@ -562,10 +562,16 @@
      "note": "All 30 replicas remade and checked"
     },
     {
-     "label": "Assemble, test and merge",
+     "label": "Assemble the results and merge them",
+     "state": "done",
+     "on_utc": "2026-12-23T05:09Z",
+     "note": "Preliminary until version 2 is released"
+    },
+    {
+     "label": "Checks, figures and write-up",
      "state": "running",
      "on_utc": "2026-12-28T02:00Z",
-     "note": "Assembled, checked and opened on 22 Dec. Tests and merge follow"
+     "note": ""
     }
    ]
   },
