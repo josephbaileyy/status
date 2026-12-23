@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-23T22:23:20Z",
+ "heartbeat_utc": "2026-12-23T23:26:34Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -95,7 +95,7 @@
    "activity": {
     "busy": 3,
     "memory": 9,
-    "flow": 3
+    "flow": 4
    }
   },
   {
@@ -115,8 +115,8 @@
     "Write a plan for running the agents"
    ],
    "activity": {
-    "busy": 1,
-    "memory": 10,
+    "busy": 2,
+    "memory": 5,
     "flow": 2
    }
   },
@@ -130,9 +130,9 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 0,
-    "memory": 9,
-    "flow": 0
+    "busy": 2,
+    "memory": 4,
+    "flow": 2
    }
   },
   {
@@ -160,9 +160,9 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 4,
-    "memory": 8,
-    "flow": 4
+    "busy": 3,
+    "memory": 9,
+    "flow": 3
    }
   },
   {
@@ -175,9 +175,9 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 0,
-    "memory": 2,
-    "flow": 0
+    "busy": 3,
+    "memory": 6,
+    "flow": 2
    }
   },
   {
@@ -199,9 +199,9 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 4,
-    "memory": 6,
-    "flow": 4
+    "busy": 2,
+    "memory": 10,
+    "flow": 3
    }
   },
   {
@@ -274,9 +274,9 @@
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
    "activity": {
-    "busy": 0,
+    "busy": 2,
     "memory": 4,
-    "flow": 0
+    "flow": 1
    }
   },
   {
@@ -330,7 +330,7 @@
    "plain_name": "Estimator builder",
    "plain_role": "Reviews and prepares three candidate methods for the next choice.",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 10,
     "flow": 1
    }
@@ -358,14 +358,14 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "note-director",
-   "state": "paused",
+   "state": "running",
    "area": "note edits",
    "doing": "",
    "plain": "Check the note's numbers and citations",
    "activity": {
-    "busy": 0,
-    "memory": 10,
-    "flow": 0
+    "busy": 4,
+    "memory": 4,
+    "flow": 4
    }
   },
   {
@@ -426,8 +426,8 @@
    ],
    "activity": {
     "busy": 2,
-    "memory": 4,
-    "flow": 3
+    "memory": 9,
+    "flow": 2
    }
   },
   {
@@ -481,9 +481,9 @@
    "plain_name": "Page designer",
    "plain_role": "Designs the page you are looking at.",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 3,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -499,7 +499,7 @@
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
     "busy": 1,
-    "memory": 6,
+    "memory": 8,
     "flow": 1
    }
   },
@@ -515,9 +515,9 @@
    "plain_name": "Method planner",
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
-    "busy": 3,
-    "memory": 5,
-    "flow": 4
+    "busy": 2,
+    "memory": 8,
+    "flow": 3
    }
   },
   {
@@ -532,9 +532,9 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 4,
-    "memory": 3,
-    "flow": 3
+    "busy": 5,
+    "memory": 5,
+    "flow": 4
    }
   },
   {
@@ -550,7 +550,7 @@
    "plain_role": "Finds out if a difference comes from a model, the method, physics or the detector.",
    "activity": {
     "busy": 2,
-    "memory": 8,
+    "memory": 3,
     "flow": 2
    }
   },
@@ -559,7 +559,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "shared code",
    "doing": "",
    "plain": "Find out which code all jobs can share",
@@ -642,7 +642,7 @@
   {
    "name": "Estimator choice",
    "owner": "Director; the choice is Joseph's",
-   "now": "The second fix is out: none of its nine settings passed. The first fix's trial run failed for lack of memory; its repair is written and reviewed. The code for the third and fourth candidates was written on 23 Dec and is being read.",
+   "now": "The second fix is out: none of its nine settings passed. The first fix's trial run failed for lack of memory; its repair is written and reviewed. The code for the third and fourth candidates has been written, read and merged.",
    "waits_on": "A second trial run of the first fix with enough memory, after 24 Dec. The plan for the third candidate's test runs is due on 27 Dec, for the fourth on 3 Jan.",
    "original_utc": "2026-12-11",
    "end_utc": "2027-01-05T18:00Z",
@@ -692,9 +692,9 @@
     },
     {
      "label": "Code for the third and fourth candidates",
-     "state": "next",
-     "on_utc": "2026-12-25T12:00Z",
-     "note": "Written on 23 Dec by an outside assistant. The agent that asked for it reads and tests it"
+     "state": "done",
+     "on_utc": "2026-12-23T19:29Z",
+     "note": "Written by an outside assistant; the agent that asked for it read, tested and corrected it"
     },
     {
      "label": "Joseph chooses the estimator",
