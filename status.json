@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-23T19:23:22Z",
+ "heartbeat_utc": "2026-12-23T20:23:33Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -93,9 +93,9 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 2,
-    "memory": 8,
-    "flow": 2
+    "busy": 1,
+    "memory": 9,
+    "flow": 1
    }
   },
   {
@@ -116,8 +116,8 @@
    ],
    "activity": {
     "busy": 2,
-    "memory": 3,
-    "flow": 2
+    "memory": 7,
+    "flow": 3
    }
   },
   {
@@ -160,8 +160,8 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 1,
-    "memory": 7,
+    "busy": 2,
+    "memory": 4,
     "flow": 1
    }
   },
@@ -177,7 +177,7 @@
    "activity": {
     "busy": 2,
     "memory": 4,
-    "flow": 2
+    "flow": 1
    }
   },
   {
@@ -214,9 +214,9 @@
    "doing": "",
    "plain": "Finish a data-package update",
    "activity": {
-    "busy": 0,
-    "memory": 2,
-    "flow": 0
+    "busy": 2,
+    "memory": 4,
+    "flow": 1
    }
   },
   {
@@ -269,7 +269,7 @@
    "role": "desk",
    "host": "omni-fleet",
    "controlled_by": "Joseph",
-   "state": "running",
+   "state": "paused",
    "area": "Joseph's front door",
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
@@ -330,9 +330,9 @@
    "plain_name": "Estimator builder",
    "plain_role": "Reviews and prepares three candidate methods for the next choice.",
    "activity": {
-    "busy": 3,
-    "memory": 10,
-    "flow": 3
+    "busy": 2,
+    "memory": 6,
+    "flow": 2
    }
   },
   {
@@ -358,7 +358,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "note-director",
-   "state": "running",
+   "state": "paused",
    "area": "note edits",
    "doing": "",
    "plain": "Check the note's numbers and citations",
@@ -425,9 +425,9 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 2,
-    "memory": 6,
-    "flow": 1
+    "busy": 3,
+    "memory": 3,
+    "flow": 2
    }
   },
   {
@@ -498,9 +498,9 @@
    "plain_name": "Access builder",
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
-    "busy": 0,
-    "memory": 5,
-    "flow": 0
+    "busy": 3,
+    "memory": 9,
+    "flow": 2
    }
   },
   {
@@ -549,8 +549,8 @@
    "plain_name": "Science director",
    "plain_role": "Finds out if a difference comes from a model, the method, physics or the detector.",
    "activity": {
-    "busy": 3,
-    "memory": 8,
+    "busy": 2,
+    "memory": 4,
     "flow": 2
    }
   },
@@ -559,16 +559,16 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "paused",
+   "state": "running",
    "area": "shared code",
    "doing": "",
    "plain": "Find out which code all jobs can share",
    "plain_name": "Shared tools",
    "plain_role": "Works out which parts of preparing a computer job can be shared by all jobs.",
    "activity": {
-    "busy": 0,
-    "memory": 8,
-    "flow": 0
+    "busy": 2,
+    "memory": 4,
+    "flow": 1
    }
   }
  ],
@@ -930,8 +930,8 @@
   {
    "name": "Agent access",
    "owner": "Operations",
-   "now": "Goal: every AI assistant works from the same files and rules, whichever company made it. Since 23 Dec both outside assistants stay signed in with a workspace of their own. The second one passed the test of our written rules, 30 of 30.",
-   "waits_on": "The second assistant can't send messages yet. A fix is being built.",
+   "now": "Goal: every AI assistant works from the same files and rules, whichever company made it. Since 23 Dec both outside assistants have a workspace of their own and can send messages. The first one wrote three sets of programs that day.",
+   "waits_on": "Two real reading jobs, to test whether they can run at the same time.",
    "original_utc": "2026-12-22T18:00Z",
    "end_utc": "2026-12-30T02:00Z",
    "why_moved": "New steps were added this week.",
@@ -1000,13 +1000,13 @@
      "label": "A helper for the director starts merging approved work",
      "state": "next",
      "on_utc": "2026-12-24T18:00Z",
-     "note": "It opens on 22 Dec and only prepares work on its first day"
+     "note": "Open since 22 Dec. So far it prepares work; it doesn't merge yet"
     },
     {
      "label": "First assistant runs several jobs at once",
      "state": "next",
      "on_utc": "2026-12-26T18:00Z",
-     "note": "The new queue is approved. Two at once waits for a login renewal"
+     "note": "The queue is ready and its login was renewed on 23 Dec. The test with two real jobs is next"
     }
    ]
   },
