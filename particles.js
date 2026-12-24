@@ -39,10 +39,11 @@ let T=END,speed=600,playing=false,names=0,pick=null,note=null,hover=null,stop=EN
 /* Live, the lights of the hour before the update travel in half a minute, over and over, so the newest picture isn't a still one. Nothing else changes: circles, places and lines
    stay those of the newest moment. Visitors who ask for less motion get the still picture, and the map settings turn the lights on or off. */
 const HOUR=3600;let moving=!matchMedia('(prefers-reduced-motion: reduce)').matches,seen=true,/* it starts with the latest twenty minutes */hour=2400,drawn=0,ring=null;const lights=()=>moving&&!playing&&T>=END&&!note&&M.length>0;
-const c=$('c'),g=c.getContext('2d'),l=$('line'),lg=l.getContext('2d'),big=()=>document.body.classList.contains('immersive');let sw=0,sh=0,S,cx,cy,DPR,area,sky=null,FONT='system-ui';
-function size(){const r=root.getBoundingClientRect();if(!r.width)return;DPR=fine?Math.min(2,devicePixelRatio||1):1;sw=r.width;sh=r.height;const dg=document.getElementById('digest'),d=dg&&dg.getBoundingClientRect(),beside=!big()&&d&&d.width&&d.left>r.left+sw*.4&&d.top<r.bottom-80;root.style.setProperty('--pr',beside?r.right-d.left+14+'px':'3%');
- const it=document.querySelector('.intro'),ib=!big()&&it?it.getBoundingClientRect().bottom-r.top:14,kr=$('key').getBoundingClientRect(),tb=Math.min($('tools').getBoundingClientRect().top,kr.height?kr.top:1e9)-r.top;area=[sw*.02,beside?d.left-r.left-8:sw*.98,Math.max(14,ib-(sw>960?14:-4)),tb-6];
- c.width=sw*DPR;c.height=sh*DPR;l.width=l.clientWidth*DPR;l.height=52*DPR;FONT=getComputedStyle(document.body).fontFamily;stars();strip();cam=null}
+const c=$('c'),cg=c.getContext('2d'),l=$('line'),lg=l.getContext('2d'),big=()=>document.body.classList.contains('immersive');let g=cg,sw=0,sh=0,S,cx,cy,DPR,area,sky=null,FONT='system-ui';
+/* the room the map has, from what lies around it; it is measured and drawn again only when that has changed */
+let room='';function measure(){const r=root.getBoundingClientRect();if(!r.width)return'';sw=r.width;sh=r.height;const dg=document.getElementById('digest'),d=dg&&dg.getBoundingClientRect(),beside=!big()&&d&&d.width&&d.left>r.left+sw*.4&&d.top<r.bottom-80;root.style.setProperty('--pr',beside?r.right-d.left+14+'px':'3%');
+ const it=document.querySelector('.intro'),ib=!big()&&it?it.getBoundingClientRect().bottom-r.top:14,kr=$('key').getBoundingClientRect(),tb=Math.min($('tools').getBoundingClientRect().top,kr.height?kr.top:1e9)-r.top;area=[sw*.02,beside?d.left-r.left-8:sw*.98,Math.max(14,ib-(sw>960?14:-4)),tb-6];return[sw,sh,...area,l.clientWidth].map(Math.round).join()}
+function size(){const m=measure();if(!m)return;room=m;kept=null;DPR=fine?Math.min(2,devicePixelRatio||1):1;c.width=sw*DPR;c.height=sh*DPR;l.width=l.clientWidth*DPR;l.height=52*DPR;FONT=getComputedStyle(document.body).fontFamily;stars();strip();cam=null}
 const now=()=>track((area[1]-area[0])/(area[3]-area[2])<.95);
 /* The map moves aside for the details panel when the panel covers it, gently, and keeps its arrangement. */
 let cam=null;function fit(snap){const b=now().box;let[l0,r0,t0,b0]=area;if(big()&&(pick!=null||note)){const p=$('side').getBoundingClientRect();if(p.width<sw*.6)r0=p.left-8;else b0=p.top-6}const k=Math.min((r0-l0)/(b[1]-b[0]),(b0-t0)/(b[3]-b[2]),1.5),to=[k,(l0+r0)/2-(b[0]+b[1])/2*k,(t0+b0)/2-(b[2]+b[3])/2*k];
@@ -73,8 +74,12 @@ let busy=false;const web=document.createElement('canvas'),wx=web.getContext('2d'
 /* takes light away around every name, softly */
 function clear(x,a){for(const n of labels){const rw=n.w+16,rh=n.h+11;x.globalAlpha=a;for(const f of[.35,.7,1])x.drawImage(pill,n.u-rw*f-(1-f)*n.w,n.v-rh,2*(rw*f+(1-f)*n.w),2*rh)}x.globalAlpha=1}
 const pill=(()=>{const s=document.createElement('canvas');s.width=128;s.height=48;const x=s.getContext('2d');x.filter='blur(7px)';x.fillStyle='#000';x.beginPath();x.roundRect(14,11,100,26,13);x.fill();return s})();
-function draw(snap=true){if(!sw)return;busy=fit(snap);const o=now(),n=o.length/(2*N),f=Math.max(0,Math.min(n-1,(T-D.t0)/STEP)),a0=Math.floor(f),b0=Math.min(n-1,a0+1),fr=f-a0,z=S*view.k,X=[],R=[],E=[],W=[];
- g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.clearRect(0,0,c.width,c.height);g.drawImage(sky,0,0);g.setTransform(DPR,0,0,DPR,0,0);hits=[];
+/* Live, only the lights move. What lies under them (light, lines, circles) and over them (names) is drawn once, kept as two pictures, and used again
+   until anything else changes: every other call of draw forgets them. On a phone this is most of the work of each picture. */
+let kept=null;const layer=()=>{const s=document.createElement('canvas');return s.getContext('2d')},under=layer(),over=layer(),wipe=(x,w,h)=>{if(x.canvas.width!==w||x.canvas.height!==h){x.canvas.width=w;x.canvas.height=h}x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.clearRect(0,0,w,h)};
+function again(){const{X,R,E,z,hits:h}=kept;hits=h.slice();wipe(g,c.width,c.height);g.drawImage(under.canvas,0,0);g.setTransform(DPR,0,0,DPR,0,0);fly(X,R,E,z,true);g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.drawImage(over.canvas,0,0)}
+function draw(snap=true,keep=false){if(!sw)return;busy=fit(snap);if(!keep)kept=null;else if(kept&&!busy)return again();kept=null;const o=now(),n=o.length/(2*N),f=Math.max(0,Math.min(n-1,(T-D.t0)/STEP)),a0=Math.floor(f),b0=Math.min(n-1,a0+1),fr=f-a0,z=S*view.k,X=[],R=[],E=[],W=[];
+ hits=[];
  for(let i=0;i<N;i++){const p=k=>o[a0*2*N+2*i+k]*(1-fr)+o[b0*2*N+2*i+k]*fr;X[i]=[cx+view.x+p(0)*z,cy+view.y+p(1)*z];
   const grow=A[i].born>0?Math.max(0,Math.min(1,(T-A[i].born)/(1.4*speed))):1,go=A[i].gone?Math.max(0,Math.min(1,(A[i].gone+1.4*speed-T)/(1.4*speed))):1,e=alive(i,T)||(A[i].gone&&T<A[i].gone+1.4*speed)?grow*grow*(3-2*grow)*go:0;E[i]=e;R[i]=rad(ctx(i,T))*z*(.25+.75*e);W[i]=awake(i,T)}
  const J=[cx+view.x,cy+view.y],jr=JR*z;JP=[...J,jr+15*z];X[JO]=J;R[JO]=jr;E[JO]=1;
@@ -90,6 +95,8 @@ function draw(snap=true){if(!sw)return;busy=fit(snap);const o=now(),n=o.length/(
   /* an agent's name stays off while there is no clear place for it; its details still show it */
   if(!lead&&i!==pick&&i!==hover&&bc>=2){spots.delete(i);continue}
   let[du,dv]=opt[best];boxes.push([x+du,y+dv,w,h]);/* a name glides to a new spot instead of jumping */if(!snap&&was){du=was.u+(du-was.u)*.2;dv=was.v+(dv-was.v)*.2;if(Math.abs(du-opt[best][0])+Math.abs(dv-opt[best][1])>.6)busy=true;else[du,dv]=opt[best]}spots.set(i,{j:best,u:du,v:dv});labels.push({i,u:x+du,v:y+dv,x,y,r,w,h,lead,nm})}
+ const hold=keep&&!busy;if(hold)g=under;
+ wipe(g,c.width,c.height);g.drawImage(sky,0,0);g.setTransform(DPR,0,0,DPR,0,0);
  g.globalCompositeOperation='lighter';
  /* light: every active agent lights the space around it in its team's color */
  /* drawn small and enlarged: it is soft anyway, and a phone fills far fewer pixels */
@@ -117,12 +124,7 @@ function draw(snap=true){if(!sw)return;busy=fit(snap);const o=now(),n=o.length/(
   else g.globalCompositeOperation='lighter';
   if(A[i].born>0&&T-A[i].born<3*speed&&T>=A[i].born){const u=(T-A[i].born)/(3*speed);halo(rgb,x,y,r*3.4,.8*(1-u)*dim(i))}
   hits.push({i,x,y,r:Math.max(r,sw<661?16:11)})}
- /* messages: leave the sender's edge, speed up, and shrink into the receiver's edge */
- /* from one hour per second on, single messages would only flicker: lines and light show the activity */
- const C=lit?END-HOUR+hour:T,fly=lit?192:FLY*speed;if(lit||speed<=600)for(let k=first(C);k<M.length&&M[k][0]<=C+fly;k++){const m=M[k],a=m[1],b=m[2];if(!inPlay(m)||!E[a]||lit&&!E[b])continue;const p=Math.max(0,1-(m[0]-C)/fly),u=.35*p+.65*p*p,q=link(a,b,X,R),rgb=RGB[a],r=mrad(m[3])*Math.min(1.25,Math.max(.8,z))*(lit?1.3:1),s=Math.min(1,p/.14)*Math.min(1,.08+(1-p)/.22),H=on(q,u),back=Math.max(0,u-.1-.22*p),L=[],Q=[];
-  for(let j=0;j<=12;j++){const v=back+(u-back)*j/12,h=on(q,v),h2=on(q,Math.min(1,v+.01)),dx=h2[0]-h[0],dy=h2[1]-h[1],d=Math.hypot(dx,dy)||1,wd=r*.85*s*(j/12);L.push([h[0]-dy/d*wd,h[1]+dx/d*wd]);Q.push([h[0]+dy/d*wd,h[1]-dx/d*wd])}
-  const t0=on(q,back),gr=g.createLinearGradient(t0[0],t0[1],H[0]+.01,H[1]);gr.addColorStop(0,rgba(rgb,0));gr.addColorStop(1,rgba(white(rgb,.35),.85));g.fillStyle=gr;g.beginPath();g.moveTo(...L[0]);for(const v of L)g.lineTo(...v);for(const v of Q.reverse())g.lineTo(...v);g.fill();
-  halo(rgb,H[0],H[1],r*5*s,.85);if(p<.3)halo(rgb,q[0],q[1],r*4,.5*(1-p/.3));g.fillStyle=rgba(white(rgb,.92),1);arc(H[0],H[1],r*s);g.fill();hits.push({m,x:H[0],y:H[1],r:8})}
+ if(hold){g=over;wipe(g,c.width,c.height);g.setTransform(DPR,0,0,DPR,0,0)}else fly(X,R,E,z,lit);
  g.globalCompositeOperation='source-over';
  /* the circle the keyboard is on */
  if(ring!=null&&(ring===JO||E[ring])){const[x,y]=X[ring],r=R[ring]+(ring===JO||HUB[ring]?9:6);g.lineWidth=2.4;g.strokeStyle='#91c5ff';arc(x,y,r);g.stroke()}
@@ -130,8 +132,15 @@ function draw(snap=true){if(!sw)return;busy=fit(snap);const o=now(),n=o.length/(
  g.textAlign='center';g.textBaseline='middle';for(const{i,u,v,x,y,r,w,h,lead,nm}of labels){const nx=Math.max(u-w,Math.min(u+w,x)),ny=Math.max(v-h,Math.min(v+h,y)),d=Math.hypot(nx-x,ny-y);
   if(d>r+9){g.globalAlpha=.4;g.lineWidth=1;g.strokeStyle=i===JO?'#fedd4d':'#9fb0c3';g.beginPath();g.moveTo(x+(nx-x)/d*(r+1),y+(ny-y)/d*(r+1));g.lineTo(nx,ny);g.stroke()}
   g.globalAlpha=i===JO&&(crew||pick!=null&&pick!==JO&&!near.has(JO))?.4:1;g.font=lead?LEAD():REST();g.shadowColor='rgba(0,0,0,.55)';g.shadowBlur=2*DPR;g.shadowOffsetY=DPR;g.fillStyle=i===JO?'#fedd4d':lead||hover===i||pick===i?'#e4eaf2':'#a9b8c9';g.fillText(nm,Math.round((u-w)*DPR)/DPR+w,Math.round(v*DPR)/DPR);g.shadowColor='transparent';g.shadowBlur=g.shadowOffsetY=0}
- last_={X,R,E,J,jr};g.globalAlpha=1;/* one clock at a time: the page's update time when live, the moment shown and how long ago it was in a replay */
+ last_={X,R,E,J,jr};g.globalAlpha=1;if(hold){g=cg;kept={X,R,E,z,hits};again()}/* one clock at a time: the page's update time when live, the moment shown and how long ago it was in a replay */
  const w=$('when'),live=mode==='live',ago=Math.max(0,Math.round((Date.now()/1000-D.start-T)/60));w.firstChild.textContent=live?word:pt(T,{...(old(T)?{month:'short',day:'numeric'}:{}),hour:'numeric',...(old(T)&&speed>600&&playing?{}:{minute:'2-digit'}),...(speed===1&&!old(T)?{second:'2-digit'}:{})});w.lastChild.textContent=live?pt(T,{weekday:'short',day:'numeric',month:'short'}):ago>2879?Math.floor(ago/1440)+' days ago':(ago>59?Math.floor(ago/60)+' h ':'')+ago%60+' min ago';mark();mini()}
+function fly(X,R,E,z,lit){
+ /* messages: leave the sender's edge, speed up, and shrink into the receiver's edge */
+ /* from one hour per second on, single messages would only flicker: lines and light show the activity */
+ g.globalCompositeOperation='lighter';const C=lit?END-HOUR+hour:T,trip=lit?192:FLY*speed;if(lit||speed<=600)for(let k=first(C);k<M.length&&M[k][0]<=C+trip;k++){const m=M[k],a=m[1],b=m[2];if(!inPlay(m)||!E[a]||lit&&!E[b])continue;const p=Math.max(0,1-(m[0]-C)/trip),u=.35*p+.65*p*p,q=link(a,b,X,R),rgb=RGB[a],r=mrad(m[3])*Math.min(1.25,Math.max(.8,z))*(lit?1.3:1),s=Math.min(1,p/.14)*Math.min(1,.08+(1-p)/.22),H=on(q,u),back=Math.max(0,u-.1-.22*p),L=[],Q=[];
+  for(let j=0;j<=12;j++){const v=back+(u-back)*j/12,h=on(q,v),h2=on(q,Math.min(1,v+.01)),dx=h2[0]-h[0],dy=h2[1]-h[1],d=Math.hypot(dx,dy)||1,wd=r*.85*s*(j/12);L.push([h[0]-dy/d*wd,h[1]+dx/d*wd]);Q.push([h[0]+dy/d*wd,h[1]-dx/d*wd])}
+  const t0=on(q,back),gr=g.createLinearGradient(t0[0],t0[1],H[0]+.01,H[1]);gr.addColorStop(0,rgba(rgb,0));gr.addColorStop(1,rgba(white(rgb,.35),.85));g.fillStyle=gr;g.beginPath();g.moveTo(...L[0]);for(const v of L)g.lineTo(...v);for(const v of Q.reverse())g.lineTo(...v);g.fill();
+  halo(rgb,H[0],H[1],r*5*s,.85);if(p<.3)halo(rgb,q[0],q[1],r*4,.5*(1-p/.3));g.fillStyle=rgba(white(rgb,.92),1);arc(H[0],H[1],r*s);g.fill();hits.push({m,x:H[0],y:H[1],r:8})}}
 let labels=[],last_=null,mode='';
 /* ---- timeline ---- */
 const X=(t,w=l.clientWidth)=>7+(t-V[0])/span()*(w-14),at_=(x,w=l.clientWidth)=>V[0]+(x-7)/(w-14)*span();
@@ -198,14 +207,14 @@ $('play').onclick=()=>{if(!playing&&T>=stop){if(stop>=END)T=V[0];stop=END}playin
 $('latest').onclick=()=>{T=stop=END;playing=false;setV(END,span());ui();draw()};
 $('speed').onchange=e=>{speed=+e.target.value;ui()};$('span').onchange=e=>{const v=e.target.value;if(v!=='x')range(v==='all'?v:+v)};
 $('gear').onclick=()=>{$('pop').hidden=!$('pop').hidden;$('gear').setAttribute('aria-pressed',!$('pop').hidden)};
-const full=v=>{document.body.classList.toggle('immersive',v);$('full').innerHTML=svg(v?'M9 4v5H4m11-5v5h5M9 20v-5H4m11 5v-5h5':'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5');$('full').setAttribute('aria-label',v?'Leave full screen':'Full screen');view={k:1,x:0,y:0};size();draw()};
+const full=v=>{document.body.classList.toggle('immersive',v);$('full').innerHTML=svg(v?'M9 4v5H4m11-5v5h5M9 20v-5H4m11 5v-5h5':'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5');$('full').setAttribute('aria-label',v?'Leave full screen':'Full screen');view={k:1,x:0,y:0};size();draw(true,lights())};
 $('full').onclick=()=>{const v=!big();full(v);const d=document;if(v)d.documentElement.requestFullscreen?.().catch(()=>{});else if(d.fullscreenElement)d.exitFullscreen()};live(document,'fullscreenchange',()=>{if(!document.fullscreenElement&&big())full(false)});
 const zoom=(k,x,y)=>{k=Math.max(.6,Math.min(6,k));const f=k/view.k,u=x-cx,v=y-cy;view={k,x:u-(u-view.x)*f,y:v-(v-view.y)*f};if(!playing)draw(false)},mid=()=>[(area[0]+area[1])/2,(area[2]+area[3])/2];$('plus').onclick=()=>zoom(view.k*1.35,...mid());$('minus').onclick=()=>zoom(view.k/1.35,...mid());
 const at=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]},find=(x,y)=>{for(const h of hits)if(h.i!=null&&Math.hypot(h.x-x,h.y-y)<=h.r)return h;let b=null;for(const h of hits)if(h.m&&Math.hypot(h.x-x,h.y-y)<=h.r)b=h;return b};
 const P=new Map();let moved=0,pinch=null;c.onpointerdown=e=>{if(e.pointerType!=='touch'||big())try{c.setPointerCapture(e.pointerId)}catch(_){}P.set(e.pointerId,at(e));if(P.size===1)moved=0;pinch=null};
 c.onpointermove=e=>{const p=P.get(e.pointerId),q=at(e);if(!p){const h=find(...q),i=h&&h.i!=null?h.i:null;c.style.cursor=h?'pointer':'default';if(i!==hover){hover=i;if(!playing)draw(false)}return}
- const dx=q[0]-p[0],dy=q[1]-p[1];P.set(e.pointerId,q);moved+=Math.hypot(dx,dy);if(P.size===2){const[a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)zoom(view.k*d/pinch,(a[0]+b[0])/2,(a[1]+b[1])/2);pinch=d;moved=99}else if(moved>6&&(e.pointerType!=='touch'||big())){view.x+=dx;view.y+=dy}if(!playing)draw(false)};
-c.onpointerup=c.onpointercancel=e=>{P.delete(e.pointerId);if(!P.size&&moved<=6&&e.type==='pointerup'){const h=find(...at(e));if(h&&h.m){choose(null);note=h.m;key='';dyn=null;ui();draw(false)}else choose(h&&h.i!==pick?h.i:null)}};c.onpointerleave=()=>{hover=null};
+ const dx=q[0]-p[0],dy=q[1]-p[1];P.set(e.pointerId,q);moved+=Math.hypot(dx,dy);if(P.size===2){const[a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)zoom(view.k*d/pinch,(a[0]+b[0])/2,(a[1]+b[1])/2);pinch=d;moved=99}else if(moved>6&&(e.pointerType!=='touch'||big())){view.x+=dx;view.y+=dy;if(!playing)draw(false)}};
+c.onpointerup=c.onpointercancel=e=>{P.delete(e.pointerId);if(!P.size&&moved<=6&&e.type==='pointerup'){const h=find(...at(e));if(h&&h.m){choose(null);note=h.m;key='';dyn=null;ui();draw(false)}else choose(h&&h.i!==pick?h.i:null)}};c.onpointerleave=()=>{hover=kept=null};
 c.onwheel=e=>{if(!big()&&!e.ctrlKey&&!e.metaKey)return;e.preventDefault();zoom(view.k*Math.exp(-e.deltaY*.0015),...at(e))};c.ondblclick=()=>{view={k:1,x:0,y:0};draw()};
 /* timeline: click to jump, drag to move, drag the dot to scrub, pinch or scroll to zoom. Up and down swipes stay with the page. */
 const lx_=e=>e.clientX-l.getBoundingClientRect().left,seek=x=>{T=Math.max(0,Math.min(END,at_(x)));stop=END;ui();draw(false)},Q=new Map();
@@ -217,13 +226,14 @@ l.onpointerup=l.onpointercancel=e=>{const x=lx_(e),g0=grab;if(!Q.delete(e.pointe
 l.addEventListener('wheel',e=>{const w=l.clientWidth,f=Math.max(0,Math.min(1,(lx_(e)-7)/(w-14))),d=document.scrollingElement;if(!e.ctrlKey&&!e.metaKey){if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();const a=V[0]+e.deltaX/w*span();if(a<-60&&!all)older();setV(a,span());ui();if(!playing)draw(false);return}
   /* a page that can scroll keeps its scrolling */if(!big()&&d.scrollHeight>innerHeight+2)return}e.preventDefault();zoomTime(span()*Math.exp(Math.max(-60,Math.min(60,e.deltaY))*(e.ctrlKey?.012:.004)),V[0]+f*span(),f)},{passive:false,signal:off.signal});
 l.onkeydown=e=>{const s=span(),d={ArrowLeft:-s/288,ArrowDown:-s/288,ArrowRight:s/288,ArrowUp:s/288,PageDown:-s/24,PageUp:s/24,Home:V[0]-T,End:V[1]-T}[e.key];if(d!=null&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();if(T+d<-60&&!all)older();T=Math.max(0,Math.min(END,T+d));stop=END;if(T<V[0])setV(T,s);else if(T>V[1])setV(T-s,s);ui();draw(false)}else if(!e.ctrlKey&&!e.metaKey&&/^[-+=_]$/.test(e.key)){e.preventDefault();const t=T>=V[0]&&T<=V[1]?T:(V[0]+V[1])/2;zoomTime(s*(/[-_]/.test(e.key)?1.5:1/1.5),t,(t-V[0])/s)}};
-live(window,'keydown',e=>{if(!shown||/INPUT|SELECT|DIALOG/.test(e.target.tagName))return;if(e.key==='Escape'){if(pick!=null||note)choose(null);else if(crew){team();host.left?.()}else if(big())full(false)}});const ro=new ResizeObserver(()=>{size();draw()});ro.observe(root);ro.observe(l);document.fonts?.ready.then(()=>{size();draw()});
+live(window,'keydown',e=>{if(!shown||/INPUT|SELECT|DIALOG/.test(e.target.tagName))return;if(e.key==='Escape'){if(pick!=null||note)choose(null);else if(crew){team();host.left?.()}else if(big())full(false)}});const refit=()=>{const m=measure();if(m&&m!==room){size();draw()}},ro=new ResizeObserver(refit);ro.observe(root);ro.observe(l);/* names measured in a stand-in font are placed again once the real one is here */
+{const early=!document.fonts?.check('12px '+getComputedStyle(document.body).fontFamily);document.fonts?.ready.then(()=>{if(early)room='';refit()})}
 /* a slow device drops to simpler drawing once, instead of stuttering; if that isn't enough, the live lights stop */
-function ease(real,t){slow=slow*.95+Math.min(100,real)*.05;if(t<4000||document.hidden)return;if(fine&&slow>30){fine=false;slow=0;size()}else if(!fine&&!playing&&moving&&slow>70){moving=false;ui()}}
+function ease(real,t){/* while the page still loads, a slow picture says nothing about the device */if(t<4000||document.hidden||document.body.classList.contains('booting')){slow=0;return}slow=slow*.95+Math.min(100,real)*.05;if(fine&&slow>30){fine=false;slow=0;size()}else if(!fine&&!playing&&moving&&slow>70){moving=false;ui()}}
 const io=new IntersectionObserver(e=>{seen=e.at(-1).isIntersecting});io.observe(c);
 let last=0;function tick(t){if(off.signal.aborted)return;const real=t-last,dt=Math.min(.1,real/1000);last=t;if(shown&&playing){const in_=T>=V[0]&&T<=V[1];T+=dt*speed;if(in_&&T>V[1]&&V[1]<END&&!grab)setV(T-span()*.1,span());if(T>=stop){T=stop;playing=false}ui();draw(false);
-  ease(real,t)}else if(shown&&seen&&lights()){hour=(hour+dt*120)%HOUR;/* no waiting through a quiet stretch */{const m=M[first(END-HOUR+hour)];if(m&&m[0]>END-HOUR+hour+200)hour=m[0]-END+HOUR-200}/* thirty pictures a second are enough here */if(busy||t-drawn>30){drawn=t;draw(false)}ease(real,t)}else if(shown&&busy)draw(false);requestAnimationFrame(tick)}
-full(host.big||false);ui();draw();requestAnimationFrame(t=>{last=t;tick(t)});
+  ease(real,t)}else if(shown&&seen&&lights()){hour=(hour+dt*120)%HOUR;/* no waiting through a quiet stretch */{const m=M[first(END-HOUR+hour)];if(m&&m[0]>END-HOUR+hour+200)hour=m[0]-END+HOUR-200}/* thirty pictures a second are enough here */if(busy||t-drawn>30){drawn=t;draw(false,true)}ease(real,t)}else if(shown&&busy)draw(false);requestAnimationFrame(tick)}
+full(host.big||false);ui();requestAnimationFrame(t=>{last=t;tick(t)});
 return{get A(){return A},get N(){return N},get D(){return D},get M(){return M},get HUB(){return HUB},get END(){return END},get V(){return V},get all(){return all},take,range,day,JO,track,rad,ctx,alive,draw,full,pick:choose,team,replay,word:t=>{if(t!==word){word=t;ui();draw()}},get crew(){return crew&&crew.name},at:t=>{T=t;playing=false;ui();draw()},set:o=>{if(o.speed)speed=o.speed;if(o.names!=null)names=o.names;if(o.light!=null)LIGHT=o.light;if(o.fine!=null){fine=o.fine;size()}ui();draw()},
  show:v=>{shown=v;if(!v&&big())full(false);if(v){size();draw()}},hits:()=>hits,labels:()=>labels,geo:()=>last_,play:v=>{playing=v;ui()},get T(){return T},get fine(){return fine},
  /* safe to swap for newer data: at the end, with nothing open */

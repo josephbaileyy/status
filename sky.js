@@ -851,8 +851,13 @@ function publicStyle(data) {
     dots: valid(flow, 4) ? flow : 0,
   }
 }
+// The drawn map lies hidden under the live one, and working it out takes a phone most of a second,
+// so it waits until it is needed (mapMode).
+let undrawn = false
 function draw() {
   if (current.tasks) return
+  undrawn = !storyMode && !inTimeline && document.body.classList.contains('particles')
+  if (undrawn) return
   const [w, h] = viewport()
   const ids = ['project', ...channels()]
   const nodes = $('nodes'),
@@ -1399,6 +1404,9 @@ const whys = {
   'Testing the tests': 'Would the checks notice if the code were broken?',
   'Beam intensity': 'The result looked too certain. A missing factor was why.',
 }
+new IntersectionObserver((seen) =>
+  $('pulse').classList.toggle('away', !seen.at(-1).isIntersecting),
+).observe($('pulse'))
 // Says plainly whether the map shows the newest check-in or an older one.
 function markTime() {
   const chip = $('pulse').querySelector('.live'),
@@ -1410,7 +1418,7 @@ function markTime() {
   $('figures').classList.toggle('past', !!past || mapState !== 'live')
   if (!chip) return
   chip.dataset.label ??= chip.textContent
-  if (document.body.classList.contains('particles')) return markMode(chip)
+  if (agentMap && document.body.classList.contains('particles')) return markMode(chip)
   chip.classList.toggle('past', !!past)
   chip.textContent = past
     ? 'Replay · ' + day(current.time) + ' ' + current.time.slice(11, 16) + ' UTC'
@@ -1418,12 +1426,14 @@ function markTime() {
 }
 // The map of agents and their messages (particles.js). It shows the last 24 hours from replay.json. An older
 // check-in opened by its link, or a missing replay file, shows the drawn map of who reports to whom.
-let agentMap = null, replay = null, mapState = 'live'
+// Until that file is here, or known to be missing (mapDue), neither map shows, so one never flashes by before the other.
+let agentMap = null, replay = null, mapState = 'live', mapDue = false
 function mapMode() {
-  const on = !!agentMap && !storyMode && !inTimeline && (!current || !latest || current === latest)
+  const on = (!!agentMap || mapDue) && !storyMode && !inTimeline && (!current || !latest || current === latest)
   if (document.body.classList.contains('particles') === on) return
   document.body.classList.toggle('particles', on)
   agentMap?.show(on)
+  if (!on && undrawn && !storyMode && !inTimeline && current) draw()
 }
 // Live at the newest moment, otherwise what the map is doing. The update time beside it stays as it is.
 function markMode(chip) {
@@ -1801,7 +1811,7 @@ function campaignCards() {
       // Opening a project lights up its agents on the map. Messages carry no project, so the button promises no more than that.
       const crew = () => (agentMap ? (c.agents || []).map((name) => agentMap.A.findIndex((a) => a.name === name)).filter((i) => i >= 0) : [])
       const light = (on) => {
-        if (!document.body.classList.contains('particles')) return
+        if (!agentMap || !document.body.classList.contains('particles')) return
         document.querySelectorAll('#camps .on-map').forEach((b) => b.classList.remove('on-map'))
         box.classList.toggle('on-map', on)
         agentMap.team(on ? c.title : null, crew())
@@ -1815,7 +1825,7 @@ function campaignCards() {
       if (c.agents?.length) {
         who.append(el('p', owner ? 'Agents: ' + c.agents.join(', ') : c.agents.length + ' AI agents work on this'), button('Replay their messages', () => {
           light(true)
-          agentMap.replay()
+          agentMap?.replay()
           if ($('pm').getBoundingClientRect().top < -80) $('pm').scrollIntoView({ behavior: still ? 'auto' : 'smooth' })
         }), el('small', 'All messages between these agents, whatever they were about'))
       }
@@ -2680,6 +2690,7 @@ async function load() {
     historyP = json('history').catch(() => [])
   // The old map stays out of sight until the replay file is here or known to be missing.
   document.body.classList.add('particles')
+  mapDue = true
   const mapReady = json('replay').catch(() => null)
   // The live map needs only the small status feed, so on the plain Now view it
   // is drawn first; the replay history and commit archive fill in when they land.
@@ -2718,6 +2729,7 @@ async function load() {
     settled.messages = true
     figures()
   }
+  mapDue = false
   mapMode()
   if (early) {
     // The check-in counts and change list stay hidden until the history lands.

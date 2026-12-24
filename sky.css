@@ -2535,6 +2535,10 @@ aside::after {
   box-shadow: 0 0 8px currentColor;
   animation-name: beat-glow;
 }
+/* Out of sight it rests: its glow repaints on every frame, which slows scrolling on phones. */
+#pulse.away .live::before {
+  animation: none;
+}
 @keyframes beat-glow {
   0% {
     box-shadow: 0 0 0 0 currentColor;
