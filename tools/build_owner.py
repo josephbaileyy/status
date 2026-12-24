@@ -79,7 +79,12 @@ def inputs(args):
     replay = snapshot(SITE / "replay.json", False)
     if replay is not None:
         check(replay.get("schema") == "omnifold-replay/1", "Bad replay file")
+    # The days before today: the public page fetches them when asked; this page may fetch nothing, so it carries them.
+    past = snapshot(SITE / "replay-past.json", False)
+    if past is not None:
+        check(past.get("schema") == "omnifold-replay/1", "Bad file of earlier days")
     data = dict(research=research, history=history or [], daily=daily, replay=replay)
+    data["replay-past"] = past
     return json.dumps(data, separators=(",", ":"), allow_nan=False).replace("<", r"\u003c")
 
 
@@ -127,8 +132,8 @@ def build(args):
     sky = once(sky, imports, "const { createTimeline, taskMap, lateHours, lateWords } = (() => {\n" + timeline +
                "\nreturn {createTimeline, taskMap, lateHours, lateWords}\n})()")
     particles = source("particles.js").replace("export function ", "function ")
-    imports, = re.findall(r"const \{ particleMap \} = await import\(.*?\n\)", sky, re.S)
-    sky = once(sky, imports, "const { particleMap } = (() => {\n" + particles + "\nreturn {particleMap}\n})()")
+    imports, = re.findall(r"const \{ particleMap, joinPast \} = await import\(.*?\n\)", sky, re.S)
+    sky = once(sky, imports, "const { particleMap, joinPast } = (() => {\n" + particles + "\nreturn {particleMap, joinPast}\n})()")
     sky = once(sky, "const owner = null", source("owner.js") + "\nconst owner = createOwner()")
     sky = once(sky, "const snapshots = null", "const snapshots = " + inputs(args))
     check("</script" not in sky.lower() and not re.search(r"\bimport\s*\(", sky),
