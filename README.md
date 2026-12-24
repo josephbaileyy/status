@@ -70,7 +70,7 @@ and never worked out again, so an update cannot move the past. Without
 opens for an older check-in's link.
 
 While the map is live and nothing is playing, the messages of the hour before
-the update travel along it once a minute, and the line under the title says so.
+the update travel along it every half minute, and the line under the title says so.
 Circles, places and lines stay those of the newest moment. The map settings turn
 the lights off, and they start off for visitors who ask for less motion. Play
 shows a day in about two and a half minutes. "Replay that day" under the code
