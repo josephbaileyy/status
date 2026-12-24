@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-24T01:50:59Z",
+ "heartbeat_utc": "2026-12-24T01:54:59Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -94,7 +94,7 @@
    ],
    "activity": {
     "busy": 4,
-    "memory": 7,
+    "memory": 8,
     "flow": 4
    }
   },
@@ -116,7 +116,7 @@
    ],
    "activity": {
     "busy": 4,
-    "memory": 9,
+    "memory": 10,
     "flow": 4
    }
   },
@@ -176,7 +176,7 @@
    "plain": "Package a physics-model probe",
    "activity": {
     "busy": 4,
-    "memory": 9,
+    "memory": 10,
     "flow": 4
    }
   },
@@ -215,7 +215,7 @@
    "plain": "Finish a data-package update",
    "activity": {
     "busy": 2,
-    "memory": 9,
+    "memory": 10,
     "flow": 3
    }
   },
@@ -298,8 +298,8 @@
    "doing": "",
    "plain": "Test a new checking script",
    "activity": {
-    "busy": 1,
-    "memory": 2,
+    "busy": 2,
+    "memory": 4,
     "flow": 1
    }
   },
@@ -364,7 +364,7 @@
    "plain": "Check the note's numbers and citations",
    "activity": {
     "busy": 3,
-    "memory": 6,
+    "memory": 7,
     "flow": 3
    }
   },
@@ -380,7 +380,7 @@
    "activity": {
     "busy": 1,
     "memory": 5,
-    "flow": 1
+    "flow": 2
    }
   },
   {
@@ -426,7 +426,7 @@
    ],
    "activity": {
     "busy": 5,
-    "memory": 10,
+    "memory": 5,
     "flow": 4
    }
   },
@@ -482,7 +482,7 @@
    "plain_role": "Designs the page you are looking at.",
    "activity": {
     "busy": 3,
-    "memory": 7,
+    "memory": 8,
     "flow": 2
    }
   },
@@ -533,7 +533,7 @@
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
     "busy": 5,
-    "memory": 5,
+    "memory": 6,
     "flow": 4
    }
   },
@@ -550,7 +550,7 @@
    "plain_role": "Finds out if a difference comes from a model, the method, physics or the detector.",
    "activity": {
     "busy": 4,
-    "memory": 8,
+    "memory": 9,
     "flow": 4
    }
   },
