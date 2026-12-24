@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-24T13:14:57Z",
+ "heartbeat_utc": "2026-12-24T13:16:56Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -115,7 +115,7 @@
     "Write a plan for running the agents"
    ],
    "activity": {
-    "busy": 2,
+    "busy": 3,
     "memory": 4,
     "flow": 2
    }
@@ -176,7 +176,7 @@
    "plain": "Package a physics-model probe",
    "activity": {
     "busy": 4,
-    "memory": 10,
+    "memory": 3,
     "flow": 4
    }
   },
@@ -533,7 +533,7 @@
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
     "busy": 4,
-    "memory": 7,
+    "memory": 8,
     "flow": 3
    }
   },
@@ -551,7 +551,7 @@
    "activity": {
     "busy": 4,
     "memory": 5,
-    "flow": 3
+    "flow": 4
    }
   },
   {
@@ -713,8 +713,8 @@
   {
    "name": "Estimator choice",
    "owner": "Director; the choice is Joseph's",
-   "now": "The full test of the first fix is running again since 24 Dec: the cause of the last stop was found and fixed. The second fix is out: none of its nine settings passed. The main runs of the third and fourth fixes wait for supercomputer time.",
-   "waits_on": "The restarted test. The plan for testing the third fix is due on 27 Dec, the one for the fourth on 3 Jan.",
+   "now": "The third and fourth fixes were tested and didn't pass; the second was already out. The first is still waiting for supercomputer time, to repeat its full test. Quick tests of three more ideas are being prepared.",
+   "waits_on": "Supercomputer time for the restarted test of the first fix.",
    "original_utc": "2026-12-11",
    "end_utc": "2027-01-05T18:00Z",
    "why_moved": "No candidate had been tested by the first date. If the first fix passes, the choice could come in late December; that estimate was made before the test failed.",
@@ -774,10 +774,10 @@
      "note": "Written by an outside assistant; the agent that asked for it read, tested and corrected it"
     },
     {
-     "label": "Trial runs of the third and fourth candidates",
-     "state": "done",
-     "on_utc": "2026-12-24T01:32Z",
-     "note": "Both ended normally. The third candidate's main run is being prepared"
+     "label": "Test the third and fourth fixes",
+     "state": "failed",
+     "on_utc": "2026-12-24T13:12Z",
+     "note": "Neither passed. The fourth was recalculated by a second program, with the same answer"
     },
     {
      "label": "Joseph chooses the estimator",
