@@ -77,7 +77,7 @@ stay red. Old notes and past timeline entries are hidden.
 
 The portfolio's public redirect opens `research.html`. Owner mode, the status
 publisher and the heartbeat schema are unchanged. Serve the directory over HTTP
-for local testing. The module, CSS and Inter font are local. No build is needed.
+for local testing. The module, CSS and Geist fonts are local. No build is needed.
 
 - `sky.js` maps reviewed session names to human-readable responsibilities and
   two stable layouts. Add the role and both positions together. The browser

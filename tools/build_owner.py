@@ -101,7 +101,7 @@ def build(args):
                   '  <title>Mission Control · Owner view</title>\n', html, flags=re.S)
     check(not re.search(r'og:|twitter:|share\.png|name="description"', html), "Public share metadata")
     css = source("sky.css")
-    css = re.sub(r"@font-face\s*\{[^}]*\}", "", css).replace("Inter", "system-ui")
+    css = re.sub(r"@font-face\s*\{[^}]*\}", "", css)
     css += "\n" + source("owner.css")
     check(not re.search(r"url\s*\(|@import|</style", css, re.I), "External stylesheet resource")
     html = re.sub(r'  <link rel="(?:icon|apple-touch-icon)".*?\n', "", html)
