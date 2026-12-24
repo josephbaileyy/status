@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-24T19:30:21Z",
+ "heartbeat_utc": "2026-12-24T20:30:02Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -42,16 +42,16 @@
   {
    "label": "Fix-study M1 hybrid wiring frozen",
    "original_utc": "2026-12-24T18:00Z",
-   "estimate_utc": "2026-12-24T18:00Z",
+   "estimate_utc": "2026-12-23T07:35Z",
    "estimate_note": "",
-   "done_utc": "",
+   "done_utc": "2026-12-23T07:35Z",
    "joseph": false,
    "plain": "Fix-study wiring, step 1 fixed"
   },
   {
    "label": "Estimator choice decided",
    "original_utc": "2026-12-11",
-   "estimate_utc": "2027-01-05T18:00Z",
+   "estimate_utc": "2027-01-07T18:00Z",
    "estimate_note": "",
    "done_utc": "",
    "joseph": true,
@@ -93,9 +93,9 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 2,
-    "memory": 10,
-    "flow": 2
+    "busy": 3,
+    "memory": 7,
+    "flow": 4
    }
   },
   {
@@ -115,9 +115,9 @@
     "Write a plan for running the agents"
    ],
    "activity": {
-    "busy": 2,
-    "memory": 8,
-    "flow": 2
+    "busy": 3,
+    "memory": 4,
+    "flow": 3
    }
   },
   {
@@ -145,8 +145,8 @@
    "doing": "",
    "plain": "List what is ready to merge",
    "activity": {
-    "busy": 4,
-    "memory": 6,
+    "busy": 2,
+    "memory": 7,
     "flow": 2
    }
   },
@@ -160,9 +160,9 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 1,
-    "memory": 7,
-    "flow": 1
+    "busy": 3,
+    "memory": 8,
+    "flow": 3
    }
   },
   {
@@ -176,8 +176,8 @@
    "plain": "Package a physics-model probe",
    "activity": {
     "busy": 2,
-    "memory": 3,
-    "flow": 2
+    "memory": 8,
+    "flow": 3
    }
   },
   {
@@ -199,9 +199,9 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 2,
-    "memory": 9,
-    "flow": 1
+    "busy": 4,
+    "memory": 4,
+    "flow": 3
    }
   },
   {
@@ -215,7 +215,7 @@
    "plain": "Finish a data-package update",
    "activity": {
     "busy": 3,
-    "memory": 5,
+    "memory": 3,
     "flow": 2
    }
   },
@@ -275,7 +275,7 @@
    "plain": "Relay Joseph's questions and answers",
    "activity": {
     "busy": 2,
-    "memory": 3,
+    "memory": 4,
     "flow": 1
    }
   },
@@ -298,9 +298,9 @@
    "doing": "",
    "plain": "Test a new checking script",
    "activity": {
-    "busy": 2,
-    "memory": 9,
-    "flow": 1
+    "busy": 3,
+    "memory": 7,
+    "flow": 2
    }
   },
   {
@@ -313,9 +313,9 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 3,
-    "memory": 6,
-    "flow": 2
+    "busy": 5,
+    "memory": 7,
+    "flow": 4
    }
   },
   {
@@ -330,9 +330,9 @@
    "plain_name": "Estimator builder",
    "plain_role": "Reviews and prepares three candidate methods for the next choice.",
    "activity": {
-    "busy": 3,
-    "memory": 4,
-    "flow": 2
+    "busy": 4,
+    "memory": 9,
+    "flow": 3
    }
   },
   {
@@ -355,7 +355,7 @@
    "plain": "Check the note's numbers and citations",
    "activity": {
     "busy": 1,
-    "memory": 2,
+    "memory": 4,
     "flow": 1
    }
   },
@@ -371,7 +371,7 @@
    "plain_name": "Close reading",
    "plain_role": "Goes through the note passage by passage with its author and suggests clearer wording.",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "flow": 1
    }
   },
@@ -385,8 +385,8 @@
    "doing": "",
    "plain": "Run supercomputer jobs and read results",
    "activity": {
-    "busy": 2,
-    "memory": 9,
+    "busy": 3,
+    "memory": 5,
     "flow": 2
    }
   },
@@ -403,8 +403,8 @@
    "plain_role": "Writes the code for a test of the result's error bars.",
    "activity": {
     "busy": 3,
-    "memory": 9,
-    "flow": 2
+    "memory": 6,
+    "flow": 3
    }
   },
   {
@@ -432,8 +432,8 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 3,
-    "memory": 5,
+    "busy": 2,
+    "memory": 9,
     "flow": 3
    }
   },
@@ -488,7 +488,7 @@
    "plain_name": "Page designer",
    "plain_role": "Designs the page you are looking at.",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 4,
     "flow": 1
    }
@@ -505,8 +505,8 @@
    "plain_name": "Access builder",
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
-    "busy": 2,
-    "memory": 5,
+    "busy": 1,
+    "memory": 7,
     "flow": 1
    }
   },
@@ -522,9 +522,9 @@
    "plain_name": "Method planner",
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
-    "busy": 1,
-    "memory": 6,
-    "flow": 1
+    "busy": 2,
+    "memory": 9,
+    "flow": 2
    }
   },
   {
@@ -539,9 +539,9 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 4,
-    "memory": 9,
-    "flow": 3
+    "busy": 5,
+    "memory": 8,
+    "flow": 4
    }
   },
   {
@@ -557,7 +557,7 @@
    "plain_role": "Finds out if a difference comes from a model, the method, physics or the detector.",
    "activity": {
     "busy": 1,
-    "memory": 9,
+    "memory": 10,
     "flow": 1
    }
   },
@@ -573,9 +573,9 @@
    "plain_name": "Shared tools",
    "plain_role": "Works out which parts of preparing a computer job can be shared by all jobs.",
    "activity": {
-    "busy": 2,
-    "memory": 5,
-    "flow": 1
+    "busy": 3,
+    "memory": 6,
+    "flow": 3
    }
   },
   {
@@ -590,9 +590,9 @@
    "plain_name": "Method tests",
    "plain_role": "Runs quick, cheap tests on simulated data to see which changes to the method are worth a full test.",
    "activity": {
-    "busy": 1,
-    "memory": 9,
-    "flow": 1
+    "busy": 2,
+    "memory": 5,
+    "flow": 2
    }
   },
   {
