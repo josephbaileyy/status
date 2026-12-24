@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-24T13:54:09Z",
+ "heartbeat_utc": "2026-12-24T13:59:06Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -131,7 +131,7 @@
    "plain": "Keep the analysis note up to date",
    "activity": {
     "busy": 2,
-    "memory": 9,
+    "memory": 10,
     "flow": 3
    }
   },
@@ -160,8 +160,8 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 3,
-    "memory": 8,
+    "busy": 4,
+    "memory": 4,
     "flow": 3
    }
   },
@@ -176,7 +176,7 @@
    "plain": "Package a physics-model probe",
    "activity": {
     "busy": 4,
-    "memory": 8,
+    "memory": 9,
     "flow": 4
    }
   },
@@ -200,8 +200,8 @@
    "plain": "Plan the estimator fix work",
    "activity": {
     "busy": 3,
-    "memory": 5,
-    "flow": 3
+    "memory": 6,
+    "flow": 4
    }
   },
   {
@@ -363,8 +363,8 @@
    "doing": "",
    "plain": "Check the note's numbers and citations",
    "activity": {
-    "busy": 1,
-    "memory": 3,
+    "busy": 2,
+    "memory": 6,
     "flow": 1
    }
   },
@@ -534,7 +534,7 @@
    "activity": {
     "busy": 4,
     "memory": 9,
-    "flow": 4
+    "flow": 3
    }
   },
   {
