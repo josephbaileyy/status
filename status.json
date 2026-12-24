@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-24T02:20:50Z",
+ "heartbeat_utc": "2026-12-24T02:24:10Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -93,7 +93,7 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 4,
+    "busy": 3,
     "memory": 5,
     "flow": 4
    }
@@ -115,7 +115,7 @@
     "Write a plan for running the agents"
    ],
    "activity": {
-    "busy": 5,
+    "busy": 4,
     "memory": 7,
     "flow": 4
    }
@@ -130,7 +130,7 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 4,
+    "busy": 3,
     "memory": 9,
     "flow": 4
    }
@@ -379,7 +379,7 @@
    "plain": "Run supercomputer jobs and read results",
    "activity": {
     "busy": 2,
-    "memory": 5,
+    "memory": 6,
     "flow": 2
    }
   },
@@ -482,7 +482,7 @@
    "plain_role": "Designs the page you are looking at.",
    "activity": {
     "busy": 3,
-    "memory": 10,
+    "memory": 3,
     "flow": 3
    }
   },
@@ -696,8 +696,8 @@
   {
    "name": "Estimator choice",
    "owner": "Director; the choice is Joseph's",
-   "now": "The second fix is out: none of its nine settings passed. The trial runs of the first fix, the third and the fourth candidate have all ended normally. The main runs of the first and third come next.",
-   "waits_on": "Reviews and a go-ahead for the next two runs. The third candidate's test plan is due on 27 Dec, the fourth's on 3 Jan.",
+   "now": "The second fix is out: none of its nine settings passed. The full test of the first fix is in the queue: six jobs, one after the other. The third candidate's main run is being prepared, then the fourth's.",
+   "waits_on": "The results of the six jobs, and a go-ahead for the third candidate's main run. Its test plan is due on 27 Dec, the fourth's on 3 Jan.",
    "original_utc": "2026-12-11",
    "end_utc": "2027-01-05T18:00Z",
    "why_moved": "No candidate had been tested by the first date. If the first fix passes, the choice could come in late December; that estimate was made before the test failed.",
@@ -722,9 +722,9 @@
     },
     {
      "label": "Stability test, second try",
-     "state": "next",
+     "state": "running",
      "on_utc": "",
-     "note": "The second trial run ended normally, within its memory limit. The full test is approved: six jobs, at most 33 node-hours"
+     "note": "Six jobs in the queue since 24 Dec, at most 33 node-hours together"
     },
     {
      "label": "Pass or fail for the first fix",
