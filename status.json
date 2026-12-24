@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-24T08:15:53Z",
+ "heartbeat_utc": "2026-12-24T08:23:29Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -94,7 +94,7 @@
    ],
    "activity": {
     "busy": 2,
-    "memory": 9,
+    "memory": 10,
     "flow": 3
    }
   },
@@ -116,7 +116,7 @@
    ],
    "activity": {
     "busy": 2,
-    "memory": 5,
+    "memory": 6,
     "flow": 2
    }
   },
@@ -131,7 +131,7 @@
    "plain": "Keep the analysis note up to date",
    "activity": {
     "busy": 2,
-    "memory": 8,
+    "memory": 9,
     "flow": 2
    }
   },
@@ -175,8 +175,8 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 1,
-    "memory": 4,
+    "busy": 2,
+    "memory": 7,
     "flow": 1
    }
   },
@@ -299,7 +299,7 @@
    "plain": "Test a new checking script",
    "activity": {
     "busy": 2,
-    "memory": 5,
+    "memory": 6,
     "flow": 1
    }
   },
@@ -363,9 +363,9 @@
    "doing": "",
    "plain": "Check the note's numbers and citations",
    "activity": {
-    "busy": 2,
-    "memory": 3,
-    "flow": 1
+    "busy": 3,
+    "memory": 7,
+    "flow": 2
    }
   },
   {
@@ -395,7 +395,7 @@
    "plain_name": "Test builder",
    "plain_role": "Writes the code for a test of the result's error bars.",
    "activity": {
-    "busy": 0,
+    "busy": 1,
     "memory": 5,
     "flow": 1
    }
@@ -426,7 +426,7 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 6,
+    "memory": 7,
     "flow": 3
    }
   },
@@ -499,7 +499,7 @@
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
     "busy": 3,
-    "memory": 10,
+    "memory": 4,
     "flow": 1
    }
   },
@@ -533,7 +533,7 @@
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
     "busy": 3,
-    "memory": 6,
+    "memory": 7,
     "flow": 2
    }
   },
