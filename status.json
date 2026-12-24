@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-24T05:16:23Z",
+ "heartbeat_utc": "2026-12-24T05:24:20Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -93,8 +93,8 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 3,
-    "memory": 3,
+    "busy": 2,
+    "memory": 4,
     "flow": 3
    }
   },
@@ -116,7 +116,7 @@
    ],
    "activity": {
     "busy": 4,
-    "memory": 4,
+    "memory": 5,
     "flow": 4
    }
   },
@@ -132,7 +132,7 @@
    "activity": {
     "busy": 3,
     "memory": 6,
-    "flow": 4
+    "flow": 3
    }
   },
   {
@@ -161,7 +161,7 @@
    "plain": "Prepare supercomputer safety checks",
    "activity": {
     "busy": 2,
-    "memory": 3,
+    "memory": 4,
     "flow": 2
    }
   },
@@ -330,8 +330,8 @@
    "plain_name": "Estimator builder",
    "plain_role": "Reviews and prepares three candidate methods for the next choice.",
    "activity": {
-    "busy": 0,
-    "memory": 9,
+    "busy": 1,
+    "memory": 10,
     "flow": 1
    }
   },
@@ -379,7 +379,7 @@
    "plain": "Run supercomputer jobs and read results",
    "activity": {
     "busy": 2,
-    "memory": 4,
+    "memory": 5,
     "flow": 1
    }
   },
@@ -499,7 +499,7 @@
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
     "busy": 4,
-    "memory": 8,
+    "memory": 9,
     "flow": 4
    }
   },
@@ -696,8 +696,8 @@
   {
    "name": "Estimator choice",
    "owner": "Director; the choice is Joseph's",
-   "now": "The second fix is out: none of its nine settings passed. The full test of the first fix is under way. The third fix's main run and another short trial of the fourth are waiting for supercomputer time.",
-   "waits_on": "The results of these runs. The plan for testing the third fix is due on 27 Dec, the one for the fourth on 3 Jan.",
+   "now": "The second fix is out: none of its nine settings passed. The full test of the first fix stopped with a fault, and the cause is being looked for. The third fix's main run is waiting for supercomputer time; a short trial of the fourth has ended.",
+   "waits_on": "The cause of the stopped run. The plan for testing the third fix is due on 27 Dec, the one for the fourth on 3 Jan.",
    "original_utc": "2026-12-11",
    "end_utc": "2027-01-05T18:00Z",
    "why_moved": "No candidate had been tested by the first date. If the first fix passes, the choice could come in late December; that estimate was made before the test failed.",
@@ -722,9 +722,9 @@
     },
     {
      "label": "Stability test, second try",
-     "state": "running",
-     "on_utc": "",
-     "note": "The first of six runs has finished. The others are waiting for supercomputer time"
+     "state": "failed",
+     "on_utc": "2026-12-24T04:47Z",
+     "note": "The third of its six jobs failed, so the last three were cancelled. The cause is being looked for"
     },
     {
      "label": "Pass or fail for the first fix",
