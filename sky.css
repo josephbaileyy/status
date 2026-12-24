@@ -3452,6 +3452,7 @@ body.immersive #pm .p-crew{left:calc(3% + 176px)}
 @media(max-width:960px){#pm .p-crew{left:180px;right:8px;bottom:182px;font-size:12px;gap:3px;line-height:1.2}#pm .p-key{line-height:1.15}#pm .p-key i{display:none}}
 @media(min-width:961px){#pm .p-key i{display:inline;font-style:normal}}
 .camp.on-map{position:relative}.camp.on-map::before{content:"";position:absolute;left:-10px;top:10px;bottom:10px;width:2px;border-radius:2px;background:#91c5ff}
+#digest .camp .facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin:14px 0 4px}#digest .camp .facts div{display:flex;flex-direction:column-reverse}#digest .camp .facts dd{margin:0;font-size:24px;font-weight:600;line-height:1.15;letter-spacing:-.01em;color:#f1f6fc}#digest .camp .facts dt{font-size:12.5px;line-height:1.4;color:var(--dim)}
 .camp .crew{display:none;margin:10px 0}body.particles .camp .crew{display:block}.camp .crew p{margin:0 0 6px}.camp .crew button{font:inherit;font-size:13px;color:#fff;background:#91c5ff26;border:0;border-radius:7px;padding:7px 10px;cursor:pointer}.camp .crew small{display:block;margin-top:5px;text-transform:none;letter-spacing:0;font-family:inherit}
 #pm select{font:12px var(--mono);color:#d5e0ec;background:#0f1c2c;border:1px solid #243649;border-radius:7px;height:32px;padding:0 6px;cursor:pointer;flex-shrink:0}#pm select:hover{color:#fff;border-color:#3a5470}#pm .p-when{width:118px}#pm .p-latest{white-space:nowrap}
 #pm .p-part{position:absolute;right:calc(var(--pr,3%) + 4px);bottom:106px;margin:0;font-size:11.5px;color:#9cacbf;pointer-events:none}
