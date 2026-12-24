@@ -31,12 +31,12 @@
   <!-- GitHub Pages lets browsers keep files for 10 minutes. Change v in the
        lines below whenever sky.css, sky.js, timeline.js or particles.js changes, so a reload
        picks up the new files at once. -->
-  <link rel="stylesheet" href="sky.css?v=2026-12-24b" />
+  <link rel="stylesheet" href="sky.css?v=2026-12-24d" />
   <!-- Fetch the font and the second script alongside the stylesheet, instead of
        waiting for sky.css and sky.js to ask for them. -->
   <link rel="preload" href="geist.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="modulepreload" href="timeline.js?v=2026-12-24b" />
-  <link rel="modulepreload" href="particles.js?v=2026-12-24b" />
+  <link rel="modulepreload" href="timeline.js?v=2026-12-24d" />
+  <link rel="modulepreload" href="particles.js?v=2026-12-24d" />
   <header>
     <a href="/" class="brand"
       ><svg
@@ -103,7 +103,7 @@
         <div class="p-pop" hidden><p>Names</p><span class="p-names"></span></div>
         <p class="p-part" hidden></p>
         <div class="p-side" role="region" aria-label="Details" hidden></div>
-        <div class="p-bar"><button class="p-play"></button><div class="p-when"><span></span><small></small></div><button class="p-span"></button><canvas class="p-line" tabindex="0" role="slider" aria-label="Time; arrow keys move five minutes"></canvas><span class="p-speed"></span><button class="p-latest">Latest</button></div>
+        <div class="p-bar"><button class="p-play"></button><div class="p-when"><span></span><small></small></div><canvas class="p-line" tabindex="0" role="slider" aria-label="Time. Arrow keys move, plus and minus change the range"></canvas><select class="p-span" aria-label="Time range"></select><select class="p-speed" aria-label="Playback speed"></select><button class="p-latest">Latest</button></div>
       </div>
       <div class="controls">
         <button id="plus" aria-label="Zoom in">+</button
@@ -175,7 +175,7 @@
     <h3>Now</h3>
     <p>Each circle is an AI agent, and its color is its team. The bigger the circle, the more it holds in its working memory<span class="ring-note" hidden></span>. When that fills up, the agent sums up its work and carries on. The brighter its center, the busier it is. Icons mark the directors, gold is Joseph, and dashed circles are paused.</p>
     <p>Moving lights are messages between agents, or between Joseph and an agent. You can see who wrote to whom, when, and roughly how much, but never the text. Each message leaves a line that fades within minutes. Agents that talk a lot drift together, so the groups show who works with whom. Joseph always stays in the middle.</p>
-    <p>Press play to replay the last 24 hours, or choose Earlier days to go back to 7 December. Go live returns to the present. Times are Pacific.</p>
+    <p>Press play to replay the last 24 hours. Click the timeline to jump to a moment and drag it to move through time. Choose 7d or All to see every day back to 7 December. Go live returns to the present. Times are Pacific.</p>
     <p>In the project list, each row is a project and each circle one of its steps, in order. Gold steps are Joseph's. Open a row to read the steps and light up its agents on the map.</p>
     <h3>Research</h3>
     <p>
@@ -187,5 +187,5 @@
     <a href="research.json">Evidence data ↗</a> ·
     <a href="https://omnifold-status.josephbailey.workers.dev/">Private view ↗</a>
   </dialog>
-  <script type="module" src="sky.js?v=2026-12-24b"></script>
+  <script type="module" src="sky.js?v=2026-12-24d"></script>
 </html>

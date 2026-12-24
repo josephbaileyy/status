@@ -1438,30 +1438,21 @@ function markMode(chip) {
 // Messages were not yet kept for every agent in the first days.
 const COMPLETE_FROM = Date.parse('2026-12-14T08:00Z') / 1000
 let recent = null, past = null
-// Older days are fetched only when somebody asks for them, and once.
-async function mapRange(long, atEnd) {
-  const b = $('pm').querySelector('.p-span')
-  if (!long) return openMap(recent, atEnd)
-  b.disabled = true
-  try {
-    past ??= await json('replay-past')
-    openMap(joinPast(past, recent))
-  } catch (err) {
-    b.textContent = 'Not available'
-  }
-  b.disabled = false
+// Older days are fetched only when the timeline needs them.
+async function olderDays() {
+  if (!past || recent.start > past.start + past.end) past = await json('replay-past')
+  return (replay = joinPast(past, recent))
 }
 function openMap(data, atEnd) {
   if (data?.schema !== 'omnifold-replay/1') throw Error('No replay')
   const big = document.body.classList.contains('immersive')
   agentMap?.close()
-  replay = data
-  if (data.end <= 86400) recent = data
+  replay = recent = data
   const find = (name) => Object.keys(latest?.agents || {}).find((id) => label(id) === name)
   agentMap = particleMap($('pm'), data, {
     still: atEnd || still,
     big,
-    range: mapRange,
+    older: olderDays,
     partial: COMPLETE_FROM,
     mode(state) {
       mapState = state
@@ -1507,7 +1498,10 @@ function openMap(data, atEnd) {
 async function renewMap() {
   if (owner || snapshots || !agentMap?.idle() || !document.body.classList.contains('particles')) return
   const data = await json('replay').catch(() => null)
-  if (data && data.start > replay.start && agentMap.idle()) openMap(data, true)
+  if (!data || data.start + data.end <= replay.start + replay.end || !agentMap.idle()) return
+  recent = data
+  const next = agentMap.all ? await olderDays().catch(() => null) : (replay = data)
+  if (next) agentMap.take(next)
 }
 function changeView(active) {
   if (active !== 'network') $('legend').classList.remove('measured')
