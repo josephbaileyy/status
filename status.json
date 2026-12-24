@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-24T00:46:46Z",
+ "heartbeat_utc": "2026-12-24T00:48:51Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -117,7 +117,7 @@
    "activity": {
     "busy": 3,
     "memory": 5,
-    "flow": 3
+    "flow": 4
    }
   },
   {
@@ -161,7 +161,7 @@
    "plain": "Prepare supercomputer safety checks",
    "activity": {
     "busy": 3,
-    "memory": 4,
+    "memory": 5,
     "flow": 4
    }
   },
@@ -177,7 +177,7 @@
    "activity": {
     "busy": 3,
     "memory": 5,
-    "flow": 3
+    "flow": 4
    }
   },
   {
@@ -673,6 +673,18 @@
      "on_utc": "2027-01-02T02:00Z",
      "note": "At the latest 5 Jan, 6 PM Pacific"
     }
+   ],
+   "agents": [
+    "Compute director",
+    "Writing director",
+    "Science director",
+    "2D uncertainty",
+    "Study design",
+    "Rerun tools",
+    "Comparison tests",
+    "Ensemble tools",
+    "Note edits",
+    "Code reviewer"
    ]
   },
   {
@@ -738,6 +750,14 @@
      "on_utc": "2027-01-05T18:00Z",
      "note": ""
     }
+   ],
+   "agents": [
+    "Compute director",
+    "Rerun tools",
+    "Ensemble tools",
+    "Estimator builder",
+    "Code reviewer",
+    "2D uncertainty"
    ]
   },
   {
@@ -779,6 +799,14 @@
      "on_utc": "",
      "note": ""
     }
+   ],
+   "agents": [
+    "Writing director",
+    "Note edits",
+    "Test reader",
+    "Note wording",
+    "Study design",
+    "Code reviewer"
    ]
   },
   {
@@ -814,6 +842,11 @@
      "on_utc": "",
      "note": "Waits on the last three of four batches. The program is written and tested"
     }
+   ],
+   "agents": [
+    "Compute director",
+    "Energy inputs",
+    "2D uncertainty"
    ]
   },
   {
@@ -867,6 +900,13 @@
      "on_utc": "",
      "note": ""
     }
+   ],
+   "agents": [
+    "Compute director",
+    "Study design",
+    "Code reviewer",
+    "Rerun tools",
+    "2D uncertainty"
    ]
   },
   {
@@ -1132,6 +1172,14 @@
      "on_utc": "2026-12-29T02:00Z",
      "note": "Best estimate 28 Dec, 25 Dec at the earliest. No result by 4 Jan: the director looks at it again"
     }
+   ],
+   "agents": [
+    "Compute director",
+    "Method planner",
+    "Rerun tools",
+    "2D uncertainty",
+    "Code reviewer",
+    "Science director"
    ]
   }
  ]
