@@ -3470,3 +3470,4 @@ h1{font-weight:550}nav button{font-weight:500}.camp summary b{font-weight:600}
 @media(max-width:960px){#pm .p-key{font-size:12.5px}}
 @media(min-width:961px) and (max-width:1300px){#pm .p-key span:nth-child(3),#pm .p-key i{display:none}}
 @media(min-width:1101px) and (min-height:700px){body.wide-now #digest>div{padding-block:14px}}
+#signin{font-size:14px;color:#a9b9ca;text-decoration:none;padding:8px 10px;margin:0 8px 0 auto;white-space:nowrap}#signin:hover{color:#fff}

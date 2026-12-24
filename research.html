@@ -1,14 +1,9 @@
 <!doctype html>
 <html lang="en">
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta name="theme-color" content="#060a12" />
   <meta name="robots" content="noindex" />
   <title>Mission control · Joseph Bailey</title>
-  <meta
-    name="description"
-    content="Watch AI agents and Joseph Bailey work on one physics measurement: how neutrinos collide with matter. See what's running now and five stories of what the agents did."
-  />
+  <link rel="canonical" href="https://josephrbailey.com/status/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Joseph Bailey" />
   <meta property="og:title" content="Mission control · Joseph Bailey" />
@@ -16,7 +11,7 @@
     property="og:description"
     content="Watch AI agents and Joseph Bailey work on one physics measurement: how neutrinos collide with matter. See what's running now and five stories of what the agents did."
   />
-  <meta property="og:url" content="https://josephrbailey.com/status/research.html" />
+  <meta property="og:url" content="https://josephrbailey.com/status/" />
   <meta property="og:image" content="https://josephrbailey.com/status/share.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -25,167 +20,9 @@
     content="Mission control: a dark star map with glowing agent dots, beside the words: Joseph Bailey and AI agents study how neutrinos collide with matter."
   />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="/favicon.ico" sizes="32x32" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <!-- GitHub Pages lets browsers keep files for 10 minutes. Change v in the
-       lines below whenever sky.css, sky.js, timeline.js or particles.js changes, so a reload
-       picks up the new files at once. -->
-  <link rel="stylesheet" href="sky.css?v=2026-12-24d" />
-  <!-- Fetch the font and the second script alongside the stylesheet, instead of
-       waiting for sky.css and sky.js to ask for them. -->
-  <link rel="preload" href="geist.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="modulepreload" href="timeline.js?v=2026-12-24d" />
-  <link rel="modulepreload" href="particles.js?v=2026-12-24d" />
-  <header>
-    <a href="/" class="brand"
-      ><svg
-        viewBox="0 0 40 40"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.6"
-      >
-        <ellipse cx="20" cy="20" rx="19" ry="7" transform="rotate(-40 20 20)" />
-        <ellipse cx="20" cy="20" rx="19" ry="7" transform="rotate(40 20 20)" />
-        <circle cx="20" cy="20" r="3" fill="currentColor" /></svg
-      >Joseph Bailey</a
-    >
-    <nav>
-      <button id="network" aria-pressed="true">
-        <i data-icon="chip"></i>Now</button
-      ><button id="stories" aria-pressed="false">
-        <i data-icon="net"></i>Research</button
-      ><button id="timeline" aria-pressed="false" hidden>
-        <i data-icon="ops"></i>Timeline
-      </button>
-    </nav>
-    <button id="help"><i data-icon="help"></i>Guide</button>
-  </header>
-  <main>
-    <div class="intro">
-      <h1>Mission control</h1>
-      <p id="lede">
-        Joseph Bailey and AI agents study how neutrinos collide with matter.
-      </p>
-      <div id="pulse" hidden></div>
-    </div>
-    <div id="calendar" hidden>
-      <select id="milestone" aria-label="Jump to milestone">
-        <option value="">Jump to milestone</option>
-      </select>
-      <select id="scale" aria-label="Timeline zoom">
-        <option value="all">All days</option>
-        <option value="month">Month</option>
-        <option value="records">Day records</option>
-        <option value="every">Every record</option>
-        <option hidden value="trail">Session trail</option>
-      </select>
-      <select id="speed" aria-label="Playback speed">
-        <option value="1">1× speed</option>
-        <option value="3">3× speed</option>
-        <option value="0.4">0.4× speed</option>
-      </select>
-    </div>
-    <div id="topics" hidden role="group" aria-label="Choose an investigation"></div>
-    <div id="map">
-      <section id="space" aria-label="Interactive research map">
-        <div id="world">
-          <div class="scan" aria-hidden="true"></div>
-          <svg id="sky" viewBox="0 0 1000 600" aria-hidden="true"></svg>
-          <div id="nodes"></div>
-        </div>
-      </section>
-      <div id="pm">
-        <canvas class="p-c" aria-label="Agents as glowing circles; messages travel between them"></canvas>
-        <div class="p-tools"><button class="p-plus" aria-label="Zoom in">+</button><button class="p-minus" aria-label="Zoom out">−</button><button class="p-full" aria-label="Full screen"></button><button class="p-gear" aria-label="Map settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9m5 0h2M4 17h2m5 0h9M13 7a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M6 17a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0"/></svg></button></div>
-        <div class="p-key" aria-hidden="true"><span><svg viewBox="0 0 26 14" fill="none" stroke="#91c5ff"><circle cx="4" cy="7" r="2.6"/><circle cx="18" cy="7" r="6"/></svg>Bigger: more memory</span><span><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="#91c5ff33"/><circle cx="7" cy="7" r="2.4" fill="#fff"/></svg>Brighter: busier</span><span><svg viewBox="0 0 26 14" fill="none" stroke="#91c5ff"><path d="M1 11Q13 0 25 7"/></svg>Recent messages</span><span><svg viewBox="0 0 26 14" fill="#91c5ff33" stroke="#91c5ff"><circle cx="8" cy="7" r="4.4"/><circle cx="18" cy="7" r="4.4"/></svg>Closer<i> together</i>: communicate more</span></div>
-        <div class="p-crew" hidden><span></span><button class="p-off" aria-label="Show all agents">×</button></div>
-        <div class="p-pop" hidden><p>Names</p><span class="p-names"></span></div>
-        <p class="p-part" hidden></p>
-        <div class="p-side" role="region" aria-label="Details" hidden></div>
-        <div class="p-bar"><button class="p-play"></button><div class="p-when"><span></span><small></small></div><canvas class="p-line" tabindex="0" role="slider" aria-label="Time. Arrow keys move, plus and minus change the range"></canvas><select class="p-span" aria-label="Time range"></select><select class="p-speed" aria-label="Playback speed"></select><button class="p-latest">Latest</button></div>
-      </div>
-      <div class="controls">
-        <button id="plus" aria-label="Zoom in">+</button
-        ><button id="minus" aria-label="Zoom out">−</button
-        ><button id="fit" aria-label="Fit map"><i data-icon="fit"></i></button>
-      </div>
-      <button id="motion" aria-label="Pause motion">
-        <i data-icon="pause"></i>
-      </button>
-      <div id="legend" role="group" aria-label="Map key">
-        <span class="k-now"><i class="k-dot"></i>Running</span
-        ><span class="k-now"><i class="k-dot off"></i>Paused</span
-        ><span class="k-now"><i class="k-line"></i>Reports to</span
-        ><span class="k-story"><i class="k-step">1</i>Step</span
-        ><span class="k-story"><i class="k-dot big"></i>Person</span
-        ><span class="k-story"><i class="k-arrow"></i>Hand-off</span
-        ><span class="k-hint">Tap a circle</span>
-        <span class="usage-key"><svg viewBox="0 0 24 14" aria-hidden="true"><circle cx="4" cy="7" r="2.5" /><circle cx="16" cy="7" r="6" /></svg>Bigger circle: more memory · More dots: busier<br />Bigger dots: more reading and writing</span>
-      </div>
-      <aside id="inspector"><p>Reading the research archive…</p></aside>
-      <div id="rail">
-        <button id="play" aria-label="Replay check-ins">
-          <i data-icon="play"></i>
-        </button>
-        <button id="back" aria-label="Previous">‹</button>
-        <div id="stamp" aria-live="polite"></div>
-        <div id="totals"></div>
-        <div id="track">
-          <div id="bars"></div>
-          <div id="axisLabels"></div>
-          <input
-            aria-label="Recorded check-in"
-            type="range"
-            id="range"
-            min="0"
-            step="1"
-          />
-        </div>
-        <button id="forward" aria-label="Next">›</button
-        ><button id="latest">Latest <i data-icon="end"></i></button>
-      </div>
-    </div>
-    <section id="comic" hidden aria-label="Story"></section>
-    <p id="storyRecord" hidden></p>
-    <noscript><a href="research.json">Read the research records</a></noscript>
-  </main>
-  <section id="digest" hidden aria-label="Campaigns and recent changes">
-    <div id="campsBox" hidden>
-      <h2>What they're working on</h2>
-      <p class="note" aria-hidden="true"></p>
-      <div id="camps"></div>
-    </div>
-    <div id="strip">
-      <h2><span id="stripTotal">Code changes</span
-        ><small class="key" aria-hidden="true"><i></i>Has a Research story</small></h2>
-      <div id="days" role="group" aria-label="Commits per day. Use the arrow keys to move between days."></div>
-      <div id="months" aria-hidden="true"></div>
-      <p id="dayinfo" aria-live="polite"></p>
-    </div>
-  </section>
-  <dialog>
-    <button id="close" aria-label="Close">×</button>
-    <h2>Reading mission control</h2>
-    <p>
-      A detector only sees the particles a neutrino knocks loose. OmniFold, a
-      machine-learning method, works backwards from those traces to what the
-      neutrino did.
-    </p>
-    <h3>Now</h3>
-    <p>Each circle is an AI agent, and its color is its team. The bigger the circle, the more it holds in its working memory<span class="ring-note" hidden></span>. When that fills up, the agent sums up its work and carries on. The brighter its center, the busier it is. Icons mark the directors, gold is Joseph, and dashed circles are paused.</p>
-    <p>Moving lights are messages between agents, or between Joseph and an agent. You can see who wrote to whom, when, and roughly how much, but never the text. Each message leaves a line that fades within minutes. Agents that talk a lot drift together, so the groups show who works with whom. Joseph always stays in the middle.</p>
-    <p>Press play to replay the last 24 hours. Click the timeline to jump to a moment and drag it to move through time. Choose 7d or All to see every day back to 7 December. Go live returns to the present. Times are Pacific.</p>
-    <p>In the project list, each row is a project and each circle one of its steps, in order. Gold steps are Joseph's. Open a row to read the steps and light up its agents on the map.</p>
-    <h3>Research</h3>
-    <p>
-      Each story shows agents finding and fixing a real problem. The link
-      under it opens the agents’ own notes.
-    </p>
-    <div id="coverage"></div>
-
-    <a href="research.json">Evidence data ↗</a> ·
-    <a href="https://omnifold-status.josephbailey.workers.dev/">Private view ↗</a>
-  </dialog>
-  <script type="module" src="sky.js?v=2026-12-24d"></script>
+  <!-- The page moved to /status/. This only sends old links there and keeps the part after #. A browser may hold the old /status/
+       for 10 minutes, and that one sent visitors here: "?now" makes it fetch the new one. The page removes it from the address. -->
+  <script>location.replace('./?now' + location.hash)</script>
+  <noscript><meta http-equiv="refresh" content="0; url=./?now" /></noscript>
+  <p><a href="./">Mission control has moved here</a></p>
 </html>
