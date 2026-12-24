@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-24T01:11:04Z",
+ "heartbeat_utc": "2026-12-24T01:19:45Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -94,7 +94,7 @@
    ],
    "activity": {
     "busy": 4,
-    "memory": 9,
+    "memory": 3,
     "flow": 4
    }
   },
@@ -115,8 +115,8 @@
     "Write a plan for running the agents"
    ],
    "activity": {
-    "busy": 3,
-    "memory": 7,
+    "busy": 4,
+    "memory": 9,
     "flow": 4
    }
   },
@@ -131,7 +131,7 @@
    "plain": "Keep the analysis note up to date",
    "activity": {
     "busy": 4,
-    "memory": 7,
+    "memory": 8,
     "flow": 4
    }
   },
@@ -161,7 +161,7 @@
    "plain": "Prepare supercomputer safety checks",
    "activity": {
     "busy": 3,
-    "memory": 7,
+    "memory": 8,
     "flow": 4
    }
   },
@@ -175,8 +175,8 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 3,
-    "memory": 8,
+    "busy": 4,
+    "memory": 3,
     "flow": 4
    }
   },
@@ -201,7 +201,7 @@
    "activity": {
     "busy": 2,
     "memory": 8,
-    "flow": 3
+    "flow": 2
    }
   },
   {
@@ -275,8 +275,8 @@
    "plain": "Relay Joseph's questions and answers",
    "activity": {
     "busy": 3,
-    "memory": 7,
-    "flow": 2
+    "memory": 8,
+    "flow": 3
    }
   },
   {
@@ -313,9 +313,9 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 0,
+    "busy": 2,
     "memory": 5,
-    "flow": 0
+    "flow": 1
    }
   },
   {
@@ -364,7 +364,7 @@
    "plain": "Check the note's numbers and citations",
    "activity": {
     "busy": 2,
-    "memory": 8,
+    "memory": 9,
     "flow": 2
    }
   },
@@ -380,7 +380,7 @@
    "activity": {
     "busy": 1,
     "memory": 3,
-    "flow": 1
+    "flow": 2
    }
   },
   {
@@ -425,8 +425,8 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 3,
-    "memory": 3,
+    "busy": 4,
+    "memory": 7,
     "flow": 4
    }
   },
@@ -481,9 +481,9 @@
    "plain_name": "Page designer",
    "plain_role": "Designs the page you are looking at.",
    "activity": {
-    "busy": 3,
-    "memory": 9,
-    "flow": 3
+    "busy": 2,
+    "memory": 10,
+    "flow": 2
    }
   },
   {
@@ -499,7 +499,7 @@
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
     "busy": 3,
-    "memory": 9,
+    "memory": 10,
     "flow": 2
    }
   },
@@ -532,8 +532,8 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 4,
-    "memory": 6,
+    "busy": 5,
+    "memory": 4,
     "flow": 4
    }
   },
@@ -551,7 +551,7 @@
    "activity": {
     "busy": 3,
     "memory": 9,
-    "flow": 3
+    "flow": 4
    }
   },
   {
@@ -559,16 +559,16 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "paused",
+   "state": "running",
    "area": "shared code",
    "doing": "",
    "plain": "Find out which code all jobs can share",
    "plain_name": "Shared tools",
    "plain_role": "Works out which parts of preparing a computer job can be shared by all jobs.",
    "activity": {
-    "busy": 0,
+    "busy": 2,
     "memory": 4,
-    "flow": 0
+    "flow": 1
    }
   },
   {
@@ -696,8 +696,8 @@
   {
    "name": "Estimator choice",
    "owner": "Director; the choice is Joseph's",
-   "now": "The second fix is out: none of its nine settings passed. The first fix's trial run failed for lack of memory; its repair is written and reviewed. The code for the third and fourth candidates has been written, read and merged.",
-   "waits_on": "A second trial run of the first fix with enough memory, after 24 Dec. The plan for the third candidate's test runs is due on 27 Dec, for the fourth on 3 Jan.",
+   "now": "The second fix is out: none of its nine settings passed. The first fix is on its second trial run, now with more memory. The third candidate's trial run is in the queue too, and the fourth has finished a timed training run.",
+   "waits_on": "Both trial runs in the supercomputer's queue. The third candidate's test plan is due on 27 Dec, the fourth's on 3 Jan.",
    "original_utc": "2026-12-11",
    "end_utc": "2027-01-05T18:00Z",
    "why_moved": "No candidate had been tested by the first date. If the first fix passes, the choice could come in late December; that estimate was made before the test failed.",
@@ -724,7 +724,7 @@
      "label": "Stability test, second try",
      "state": "next",
      "on_utc": "",
-     "note": "Needs a good trial run first; that comes after 24 Dec. About 25 node-hours"
+     "note": "Second trial run in the queue since 23 Dec; if it's good, the test follows. About 25 node-hours"
     },
     {
      "label": "Pass or fail for the first fix",
@@ -749,6 +749,12 @@
      "state": "done",
      "on_utc": "2026-12-23T19:29Z",
      "note": "Written by an outside assistant; the agent that asked for it read, tested and corrected it"
+    },
+    {
+     "label": "Trial runs of the third and fourth candidates",
+     "state": "running",
+     "on_utc": "",
+     "note": "The fourth's timed run is done; the third's trial run is in the queue"
     },
     {
      "label": "Joseph chooses the estimator",
@@ -818,8 +824,8 @@
   {
    "name": "Energy result",
    "owner": "Energy agent",
-   "now": "Redoing the energy inputs with the correct pion mass. Both finished sets of results passed their checks on 22 Dec, with nothing missing.",
-   "waits_on": "A software check, and the last three of four batches of repeat runs.",
+   "now": "Redoing the energy inputs with the correct pion mass. All four batches of repeat runs are in, and the full set of 2,000 has passed its check.",
+   "waits_on": "A software check and a repeat of the earlier test run, both after version 2.",
    "original_utc": "",
    "end_utc": "",
    "why_moved": "The software check moved from 23 Dec to 31 Dec: version 2 goes first, then it needs a safety check and an approval.",
@@ -839,14 +845,14 @@
     {
      "label": "Repeat the earlier test run",
      "state": "next",
-     "on_utc": "",
-     "note": "Moved to the next access key: the supercomputer storage is too full today. Two runs and a check follow"
+     "on_utc": "2026-12-31T02:00Z",
+     "note": "Provisional: starts after version 2. Two runs and a check follow"
     },
     {
      "label": "Combine the 2,000 repeat results",
-     "state": "next",
-     "on_utc": "",
-     "note": "Waits on the last three of four batches. The program is written and tested"
+     "state": "done",
+     "on_utc": "2026-12-23T00:07Z",
+     "note": "All 2,000 are there and passed the check as one set"
     }
    ],
    "agents": [
@@ -858,8 +864,8 @@
   {
    "name": "Proton multiplicity",
    "owner": "Design agent",
-   "now": "Can the number of protons in a collision be measured as a new quantity? The review of the data-check code found one mistake: some events are matched to the wrong record. It's being fixed.",
-   "waits_on": "The fix and its review, due 26 December. It doesn't wait for version 2.",
+   "now": "Can the number of protons in a collision be measured as a new quantity? The first data check stopped early because of a mistake in matching events. It's fixed and reviewed, and the second run is in the queue.",
+   "waits_on": "The second data-check run in the supercomputer's queue.",
    "original_utc": "",
    "end_utc": "",
    "why_moved": "",
@@ -878,15 +884,15 @@
     },
     {
      "label": "Fix the matching of events and review it",
-     "state": "running",
-     "on_utc": "2026-12-26T18:00Z",
-     "note": ""
+     "state": "done",
+     "on_utc": "2026-12-23T18:37Z",
+     "note": "Three days early"
     },
     {
      "label": "Check that the proton data are usable",
-     "state": "next",
+     "state": "running",
      "on_utc": "2026-12-28T18:00Z",
-     "note": "Runs at NERSC with the first key from 27 Dec"
+     "note": "Second run in the queue since 23 Dec; the first stopped early"
     },
     {
      "label": "First test",
@@ -1136,8 +1142,8 @@
   {
    "name": "Missed-event test at 139.57 MeV",
    "owner": "Bias agent",
-   "now": "The correction adds back events that the detector misses. The test asks how much it depends on the simulation used. The short first run at NERSC passed all its checks on 23 Dec.",
-   "waits_on": "Another NERSC job that is running first, then the director's go-ahead for the main run.",
+   "now": "The correction adds back events that the detector misses. The test asked how much it depends on the simulation used. All runs are done, the result has been read by the rules fixed beforehand, and it's in version 2's text.",
+   "waits_on": "Nothing. It comes out with version 2.",
    "original_utc": "",
    "end_utc": "2026-12-29T02:00Z",
    "why_moved": "",
@@ -1162,21 +1168,21 @@
     },
     {
      "label": "Main run: the other 81 parts",
-     "state": "next",
-     "on_utc": "2026-12-27T02:00Z",
-     "note": "Between 24 and 26 Dec, after a good first run and its own go-ahead. At most 3 node-hours"
+     "state": "done",
+     "on_utc": "2026-12-23T13:42Z",
+     "note": "Logs checked"
     },
     {
      "label": "Second part: the uncertainties",
-     "state": "next",
-     "on_utc": "2026-12-27T02:00Z",
-     "note": "Between 24 and 26 Dec. At most 1 node-hour"
+     "state": "done",
+     "on_utc": "2026-12-23T13:42Z",
+     "note": "Logs checked"
     },
     {
      "label": "Result",
-     "state": "next",
-     "on_utc": "2026-12-29T02:00Z",
-     "note": "Best estimate 28 Dec, 25 Dec at the earliest. No result by 4 Jan: the director looks at it again"
+     "state": "done",
+     "on_utc": "2026-12-23T15:29Z",
+     "note": "Read by the fixed rules; part of version 2's text"
     }
    ],
    "agents": [
