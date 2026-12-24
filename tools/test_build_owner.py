@@ -14,11 +14,11 @@ class Build(unittest.TestCase):
         self.addCleanup(d.cleanup)
         self.site = Path(d.name)
         root = Path(__file__).resolve().parents[1]
-        for name in ('research.html', 'sky.js', 'sky.css', 'timeline.js', 'particles.js', 'owner.css',
+        for name in ('index.html', 'geist.woff2', 'geist-mono.woff2', 'sky.js', 'sky.css', 'timeline.js', 'particles.js', 'owner.css',
                      'owner.js', 'tools/build_owner.py', 'tools/daily_counts.py'):
             (self.site / name).parent.mkdir(exist_ok=True)
             shutil.copyfile(root / name, self.site / name)
-        self.output = self.site / 'index.html'
+        self.output = self.site / 'owner.html'
         self.output.write_text('prior version')
         self.data('history', [{'time': '2026-01-01T00:00Z', 'agents': {}}])
         self.data('research', {'schema': 2, 'projects': [{
@@ -47,8 +47,10 @@ class Build(unittest.TestCase):
                        'share.png', 'property="og:', 'twitter:card', 'name="description"', 'export const '):
             self.assertNotIn(marker, page)
         self.assertEqual(page.count('</script>'), 2)
-        self.assertEqual((self.site / 'owner.html').read_text(), page)
-        self.assertIn('location.replace("research.html"', page)
+        self.assertLess(page.index('http-equiv="Content-Security-Policy"'), page.index('<script'))
+        self.assertNotIn('id="signin"', page)
+        self.assertEqual(page.count('url(data:font/woff2;base64,'), 2)
+        self.assertIn('window.top===window', page)
 
     def test_missing_and_invalid_snapshots(self):
         for name in ('history', 'research', 'commits'):
@@ -77,7 +79,7 @@ class Build(unittest.TestCase):
     def test_guards(self):
         for name, old, new in [
             ('owner.js', 'function lock()', 'function lock( )'),
-            ('research.html', '<header>', '<header><img src="extra.png">'),
+            ('index.html', '<header>', '<header><img src="extra.png">'),
             ('sky.css', ':root {', ':root {background:url(extra.png);'),
             ('sky.js', 'const snapshots = null', 'const snapshots = missing'),
         ]:

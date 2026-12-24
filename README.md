@@ -1,7 +1,7 @@
 # status
 
 Public status page for the MINERvA OmniFold agent lanes, served at https://josephrbailey.com/status/.
-`index.html` renders `status.json`. The director session updates `status.json` (later, the hub VM pushes it hourly).
+`index.html` is the public page and renders `status.json`; `owner.html` is the signed-in page, packed by the builder. `research.html` only forwards old links. The director session updates `status.json` (later, the hub VM pushes it hourly).
 The page is "stale" when the last check-in is older than two heartbeat intervals.
 
 ## Writing the public lines
@@ -34,7 +34,7 @@ and movies, and rewrite them in every hourly update so they match `doing`.
 
 Run `python3 tools/build_owner.py --strict` from the site root after updating
 the public snapshots. Stop the release on any nonzero exit. No network or
-package installation is needed. Keep the resulting `index.html` with the change.
+package installation is needed. Keep the resulting `owner.html` with the change.
 Run `python3 tools/test_build_owner.py` to test the builder with synthetic data.
 
 `lanes.<name>.received_24h` in the private file counts the messages an agent
@@ -53,10 +53,10 @@ and never worked out again, so an update cannot move the past. Without
 `replay.json` the pages show the older map of who reports to whom, which also
 opens for an older check-in ("Agents that day").
 
-The template is `research.html`. Both pages use `sky.js`, `timeline.js`,
+The template is `index.html`. Both pages use `sky.js`, `timeline.js`,
 `particles.js` and `sky.css`. Edit those sources and the owner additions in `owner.js` and
 `owner.css`, then rebuild. The builder verifies the original fcd2210 sign-in
-block and packs one page with system fonts, public research, replay history
+block (its hash is in the builder) and packs one page with its fonts, public research, replay history
 and UTC counts computed from `commits.json`. Only public data belongs in
 these inputs. The full commit archive stays out of the bundle.
 
@@ -65,7 +65,9 @@ For a review checkout without the archive, use
 with an approved public counts snapshot. Omitting `--strict` permits a
 preview with missing snapshots, with links back to the public page.
 
-The host switches the mode from public to private. In private mode only the
+"Sign in" on the public page opens `owner.html`, which shows itself as `/status/`. The sign-in and the private data come from
+`https://api.josephrbailey.com`; the file holds no private data. Locking, or a session that has ended, leads back to the public page.
+At the older private address the host switches the mode from public to private. In private mode only the
 unlock screen appears until the authenticated API returns data. Needs you
 and current failures appear before campaigns on desktop and above the phone
 map. Jobs, meters, health and the work log follow campaigns. Agent bubbles
@@ -75,7 +77,7 @@ stay red. Old notes and past timeline entries are hidden.
 
 ## Public research observatory
 
-The portfolio's public redirect opens `research.html`. Owner mode, the status
+The portfolio's public link opens `/status/`. Owner mode, the status
 publisher and the heartbeat schema are unchanged. Serve the directory over HTTP
 for local testing. The module, CSS and Geist fonts are local. No build is needed.
 

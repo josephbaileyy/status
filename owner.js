@@ -13,7 +13,14 @@ function createOwner() {
     return null;
   }
   var pub = null, priv = null, privChecked = false, autoTried = false;
-  var PUBLIC_URL = "https://josephrbailey.com/status/research.html";
+  var PUBLIC_URL = "https://josephrbailey.com/status/";
+  // On Joseph's own site the page is a plain file, and only the private data and the sign-in come from the worker's address.
+  // Anywhere else (the older private address) the worker serves the page and its data together.
+  var OWN_SITE = location.origin === "https://josephrbailey.com";
+  var API = OWN_SITE ? "https://api.josephrbailey.com" : "";
+  // This browser goes from /status/ straight to the signed-in page while a session lasts. It is a note for the page, not a key.
+  function remember(on) { try { if (on) localStorage.setItem("signed-in", "1"); else localStorage.removeItem("signed-in"); } catch (e) { /* storage off: sign in from the public page each time */ } }
+  function toPublic() { remember(false); location.replace("./"); }
 
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -84,7 +91,7 @@ function createOwner() {
       var b = el("button", "btn", "Unlock (Face ID)"); b.type = "button"; b.id = "unlock";
       if (!window.PublicKeyCredential) { b.disabled = true; b.title = "This browser has no passkey support"; }
       b.addEventListener("click", function () { unlock(false); }); box.appendChild(b);
-      if (/^https:\/\//.test(PUBLIC_URL)) { var q = el("a", "quiet", "\u2190 Public status"); q.href = PUBLIC_URL; box.appendChild(q); }
+      if (/^https:\/\//.test(PUBLIC_URL)) { var q = el("a", "quiet", "\u2190 Public status"); q.href = OWN_SITE ? "./" : PUBLIC_URL; if (OWN_SITE) q.addEventListener("click", function () { remember(false); }); box.appendChild(q); }
     }
   }
 
@@ -471,11 +478,11 @@ function createOwner() {
     });
   }
 
-  /* ---------- private layer: passkey unlock against the worker this page is served from ---------- */
+  /* ---------- private layer: passkey unlock against the worker (API, or the address this page is served from) ---------- */
   function b64u(buf) { var u = new Uint8Array(buf), s = ""; for (var i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
   function unb64u(s) { s = str(s).replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u.buffer; }
   function api(path, body) {
-    return fetch(path, { method: body === undefined ? "GET" : "POST", credentials: "same-origin", cache: "no-store",
+    return fetch(API + path, { method: body === undefined ? "GET" : "POST", credentials: API ? "include" : "same-origin", cache: "no-store",
       headers: body === undefined ? {} : { "content-type": "application/json" }, body: body === undefined ? undefined : JSON.stringify(body) });
   }
   function loadPrivate(quiet) {
@@ -502,10 +509,13 @@ function createOwner() {
   }
   function lock() { api("/api/logout", {}).then(function () { priv = null; renderAll(); }, function () { priv = null; renderAll(); }); }
 
-  let started = false;
+  let started = false, signingIn = false;
   function renderAll() {
     renderLock();
     document.body.classList.toggle("owner-locked", !priv);
+    // On Joseph's site there is a public page to go back to: after locking, or when the remembered session has ended.
+    if (!priv && OWN_SITE && (started || !signingIn)) return toPublic();
+    if (priv && OWN_SITE) remember(true);
     if (!priv) {
       // Discard the dashboard and all cached private state on lock or session expiry.
       if (started) {
@@ -556,7 +566,17 @@ function createOwner() {
     }
     phone.addEventListener("change", placeAttention);
     placeAttention();
-    if (location.hash === "#locked") {
+    if (OWN_SITE) {
+      // One address on the screen: /status/. Only a tap on "Sign in" asks for Face ID by itself.
+      signingIn = location.hash === "#signin";
+      history.replaceState(null, "", "./" + (signingIn ? "" : location.hash));
+      autoTried = !signingIn;
+      const link = document.querySelector('dialog a[href="' + PUBLIC_URL + '"]');
+      link.href = "./";
+      link.addEventListener("click", function () { remember(false); });
+      renderLock();
+      loadPrivate(false);
+    } else if (location.hash === "#locked") {
       history.replaceState(null, "", location.pathname);
       privChecked = autoTried = true;
       renderAll();

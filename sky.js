@@ -1,4 +1,4 @@
-// timeline.js carries the same ?v= version as this file (set in research.html),
+// timeline.js carries the same ?v= version as this file (set in index.html),
 // so a new release never pairs fresh code with a cached old module.
 const { createTimeline, taskMap, lateHours, lateWords } = await import(
   './timeline.js' + new URL(import.meta.url).search
@@ -1053,7 +1053,7 @@ function show(index) {
   history.replaceState(
     null,
     '',
-    current.rev && current !== latest ? '#check-' + current.rev : '#sessions',
+    current.rev && current !== latest ? '#check-' + current.rev : location.pathname,
   )
   slider.max = frames.length - 1
   slider.value = index
@@ -2507,6 +2507,8 @@ function route() {
   else sessions()
 }
 async function load() {
+  // research.html, the old address, adds ?now so that the browser fetches this page anew.
+  if (location.search === '?now') history.replaceState(null, '', location.pathname + location.hash)
   document.body.classList.add('booting')
   const researchP = json('research').catch(() => null),
     historyP = json('history').catch(() => [])
@@ -2571,7 +2573,7 @@ async function load() {
     if (!snapshots.research) { $('stories').hidden = true; missing.push('research') }
     if (missing.length) {
       const link = el('a', 'See ' + missing.join(', ') + ' on the public page ↗')
-      link.href = 'https://josephrbailey.com/status/research.html'
+      link.href = 'https://josephrbailey.com/status/'
       $('digest').append(link)
     }
   }
