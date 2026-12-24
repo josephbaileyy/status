@@ -1712,10 +1712,10 @@ function campaignCards() {
   // research records (events in the analysis, runs made, versions built), so they don't age between updates.
   const PITCH = {
     'Version 2 of the results': ["Trillions of neutrinos pass through you every second, and almost none ever hit anything. We measure what happens when one does. Version 2 is the corrected result.",
-      ['4.1 million', 'collisions recorded'], ['2,000', 'repeats of the analysis']],
+      ['4.1 million', 'collisions analyzed'], ['2,000', 'repeats of the analysis']],
     'Estimator choice': ['Every detector blurs what it sees, and machine learning sharpens the picture. The agents build better versions of that method and try hard to break each one.',
       ['4', 'new versions built'], ['200', 'runs to test one of them']],
-    'Note and version 1': ['Our first results, and the full story of how we got them.', ['4.1 million', 'collisions recorded'], ['12', 'data-taking periods']],
+    'Note and version 1': ['Our first results, and the full story of how we got them.', ['4.1 million', 'collisions analyzed'], ['12', 'data-taking periods']],
     'Energy result': ['When a neutrino hits an atom, how much of its energy ends up where our detector can see it?', ['2,000', 'repeats of the analysis']],
     'Proton multiplicity': ["A collision can knock protons loose. We're finding out if we can count them, which would give us something new to measure.",
       ['483,000', 'simulated collisions checked']],
