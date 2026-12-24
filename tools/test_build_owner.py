@@ -44,7 +44,7 @@ class Build(unittest.TestCase):
         self.assertEqual(page, self.build('--strict'))
         self.assertIn('"1970-01-01":2,"1970-01-02":1', page)
         for marker in ('RAW_COMMIT', 'OWNER_ONLY_MARK', '<script>MARK', 'workers.dev', '.woff2',
-                       'share.png', 'property="og:', 'twitter:card', 'name="description"', 'export const '):
+                       'share.png', 'share-map.jpg', 'property="og:', 'twitter:card', 'name="description"', 'export const '):
             self.assertNotIn(marker, page)
         self.assertEqual(page.count('</script>'), 2)
         self.assertLess(page.index('http-equiv="Content-Security-Policy"'), page.index('<script'))
