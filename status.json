@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-24T03:04:39Z",
+ "heartbeat_utc": "2026-12-24T03:06:20Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -117,7 +117,7 @@
    "activity": {
     "busy": 2,
     "memory": 9,
-    "flow": 4
+    "flow": 3
    }
   },
   {
@@ -276,7 +276,7 @@
    "activity": {
     "busy": 2,
     "memory": 3,
-    "flow": 2
+    "flow": 1
    }
   },
   {
@@ -425,7 +425,7 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 3,
+    "busy": 2,
     "memory": 4,
     "flow": 2
    }
@@ -500,7 +500,7 @@
    "activity": {
     "busy": 3,
     "memory": 6,
-    "flow": 3
+    "flow": 2
    }
   },
   {
@@ -516,8 +516,8 @@
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
     "busy": 2,
-    "memory": 8,
-    "flow": 1
+    "memory": 9,
+    "flow": 2
    }
   },
   {
@@ -549,7 +549,7 @@
    "plain_name": "Science director",
    "plain_role": "Finds out if a difference comes from a model, the method, physics or the detector.",
    "activity": {
-    "busy": 2,
+    "busy": 1,
     "memory": 7,
     "flow": 2
    }
