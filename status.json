@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-24T06:32:25Z",
+ "heartbeat_utc": "2026-12-24T06:36:14Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -95,7 +95,7 @@
    "activity": {
     "busy": 2,
     "memory": 9,
-    "flow": 3
+    "flow": 4
    }
   },
   {
@@ -130,8 +130,8 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 2,
-    "memory": 10,
+    "busy": 3,
+    "memory": 4,
     "flow": 3
    }
   },
@@ -161,7 +161,7 @@
    "plain": "Prepare supercomputer safety checks",
    "activity": {
     "busy": 3,
-    "memory": 6,
+    "memory": 7,
     "flow": 4
    }
   },
@@ -176,7 +176,7 @@
    "plain": "Package a physics-model probe",
    "activity": {
     "busy": 5,
-    "memory": 5,
+    "memory": 7,
     "flow": 4
    }
   },
@@ -200,7 +200,7 @@
    "plain": "Plan the estimator fix work",
    "activity": {
     "busy": 3,
-    "memory": 8,
+    "memory": 10,
     "flow": 2
    }
   },
@@ -364,7 +364,7 @@
    "plain": "Check the note's numbers and citations",
    "activity": {
     "busy": 2,
-    "memory": 3,
+    "memory": 4,
     "flow": 1
    }
   },
@@ -515,8 +515,8 @@
    "plain_name": "Method planner",
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
-    "busy": 3,
-    "memory": 3,
+    "busy": 4,
+    "memory": 5,
     "flow": 3
    }
   },
@@ -533,8 +533,8 @@
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
     "busy": 4,
-    "memory": 6,
-    "flow": 3
+    "memory": 7,
+    "flow": 4
    }
   },
   {
