@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-24T06:02:54Z",
+ "heartbeat_utc": "2026-12-24T06:24:59Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -93,8 +93,8 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 3,
-    "memory": 7,
+    "busy": 2,
+    "memory": 9,
     "flow": 3
    }
   },
@@ -115,9 +115,9 @@
     "Write a plan for running the agents"
    ],
    "activity": {
-    "busy": 3,
-    "memory": 6,
-    "flow": 3
+    "busy": 2,
+    "memory": 8,
+    "flow": 2
    }
   },
   {
@@ -131,7 +131,7 @@
    "plain": "Keep the analysis note up to date",
    "activity": {
     "busy": 2,
-    "memory": 8,
+    "memory": 10,
     "flow": 3
    }
   },
@@ -161,7 +161,7 @@
    "plain": "Prepare supercomputer safety checks",
    "activity": {
     "busy": 3,
-    "memory": 9,
+    "memory": 3,
     "flow": 4
    }
   },
@@ -175,9 +175,9 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 4,
-    "memory": 7,
-    "flow": 2
+    "busy": 5,
+    "memory": 5,
+    "flow": 4
    }
   },
   {
@@ -199,9 +199,9 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 2,
-    "memory": 5,
-    "flow": 1
+    "busy": 3,
+    "memory": 8,
+    "flow": 2
    }
   },
   {
@@ -298,9 +298,9 @@
    "doing": "",
    "plain": "Test a new checking script",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 5,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -331,7 +331,7 @@
    "plain_role": "Reviews and prepares three candidate methods for the next choice.",
    "activity": {
     "busy": 3,
-    "memory": 6,
+    "memory": 7,
     "flow": 3
    }
   },
@@ -363,9 +363,9 @@
    "doing": "",
    "plain": "Check the note's numbers and citations",
    "activity": {
-    "busy": 0,
+    "busy": 2,
     "memory": 3,
-    "flow": 0
+    "flow": 1
    }
   },
   {
@@ -378,8 +378,8 @@
    "doing": "",
    "plain": "Run supercomputer jobs and read results",
    "activity": {
-    "busy": 3,
-    "memory": 4,
+    "busy": 4,
+    "memory": 9,
     "flow": 3
    }
   },
@@ -426,8 +426,8 @@
    ],
    "activity": {
     "busy": 4,
-    "memory": 4,
-    "flow": 1
+    "memory": 9,
+    "flow": 3
    }
   },
   {
@@ -499,7 +499,7 @@
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
     "busy": 5,
-    "memory": 4,
+    "memory": 8,
     "flow": 4
    }
   },
@@ -516,8 +516,8 @@
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
     "busy": 3,
-    "memory": 8,
-    "flow": 1
+    "memory": 10,
+    "flow": 2
    }
   },
   {
@@ -532,9 +532,9 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 3,
-    "memory": 7,
-    "flow": 2
+    "busy": 4,
+    "memory": 4,
+    "flow": 3
    }
   },
   {
