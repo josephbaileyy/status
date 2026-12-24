@@ -760,6 +760,33 @@
               "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/acb34a82b38adb32594914d9f09914084a73e37d/docs/orchestration/DECISION-20261024-joseph-adopt-re2-2d-refined.md"
             }
           ]
+        },
+        {
+          "id": "brokeit",
+          "label": "Broke its own code on purpose",
+          "date": "2026-11-30",
+          "kind": "Story",
+          "title": "Broke its own code on purpose",
+          "summary": "Before deleting old files, an agent broke copies of its own program to see if its tests would notice.",
+          "attribution": "From the agents’ own notes.",
+          "sources": [
+            {
+              "label": "The program’s notes",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/00a29bb792dda2779eddf6ad41f75dcefe3a9754/docs/orchestration/state/measurement-paper/5d-community-20261024/fd/ibu-coverage-f-20261128/pscratch-removal/README.md"
+            },
+            {
+              "label": "The first 60 broken copies",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/00a29bb792dda2779eddf6ad41f75dcefe3a9754/docs/orchestration/state/measurement-paper/5d-community-20261024/fd/ibu-coverage-f-20261128/pscratch-removal/receipts/mutation-run1-superseded.txt"
+            },
+            {
+              "label": "The last 91 broken copies",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/00a29bb792dda2779eddf6ad41f75dcefe3a9754/docs/orchestration/state/measurement-paper/5d-community-20261024/fd/ibu-coverage-f-20261128/pscratch-removal/receipts/mutation.txt"
+            },
+            {
+              "label": "The deletion",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/00a29bb792dda2779eddf6ad41f75dcefe3a9754/docs/orchestration/state/measurement-paper/5d-community-20261024/fd/ibu-coverage-f-20261128/pscratch-removal/receipts/fetch-r1-20261201T110248Z/RECEIPT.md"
+            }
+          ]
         }
       ],
       "investigations": [
@@ -1049,6 +1076,85 @@
               "text": "It wrote down a rule for next time: test each fix on its own before combining them.",
               "quote": "‘Both fixes help, so both fixes help more’ fails here",
               "node": "twofixes"
+            }
+          ],
+          "relay": {
+            "actors": [
+              {
+                "id": "testing",
+                "name": "Testing agent",
+                "icon": "chip"
+              },
+              {
+                "id": "review",
+                "name": "Review agent",
+                "icon": "chip"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Broke its own code on purpose",
+          "why": "Before deleting old files, an agent broke its own program 60 ways to see if its tests would notice.",
+          "people": [],
+          "events": [
+            {
+              "id": "brokeit",
+              "roles": []
+            }
+          ],
+          "beats": [
+            {
+              "at": "Nov 30",
+              "from": "testing",
+              "to": null,
+              "verb": "Broke its own code",
+              "text": "Joseph had agreed that 469,552 old files could go. A mistake could delete the wrong ones, so the agent made 60 copies of its program and put one mistake in each.",
+              "visual": {
+                "type": "count",
+                "value": "60",
+                "label": "broken copies, one mistake in each"
+              },
+              "node": "brokeit"
+            },
+            {
+              "at": "21 minutes later",
+              "from": "testing",
+              "to": null,
+              "verb": "Its tests missed 14",
+              "text": "The agent’s own tests caught 46 of the 60 broken copies. The other 14 passed as if nothing was wrong, so it fixed the tests.",
+              "visual": {
+                "type": "dots",
+                "total": 60,
+                "marked": 14,
+                "label": "14 of 60 broken copies not caught"
+              },
+              "node": "brokeit"
+            },
+            {
+              "at": "Over the next 5 hours",
+              "from": "review",
+              "to": null,
+              "verb": "Found 12 more problems",
+              "text": "Another agent, built on a different AI, read the code four times. None of the 12 big problems it found would have deleted the wrong file. Each was fixed and added to the mistakes to test.",
+              "visual": {
+                "type": "count",
+                "value": "12",
+                "label": "more problems, all fixed"
+              },
+              "node": "brokeit"
+            },
+            {
+              "at": "About an hour later",
+              "from": "testing",
+              "to": null,
+              "verb": "Caught every one",
+              "text": "By now there were 91 broken copies, and the tests caught them all. Only then did the real program run. It deleted all 469,552 files overnight, checking each one against its backup first.",
+              "visual": {
+                "type": "check",
+                "label": "91 of 91 broken copies caught"
+              },
+              "node": "brokeit"
             }
           ],
           "relay": {
