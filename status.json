@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-24T06:24:59Z",
+ "heartbeat_utc": "2026-12-24T06:27:43Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -161,8 +161,8 @@
    "plain": "Prepare supercomputer safety checks",
    "activity": {
     "busy": 3,
-    "memory": 3,
-    "flow": 4
+    "memory": 5,
+    "flow": 3
    }
   },
   {
@@ -330,7 +330,7 @@
    "plain_name": "Estimator builder",
    "plain_role": "Reviews and prepares three candidate methods for the next choice.",
    "activity": {
-    "busy": 3,
+    "busy": 2,
     "memory": 7,
     "flow": 3
    }
@@ -379,7 +379,7 @@
    "plain": "Run supercomputer jobs and read results",
    "activity": {
     "busy": 4,
-    "memory": 9,
+    "memory": 10,
     "flow": 3
    }
   },
@@ -388,16 +388,16 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "paused",
+   "state": "running",
    "area": "code for a new test",
    "doing": "",
    "plain": "Write the code for a new test",
    "plain_name": "Test builder",
    "plain_role": "Writes the code for a test of the result's error bars.",
    "activity": {
-    "busy": 0,
+    "busy": 2,
     "memory": 4,
-    "flow": 0
+    "flow": 1
    }
   },
   {
@@ -426,7 +426,7 @@
    ],
    "activity": {
     "busy": 4,
-    "memory": 9,
+    "memory": 10,
     "flow": 3
    }
   },
@@ -516,7 +516,7 @@
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
     "busy": 3,
-    "memory": 10,
+    "memory": 2,
     "flow": 2
    }
   },
@@ -533,7 +533,7 @@
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
     "busy": 4,
-    "memory": 4,
+    "memory": 5,
     "flow": 3
    }
   },
@@ -696,7 +696,7 @@
   {
    "name": "Estimator choice",
    "owner": "Director; the choice is Joseph's",
-   "now": "The second fix is out: none of its nine settings passed. The full test of the first fix stopped with a fault, and the cause is being looked for. The third fix's main run is waiting for supercomputer time; a short trial of the fourth has ended.",
+   "now": "The second fix is out: none of its nine settings passed. The full test of the first fix stopped with a fault, and the cause is being looked for. The main runs of the third and fourth fixes are waiting for supercomputer time.",
    "waits_on": "The cause of the stopped run. The plan for testing the third fix is due on 27 Dec, the one for the fourth on 3 Jan.",
    "original_utc": "2026-12-11",
    "end_utc": "2027-01-05T18:00Z",
