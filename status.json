@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-24T10:23:35Z",
+ "heartbeat_utc": "2026-12-24T10:29:10Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -116,7 +116,7 @@
    ],
    "activity": {
     "busy": 1,
-    "memory": 8,
+    "memory": 9,
     "flow": 1
    }
   },
@@ -130,9 +130,9 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 5,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -378,9 +378,9 @@
    "doing": "",
    "plain": "Run supercomputer jobs and read results",
    "activity": {
-    "busy": 0,
+    "busy": 2,
     "memory": 3,
-    "flow": 0
+    "flow": 1
    }
   },
   {
@@ -498,9 +498,9 @@
    "plain_name": "Access builder",
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
-    "busy": 2,
-    "memory": 3,
-    "flow": 1
+    "busy": 3,
+    "memory": 6,
+    "flow": 2
    }
   },
   {
@@ -696,8 +696,8 @@
   {
    "name": "Estimator choice",
    "owner": "Director; the choice is Joseph's",
-   "now": "The second fix is out: none of its nine settings passed. The full test of the first fix stopped with a fault, and the cause is being looked for. The main runs of the third and fourth fixes are waiting for supercomputer time.",
-   "waits_on": "The cause of the stopped run. The plan for testing the third fix is due on 27 Dec, the one for the fourth on 3 Jan.",
+   "now": "The full test of the first fix is starting again: the cause of the last stop was found and fixed on 24 Dec. The second fix is out: none of its nine settings passed. The main runs of the third and fourth fixes wait for supercomputer time.",
+   "waits_on": "The restarted test. The plan for testing the third fix is due on 27 Dec, the one for the fourth on 3 Jan.",
    "original_utc": "2026-12-11",
    "end_utc": "2027-01-05T18:00Z",
    "why_moved": "No candidate had been tested by the first date. If the first fix passes, the choice could come in late December; that estimate was made before the test failed.",
@@ -724,7 +724,13 @@
      "label": "Stability test, second try",
      "state": "failed",
      "on_utc": "2026-12-24T04:47Z",
-     "note": "The third of its six jobs failed, so the last three were cancelled. The cause is being looked for"
+     "note": "A library crashed after a job had saved its result, which stopped the rest. Finished results are not affected"
+    },
+    {
+     "label": "Stability test, third try",
+     "state": "running",
+     "on_utc": "",
+     "note": "With a fix for the crash. The stopped part is run again in full"
     },
     {
      "label": "Pass or fail for the first fix",
