@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-24T04:29:53Z",
+ "heartbeat_utc": "2026-12-24T05:14:23Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -93,9 +93,9 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 4,
-    "memory": 9,
-    "flow": 4
+    "busy": 3,
+    "memory": 3,
+    "flow": 3
    }
   },
   {
@@ -116,7 +116,7 @@
    ],
    "activity": {
     "busy": 4,
-    "memory": 6,
+    "memory": 4,
     "flow": 4
    }
   },
@@ -130,8 +130,8 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 2,
-    "memory": 9,
+    "busy": 3,
+    "memory": 5,
     "flow": 4
    }
   },
@@ -161,8 +161,8 @@
    "plain": "Prepare supercomputer safety checks",
    "activity": {
     "busy": 2,
-    "memory": 9,
-    "flow": 3
+    "memory": 3,
+    "flow": 2
    }
   },
   {
@@ -175,9 +175,9 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 5,
+    "busy": 0,
     "memory": 9,
-    "flow": 4
+    "flow": 0
    }
   },
   {
@@ -199,9 +199,9 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 2,
+    "busy": 1,
     "memory": 4,
-    "flow": 2
+    "flow": 1
    }
   },
   {
@@ -209,7 +209,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "statistical samples",
    "doing": "",
    "plain": "Finish a data-package update",
@@ -275,8 +275,8 @@
    "plain": "Relay Joseph's questions and answers",
    "activity": {
     "busy": 1,
-    "memory": 6,
-    "flow": 2
+    "memory": 7,
+    "flow": 1
    }
   },
   {
@@ -299,8 +299,8 @@
    "plain": "Test a new checking script",
    "activity": {
     "busy": 2,
-    "memory": 10,
-    "flow": 3
+    "memory": 5,
+    "flow": 2
    }
   },
   {
@@ -330,9 +330,9 @@
    "plain_name": "Estimator builder",
    "plain_role": "Reviews and prepares three candidate methods for the next choice.",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 9,
-    "flow": 2
+    "flow": 1
    }
   },
   {
@@ -363,9 +363,9 @@
    "doing": "",
    "plain": "Check the note's numbers and citations",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 3,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -378,9 +378,9 @@
    "doing": "",
    "plain": "Run supercomputer jobs and read results",
    "activity": {
-    "busy": 0,
-    "memory": 6,
-    "flow": 0
+    "busy": 2,
+    "memory": 4,
+    "flow": 1
    }
   },
   {
@@ -388,7 +388,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "code for a new test",
    "doing": "",
    "plain": "Write the code for a new test",
@@ -425,9 +425,9 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 7,
-    "flow": 3
+    "flow": 0
    }
   },
   {
@@ -498,9 +498,9 @@
    "plain_name": "Access builder",
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
-    "busy": 3,
-    "memory": 5,
-    "flow": 2
+    "busy": 4,
+    "memory": 8,
+    "flow": 4
    }
   },
   {
@@ -508,16 +508,16 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "plans for a later version",
    "doing": "",
    "plain": "Plan how to improve the next version",
    "plain_name": "Method planner",
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
-    "busy": 3,
+    "busy": 0,
     "memory": 6,
-    "flow": 4
+    "flow": 0
    }
   },
   {
@@ -532,9 +532,9 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 4,
+    "busy": 3,
     "memory": 7,
-    "flow": 4
+    "flow": 2
    }
   },
   {
@@ -549,9 +549,9 @@
    "plain_name": "Science director",
    "plain_role": "Finds out if a difference comes from a model, the method, physics or the detector.",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 9,
-    "flow": 2
+    "flow": 0
    }
   },
   {
