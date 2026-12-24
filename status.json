@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-24T17:26:17Z",
+ "heartbeat_utc": "2026-12-24T17:39:00Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -94,7 +94,7 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 4,
+    "memory": 5,
     "flow": 4
    }
   },
@@ -176,7 +176,7 @@
    "plain": "Package a physics-model probe",
    "activity": {
     "busy": 4,
-    "memory": 6,
+    "memory": 7,
     "flow": 4
    }
   },
@@ -216,7 +216,7 @@
    "activity": {
     "busy": 4,
     "memory": 7,
-    "flow": 3
+    "flow": 4
    }
   },
   {
@@ -299,7 +299,7 @@
    "plain": "Test a new checking script",
    "activity": {
     "busy": 4,
-    "memory": 6,
+    "memory": 7,
     "flow": 2
    }
   },
@@ -314,7 +314,7 @@
    "plain": "Build the estimator fix pieces",
    "activity": {
     "busy": 5,
-    "memory": 7,
+    "memory": 10,
     "flow": 4
    }
   },
@@ -331,8 +331,8 @@
    "plain_role": "Reviews and prepares three candidate methods for the next choice.",
    "activity": {
     "busy": 4,
-    "memory": 7,
-    "flow": 3
+    "memory": 8,
+    "flow": 4
    }
   },
   {
@@ -386,7 +386,7 @@
    "plain": "Run supercomputer jobs and read results",
    "activity": {
     "busy": 5,
-    "memory": 8,
+    "memory": 9,
     "flow": 4
    }
   },
@@ -433,7 +433,7 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 5,
+    "memory": 7,
     "flow": 3
    }
   },
@@ -540,7 +540,7 @@
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
     "busy": 5,
-    "memory": 9,
+    "memory": 5,
     "flow": 4
    }
   },
