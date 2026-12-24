@@ -84,6 +84,11 @@ the lights off, and they start off for visitors who ask for less motion. Play
 shows a day in about two and a half minutes. "Replay that day" under the code
 chart plays one Pacific day, from 7 December on.
 
+From one hour per second on, a picture covers a minute or more, so the map averages
+places, sizes and pauses over about a third of a second of viewing, and light and
+lines rise and fade softly (`fast`, `steady` and `glide` in `particles.js`). Up to 10 minutes
+per second it is exact, and pausing always ends on the exact places and sizes.
+
 Colors on the map are teams: Operations is silver, because green means running
 in the project list. Gold (`#fedd4d`) is Joseph only, and paused agents are gray
 and dashed whatever their team. A new team needs a color that stays clear of
