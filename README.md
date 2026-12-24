@@ -42,7 +42,7 @@ and movies, and rewrite them in every hourly update so they match `doing`.
   public page. It matches whole texts only, so a line you change shows as you
   wrote it. Leave existing labels as they are, unless the step itself changes.
 - Campaign steps that are Joseph's own start with his name, like "Joseph
-  chooses the estimator". The page draws those steps in gold.
+  chooses the method". The page draws those steps in gold.
 - Leave a field out rather than guess. An agent without to-dos shows only
   its duty; a milestone without `plain` shows its `label`.
 
