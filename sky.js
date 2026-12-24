@@ -1621,7 +1621,8 @@ function figures() {
   let sent = 0
   if (recent) for (const list of [recent.messages, recent.joseph || []]) for (const m of list) if (m[0] > recent.end - 86400) sent++
   put('messages', n(sent), ['messages in 24 hours'])
-  put('analyzed', ANALYZED[0], [ANALYZED[1]])
+  // Four numbers share one row on a phone, so the longest is written short there.
+  put('analyzed', narrow.matches ? ANALYZED[0].replace(' million', 'M') : ANALYZED[0], [ANALYZED[1]])
   const since = codeChanges && new Date(codeChanges.since)
   put('changes', n(codeChanges?.total), since ? ['code changes since ' + since.toLocaleString('en-US', { month: 'long', timeZone: 'UTC', ...(since.getUTCFullYear() === new Date().getUTCFullYear() ? {} : { year: 'numeric' }) })] : [])
   box.hidden = storyMode || inTimeline
@@ -2619,6 +2620,7 @@ function probe(n) {
   return fig
 }
 narrow.onchange = () => {
+  figures()
   if (inTimeline) {
     timeline.redraw()
     return
