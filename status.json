@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-24T12:28:58Z",
+ "heartbeat_utc": "2026-12-24T13:09:01Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -94,7 +94,7 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 5,
+    "memory": 9,
     "flow": 3
    }
   },
@@ -116,7 +116,7 @@
    ],
    "activity": {
     "busy": 2,
-    "memory": 9,
+    "memory": 10,
     "flow": 2
    }
   },
@@ -131,8 +131,8 @@
    "plain": "Keep the analysis note up to date",
    "activity": {
     "busy": 3,
-    "memory": 6,
-    "flow": 3
+    "memory": 8,
+    "flow": 2
    }
   },
   {
@@ -160,8 +160,8 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 4,
-    "memory": 8,
+    "busy": 3,
+    "memory": 4,
     "flow": 3
    }
   },
@@ -176,7 +176,7 @@
    "plain": "Package a physics-model probe",
    "activity": {
     "busy": 4,
-    "memory": 3,
+    "memory": 9,
     "flow": 3
    }
   },
@@ -200,7 +200,7 @@
    "plain": "Plan the estimator fix work",
    "activity": {
     "busy": 1,
-    "memory": 5,
+    "memory": 6,
     "flow": 1
    }
   },
@@ -214,9 +214,9 @@
    "doing": "",
    "plain": "Finish a data-package update",
    "activity": {
-    "busy": 0,
+    "busy": 2,
     "memory": 4,
-    "flow": 0
+    "flow": 1
    }
   },
   {
@@ -274,9 +274,9 @@
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
    "activity": {
-    "busy": 1,
-    "memory": 6,
-    "flow": 1
+    "busy": 2,
+    "memory": 9,
+    "flow": 3
    }
   },
   {
@@ -330,8 +330,8 @@
    "plain_name": "Estimator builder",
    "plain_role": "Reviews and prepares three candidate methods for the next choice.",
    "activity": {
-    "busy": 1,
-    "memory": 9,
+    "busy": 2,
+    "memory": 4,
     "flow": 2
    }
   },
@@ -364,7 +364,7 @@
    "plain": "Check the note's numbers and citations",
    "activity": {
     "busy": 1,
-    "memory": 2,
+    "memory": 3,
     "flow": 1
    }
   },
@@ -378,9 +378,9 @@
    "doing": "",
    "plain": "Run supercomputer jobs and read results",
    "activity": {
-    "busy": 0,
-    "memory": 2,
-    "flow": 0
+    "busy": 4,
+    "memory": 6,
+    "flow": 4
    }
   },
   {
@@ -426,7 +426,7 @@
    ],
    "activity": {
     "busy": 2,
-    "memory": 3,
+    "memory": 4,
     "flow": 2
    }
   },
@@ -532,9 +532,9 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 2,
-    "memory": 9,
-    "flow": 1
+    "busy": 4,
+    "memory": 5,
+    "flow": 2
    }
   },
   {
@@ -549,9 +549,9 @@
    "plain_name": "Science director",
    "plain_role": "Finds out if a difference comes from a model, the method, physics or the detector.",
    "activity": {
-    "busy": 2,
-    "memory": 5,
-    "flow": 1
+    "busy": 3,
+    "memory": 9,
+    "flow": 3
    }
   },
   {
@@ -583,9 +583,9 @@
    "plain_name": "Method tests",
    "plain_role": "Runs quick, cheap tests on simulated data to see which changes to the method are worth a full test.",
    "activity": {
-    "busy": 2,
-    "memory": 5,
-    "flow": 1
+    "busy": 3,
+    "memory": 9,
+    "flow": 2
    }
   },
   {
@@ -788,8 +788,8 @@
     {
      "label": "Try three more ideas in quick tests",
      "state": "running",
-     "on_utc": "2027-01-08T18:00Z",
-     "note": "A neural network, an averaged start, more detector information. Rules by 28 Dec, results 5 Jan"
+     "on_utc": "2027-01-06T18:00Z",
+     "note": "A neural network, an averaged start, more detector information. Rules 27 Dec, results 3 Jan"
     }
    ],
    "agents": [
@@ -899,8 +899,8 @@
   {
    "name": "Proton multiplicity",
    "owner": "Design agent",
-   "now": "The second data check ran through for the simulation. It stopped at the real data, because two input files seem to be empty. A small further run, with a stricter rule fixed beforehand, is planned next.",
-   "waits_on": "The written plan for that small run, after version 2's work.",
+   "now": "The second data check ran through for the simulation, but stopped at the real data. A small further run with a stricter rule is next. Joseph counts it as more detector information, so it's part of the estimator work now.",
+   "waits_on": "The stricter rule, by 30 Dec.",
    "original_utc": "",
    "end_utc": "",
    "why_moved": "",
@@ -926,14 +926,14 @@
     {
      "label": "Check that the proton data are usable",
      "state": "running",
-     "on_utc": "2026-12-28T18:00Z",
-     "note": "Simulation part done; real data not measured yet. A small further run is approved, at most half a node-hour"
+     "on_utc": "2027-01-04T18:00Z",
+     "note": "Can our data count protons well enough? Stricter rule 30 Dec, small run 2 Jan. Simulation part done"
     },
     {
      "label": "First test",
      "state": "next",
-     "on_utc": "2027-01-09T18:00Z",
-     "note": "If the data check passes"
+     "on_utc": "",
+     "note": "If the check passes. Price and date come with its answer on 4 Jan"
     },
     {
      "label": "Full run, if the first test passes",
