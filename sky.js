@@ -1657,7 +1657,7 @@ function campaignCards() {
         el('small', done + ' of ' + c.steps.length + (owner ? '' : ' done') + (failed ? ', ' + failed + ' failed' : ''), 'count' + (failed ? ' bad' : '')),
       )
       // Opening a project lights up its agents on the map. Messages carry no project, so the button promises no more than that.
-      const crew = () => (agentMap ? (c.agents || []).map((id) => agentMap.A.findIndex((a) => a.name === label(id))).filter((i) => i >= 0) : [])
+      const crew = () => (agentMap ? (c.agents || []).map((name) => agentMap.A.findIndex((a) => a.name === name)).filter((i) => i >= 0) : [])
       const light = (on) => {
         if (!document.body.classList.contains('particles')) return
         document.querySelectorAll('#camps .on-map').forEach((b) => b.classList.remove('on-map'))
@@ -1671,7 +1671,7 @@ function campaignCards() {
       box.classList.toggle('on-map', !!agentMap && agentMap.crew === c.name)
       const who = el('div', null, 'crew')
       if (c.agents?.length) {
-        who.append(el('p', 'Agents: ' + c.agents.map(label).join(', ')), button('Replay their last 24 hours', () => {
+        who.append(el('p', 'Agents: ' + c.agents.join(', ')), button('Replay their last 24 hours', () => {
           light(true)
           $('pm').querySelector('.p-again').click()
           if ($('pm').getBoundingClientRect().top < -80) $('pm').scrollIntoView({ behavior: still ? 'auto' : 'smooth' })
