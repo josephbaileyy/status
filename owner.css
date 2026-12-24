@@ -98,3 +98,6 @@
 
 /* The big numbers are for visitors; the signed-in page keeps its own counts. */
 #figures{display:none!important}
+/* The key keeps its six marks here. */
+#pm .p-key .k-one,#pm .p-key .k-light{display:none}#pm .p-key span:nth-child(3),#pm .p-key span:nth-child(4){display:block}
+@media(max-width:660px){#pm .p-key span:nth-child(1),#pm .p-key span:nth-child(2){display:block}#pm .p-key span:nth-child(3),#pm .p-key span:nth-child(4){display:none}}
