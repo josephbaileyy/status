@@ -1,8 +1,8 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-24T16:33:31Z",
+ "heartbeat_utc": "2026-12-24T16:42:16Z",
  "heartbeat_interval_min": 60,
- "private_url": "https://omnifold-status.josephbailey.workers.dev",
+ "private_url": "",
  "top_line": {
   "state": "slipping",
   "sentence": "Version 2's results and finished text are merged as preliminary, two days early. Ready for release: 29 Dec; release date to be set."
@@ -132,7 +132,7 @@
    "activity": {
     "busy": 0,
     "memory": 7,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -199,7 +199,7 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 2,
+    "busy": 1,
     "memory": 9,
     "flow": 2
    }
@@ -274,9 +274,9 @@
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
    "activity": {
-    "busy": 0,
-    "memory": 6,
-    "flow": 0
+    "busy": 1,
+    "memory": 2,
+    "flow": 1
    }
   },
   {
@@ -313,9 +313,9 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 0,
+    "busy": 2,
     "memory": 5,
-    "flow": 0
+    "flow": 1
    }
   },
   {
@@ -330,9 +330,9 @@
    "plain_name": "Estimator builder",
    "plain_role": "Reviews and prepares three candidate methods for the next choice.",
    "activity": {
-    "busy": 0,
+    "busy": 2,
     "memory": 6,
-    "flow": 0
+    "flow": 1
    }
   },
   {
@@ -385,9 +385,9 @@
    "doing": "",
    "plain": "Run supercomputer jobs and read results",
    "activity": {
-    "busy": 0,
+    "busy": 3,
     "memory": 9,
-    "flow": 0
+    "flow": 1
    }
   },
   {
@@ -556,9 +556,9 @@
    "plain_name": "Science director",
    "plain_role": "Finds out if a difference comes from a model, the method, physics or the detector.",
    "activity": {
-    "busy": 0,
+    "busy": 1,
     "memory": 2,
-    "flow": 0
+    "flow": 1
    }
   },
   {
@@ -583,16 +583,16 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "paused",
+   "state": "running",
    "area": "new ideas for the method",
    "doing": "",
    "plain": "Test three changes to the method",
    "plain_name": "Method tests",
    "plain_role": "Runs quick, cheap tests on simulated data to see which changes to the method are worth a full test.",
    "activity": {
-    "busy": 0,
-    "memory": 10,
-    "flow": 0
+    "busy": 3,
+    "memory": 3,
+    "flow": 1
    }
   },
   {
