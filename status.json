@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-24T14:35:38Z",
+ "heartbeat_utc": "2026-12-24T14:37:38Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -94,7 +94,7 @@
    ],
    "activity": {
     "busy": 2,
-    "memory": 9,
+    "memory": 10,
     "flow": 2
    }
   },
@@ -132,7 +132,7 @@
    "activity": {
     "busy": 3,
     "memory": 5,
-    "flow": 2
+    "flow": 3
    }
   },
   {
@@ -200,7 +200,7 @@
    "plain": "Plan the estimator fix work",
    "activity": {
     "busy": 2,
-    "memory": 6,
+    "memory": 7,
     "flow": 2
    }
   },
@@ -363,9 +363,9 @@
    "doing": "",
    "plain": "Check the note's numbers and citations",
    "activity": {
-    "busy": 2,
+    "busy": 3,
     "memory": 7,
-    "flow": 1
+    "flow": 2
    }
   },
   {
