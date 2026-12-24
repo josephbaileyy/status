@@ -310,7 +310,7 @@ function position(id) {
 // Who an agent is shows through its icon, size and label (roles[id][5] is kept
 // as reference but no longer drawn).
 const colors = (id) =>
-  roles[id]?.[4] === 'human' ? '#fedd4d' : idle(id) ? '#8a96a3' : '#3dd6a3'
+  roles[id]?.[4] === 'human' ? '#ffdc68' : idle(id) ? '#8a96a3' : '#3dd6a3'
 let frames = [],
   current,
   selected = 'compute-director',
@@ -693,7 +693,7 @@ function backdrop(hubs) {
       [size * 0.81, 0.14, ''],
       [size * 1.33, 0.12, '3 9'],
     ])
-      svg += ring(0, 0, r, '#7db3e8', o * 0.6, d)
+      svg += ring(0, 0, r, '#91c5ff', o * 0.6, d)
     for (let j = 0; j < 140; j++) {
       const angle = rand() * 6.283,
         r = size + (rand() - 0.5) * rand() * 80
@@ -936,7 +936,7 @@ function draw() {
       '<path fill="none" d="' +
       path +
       '" stroke="' +
-      (idle(id) ? '#8a96a3' : '#a3afbc') +
+      (idle(id) ? '#8a96a3' : '#9cacbf') +
       '" stroke-opacity="' +
       (active ? 0.6 : 0.34) +
       '" stroke-width="' +
@@ -988,8 +988,8 @@ function draw() {
     }
     if (hub)
       svg +=
-        ring(x, y, 43, '#7db3e8', 0.45, '2 6').replace('<circle', '<circle class="orbit"') +
-        ring(x, y, 53, '#7db3e8', 0.15)
+        ring(x, y, 43, '#91c5ff', 0.45, '2 6').replace('<circle', '<circle class="orbit"') +
+        ring(x, y, 53, '#91c5ff', 0.15)
     if (id === selected && (bubble || !pop()))
       svg += ring(x, y, r + 11, c, 1) + ring(x, y, r + 16, c, 0.85, '12 15')
     svg += paused
@@ -1371,9 +1371,9 @@ let inTimeline = false,
 const hue = (name) =>
   chapter.people.includes(name)
     ? /joseph/i.test(name)
-      ? '#fedd4d'
-      : '#a3afbc'
-    : '#7db3e8'
+      ? '#ffdc68'
+      : '#9cacbf'
+    : '#91c5ff'
 const date = (n) =>
   n.date
     ? new Date(n.date).toLocaleDateString('en-US', {
@@ -1623,6 +1623,16 @@ function campaignCards() {
         },
       ),
     )
+  // What each project is about, for visitors new to the research. Wording by the director, 2026-12-24: ask before changing it.
+  const ABOUT = {
+    'Version 2 of the results': 'The next version of our measurement of how often neutrinos interact with matter, recalculated with the correct pion mass.',
+    'Estimator choice': "Machine learning corrects our data for the effects of the detector. We're testing improved versions of that method, to choose one for future results.",
+    'Note and version 1': 'The first version of the results, and the technical write-up that explains them.',
+    'Energy result': 'How often do neutrinos pass on a given amount of energy that our detector can see? This result is being redone with the correct pion mass.',
+    'Proton multiplicity': 'Can the number of protons in a collision be measured as a new quantity?',
+    'Unbinned release': 'Planned data files that would let other physicists choose their own bins when they use the results.',
+    'Missed-event test at 139.57 MeV': 'The detector misses some events. This tests how much the correction for them depends on the simulation used.',
+  }
   // Every lane shares one column width, so a longer lane means more steps.
   $('camps').style.setProperty('--cols', Math.max(1, ...campaigns.map((c) => c.steps.length)))
   $('camps').replaceChildren(
@@ -1671,9 +1681,9 @@ function campaignCards() {
       box.classList.toggle('on-map', !!agentMap && agentMap.crew === c.name)
       const who = el('div', null, 'crew')
       if (c.agents?.length) {
-        who.append(el('p', 'Agents: ' + c.agents.join(', ')), button('Replay their last 24 hours', () => {
+        who.append(el('p', 'Agents: ' + c.agents.join(', ')), button('Replay their messages', () => {
           light(true)
-          $('pm').querySelector('.p-again').click()
+          agentMap.replay()
           if ($('pm').getBoundingClientRect().top < -80) $('pm').scrollIntoView({ behavior: still ? 'auto' : 'smooth' })
         }), el('small', 'All messages between these agents, whatever they were about'))
       }
@@ -1691,7 +1701,7 @@ function campaignCards() {
         if (s.note) li.append(el('span', s.note, 'why'))
         list.append(li)
       }
-      box.append(head, el('p', c.now, 'said'), ...(c.agents?.length ? [who] : []), list)
+      box.append(head, ...(ABOUT[c.name] ? [el('p', ABOUT[c.name], 'about')] : []), el('p', c.now, 'said'), ...(c.agents?.length ? [who] : []), list)
       for (const [k, v] of [['Waiting on', c.waits_on], ['Owner', c.owner], ['Original date', date(c.original_utc)], ['Why it moved', c.why_moved]])
         if (v) {
           const p = el('p')
@@ -2122,7 +2132,7 @@ function orbit() {
     svg +=
       '<path d="M' + [a, b] + ' C' + (mobile ? [a, (b + d) / 2] : [(a + c) / 2, b]) + ' ' +
       (mobile ? [c, (b + d) / 2] : [(a + c) / 2, d]) + ' ' + [c, d] +
-      '" fill="none" stroke="#7db3e8" stroke-opacity="' + (i <= moment ? 0.6 : 0.22) +
+      '" fill="none" stroke="#91c5ff" stroke-opacity="' + (i <= moment ? 0.6 : 0.22) +
       '" stroke-width="' + (i <= moment ? 1.6 : 1.1) + '"/>'
   }
   // Who took part in each step: a short line across the lanes involved.
@@ -2135,7 +2145,7 @@ function orbit() {
       [c, d] = at(t, Math.max(...ks))
     svg +=
       '<line x1="' + a + '" y1="' + b + '" x2="' + c + '" y2="' + d + '" stroke="' +
-      (e.exchange ? '#7db3e8' : '#a3afbc') + '" stroke-opacity="' + (active ? 0.9 : 0.25) + '" stroke-width="' +
+      (e.exchange ? '#91c5ff' : '#9cacbf') + '" stroke-opacity="' + (active ? 0.9 : 0.25) + '" stroke-width="' +
       (active ? 2 : 1.2) + '"/>'
     for (const k of ks.slice(1)) {
       const [x, y] = at(t, k)
@@ -2146,7 +2156,7 @@ function orbit() {
         [x1, y1] = at(t, ks[1])
       const angle = (Math.atan2(y1 - y0, x1 - x0) * 180) / Math.PI
       svg +=
-        '<path d="M-6,-5 L3,0 -6,5" stroke="#7db3e8' +
+        '<path d="M-6,-5 L3,0 -6,5" stroke="#91c5ff' +
         '" fill="none" stroke-width="2.4" transform="translate(' + (x0 + x1) / 2 + ' ' +
         (y0 + y1) / 2 + ') rotate(' + angle + ')"/>'
     }
@@ -2176,13 +2186,13 @@ function orbit() {
   for (const [i, e] of events.entries()) {
     const [x, y] = spots[i],
       active = person ? e.roles.includes(person) : i === moment
-    const c = active ? '#7db3e8' : i < moment ? '#a3afbc' : '#5b6673'
+    const c = active ? '#91c5ff' : i < moment ? '#9cacbf' : '#5b6673'
     if (active)
       svg +=
         circle(x, y, 38, c, 0.14) +
         ring(x, y, 29, c, 0.85, '5 4').replace('<circle', '<circle class="orbit"')
     svg +=
-      circle(x, y, 19, c) + circle(x, y, 18, active ? '#7db3e8' : '#0c1118')
+      circle(x, y, 19, c) + circle(x, y, 18, active ? '#91c5ff' : '#0b1421')
     const b = mark(
       spots[i],
       c,
@@ -2372,7 +2382,7 @@ function probe(n) {
         const h = Math.abs(v) * (cells ? 13 : 46)
         line.style.cssText =
           'top:' + (baseline - (v > 0 ? h : 0)) + '%;height:' + h + '%'
-        line.style.background = (cells ? j : v > 0) ? '#7db3e8' : '#a3afbc'
+        line.style.background = (cells ? j : v > 0) ? '#91c5ff' : '#9cacbf'
         b.append(line)
       })
       b.setAttribute('aria-label', cells ? 'Region ' + item[0] : 'Region R' + i)
