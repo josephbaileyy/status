@@ -33,7 +33,8 @@ const RATES=[[1,'Real time','in real time'],[60,'1 min/s','1 minute per second']
 let V=[Math.max(0,END-DAY),END],all=false,loading=null,trouble='',grab=null;const span=()=>V[1]-V[0],old=t=>t<END-DAY;
 /* speeds that make sense for that stretch, and the usual one */
 const fits=()=>{const s=span();return s<=DAY/2?[1,600,60]:s<=2*DAY?[1,3600,600]:s<=10*DAY?[600,14400,3600]:[600,14400,14400]},suit=()=>{const[a,b,c]=fits();if(speed<a||speed>b)speed=c};
-let T=host.still?END:END-3*3600,speed=60,playing=!host.still,names=0,pick=null,note=null,hover=null,stop=END,hits=[],view={k:1,x:0,y:0},fine=true,slow=0,shown=true,crew=null,word='Live';
+/* it opens on the newest moment; a replay starts only on a press of play */
+let T=END,speed=60,playing=false,names=0,pick=null,note=null,hover=null,stop=END,hits=[],view={k:1,x:0,y:0},fine=true,slow=0,shown=true,crew=null,word='Live';
 const c=$('c'),g=c.getContext('2d'),l=$('line'),lg=l.getContext('2d'),big=()=>document.body.classList.contains('immersive');let sw=0,sh=0,S,cx,cy,DPR,area,sky=null,FONT='system-ui';
 function size(){const r=root.getBoundingClientRect();if(!r.width)return;DPR=fine?Math.min(2,devicePixelRatio||1):1;sw=r.width;sh=r.height;const dg=document.getElementById('digest'),d=dg&&dg.getBoundingClientRect(),beside=!big()&&d&&d.width&&d.left>r.left+sw*.4&&d.top<r.bottom-80;root.style.setProperty('--pr',beside?r.right-d.left+14+'px':'3%');
  const it=document.querySelector('.intro'),ib=!big()&&it?it.getBoundingClientRect().bottom-r.top:14,tb=$('tools').getBoundingClientRect().top-r.top;area=[sw*.02,beside?d.left-r.left-8:sw*.98,Math.max(14,ib-(sw>960?14:-4)),tb-6];
@@ -200,7 +201,7 @@ live(window,'keydown',e=>{if(!shown||/INPUT|SELECT|DIALOG/.test(e.target.tagName
 let last=0;function tick(t){if(off.signal.aborted)return;const real=t-last,dt=Math.min(.1,real/1000);last=t;if(shown&&playing){const in_=T>=V[0]&&T<=V[1];T+=dt*speed;if(in_&&T>V[1]&&V[1]<END&&!grab)setV(T-span()*.1,span());if(T>=stop){T=stop;playing=false}ui();draw(false);
   /* a slow device drops to simpler drawing once, instead of stuttering */
   slow=slow*.95+Math.min(100,real)*.05;if(fine&&t>4000&&slow>30&&!document.hidden){fine=false;size()}}else if(shown&&busy)draw(false);requestAnimationFrame(tick)}
-if(host.begin!=null)playing=host.begin&&!host.still;full(host.big||false);ui();draw();requestAnimationFrame(t=>{last=t;tick(t)});
+full(host.big||false);ui();draw();requestAnimationFrame(t=>{last=t;tick(t)});
 return{get A(){return A},get N(){return N},get D(){return D},get M(){return M},get HUB(){return HUB},get END(){return END},get V(){return V},get all(){return all},take,range,JO,track,rad,ctx,alive,draw,full,pick:choose,team,replay,word:t=>{if(t!==word){word=t;ui();draw()}},get crew(){return crew&&crew.name},at:t=>{T=t;playing=false;ui();draw()},set:o=>{if(o.speed)speed=o.speed;if(o.names!=null)names=o.names;if(o.light!=null)LIGHT=o.light;if(o.fine!=null){fine=o.fine;size()}ui();draw()},
  show:v=>{shown=v;if(!v&&big())full(false);if(v){size();draw()}},hits:()=>hits,labels:()=>labels,geo:()=>last_,play:v=>{playing=v;ui()},get T(){return T},get fine(){return fine},
  /* safe to swap for newer data: at the end, with nothing open */

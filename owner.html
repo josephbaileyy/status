@@ -3733,8 +3733,8 @@ h1{font-weight:550}nav button{font-weight:500}.camp summary b{font-weight:600}
     <h3>Now</h3>
     <p>Each circle is an AI agent, and its color is its team. The bigger the circle, the more it holds in its working memory<span class="ring-note" hidden></span>. When that fills up, the agent sums up its work and carries on. The brighter it glows inside, the busier it is. Icons mark the directors, gold is Joseph, and dashed circles are paused.</p>
     <p>Moving lights are messages between agents, or between Joseph and an agent. You can see who wrote to whom, when, and roughly how much, but never the text. Each message leaves a line that fades within minutes. Agents that talk a lot drift together, so the groups show who works with whom. Joseph always stays in the middle.</p>
-    <p>Press play to replay the last 24 hours. Click the timeline to jump to a moment and drag it to move through time. Choose 7d or All to see every day back to 7 December. Go live returns to the present. Times are Pacific.</p>
-    <p>In the project list, each row is a project and each circle one of its steps, in order. Gold steps are Joseph's. Open a row to read the steps and light up its agents on the map.</p>
+    <p>The map opens live. Press play to replay the last 24 hours. Click the timeline to jump to a moment and drag it to move through time. Choose 7d or All to see every day back to 7 December. Go live returns to the present. Times are Pacific.</p>
+    <p>In the project list, each row is a project and each circle one of its steps, finished ones first. Gold steps are Joseph's. Open a row to read the steps and light up its agents on the map.</p>
     <h3>Research</h3>
     <p>
       Each story shows agents finding and fixing a real problem. The link
@@ -4793,7 +4793,8 @@ const RATES=[[1,'Real time','in real time'],[60,'1 min/s','1 minute per second']
 let V=[Math.max(0,END-DAY),END],all=false,loading=null,trouble='',grab=null;const span=()=>V[1]-V[0],old=t=>t<END-DAY;
 /* speeds that make sense for that stretch, and the usual one */
 const fits=()=>{const s=span();return s<=DAY/2?[1,600,60]:s<=2*DAY?[1,3600,600]:s<=10*DAY?[600,14400,3600]:[600,14400,14400]},suit=()=>{const[a,b,c]=fits();if(speed<a||speed>b)speed=c};
-let T=host.still?END:END-3*3600,speed=60,playing=!host.still,names=0,pick=null,note=null,hover=null,stop=END,hits=[],view={k:1,x:0,y:0},fine=true,slow=0,shown=true,crew=null,word='Live';
+/* it opens on the newest moment; a replay starts only on a press of play */
+let T=END,speed=60,playing=false,names=0,pick=null,note=null,hover=null,stop=END,hits=[],view={k:1,x:0,y:0},fine=true,slow=0,shown=true,crew=null,word='Live';
 const c=$('c'),g=c.getContext('2d'),l=$('line'),lg=l.getContext('2d'),big=()=>document.body.classList.contains('immersive');let sw=0,sh=0,S,cx,cy,DPR,area,sky=null,FONT='system-ui';
 function size(){const r=root.getBoundingClientRect();if(!r.width)return;DPR=fine?Math.min(2,devicePixelRatio||1):1;sw=r.width;sh=r.height;const dg=document.getElementById('digest'),d=dg&&dg.getBoundingClientRect(),beside=!big()&&d&&d.width&&d.left>r.left+sw*.4&&d.top<r.bottom-80;root.style.setProperty('--pr',beside?r.right-d.left+14+'px':'3%');
  const it=document.querySelector('.intro'),ib=!big()&&it?it.getBoundingClientRect().bottom-r.top:14,tb=$('tools').getBoundingClientRect().top-r.top;area=[sw*.02,beside?d.left-r.left-8:sw*.98,Math.max(14,ib-(sw>960?14:-4)),tb-6];
@@ -4960,7 +4961,7 @@ live(window,'keydown',e=>{if(!shown||/INPUT|SELECT|DIALOG/.test(e.target.tagName
 let last=0;function tick(t){if(off.signal.aborted)return;const real=t-last,dt=Math.min(.1,real/1000);last=t;if(shown&&playing){const in_=T>=V[0]&&T<=V[1];T+=dt*speed;if(in_&&T>V[1]&&V[1]<END&&!grab)setV(T-span()*.1,span());if(T>=stop){T=stop;playing=false}ui();draw(false);
   /* a slow device drops to simpler drawing once, instead of stuttering */
   slow=slow*.95+Math.min(100,real)*.05;if(fine&&t>4000&&slow>30&&!document.hidden){fine=false;size()}}else if(shown&&busy)draw(false);requestAnimationFrame(tick)}
-if(host.begin!=null)playing=host.begin&&!host.still;full(host.big||false);ui();draw();requestAnimationFrame(t=>{last=t;tick(t)});
+full(host.big||false);ui();draw();requestAnimationFrame(t=>{last=t;tick(t)});
 return{get A(){return A},get N(){return N},get D(){return D},get M(){return M},get HUB(){return HUB},get END(){return END},get V(){return V},get all(){return all},take,range,JO,track,rad,ctx,alive,draw,full,pick:choose,team,replay,word:t=>{if(t!==word){word=t;ui();draw()}},get crew(){return crew&&crew.name},at:t=>{T=t;playing=false;ui();draw()},set:o=>{if(o.speed)speed=o.speed;if(o.names!=null)names=o.names;if(o.light!=null)LIGHT=o.light;if(o.fine!=null){fine=o.fine;size()}ui();draw()},
  show:v=>{shown=v;if(!v&&big())full(false);if(v){size();draw()}},hits:()=>hits,labels:()=>labels,geo:()=>last_,play:v=>{playing=v;ui()},get T(){return T},get fine(){return fine},
  /* safe to swap for newer data: at the end, with nothing open */
@@ -6749,6 +6750,7 @@ async function refresh() {
         (c) => c && typeof c.name === 'string' && typeof c.now === 'string' && Array.isArray(c.steps),
       )
     if (!owner) campaigns = campaigns.filter(c => !ownerCampaigns.has(c.name))
+    campaigns = campaigns.map((c) => ({ ...c, title: campaignTitle(c), steps: inOrder(c.steps) }))
     const agents = {}, readings = new Map()
     // Visitors see only an agent's plain to-dos (done, now, next), written for someone who
     // knows AI only from chatbots. An agent without them shows just its role, never the working notes.
@@ -7006,14 +7008,13 @@ async function olderDays() {
   if (!past || recent.start > past.start + past.end) past = await json('replay-past')
   return (replay = joinPast(past, recent))
 }
-function openMap(data, atEnd) {
+function openMap(data) {
   if (data?.schema !== 'omnifold-replay/1') throw Error('No replay')
   const big = document.body.classList.contains('immersive')
   agentMap?.close()
   replay = recent = data
   const find = (name) => Object.keys(latest?.agents || {}).find((id) => label(id) === name)
   agentMap = particleMap($('pm'), data, {
-    still: atEnd || still,
     big,
     older: olderDays,
     partial: COMPLETE_FROM,
@@ -7141,6 +7142,22 @@ function stepMark(s) {
   if (name) m.innerHTML = icon(name)
   return m
 }
+// What has ended comes first, then what is running, then what is still to do; within each, the order of the
+// status file. A plan changes on the way, so there a finished step can stand behind an open one.
+const inOrder = (steps) => {
+  const rank = (s) => ({ done: 0, failed: 0, running: 1 })[s.state] ?? 2
+  return [...steps].sort((a, b) => rank(a) - rank(b))
+}
+// Names for visitors new to the research, by the name in the status file. A campaign can bring its own
+// as "plain"; without either, and on the signed-in page, it shows its working name.
+const TITLES = {
+  'Estimator choice': 'Choosing a better method',
+  'Note and version 1': 'Version 1 and write-up',
+  'Proton multiplicity': 'Counting protons',
+  'Unbinned release': 'Public data files',
+  'Missed-event test at 139.57 MeV': 'Collisions the detector misses',
+}
+const campaignTitle = (c) => (owner ? c.name : plain(c.plain) || TITLES[c.name] || c.name)
 // One lane per campaign: its steps in order, evenly spaced because most have no date. On tap, the
 // steps by name, what it waits on and why its date moved.
 function campaignCards() {
@@ -7217,7 +7234,7 @@ function campaignCards() {
       const caption = step ? (running ? 'Now: ' : failedStep ? 'Failed: ' : 'Next: ') + step.label
         : finished ? 'All steps done' : 'No update yet'
       head.append(
-        el('b', c.name),
+        el('b', c.title),
         ends(c, finished),
         ...(c.steps.length ? [lane] : []),
         el('span', caption, 'step' + (step && step === failedStep ? ' bad' : '')),
@@ -7229,13 +7246,13 @@ function campaignCards() {
         if (!document.body.classList.contains('particles')) return
         document.querySelectorAll('#camps .on-map').forEach((b) => b.classList.remove('on-map'))
         box.classList.toggle('on-map', on)
-        agentMap.team(on ? c.name : null, crew())
+        agentMap.team(on ? c.title : null, crew())
       }
       head.onclick = () => {
         if (!box.open && crew().length) light(true)
-        else if (agentMap?.crew === c.name) light(false)
+        else if (agentMap?.crew === c.title) light(false)
       }
-      box.classList.toggle('on-map', !!agentMap && agentMap.crew === c.name)
+      box.classList.toggle('on-map', !!agentMap && agentMap.crew === c.title)
       const who = el('div', null, 'crew')
       if (c.agents?.length) {
         who.append(el('p', 'Agents: ' + c.agents.join(', ')), button('Replay their messages', () => {

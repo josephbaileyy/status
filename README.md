@@ -16,6 +16,10 @@ and movies, and rewrite them in every hourly update so they match `doing`.
   characters. The page already shows each agent's duty above them.
 - Milestone title: `plain`, a short noun phrase under 35 characters, like
   "Version 2 of the results".
+- Campaign title: `plain`, a short noun phrase under 25 characters, like
+  "Counting protons". Without it the page uses its own list (`TITLES` in
+  `sky.js`), then `name`. Keep `name` as it is once a campaign is public: the
+  title and the opening sentence are looked up by it.
 - A new agent the page doesn't describe yet: `plain_name` (two or three
   words) and `plain_role` (its duty in one sentence, like "Books
   supercomputer time for the other agents.").
@@ -25,6 +29,8 @@ and movies, and rewrite them in every hourly update so they match `doing`.
 - A campaign's `end_utc` is the latest date. The optional `expected_utc` is the
   date we expect, never later than `end_utc`; once it has passed, the card says
   "Was expected". Without it, the card says "By" and `end_utc`.
+- Campaign steps can stay in the order of the plan. The page shows the ended
+  ones (done or failed) first, then the running ones, then the rest.
 - Campaign steps that are Joseph's own start with his name, like "Joseph
   chooses the estimator". The page draws those steps in gold.
 - Leave a field out rather than guess. An agent without to-dos shows only

@@ -1186,6 +1186,7 @@ async function refresh() {
         (c) => c && typeof c.name === 'string' && typeof c.now === 'string' && Array.isArray(c.steps),
       )
     if (!owner) campaigns = campaigns.filter(c => !ownerCampaigns.has(c.name))
+    campaigns = campaigns.map((c) => ({ ...c, title: campaignTitle(c), steps: inOrder(c.steps) }))
     const agents = {}, readings = new Map()
     // Visitors see only an agent's plain to-dos (done, now, next), written for someone who
     // knows AI only from chatbots. An agent without them shows just its role, never the working notes.
@@ -1443,14 +1444,13 @@ async function olderDays() {
   if (!past || recent.start > past.start + past.end) past = await json('replay-past')
   return (replay = joinPast(past, recent))
 }
-function openMap(data, atEnd) {
+function openMap(data) {
   if (data?.schema !== 'omnifold-replay/1') throw Error('No replay')
   const big = document.body.classList.contains('immersive')
   agentMap?.close()
   replay = recent = data
   const find = (name) => Object.keys(latest?.agents || {}).find((id) => label(id) === name)
   agentMap = particleMap($('pm'), data, {
-    still: atEnd || still,
     big,
     older: olderDays,
     partial: COMPLETE_FROM,
@@ -1578,6 +1578,22 @@ function stepMark(s) {
   if (name) m.innerHTML = icon(name)
   return m
 }
+// What has ended comes first, then what is running, then what is still to do; within each, the order of the
+// status file. A plan changes on the way, so there a finished step can stand behind an open one.
+const inOrder = (steps) => {
+  const rank = (s) => ({ done: 0, failed: 0, running: 1 })[s.state] ?? 2
+  return [...steps].sort((a, b) => rank(a) - rank(b))
+}
+// Names for visitors new to the research, by the name in the status file. A campaign can bring its own
+// as "plain"; without either, and on the signed-in page, it shows its working name.
+const TITLES = {
+  'Estimator choice': 'Choosing a better method',
+  'Note and version 1': 'Version 1 and write-up',
+  'Proton multiplicity': 'Counting protons',
+  'Unbinned release': 'Public data files',
+  'Missed-event test at 139.57 MeV': 'Collisions the detector misses',
+}
+const campaignTitle = (c) => (owner ? c.name : plain(c.plain) || TITLES[c.name] || c.name)
 // One lane per campaign: its steps in order, evenly spaced because most have no date. On tap, the
 // steps by name, what it waits on and why its date moved.
 function campaignCards() {
@@ -1654,7 +1670,7 @@ function campaignCards() {
       const caption = step ? (running ? 'Now: ' : failedStep ? 'Failed: ' : 'Next: ') + step.label
         : finished ? 'All steps done' : 'No update yet'
       head.append(
-        el('b', c.name),
+        el('b', c.title),
         ends(c, finished),
         ...(c.steps.length ? [lane] : []),
         el('span', caption, 'step' + (step && step === failedStep ? ' bad' : '')),
@@ -1666,13 +1682,13 @@ function campaignCards() {
         if (!document.body.classList.contains('particles')) return
         document.querySelectorAll('#camps .on-map').forEach((b) => b.classList.remove('on-map'))
         box.classList.toggle('on-map', on)
-        agentMap.team(on ? c.name : null, crew())
+        agentMap.team(on ? c.title : null, crew())
       }
       head.onclick = () => {
         if (!box.open && crew().length) light(true)
-        else if (agentMap?.crew === c.name) light(false)
+        else if (agentMap?.crew === c.title) light(false)
       }
-      box.classList.toggle('on-map', !!agentMap && agentMap.crew === c.name)
+      box.classList.toggle('on-map', !!agentMap && agentMap.crew === c.title)
       const who = el('div', null, 'crew')
       if (c.agents?.length) {
         who.append(el('p', 'Agents: ' + c.agents.join(', ')), button('Replay their messages', () => {
