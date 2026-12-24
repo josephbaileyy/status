@@ -3518,3 +3518,14 @@ h1{font-weight:550}nav button{font-weight:500}.camp summary b{font-weight:600}
 #pm .p-key .k-one{order:-2}#pm .p-key .k-light{order:-1}
 #pm .p-key span:nth-child(3),#pm .p-key span:nth-child(4){display:none}
 @media(max-width:660px){#pm .p-key{column-gap:12px}#pm .p-key span:nth-child(1),#pm .p-key span:nth-child(2){display:none}}
+/* Phones: what a thumb presses is at least 44px tall, though it looks the same size. */
+@media(max-width:660px){
+nav button,#signin,#help,#dayinfo a,#dayinfo button{position:relative}
+nav button::after,#signin::after,#help::after,#dayinfo a::after,#dayinfo button::after{content:"";position:absolute;inset:-5px 0}
+nav button::after{inset:0 -8px}
+#dayinfo a::after,#dayinfo button::after{inset:-12px -3px}
+#dayinfo{line-height:1.9}
+#topics button{min-height:44px}
+}
+/* Back on Now, the last story's Next button leaves with the story. */
+#storyRecord[hidden]{display:none}

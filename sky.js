@@ -1051,16 +1051,31 @@ function updateBars(index) {
   }
   $('bars').replaceChildren(...bars)
 }
+// Going to another view or story adds a step to the browser's history, so Back returns to the one before.
+// Everything else (a newer check-in, a step inside a story) keeps the same place.
+let visiting = false
+function visit(open) {
+  history.replaceState({ y: scrollY }, '', location.href)
+  visiting = true
+  open()
+  visiting = false
+}
+// Back and forward: the view as it was, at the height the reader left it.
+function returned() {
+  const y = history.state?.y
+  route()
+  if (y != null) scrollTo(0, y)
+}
+function address(url) {
+  const moved = new URL(url, location.href).href !== location.href
+  history[visiting && moved ? 'pushState' : 'replaceState'](null, '', url)
+}
 function show(index) {
   if (storyMode || inTimeline) return
   current = frames[index]
   if (current.tasks) $('legend').classList.remove('measured')
   const slider = $('range')
-  history.replaceState(
-    null,
-    '',
-    current.rev && current !== latest ? '#check-' + current.rev : location.pathname,
-  )
+  address(current.rev && current !== latest ? '#check-' + current.rev : location.pathname)
   slider.max = frames.length - 1
   slider.value = index
   slider.setAttribute('aria-valuetext', time(current))
@@ -1930,14 +1945,40 @@ function commitStrip(rows, daily) {
           $('map').scrollIntoView({ block: 'start' })
         }),
       )
+    // A story goes by its own name, once, however many of its steps fall on this day. It opens at its
+    // top: on a phone the chart sits at the end of the page, and the story would open at its end too.
     for (const c of chapters)
-      for (const e of c.events)
-        if (e.date === k)
-          info.append(' · ', button(e.title, () => openStory(e.id)))
+      if (c.events.some((e) => e.date === k))
+        info.append(
+          ' · ',
+          button(c.title, () => {
+            visit(() => openStory(c.events[0].id))
+            scrollTo(0, 0)
+          }),
+        )
+  }
+  // On a phone a day is about a pixel wide, so a tap beside a story's day picks that day.
+  // Dragging along the chart still reaches every day.
+  const REACH = 10
+  let finger = false
+  const near = (x) => {
+    const r = strip.getBoundingClientRect(),
+      away = (i) => Math.abs(r.left + ((i + 0.5) * r.width) / days.length - x)
+    return days
+      .flatMap((k, i) => (marked.has(k) && away(i) <= REACH ? [i] : []))
+      .sort((a, b) => away(a) - away(b))[0]
   }
   const bars = days.map((k) => {
     const n = count.get(k) || 0
-    const b = button(null, () => pick(k, b), marked.has(k) ? 'marked' : '')
+    const b = button(
+      null,
+      (e) => {
+        const i = finger ? near(e.clientX) : undefined
+        if (i == null) pick(k, b)
+        else pick(days[i], bars[i])
+      },
+      marked.has(k) ? 'marked' : '',
+    )
     b.style.setProperty('--h', n ? 8 + (92 * Math.log1p(n)) / Math.log1p(most) + '%' : '0%')
     b.setAttribute(
       'aria-label',
@@ -1958,6 +1999,9 @@ function commitStrip(rows, daily) {
     const k = Math.min(bars.length - 1, Math.max(0, j))
     pick(days[k], bars[k])
     bars[k].focus()
+  }
+  strip.onpointerdown = (e) => {
+    finger = e.pointerType !== 'mouse'
   }
   strip.onpointermove = (e) => {
     if (e.pointerType !== 'mouse' && !e.buttons) return
@@ -2101,7 +2145,7 @@ function strips(c) {
     const b = el('button', (last ? 'Start again: ' : 'Next: ') + next.title + place + ' →', 'next')
     b.type = 'button'
     b.onclick = () => {
-      openStory(next.events[0].id)
+      visit(() => openStory(next.events[0].id))
       scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
     }
     line.append(b)
@@ -2186,7 +2230,7 @@ function scene(i) {
   moment = i
   const n = chapter.events[i],
     count = chapter.events.length
-  history.replaceState(null, '', '#' + n.id)
+  address('#' + n.id)
   $('stamp').replaceChildren(el('b', chapter.title), date(n))
   $('totals').textContent = 'Step ' + (i + 1) + ' of ' + count
   $('bars').replaceChildren(
@@ -2712,8 +2756,8 @@ async function load() {
       const lead = chapters.findIndex((c) => c.events.some((e) => e.id === 'twofixes'))
       if (lead > 0) chapters.unshift(...chapters.splice(lead, 1))
       for (const c of chapters)
-        $('topics').append(button(c.title, () => openStory(c.events[0].id)))
-      $('stories').onclick = () => openStory(chapter?.events[moment].id)
+        $('topics').append(button(c.title, () => visit(() => openStory(c.events[0].id))))
+      $('stories').onclick = () => visit(() => openStory(chapter?.events[moment].id))
       if (storyMode && chapters.some((c) => c.events.some((n) => n.id === hash))) {
         openStory(hash)
         opened = true
@@ -2761,14 +2805,14 @@ async function load() {
   }
   if (archive) timeline.init(archive, frames, chapters)
   else $('timeline').disabled = true
-  $('network').onclick = () => sessions()
+  $('network').onclick = () => visit(() => sessions())
   $('timeline').onclick = () => timeline.open()
   // The early check-in is folded into the full history by refreshing again.
   latest = null
   if (early && current && !storyMode && !inTimeline) {
     current = null
     await refresh()
-    window.onhashchange = route
+    window.onhashchange = returned
   } else if (!archive) {
     if (opened) fit()
     else if (chapters.length) openStory()
@@ -2777,7 +2821,7 @@ async function load() {
   } else {
     // A step opened early stays as the visitor left it.
     if (!opened) route()
-    window.onhashchange = route
+    window.onhashchange = returned
     await refresh()
   }
   document.body.classList.remove('booting')
