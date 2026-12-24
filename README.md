@@ -31,16 +31,16 @@ and movies, and rewrite them in every hourly update so they match `doing`.
   "Was expected". Without it, the card says "By" and `end_utc`.
 - Campaign steps can stay in the order of the plan. The page shows the ended
   ones (done or failed) first, then the running ones, then the rest.
-- A campaign's `now`, `waits_on` and `why_moved`, and each step's `label` and
-  `note`, are public too. Write them in the same everyday words, for someone
-  who has never seen the project. Labels: under 48 characters, starting with a
-  verb, like "Test the first fix again". Say "method", not estimator; "fix",
-  not candidate; "repeat runs", not replicas. Leave out node-hours and merges:
-  "The test is waiting for supercomputer time", not "Six jobs in the queue, at
-  most 33 node-hours".
-- `WORDS` in `sky.js` puts older texts of this kind in plain words on the
-  public page. It matches whole texts only, so a line you change shows as you
-  wrote it. Leave existing labels as they are, unless the step itself changes.
+- Campaign steps: `label`, under 48 characters, in the same everyday words and
+  starting with a verb, like "Test the first fix again". Say "method", not
+  estimator; "fix", not candidate; "repeat runs", not replicas. `WORDS` in
+  `sky.js` gives older labels plain words by their whole text, so leave those
+  labels as they are unless the step itself changes.
+- An opened project shows visitors one opening line and up to three figures
+  (`PITCH` in `sky.js`), then its steps. Use only figures that stay true, like
+  runs already made. `now`, `waits_on`, `why_moved`, the owner, the original
+  date and the step notes show on the signed-in page. A new project shows `now` until
+  it has an opening line, so write that one plainly too.
 - Campaign steps that are Joseph's own start with his name, like "Joseph
   chooses the method". The page draws those steps in gold.
 - Leave a field out rather than guess. An agent without to-dos shows only

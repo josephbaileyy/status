@@ -3466,6 +3466,7 @@ body.immersive #pm .p-crew{left:calc(3% + 176px)}
 @media(max-width:960px){#pm .p-crew{left:180px;right:8px;bottom:182px;font-size:12px;gap:3px;line-height:1.2}#pm .p-key{line-height:1.15}#pm .p-key i{display:none}}
 @media(min-width:961px){#pm .p-key i{display:inline;font-style:normal}}
 .camp.on-map{position:relative}.camp.on-map::before{content:"";position:absolute;left:-10px;top:10px;bottom:10px;width:2px;border-radius:2px;background:#91c5ff}
+#digest .camp .facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin:14px 0 4px}#digest .camp .facts div{display:flex;flex-direction:column-reverse}#digest .camp .facts dd{margin:0;font-size:24px;font-weight:600;line-height:1.15;letter-spacing:-.01em;color:#f1f6fc}#digest .camp .facts dt{font-size:12.5px;line-height:1.4;color:var(--dim)}
 .camp .crew{display:none;margin:10px 0}body.particles .camp .crew{display:block}.camp .crew p{margin:0 0 6px}.camp .crew button{font:inherit;font-size:13px;color:#fff;background:#91c5ff26;border:0;border-radius:7px;padding:7px 10px;cursor:pointer}.camp .crew small{display:block;margin-top:5px;text-transform:none;letter-spacing:0;font-family:inherit}
 #pm select{font:12px var(--mono);color:#d5e0ec;background:#0f1c2c;border:1px solid #243649;border-radius:7px;height:32px;padding:0 6px;cursor:pointer;flex-shrink:0}#pm select:hover{color:#fff;border-color:#3a5470}#pm .p-when{width:118px}#pm .p-latest{white-space:nowrap}
 #pm .p-part{position:absolute;right:calc(var(--pr,3%) + 4px);bottom:106px;margin:0;font-size:11.5px;color:#9cacbf;pointer-events:none}
@@ -7158,8 +7159,8 @@ const TITLES = {
   'Missed-event test at 139.57 MeV': 'Collisions the detector misses',
 }
 const campaignTitle = (c) => (owner ? c.name : plain(c.plain) || TITLES[c.name] || c.name)
-// Plain words for steps, notes and lines written before the README asked for them. Each entry matches the
-// whole text, so a line the agents change shows as they wrote it, never an old translation of it.
+// Plain words for the steps, by the label in the status file. Each entry matches a whole label, so a label the
+// agents change shows as they wrote it, never an old translation of it. The signed-in page keeps the working labels.
 const WORDS = new Map(Object.entries({
   // Version 2 of the results
   'Systematic variations, main set': 'Repeat the analysis with changed assumptions',
@@ -7167,32 +7168,21 @@ const WORDS = new Map(Object.entries({
   'Statistical replicas': 'Measure the effect of chance with 2,000 repeats',
   'Detector response set': 'Test how much detector errors could matter',
   'Rerun of the running-period set': 'Redo the runs that compare data-taking periods',
-  'All 30 replicas remade and checked': 'All 30 repeats redone and checked',
   'Assemble the results and merge them': 'Put the results together',
   'Text of the write-up': 'Write up the results',
-  'Merged': "In the project's shared files",
   'Follow-up figures, last checks and finished text on main': 'Finish the figures, checks and text',
   'Version 2 ready for release: text, files and checks': 'Get version 2 ready to release',
   'Release of version 2': 'Release version 2',
   // Estimator choice
-  'The current estimator fails the stability limits, as expected': "Today's method fails the test, as expected",
   'Stability test of the first fix': 'Test if the first fix gives steady results',
-  'Out of memory; 32 of 32 jobs on the other four machines finished':
-    'One computer ran out of memory. All 32 jobs on the other four finished',
   'Trial run with the new job layout': 'Try a new way to split up the work',
   'Stability test, second try': 'Test the first fix again',
   'Pass or fail for the first fix': 'See if the first fix passed',
   'Trial on real data, if it passes': 'If it passes, try it on real data',
   'Test of the second fix': 'Test the second fix',
-  'None of nine settings passed. Two more candidates follow': 'None of its nine settings passed. Two more fixes follow',
   'Code for the third and fourth candidates': 'Write the code for the third and fourth fixes',
-  'Written by an outside assistant; the agent that asked for it read, tested and corrected it':
-    'Written by an outside AI assistant. The agent that asked for it tested and corrected it',
   'Trial runs of the third and fourth candidates': 'Do short trials of the third and fourth fixes',
-  "Both ended normally. The third candidate's main run is being prepared": 'Both finished normally',
   'Joseph chooses the estimator': 'Joseph chooses the method',
-  'No candidate had been tested by the first date. If the first fix passes, the choice could come in late December; that estimate was made before the test failed.':
-    'No fix had been tested by the first date. If the first fix passes, the choice could come in late December; that estimate was made before the test failed.',
   // Note and version 1
   'Sign-offs and funding text': 'Get sign-offs and add the funding statement',
   'Joseph publishes the data record and posts the write-up': 'Joseph publishes the data and the write-up',
@@ -7202,8 +7192,6 @@ const WORDS = new Map(Object.entries({
   'Fix the matching of events and review it': 'Fix how the program matches events',
   'Full run, if the first test passes': 'If the first test passes, do the full run',
   // Unbinned release
-  'Version 2 is planned to come with event weights for its five-observable result, so other physicists can choose their own bins. The spread between physics models will be given in bins. The replicas and both smaller sets are made and checked.':
-    'Version 2 is planned to come with data files that let other physicists group the results in their own way. The spread between physics models will come in fixed groups only. All the repeat runs are made and checked.',
   'Write up the ways to release it': 'List the ways to release the files',
   'Make the 2,000 statistical replicas': 'Measure the effect of chance with 2,000 repeats',
   'Redo the running-period set': 'Redo the runs that compare data-taking periods',
@@ -7212,23 +7200,12 @@ const WORDS = new Map(Object.entries({
   'Copy the files to safe storage and verify the copies': 'Copy the files to safe storage and check them',
   // Missed-event test
   'Write the plan and the rules for reading it': 'Write the plan and how to judge the result',
-  'The rules were fixed before any result exists': 'The rules were set before there was any result',
   'First run: a short trial at NERSC': 'Do a short trial on the supercomputer',
-  'All 8 parts passed their checks; 0.21 node-hours': 'All 8 parts passed their checks',
   'Main run: the other 81 parts': 'Run the other 81 parts',
   'Second part: the uncertainties': 'Second part: 67 changes to the simulation',
-  'Logs checked': 'Run records checked',
   'Result': 'Read the result',
-  "Read by the fixed rules; part of version 2's text": "Judged by the rules set beforehand. It's in version 2's text",
 }))
-const say = (text) => (owner ? text : WORDS.get(text) ?? text)
-const inWords = (c) => ({
-  ...c,
-  now: say(c.now),
-  waits_on: say(c.waits_on),
-  why_moved: say(c.why_moved),
-  steps: c.steps.map((s) => ({ ...s, label: say(s.label), note: say(s.note) })),
-})
+const inWords = (c) => (owner ? c : { ...c, steps: c.steps.map((s) => ({ ...s, label: WORDS.get(s.label) ?? s.label })) })
 // One lane per campaign: its steps in order, evenly spaced because most have no date. On tap, the
 // steps by name, what it waits on and why its date moved.
 function campaignCards() {
@@ -7278,6 +7255,21 @@ function campaignCards() {
     'Unbinned release': 'Planned data files that would let other physicists choose their own bins when they use the results.',
     'Missed-event test at 139.57 MeV': 'The detector misses some events. This tests how much the correction for them depends on the simulation used.',
   }
+  // The public page's opening line for each project, and up to three figures. The figures are fixed facts from the
+  // research records (events in the analysis, runs made, versions built), so they don't age between updates.
+  const PITCH = {
+    'Version 2 of the results': ["Trillions of neutrinos pass through you every second, and almost none ever hit anything. We measure what happens when one does. Version 2 is the corrected result.",
+      ['4.1 million', 'collisions recorded'], ['2,000', 'repeats of the analysis']],
+    'Estimator choice': ['Every detector blurs what it sees, and machine learning sharpens the picture. The agents build better versions of that method and try hard to break each one.',
+      ['4', 'new versions built'], ['200', 'runs to test one of them']],
+    'Note and version 1': ['Our first results, and the full story of how we got them.', ['4.1 million', 'collisions recorded'], ['12', 'data-taking periods']],
+    'Energy result': ['When a neutrino hits an atom, how much of its energy ends up where our detector can see it?', ['2,000', 'repeats of the analysis']],
+    'Proton multiplicity': ["A collision can knock protons loose. We're finding out if we can count them, which would give us something new to measure.",
+      ['483,000', 'simulated collisions checked']],
+    'Unbinned release': ['We plan to share the data behind our results, so any physicist can explore it their own way.', ['2,000', 'repeats of the analysis']],
+    'Missed-event test at 139.57 MeV': ['Some collisions slip past the detector. We tested how well we can correct for the ones it never saw.',
+      ['89', 'runs on a supercomputer'], ['67', 'changes to the simulation']],
+  }
   // Every lane shares one column width, so a longer lane means more steps.
   $('camps').style.setProperty('--cols', Math.max(1, ...campaigns.map((c) => c.steps.length)))
   $('camps').replaceChildren(
@@ -7326,7 +7318,7 @@ function campaignCards() {
       box.classList.toggle('on-map', !!agentMap && agentMap.crew === c.title)
       const who = el('div', null, 'crew')
       if (c.agents?.length) {
-        who.append(el('p', 'Agents: ' + c.agents.join(', ')), button('Replay their messages', () => {
+        who.append(el('p', owner ? 'Agents: ' + c.agents.join(', ') : c.agents.length + ' AI agents work on this'), button('Replay their messages', () => {
           light(true)
           agentMap.replay()
           if ($('pm').getBoundingClientRect().top < -80) $('pm').scrollIntoView({ behavior: still ? 'auto' : 'smooth' })
@@ -7339,12 +7331,24 @@ function campaignCards() {
         li.append(
           stepMark(s),
           el('span', s.label),
-          el('small', { done: 'Done ' + on, failed: 'Failed ' + on, running: 'In progress' + (on ? ', about ' + on : '') }[s.state] || (on ? 'About ' + on : '')),
+          el('small', { done: 'Done ' + on, failed: 'Failed ' + on, running: 'In progress' + (on && owner ? ', about ' + on : '') }[s.state] || (on ? 'About ' + on : '')),
         )
         // The empty circle of a step without a date has no words beside it.
         if (s.state === 'next' && !on) li.append(el('span', 'To do', 'unseen'))
-        if (s.note) li.append(el('span', s.note, 'why'))
+        if (owner && s.note) li.append(el('span', s.note, 'why'))
         list.append(li)
+      }
+      // Visitors get the idea, the figures and the steps. The status lines, notes and dates behind them are for the signed-in page.
+      const [pitch, ...figures] = (!owner && PITCH[c.name]) || [ABOUT[c.name]]
+      if (!owner) {
+        const facts = el('dl', null, 'facts')
+        facts.append(...figures.map(([n, what]) => {
+          const f = el('div')
+          f.append(el('dt', what), el('dd', n))
+          return f
+        }))
+        box.append(head, ...(pitch ? [el('p', pitch, 'about')] : [el('p', c.now, 'said')]), ...(figures.length ? [facts] : []), ...(c.agents?.length ? [who] : []), list)
+        return box
       }
       box.append(head, ...(ABOUT[c.name] ? [el('p', ABOUT[c.name], 'about')] : []), el('p', c.now, 'said'), ...(c.agents?.length ? [who] : []), list)
       for (const [k, v] of [['Waiting on', c.waits_on], ['Owner', c.owner], ['Original date', date(c.original_utc)], ['Why it moved', c.why_moved]])
