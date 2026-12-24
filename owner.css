@@ -95,3 +95,6 @@
 /* The blue line's key takes the place of the first row, so the key grows no taller over the map. */
 #map:not(.story) #legend.talking .k-now { display: none; }
 .story #legend .talk-key { display: none; }
+
+/* The big numbers are for visitors; the signed-in page keeps its own counts. */
+#figures{display:none!important}

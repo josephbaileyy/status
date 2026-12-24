@@ -1407,6 +1407,7 @@ function markTime() {
   mapMode()
   $('map').classList.toggle('past', !!past)
   $('pulse').classList.toggle('past', !!past)
+  $('figures').classList.toggle('past', !!past || mapState !== 'live')
   if (!chip) return
   chip.dataset.label ??= chip.textContent
   if (document.body.classList.contains('particles')) return markMode(chip)
@@ -1455,6 +1456,7 @@ function openMap(data) {
   const big = document.body.classList.contains('immersive')
   agentMap?.close()
   replay = recent = data
+  figures()
   const find = (name) => Object.keys(latest?.agents || {}).find((id) => label(id) === name)
   agentMap = particleMap($('pm'), data, {
     big,
@@ -1510,6 +1512,7 @@ async function renewMap() {
   const data = await json('replay').catch(() => null)
   if (!data || data.start + data.end <= replay.start + replay.end || !agentMap.idle()) return
   recent = data
+  figures()
   const next = agentMap.all ? await olderDays().catch(() => null) : (replay = data)
   if (next) agentMap.take(next)
 }
@@ -1523,6 +1526,7 @@ function changeView(active) {
   $('calendar').hidden = !inTimeline
   $('topics').hidden = !storyMode
   $('pulse').hidden = $('digest').hidden = active !== 'network'
+  figures()
   // Research shows each story as a short row of panels, not the lane map.
   if (owner) $('attention').hidden = active !== 'network'
   $('map').hidden = storyMode
@@ -1577,13 +1581,50 @@ function summary() {
   const parts = [
     live,
     ...(late ? [] : [el('span', 'Updated ' + ptClock(now.time) + ' Pacific', 'now')]),
-    el('span', count + '/' + Object.keys(now.agents).length + ' agents active', 'now count'),
+    // Visitors read the agent count in the big numbers above.
+    ...(owner ? [el('span', count + '/' + Object.keys(now.agents).length + ' agents active', 'now count')] : []),
     // Shown while the live map repeats the messages of the hour before the update.
     el('span', 'Moving lights: messages from the hour before', 'now lights-note'),
   ]
   $('pulse').replaceChildren(...parts)
+  figures()
   markTime()
   campaignCards()
+}
+// The big numbers visitors see first. Each is counted from the page's own data files, so it stays true by itself:
+// agents from the last check-in, messages from the 24 hours up to the last update of replay.json, code changes from
+// the commit archive. A number whose file is missing is left out, never guessed. ANALYZED is a settled fact.
+const ANALYZED = ['4.1 million', 'collisions analyzed']
+let codeChanges = null
+// Settled: the file has arrived or is known to be missing. Until then the number's place stays empty.
+const settled = { analyzed: true }
+function figures() {
+  const box = $('figures')
+  if (owner) return
+  const put = (key, value, label) => {
+    const tile = $('fig-' + key)
+    if (value) {
+      tile.querySelector('dd').textContent = value
+      tile.querySelector('dt').replaceChildren(...label)
+    }
+    tile.hidden = !value && settled[key]
+    tile.classList.toggle('wait', !value)
+  }
+  const n = (v) => (v > 0 ? v.toLocaleString('en-US') : null)
+  const now = latest
+  const all = now ? Object.keys(now.agents).length : 0
+  // "Now" needs a check-in from the last two hours. After that the count belongs to the last update.
+  const live = !!now && !offline && fresh(now.time)
+  const active = el('span', ', ')
+  if (now) active.append(el('b', running(now) + (live ? ' active now' : ' active at last update'), live ? 'on' : ''))
+  put('agents', n(all), ['AI agents', active])
+  let sent = 0
+  if (recent) for (const list of [recent.messages, recent.joseph || []]) for (const m of list) if (m[0] > recent.end - 86400) sent++
+  put('messages', n(sent), ['messages in 24 hours'])
+  put('analyzed', ANALYZED[0], [ANALYZED[1]])
+  const since = codeChanges && new Date(codeChanges.since)
+  put('changes', n(codeChanges?.total), since ? ['code changes since ' + since.toLocaleString('en-US', { month: 'long', timeZone: 'UTC', ...(since.getUTCFullYear() === new Date().getUTCFullYear() ? {} : { year: 'numeric' }) })] : [])
+  box.hidden = storyMode || inTimeline
 }
 // Joseph's own steps start with his name ("Joseph chooses the estimator"); they are drawn in gold.
 const isJosephs = (s) => /^Joseph\b/.test(s.label)
@@ -1712,10 +1753,10 @@ function campaignCards() {
   // research records (events in the analysis, runs made, versions built), so they don't age between updates.
   const PITCH = {
     'Version 2 of the results': ["Trillions of neutrinos pass through you every second, and almost none ever hit anything. We measure what happens when one does. Version 2 is the corrected result.",
-      ['4.1 million', 'collisions analyzed'], ['2,000', 'repeats of the analysis']],
+      ANALYZED, ['2,000', 'repeats of the analysis']],
     'Estimator choice': ['Every detector blurs what it sees, and machine learning sharpens the picture. The agents build better versions of that method and try hard to break each one.',
       ['4', 'new versions built'], ['200', 'runs to test one of them']],
-    'Note and version 1': ['Our first results, and the full story of how we got them.', ['4.1 million', 'collisions analyzed'], ['12', 'data-taking periods']],
+    'Note and version 1': ['Our first results, and the full story of how we got them.', ANALYZED, ['12', 'data-taking periods']],
     'Energy result': ['When a neutrino hits an atom, how much of its energy ends up where our detector can see it?', ['2,000', 'repeats of the analysis']],
     'Proton multiplicity': ["A collision can knock protons loose. We're finding out if we can count them, which would give us something new to measure.",
       ['483,000', 'simulated collisions checked']],
@@ -1828,8 +1869,12 @@ function commitStrip(rows, daily) {
   const most = Math.max(...count.values())
   const marked = new Set()
   for (const c of chapters) for (const e of c.events) if (e.date) marked.add(e.date)
-  $('stripTotal').textContent =
-    (daily?.total ?? rows.length).toLocaleString('en-US') + ' code changes since ' + day(keys[0])
+  codeChanges = { total: daily?.total ?? rows.length, since: keys[0] }
+  figures()
+  // Visitors see the total in the big numbers, so the chart's title says only what it shows.
+  $('stripTotal').textContent = owner
+    ? codeChanges.total.toLocaleString('en-US') + ' code changes since ' + day(keys[0])
+    : 'Code changes, day by day'
   let chosen
   const pick = (k, b) => {
     chosen?.setAttribute('aria-pressed', 'false')
@@ -2668,6 +2713,8 @@ async function load() {
   } catch (err) {
     console.warn('Showing the old map: ' + err.message)
     agentMap = null
+    settled.messages = true
+    figures()
   }
   mapMode()
   if (early) {
@@ -2685,6 +2732,8 @@ async function load() {
   for (const f of frames) for (const id of Object.keys(f.agents || {})) ensureRole(id)
   if (archive?.rows?.length) commitStrip(archive.rows)
   else if (snapshots?.daily) commitStrip([], snapshots.daily)
+  settled.agents = settled.changes = true
+  figures()
   if (snapshots) {
     const missing = []
     if (!snapshots.daily) { $('strip').hidden = true; missing.push('code changes') }
