@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-24T14:44:53Z",
+ "heartbeat_utc": "2026-12-24T15:23:23Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -93,9 +93,9 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 2,
+    "busy": 1,
     "memory": 10,
-    "flow": 3
+    "flow": 1
    }
   },
   {
@@ -130,9 +130,9 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 3,
+    "busy": 1,
     "memory": 6,
-    "flow": 3
+    "flow": 2
    }
   },
   {
@@ -160,8 +160,8 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 2,
-    "memory": 4,
+    "busy": 1,
+    "memory": 5,
     "flow": 1
    }
   },
@@ -175,9 +175,9 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 2,
-    "memory": 9,
-    "flow": 2
+    "busy": 1,
+    "memory": 10,
+    "flow": 1
    }
   },
   {
@@ -199,9 +199,9 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 2,
-    "memory": 7,
-    "flow": 2
+    "busy": 3,
+    "memory": 6,
+    "flow": 3
    }
   },
   {
@@ -274,7 +274,7 @@
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 6,
     "flow": 1
    }
@@ -313,9 +313,9 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 5,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -363,8 +363,8 @@
    "doing": "",
    "plain": "Check the note's numbers and citations",
    "activity": {
-    "busy": 3,
-    "memory": 8,
+    "busy": 2,
+    "memory": 10,
     "flow": 2
    }
   },
@@ -380,7 +380,7 @@
    "activity": {
     "busy": 0,
     "memory": 9,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -395,9 +395,9 @@
    "plain_name": "Test builder",
    "plain_role": "Writes the code for a test of the result's error bars.",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 2,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -425,7 +425,7 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 0,
+    "busy": 2,
     "memory": 4,
     "flow": 1
    }
@@ -491,7 +491,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "ops-director",
-   "state": "running",
+   "state": "paused",
    "area": "tools for outside helpers",
    "doing": "",
    "plain": "Connect helpers to the team",
@@ -515,9 +515,9 @@
    "plain_name": "Method planner",
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 4,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -533,7 +533,7 @@
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
     "busy": 2,
-    "memory": 5,
+    "memory": 8,
     "flow": 1
    }
   },
