@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-24T13:52:16Z",
+ "heartbeat_utc": "2026-12-24T13:54:09Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -130,7 +130,7 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 3,
+    "busy": 2,
     "memory": 9,
     "flow": 3
    }
@@ -176,7 +176,7 @@
    "plain": "Package a physics-model probe",
    "activity": {
     "busy": 4,
-    "memory": 7,
+    "memory": 8,
     "flow": 4
    }
   },
@@ -363,9 +363,9 @@
    "doing": "",
    "plain": "Check the note's numbers and citations",
    "activity": {
-    "busy": 0,
+    "busy": 1,
     "memory": 3,
-    "flow": 0
+    "flow": 1
    }
   },
   {
