@@ -310,7 +310,7 @@ function position(id) {
 // Who an agent is shows through its icon, size and label (roles[id][5] is kept
 // as reference but no longer drawn).
 const colors = (id) =>
-  roles[id]?.[4] === 'human' ? '#ffdc68' : idle(id) ? '#8a96a3' : '#3dd6a3'
+  roles[id]?.[4] === 'human' ? '#f4d875' : idle(id) ? '#8a96a3' : '#3dd6a3'
 let frames = [],
   current,
   selected = 'compute-director',
@@ -1371,7 +1371,7 @@ let inTimeline = false,
 const hue = (name) =>
   chapter.people.includes(name)
     ? /joseph/i.test(name)
-      ? '#ffdc68'
+      ? '#f4d875'
       : '#9cacbf'
     : '#91c5ff'
 const date = (n) =>
