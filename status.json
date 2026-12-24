@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-24T06:27:43Z",
+ "heartbeat_utc": "2026-12-24T06:30:22Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -116,8 +116,8 @@
    ],
    "activity": {
     "busy": 2,
-    "memory": 8,
-    "flow": 2
+    "memory": 9,
+    "flow": 3
    }
   },
   {
@@ -161,8 +161,8 @@
    "plain": "Prepare supercomputer safety checks",
    "activity": {
     "busy": 3,
-    "memory": 5,
-    "flow": 3
+    "memory": 6,
+    "flow": 4
    }
   },
   {
@@ -499,7 +499,7 @@
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
     "busy": 5,
-    "memory": 8,
+    "memory": 9,
     "flow": 4
    }
   },
@@ -533,7 +533,7 @@
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
     "busy": 4,
-    "memory": 5,
+    "memory": 6,
     "flow": 3
    }
   },
