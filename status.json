@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-24T14:37:38Z",
+ "heartbeat_utc": "2026-12-24T14:44:53Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -95,7 +95,7 @@
    "activity": {
     "busy": 2,
     "memory": 10,
-    "flow": 2
+    "flow": 3
    }
   },
   {
@@ -131,7 +131,7 @@
    "plain": "Keep the analysis note up to date",
    "activity": {
     "busy": 3,
-    "memory": 5,
+    "memory": 6,
     "flow": 3
    }
   },
@@ -145,9 +145,9 @@
    "doing": "",
    "plain": "List what is ready to merge",
    "activity": {
-    "busy": 0,
-    "memory": 2,
-    "flow": 0
+    "busy": 2,
+    "memory": 3,
+    "flow": 1
    }
   },
   {
@@ -364,7 +364,7 @@
    "plain": "Check the note's numbers and citations",
    "activity": {
     "busy": 3,
-    "memory": 7,
+    "memory": 8,
     "flow": 2
    }
   },
@@ -716,7 +716,7 @@
    "now": "The third and fourth fixes were tested and didn't pass; the second was already out. The first is still waiting for supercomputer time, to repeat its full test. Quick tests of three more ideas are being prepared.",
    "waits_on": "Supercomputer time for the restarted test of the first fix.",
    "original_utc": "2026-12-11",
-   "end_utc": "2027-01-05T18:00Z",
+   "end_utc": "2027-01-07T18:00Z",
    "why_moved": "No candidate had been tested by the first date. If the first fix passes, the choice could come in late December; that estimate was made before the test failed.",
    "steps": [
     {
@@ -780,16 +780,16 @@
      "note": "Neither passed. The fourth was recalculated by a second program, with the same answer"
     },
     {
-     "label": "Joseph chooses the estimator",
-     "state": "next",
-     "on_utc": "2027-01-05T18:00Z",
-     "note": ""
-    },
-    {
      "label": "Try three more ideas in quick tests",
      "state": "running",
      "on_utc": "2027-01-06T18:00Z",
      "note": "A neural network, an averaged start, more detector information. Rules 27 Dec, results 3 Jan"
+    },
+    {
+     "label": "Joseph chooses the estimator",
+     "state": "next",
+     "on_utc": "2027-01-07T18:00Z",
+     "note": "A day after the rules and prices for the ideas that survive the quick tests"
     }
    ],
    "agents": [
@@ -1116,8 +1116,8 @@
     {
      "label": "A helper for the director starts merging approved work",
      "state": "next",
-     "on_utc": "2026-12-24T18:00Z",
-     "note": "Open since 22 Dec. So far it prepares work; it doesn't merge yet"
+     "on_utc": "2027-01-04T18:00Z",
+     "note": "The director decides then whether it may. So far it prepares work and doesn't merge"
     },
     {
      "label": "First assistant runs several jobs at once",
