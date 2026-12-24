@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-24T10:29:10Z",
+ "heartbeat_utc": "2026-12-24T10:47:03Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -94,7 +94,7 @@
    ],
    "activity": {
     "busy": 1,
-    "memory": 7,
+    "memory": 8,
     "flow": 1
    }
   },
@@ -115,9 +115,9 @@
     "Write a plan for running the agents"
    ],
    "activity": {
-    "busy": 1,
-    "memory": 9,
-    "flow": 1
+    "busy": 2,
+    "memory": 3,
+    "flow": 2
    }
   },
   {
@@ -130,9 +130,9 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 0,
-    "memory": 5,
-    "flow": 0
+    "busy": 2,
+    "memory": 6,
+    "flow": 1
    }
   },
   {
@@ -160,9 +160,9 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 2,
-    "memory": 3,
-    "flow": 1
+    "busy": 3,
+    "memory": 8,
+    "flow": 3
    }
   },
   {
@@ -298,8 +298,8 @@
    "doing": "",
    "plain": "Test a new checking script",
    "activity": {
-    "busy": 2,
-    "memory": 8,
+    "busy": 1,
+    "memory": 9,
     "flow": 1
    }
   },
@@ -323,16 +323,16 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "paused",
+   "state": "running",
    "area": "candidate estimators",
    "doing": "",
    "plain": "Prepare three new candidate methods",
    "plain_name": "Estimator builder",
    "plain_role": "Reviews and prepares three candidate methods for the next choice.",
    "activity": {
-    "busy": 0,
+    "busy": 3,
     "memory": 7,
-    "flow": 0
+    "flow": 1
    }
   },
   {
@@ -378,8 +378,8 @@
    "doing": "",
    "plain": "Run supercomputer jobs and read results",
    "activity": {
-    "busy": 2,
-    "memory": 3,
+    "busy": 1,
+    "memory": 2,
     "flow": 1
    }
   },
@@ -499,8 +499,8 @@
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
     "busy": 3,
-    "memory": 6,
-    "flow": 2
+    "memory": 9,
+    "flow": 3
    }
   },
   {
@@ -696,7 +696,7 @@
   {
    "name": "Estimator choice",
    "owner": "Director; the choice is Joseph's",
-   "now": "The full test of the first fix is starting again: the cause of the last stop was found and fixed on 24 Dec. The second fix is out: none of its nine settings passed. The main runs of the third and fourth fixes wait for supercomputer time.",
+   "now": "The full test of the first fix is running again since 24 Dec: the cause of the last stop was found and fixed. The second fix is out: none of its nine settings passed. The main runs of the third and fourth fixes wait for supercomputer time.",
    "waits_on": "The restarted test. The plan for testing the third fix is due on 27 Dec, the one for the fourth on 3 Jan.",
    "original_utc": "2026-12-11",
    "end_utc": "2027-01-05T18:00Z",
