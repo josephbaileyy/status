@@ -1186,7 +1186,7 @@ async function refresh() {
         (c) => c && typeof c.name === 'string' && typeof c.now === 'string' && Array.isArray(c.steps),
       )
     if (!owner) campaigns = campaigns.filter(c => !ownerCampaigns.has(c.name))
-    campaigns = campaigns.map((c) => ({ ...c, title: campaignTitle(c), steps: inOrder(c.steps) }))
+    campaigns = campaigns.map(inWords).map((c) => ({ ...c, title: campaignTitle(c), steps: inOrder(c.steps) }))
     const agents = {}, readings = new Map()
     // Visitors see only an agent's plain to-dos (done, now, next), written for someone who
     // knows AI only from chatbots. An agent without them shows just its role, never the working notes.
@@ -1594,6 +1594,77 @@ const TITLES = {
   'Missed-event test at 139.57 MeV': 'Collisions the detector misses',
 }
 const campaignTitle = (c) => (owner ? c.name : plain(c.plain) || TITLES[c.name] || c.name)
+// Plain words for steps, notes and lines written before the README asked for them. Each entry matches the
+// whole text, so a line the agents change shows as they wrote it, never an old translation of it.
+const WORDS = new Map(Object.entries({
+  // Version 2 of the results
+  'Systematic variations, main set': 'Repeat the analysis with changed assumptions',
+  'Acceptance checks on the finished sets': 'Check the finished runs',
+  'Statistical replicas': 'Measure the effect of chance with 2,000 repeats',
+  'Detector response set': 'Test how much detector errors could matter',
+  'Rerun of the running-period set': 'Redo the runs that compare data-taking periods',
+  'All 30 replicas remade and checked': 'All 30 repeats redone and checked',
+  'Assemble the results and merge them': 'Put the results together',
+  'Text of the write-up': 'Write up the results',
+  'Merged': "In the project's shared files",
+  'Follow-up figures, last checks and finished text on main': 'Finish the figures, checks and text',
+  'Version 2 ready for release: text, files and checks': 'Get version 2 ready to release',
+  'Release of version 2': 'Release version 2',
+  // Estimator choice
+  'The current estimator fails the stability limits, as expected': "Today's method fails the test, as expected",
+  'Stability test of the first fix': 'Test if the first fix gives steady results',
+  'Out of memory; 32 of 32 jobs on the other four machines finished':
+    'One computer ran out of memory. All 32 jobs on the other four finished',
+  'Trial run with the new job layout': 'Try a new way to split up the work',
+  'Stability test, second try': 'Test the first fix again',
+  'Pass or fail for the first fix': 'See if the first fix passed',
+  'Trial on real data, if it passes': 'If it passes, try it on real data',
+  'Test of the second fix': 'Test the second fix',
+  'None of nine settings passed. Two more candidates follow': 'None of its nine settings passed. Two more fixes follow',
+  'Code for the third and fourth candidates': 'Write the code for the third and fourth fixes',
+  'Written by an outside assistant; the agent that asked for it read, tested and corrected it':
+    'Written by an outside AI assistant. The agent that asked for it tested and corrected it',
+  'Trial runs of the third and fourth candidates': 'Do short trials of the third and fourth fixes',
+  "Both ended normally. The third candidate's main run is being prepared": 'Both finished normally',
+  'Joseph chooses the estimator': 'Joseph chooses the method',
+  'No candidate had been tested by the first date. If the first fix passes, the choice could come in late December; that estimate was made before the test failed.':
+    'No fix had been tested by the first date. If the first fix passes, the choice could come in late December; that estimate was made before the test failed.',
+  // Note and version 1
+  'Sign-offs and funding text': 'Get sign-offs and add the funding statement',
+  'Joseph publishes the data record and posts the write-up': 'Joseph publishes the data and the write-up',
+  'Clean-up of the write-up after the release': 'Tidy the write-up after the release',
+  // Proton multiplicity
+  'Build the data-check code': 'Write a program to check the data',
+  'Fix the matching of events and review it': 'Fix how the program matches events',
+  'Full run, if the first test passes': 'If the first test passes, do the full run',
+  // Unbinned release
+  'Version 2 is planned to come with event weights for its five-observable result, so other physicists can choose their own bins. The spread between physics models will be given in bins. The replicas and both smaller sets are made and checked.':
+    'Version 2 is planned to come with data files that let other physicists group the results in their own way. The spread between physics models will come in fixed groups only. All the repeat runs are made and checked.',
+  'Write up the ways to release it': 'List the ways to release the files',
+  'Make the 2,000 statistical replicas': 'Measure the effect of chance with 2,000 repeats',
+  'Redo the running-period set': 'Redo the runs that compare data-taking periods',
+  'Make the detector-response set': 'Test how much detector errors could matter',
+  'Check every set': 'Check all the results once more',
+  'Copy the files to safe storage and verify the copies': 'Copy the files to safe storage and check them',
+  // Missed-event test
+  'Write the plan and the rules for reading it': 'Write the plan and how to judge the result',
+  'The rules were fixed before any result exists': 'The rules were set before there was any result',
+  'First run: a short trial at NERSC': 'Do a short trial on the supercomputer',
+  'All 8 parts passed their checks; 0.21 node-hours': 'All 8 parts passed their checks',
+  'Main run: the other 81 parts': 'Run the other 81 parts',
+  'Second part: the uncertainties': 'Second part: 67 changes to the simulation',
+  'Logs checked': 'Run records checked',
+  'Result': 'Read the result',
+  "Read by the fixed rules; part of version 2's text": "Judged by the rules set beforehand. It's in version 2's text",
+}))
+const say = (text) => (owner ? text : WORDS.get(text) ?? text)
+const inWords = (c) => ({
+  ...c,
+  now: say(c.now),
+  waits_on: say(c.waits_on),
+  why_moved: say(c.why_moved),
+  steps: c.steps.map((s) => ({ ...s, label: say(s.label), note: say(s.note) })),
+})
 // One lane per campaign: its steps in order, evenly spaced because most have no date. On tap, the
 // steps by name, what it waits on and why its date moved.
 function campaignCards() {
