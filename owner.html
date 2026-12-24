@@ -3532,6 +3532,17 @@ h1{font-weight:550}nav button{font-weight:500}.camp summary b{font-weight:600}
 #pm .p-key .k-one{order:-2}#pm .p-key .k-light{order:-1}
 #pm .p-key span:nth-child(3),#pm .p-key span:nth-child(4){display:none}
 @media(max-width:660px){#pm .p-key{column-gap:12px}#pm .p-key span:nth-child(1),#pm .p-key span:nth-child(2){display:none}}
+/* Phones: what a thumb presses is at least 44px tall, though it looks the same size. */
+@media(max-width:660px){
+nav button,#signin,#help,#dayinfo a,#dayinfo button{position:relative}
+nav button::after,#signin::after,#help::after,#dayinfo a::after,#dayinfo button::after{content:"";position:absolute;inset:-5px 0}
+nav button::after{inset:0 -8px}
+#dayinfo a::after,#dayinfo button::after{inset:-12px -3px}
+#dayinfo{line-height:1.9}
+#topics button{min-height:44px}
+}
+/* Back on Now, the last story's Next button leaves with the story. */
+#storyRecord[hidden]{display:none}
 
 /* Owner-only additions inherit the public dashboard's palette and layout. */
 .owner-locked > :not(header), .owner-locked header > :not(#lock) { display: none !important; }
@@ -4950,8 +4961,9 @@ function draw(snap=true,keep=false){if(!sw)return;busy=fit(snap);if(!keep)kept=n
  g.textAlign='center';g.textBaseline='middle';for(const{i,u,v,x,y,r,w,h,lead,nm}of labels){const nx=Math.max(u-w,Math.min(u+w,x)),ny=Math.max(v-h,Math.min(v+h,y)),d=Math.hypot(nx-x,ny-y);
   if(d>r+9){g.globalAlpha=.4;g.lineWidth=1;g.strokeStyle=i===JO?'#fedd4d':'#9fb0c3';g.beginPath();g.moveTo(x+(nx-x)/d*(r+1),y+(ny-y)/d*(r+1));g.lineTo(nx,ny);g.stroke()}
   g.globalAlpha=i===JO&&(crew||pick!=null&&pick!==JO&&!near.has(JO))?.4:1;g.font=lead?LEAD():REST();g.shadowColor='rgba(0,0,0,.55)';g.shadowBlur=2*DPR;g.shadowOffsetY=DPR;g.fillStyle=i===JO?'#fedd4d':lead||hover===i||pick===i?'#e4eaf2':'#a9b8c9';g.fillText(nm,Math.round((u-w)*DPR)/DPR+w,Math.round(v*DPR)/DPR);g.shadowColor='transparent';g.shadowBlur=g.shadowOffsetY=0}
- last_={X,R,E,J,jr};g.globalAlpha=1;if(hold){g=cg;kept={X,R,E,z,hits};again()}/* one clock at a time: the page's update time when live, the moment shown and how long ago it was in a replay */
- const w=$('when'),live=mode==='live',ago=Math.max(0,Math.round((Date.now()/1000-D.start-T)/60));w.firstChild.textContent=live?word:pt(T,{...(old(T)?{month:'short',day:'numeric'}:{}),hour:'numeric',...(old(T)&&speed>600&&playing?{}:{minute:'2-digit'}),...(speed===1&&!old(T)?{second:'2-digit'}:{})});w.lastChild.textContent=live?pt(T,{weekday:'short',day:'numeric',month:'short'}):ago>2879?Math.floor(ago/1440)+' days ago':(ago>59?Math.floor(ago/60)+' h ':'')+ago%60+' min ago';mark();mini()}
+ last_={X,R,E,J,jr};g.globalAlpha=1;if(hold){g=cg;kept={X,R,E,z,hits};again()}clock()}
+/* one clock at a time: the page's update time when live, the moment shown and how long ago it was in a replay */
+function clock(){const w=$('when'),live=mode==='live',ago=Math.max(0,Math.round((Date.now()/1000-D.start-T)/60));w.firstChild.textContent=live?word:pt(T,{...(old(T)?{month:'short',day:'numeric'}:{}),hour:'numeric',...(old(T)&&speed>600&&playing?{}:{minute:'2-digit'}),...(speed===1&&!old(T)?{second:'2-digit'}:{})});w.lastChild.textContent=live?pt(T,{weekday:'short',day:'numeric',month:'short'}):ago>2879?Math.floor(ago/1440)+' days ago':(ago>59?Math.floor(ago/60)+' h ':'')+ago%60+' min ago';mark();mini()}
 function fly(X,R,E,z,lit){
  /* messages: leave the sender's edge, speed up, and shrink into the receiver's edge */
  /* from one hour per second on, single messages would only flicker: lines and light show the activity */
@@ -4987,7 +4999,7 @@ function mark(){const w=l.clientWidth,x=X(T,w),in_=T>=V[0]-1&&T<=V[1]+1,e=Math.m
 const press=(box,list,set)=>{for(const[v,t]of list){const b=document.createElement('button');b.textContent=t;b.dataset.v=v;b.onclick=()=>{set(v);ui();draw()};$(box).append(b)}};
 press('names',[[0,'Directors'],[1,'Everyone']],v=>names=v);press('lights',[[1,'On'],[0,'Off']],v=>moving=!!v);
 const svg=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg>`;let key='',was=null;const fill=(s,list,v)=>{const k=list.join('|');if(s.dataset.k!==k){s.dataset.k=k;s.replaceChildren(...list.map(([v,t])=>new Option(t,v)))}s.value=v};
-function ui(){for(const e of $('names').children)e.setAttribute('aria-pressed',e.dataset.v===String(names));for(const e of $('lights').children)e.setAttribute('aria-pressed',(e.dataset.v==='1')===moving);host.lights?.(lights());list();{const[a,b]=fits(),s=span(),v=all&&s>=END-60?'all':(SPANS.find(r=>Math.abs(r[0]-s)<r[0]*.02)||['x'])[0];fill($('speed'),RATES.filter(r=>r[0]>=a&&r[0]<=b||r[0]===speed),speed);fill($('span'),v==='x'?[...SPANS,['x',s<2*DAY?Math.round(s/3600)+'h':Math.round(s/DAY)+'d']]:SPANS,v);const t=trouble||(host.partial&&V[0]<host.partial-D.start-3600?'Records before '+pt(host.partial-D.start,{month:'short',day:'numeric'})+' are probably incomplete':'');$('part').hidden=!t;$('part').textContent=t}if(was!==playing){was=playing;$('play').innerHTML=playing?svg('M9 6v12m6-12v12'):svg('M8 5v14l11-7z').replace('fill="none"','fill="currentColor"');$('play').setAttribute('aria-label',playing?'Pause':'Play')}const m=playing?'Replay · '+(RATES.find(r=>r[0]===speed)||[0,0,speed+'×'])[2]:T>=END?'live':'Replay paused';if(m!==mode){host.mode(mode=m);root.classList.toggle('is-live',m==='live')}$('latest').textContent=m==='live'?word:word==='Live'?'Go live':'Latest';$('crew').hidden=!crew;$('key').hidden=!!crew;if(crew)$('crew').querySelector('span').textContent=crew.name+': '+crew.on.size+' agents';panel()}
+function ui(){for(const e of $('names').children)e.setAttribute('aria-pressed',e.dataset.v===String(names));for(const e of $('lights').children)e.setAttribute('aria-pressed',(e.dataset.v==='1')===moving);host.lights?.(lights());list();{const[a,b]=fits(),s=span(),v=all&&s>=END-60?'all':(SPANS.find(r=>Math.abs(r[0]-s)<r[0]*.02)||['x'])[0];fill($('speed'),RATES.filter(r=>r[0]>=a&&r[0]<=b||r[0]===speed),speed);fill($('span'),v==='x'?[...SPANS,['x',s<2*DAY?Math.round(s/3600)+'h':Math.round(s/DAY)+'d']]:SPANS,v);const t=trouble||(host.partial&&V[0]<host.partial-D.start-3600?'Records before '+pt(host.partial-D.start,{month:'short',day:'numeric'})+' are probably incomplete':'');$('part').hidden=!t;$('part').textContent=t}if(was!==playing){was=playing;$('play').innerHTML=playing?svg('M9 6v12m6-12v12'):svg('M8 5v14l11-7z').replace('fill="none"','fill="currentColor"');$('play').setAttribute('aria-label',playing?'Pause':'Play')}const m=playing?'Replay · '+(RATES.find(r=>r[0]===speed)||[0,0,speed+'×'])[2]:T>=END?'live':'Replay paused';if(m!==mode){host.mode(mode=m);root.classList.toggle('is-live',m==='live');/* the first picture is drawn before the map knows it is live */if(last_)clock()}$('latest').textContent=m==='live'?word:word==='Live'?'Go live':'Latest';$('crew').hidden=!crew;$('key').hidden=!!crew;if(crew)$('crew').querySelector('span').textContent=crew.name+': '+crew.on.size+' agents';panel()}
 const el=(p,tag,t,cl)=>{const e=document.createElement(tag);if(t!=null)e.textContent=t;if(cl)e.className=cl;p.append(e);return e};
 let dyn=null;
 /* The circles are a drawing, so each has a button of the same name for the keyboard and for screen readers: one Tab stop, arrow keys between agents, Enter for details. */
@@ -6705,16 +6717,31 @@ function updateBars(index) {
   }
   $('bars').replaceChildren(...bars)
 }
+// Going to another view or story adds a step to the browser's history, so Back returns to the one before.
+// Everything else (a newer check-in, a step inside a story) keeps the same place.
+let visiting = false
+function visit(open) {
+  history.replaceState({ y: scrollY }, '', location.href)
+  visiting = true
+  open()
+  visiting = false
+}
+// Back and forward: the view as it was, at the height the reader left it.
+function returned() {
+  const y = history.state?.y
+  route()
+  if (y != null) scrollTo(0, y)
+}
+function address(url) {
+  const moved = new URL(url, location.href).href !== location.href
+  history[visiting && moved ? 'pushState' : 'replaceState'](null, '', url)
+}
 function show(index) {
   if (storyMode || inTimeline) return
   current = frames[index]
   if (current.tasks) $('legend').classList.remove('measured')
   const slider = $('range')
-  history.replaceState(
-    null,
-    '',
-    current.rev && current !== latest ? '#check-' + current.rev : location.pathname,
-  )
+  address(current.rev && current !== latest ? '#check-' + current.rev : location.pathname)
   slider.max = frames.length - 1
   slider.value = index
   slider.setAttribute('aria-valuetext', time(current))
@@ -7584,14 +7611,40 @@ function commitStrip(rows, daily) {
           $('map').scrollIntoView({ block: 'start' })
         }),
       )
+    // A story goes by its own name, once, however many of its steps fall on this day. It opens at its
+    // top: on a phone the chart sits at the end of the page, and the story would open at its end too.
     for (const c of chapters)
-      for (const e of c.events)
-        if (e.date === k)
-          info.append(' · ', button(e.title, () => openStory(e.id)))
+      if (c.events.some((e) => e.date === k))
+        info.append(
+          ' · ',
+          button(c.title, () => {
+            visit(() => openStory(c.events[0].id))
+            scrollTo(0, 0)
+          }),
+        )
+  }
+  // On a phone a day is about a pixel wide, so a tap beside a story's day picks that day.
+  // Dragging along the chart still reaches every day.
+  const REACH = 10
+  let finger = false
+  const near = (x) => {
+    const r = strip.getBoundingClientRect(),
+      away = (i) => Math.abs(r.left + ((i + 0.5) * r.width) / days.length - x)
+    return days
+      .flatMap((k, i) => (marked.has(k) && away(i) <= REACH ? [i] : []))
+      .sort((a, b) => away(a) - away(b))[0]
   }
   const bars = days.map((k) => {
     const n = count.get(k) || 0
-    const b = button(null, () => pick(k, b), marked.has(k) ? 'marked' : '')
+    const b = button(
+      null,
+      (e) => {
+        const i = finger ? near(e.clientX) : undefined
+        if (i == null) pick(k, b)
+        else pick(days[i], bars[i])
+      },
+      marked.has(k) ? 'marked' : '',
+    )
     b.style.setProperty('--h', n ? 8 + (92 * Math.log1p(n)) / Math.log1p(most) + '%' : '0%')
     b.setAttribute(
       'aria-label',
@@ -7612,6 +7665,9 @@ function commitStrip(rows, daily) {
     const k = Math.min(bars.length - 1, Math.max(0, j))
     pick(days[k], bars[k])
     bars[k].focus()
+  }
+  strip.onpointerdown = (e) => {
+    finger = e.pointerType !== 'mouse'
   }
   strip.onpointermove = (e) => {
     if (e.pointerType !== 'mouse' && !e.buttons) return
@@ -7755,7 +7811,7 @@ function strips(c) {
     const b = el('button', (last ? 'Start again: ' : 'Next: ') + next.title + place + ' →', 'next')
     b.type = 'button'
     b.onclick = () => {
-      openStory(next.events[0].id)
+      visit(() => openStory(next.events[0].id))
       scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
     }
     line.append(b)
@@ -7840,7 +7896,7 @@ function scene(i) {
   moment = i
   const n = chapter.events[i],
     count = chapter.events.length
-  history.replaceState(null, '', '#' + n.id)
+  address('#' + n.id)
   $('stamp').replaceChildren(el('b', chapter.title), date(n))
   $('totals').textContent = 'Step ' + (i + 1) + ' of ' + count
   $('bars').replaceChildren(
@@ -8366,8 +8422,8 @@ async function load() {
       const lead = chapters.findIndex((c) => c.events.some((e) => e.id === 'twofixes'))
       if (lead > 0) chapters.unshift(...chapters.splice(lead, 1))
       for (const c of chapters)
-        $('topics').append(button(c.title, () => openStory(c.events[0].id)))
-      $('stories').onclick = () => openStory(chapter?.events[moment].id)
+        $('topics').append(button(c.title, () => visit(() => openStory(c.events[0].id))))
+      $('stories').onclick = () => visit(() => openStory(chapter?.events[moment].id))
       if (storyMode && chapters.some((c) => c.events.some((n) => n.id === hash))) {
         openStory(hash)
         opened = true
@@ -8415,14 +8471,14 @@ async function load() {
   }
   if (archive) timeline.init(archive, frames, chapters)
   else $('timeline').disabled = true
-  $('network').onclick = () => sessions()
+  $('network').onclick = () => visit(() => sessions())
   $('timeline').onclick = () => timeline.open()
   // The early check-in is folded into the full history by refreshing again.
   latest = null
   if (early && current && !storyMode && !inTimeline) {
     current = null
     await refresh()
-    window.onhashchange = route
+    window.onhashchange = returned
   } else if (!archive) {
     if (opened) fit()
     else if (chapters.length) openStory()
@@ -8431,7 +8487,7 @@ async function load() {
   } else {
     // A step opened early stays as the visitor left it.
     if (!opened) route()
-    window.onhashchange = route
+    window.onhashchange = returned
     await refresh()
   }
   document.body.classList.remove('booting')
