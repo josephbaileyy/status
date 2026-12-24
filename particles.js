@@ -61,7 +61,8 @@ const arc=(x,y,r)=>{g.beginPath();g.arc(x,y,r,0,7)};
 function glyph(k,x,y,s,col,w=1.5){g.save();g.translate(x-s/2,y-s/2);g.scale(s/24,s/24);g.lineWidth=w*24/s;g.lineCap=g.lineJoin='round';g.strokeStyle=col;g.stroke(PATHS[k]);g.restore()}
 const LEAD=()=>(sw>660?'500 13.5px ':'500 12.5px ')+FONT,REST=()=>(sw>660?'400 12px ':'400 11.5px ')+FONT;
 /* the brightest things are the messages on their way, then active centers, icons and names, edges, recent lines, light, grid */
-let LIGHT=.8;let busy=false;const web=document.createElement('canvas'),wx=web.getContext('2d'),spots=new Map(),lamp=document.createElement('canvas'),lx=lamp.getContext('2d');
+let LIGHT=.8;const inner=(rgb,x,y,r,lum,a)=>{const q=g.createRadialGradient(x,y,0,x,y,r),w=.5+.12*lum;for(let i=0;i<=8;i++){const u=i/8;q.addColorStop(u,rgba(white(rgb,.92*Math.pow(lum,1.3)*Math.exp(-((u/.36)**2))),Math.min(1,.22*(1-.6*u*u)+.95*Math.pow(lum,.8)*Math.exp(-((u/w)**2)))*a))}g.fillStyle=q;g.fill()};
+let busy=false;const web=document.createElement('canvas'),wx=web.getContext('2d'),spots=new Map(),lamp=document.createElement('canvas'),lx=lamp.getContext('2d');
 /* takes light away around every name, softly */
 function clear(x,a){for(const n of labels){const rw=n.w+16,rh=n.h+11;x.globalAlpha=a;for(const f of[.35,.7,1])x.drawImage(pill,n.u-rw*f-(1-f)*n.w,n.v-rh,2*(rw*f+(1-f)*n.w),2*rh)}x.globalAlpha=1}
 const pill=(()=>{const s=document.createElement('canvas');s.width=128;s.height=48;const x=s.getContext('2d');x.filter='blur(7px)';x.fillStyle='#000';x.beginPath();x.roundRect(14,11,100,26,13);x.fill();return s})();
@@ -100,10 +101,13 @@ function draw(snap=true){if(!sw)return;busy=fit(snap);const o=now(),n=o.length/(
   if(hub)halo(rgb,x,y,r*2.1,(.35+.6*lum)*LIGHT*k*al);
   /* inside, a circle is darker than the space around it and still lets the lines show through */
   g.globalCompositeOperation='source-over';g.fillStyle=`rgba(8,13,21,${(hub?.66:.5)*al*(.25+.75*aw)})`;arc(x,y,r);g.fill();
-  const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,rgba(rgb,(.07+(hub?.03:.36)*lum)*k*al));q.addColorStop(.6,rgba(rgb,(.06+(hub?.05:.11)*lum)*k*al));q.addColorStop(1,rgba(rgb,(.13+.12*lum)*k*al));g.fillStyle=q;g.fill();
+  if(hub){const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,rgba(rgb,(.07+.03*lum)*k*al));q.addColorStop(.6,rgba(rgb,(.06+.05*lum)*k*al));q.addColorStop(1,rgba(rgb,(.13+.12*lum)*k*al));g.fillStyle=q;g.fill()}
+  /* the state of an agent is its inner light: none when paused, a tint when idle, a soft core at work, nearly white when very busy.
+     It never has a sharp edge: small white dots are messages, nothing else. */
+  else if(aw>.02)inner(rgb,x,y,r,lum,aw*al);
   g.strokeStyle=rgba(rgb,(hub?.8:.45+.25*lum)*Math.max(k,.6)*al);g.lineWidth=hub?1.6:1;if(aw<.5)g.setLineDash([3,3]);g.stroke();g.setLineDash([]);
-  if(hub){g.lineWidth=1;g.strokeStyle=rgba(rgb,.17*k*al);arc(x,y,r+4.5*z);g.stroke();glyph(A[i].team,x,y,Math.max(13,Math.min(32,r)),`rgba(240,245,251,${(.45+.5*aw)*al})`,1.7);g.globalCompositeOperation='lighter'}
-  else{g.globalCompositeOperation='lighter';const s=(1.5+1.5*lum)*Math.min(1.3,Math.max(.75,z));halo(rgb,x,y,s*(3.6+4.2*lum),(.3+.65*lum)*k*al);if(aw>.5){g.fillStyle=rgba(white(rgb,.85),(.55+.45*lum)*al);arc(x,y,s);g.fill()}}
+  if(hub){g.lineWidth=1;g.strokeStyle=rgba(rgb,.17*k*al);arc(x,y,r+4.5*z);g.stroke();glyph(A[i].team,x,y,Math.max(14,Math.min(37,r*1.15)),`rgba(240,245,251,${(.45+.5*aw)*al})`,1.7);g.globalCompositeOperation='lighter'}
+  else g.globalCompositeOperation='lighter';
   if(A[i].born>0&&T-A[i].born<3*speed&&T>=A[i].born){const u=(T-A[i].born)/(3*speed);halo(rgb,x,y,r*3.4,.8*(1-u)*dim(i))}
   hits.push({i,x,y,r:Math.max(r,sw<661?16:11)})}
  /* messages: leave the sender's edge, speed up, and shrink into the receiver's edge */
