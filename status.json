@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-24T06:30:22Z",
+ "heartbeat_utc": "2026-12-24T06:32:25Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -332,7 +332,7 @@
    "activity": {
     "busy": 2,
     "memory": 7,
-    "flow": 3
+    "flow": 2
    }
   },
   {
@@ -425,9 +425,9 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 4,
-    "memory": 10,
-    "flow": 3
+    "busy": 5,
+    "memory": 3,
+    "flow": 4
    }
   },
   {
@@ -498,7 +498,7 @@
    "plain_name": "Access builder",
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
-    "busy": 5,
+    "busy": 4,
     "memory": 9,
     "flow": 4
    }
@@ -516,8 +516,8 @@
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
     "busy": 3,
-    "memory": 2,
-    "flow": 2
+    "memory": 3,
+    "flow": 3
    }
   },
   {
