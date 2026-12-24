@@ -812,7 +812,7 @@
               "node": "closure"
             },
             {
-              "at": "46 minutes later",
+              "at": "22 minutes later",
               "from": "testing",
               "to": null,
               "verb": "Wrote the test plan",
@@ -821,7 +821,7 @@
               "node": "closure"
             },
             {
-              "at": "About 12 hours later",
+              "at": "About 11 hours later",
               "from": "testing",
               "to": null,
               "verb": "Test passed",
@@ -888,7 +888,7 @@
               "node": "wrongcopy"
             },
             {
-              "at": "22 minutes later",
+              "at": "15 minutes later",
               "from": "joseph",
               "to": null,
               "verb": "Joseph picked a fix",
@@ -952,7 +952,7 @@
               "node": "deadsetting"
             },
             {
-              "at": "About 12 hours later",
+              "at": "About 11 hours later",
               "from": "review",
               "to": null,
               "verb": "Small test looked great",
@@ -967,7 +967,7 @@
               "node": "deadsetting"
             },
             {
-              "at": "About 32 hours later",
+              "at": "About 20 hours later",
               "from": "review",
               "to": null,
               "verb": "Took back its claim",
@@ -1026,7 +1026,7 @@
               "node": "twofixes"
             },
             {
-              "at": "About 12 hours later",
+              "at": "About 7 hours later",
               "from": "review",
               "to": null,
               "verb": "Read the results",
@@ -1042,7 +1042,7 @@
               "node": "twofixes"
             },
             {
-              "at": "About 14 hours later",
+              "at": "About 3 hours later",
               "from": "review",
               "to": null,
               "verb": "Wrote down a rule",
@@ -1118,7 +1118,7 @@
               "node": "stopped"
             },
             {
-              "at": "About 33 hours later",
+              "at": "About 32 hours later",
               "from": "analysis",
               "to": null,
               "verb": "Hit a missing number",
@@ -1126,7 +1126,7 @@
               "node": "stopped"
             },
             {
-              "at": "About 36 hours later",
+              "at": "About 2½ hours later",
               "from": "lead",
               "to": null,
               "verb": "Redo matched",
