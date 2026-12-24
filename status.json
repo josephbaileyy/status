@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-24T11:19:08Z",
+ "heartbeat_utc": "2026-12-24T11:24:18Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -94,7 +94,7 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 5,
+    "memory": 6,
     "flow": 3
    }
   },
@@ -116,8 +116,8 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 5,
-    "flow": 2
+    "memory": 6,
+    "flow": 3
    }
   },
   {
@@ -131,7 +131,7 @@
    "plain": "Keep the analysis note up to date",
    "activity": {
     "busy": 3,
-    "memory": 7,
+    "memory": 8,
     "flow": 2
    }
   },
@@ -426,8 +426,8 @@
    ],
    "activity": {
     "busy": 4,
-    "memory": 7,
-    "flow": 2
+    "memory": 8,
+    "flow": 3
    }
   },
   {
@@ -498,8 +498,8 @@
    "plain_name": "Access builder",
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
-    "busy": 4,
-    "memory": 4,
+    "busy": 3,
+    "memory": 5,
     "flow": 3
    }
   },
@@ -515,8 +515,8 @@
    "plain_name": "Method planner",
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
-    "busy": 4,
-    "memory": 9,
+    "busy": 5,
+    "memory": 10,
     "flow": 3
    }
   },
@@ -534,7 +534,7 @@
    "activity": {
     "busy": 3,
     "memory": 7,
-    "flow": 1
+    "flow": 2
    }
   },
   {
