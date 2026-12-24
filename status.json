@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-24T09:23:27Z",
+ "heartbeat_utc": "2026-12-24T09:43:31Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -93,9 +93,9 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 3,
+    "busy": 2,
     "memory": 7,
-    "flow": 3
+    "flow": 2
    }
   },
   {
@@ -117,7 +117,7 @@
    "activity": {
     "busy": 1,
     "memory": 7,
-    "flow": 2
+    "flow": 1
    }
   },
   {
@@ -130,9 +130,9 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 2,
+    "busy": 1,
     "memory": 5,
-    "flow": 2
+    "flow": 1
    }
   },
   {
@@ -161,7 +161,7 @@
    "plain": "Prepare supercomputer safety checks",
    "activity": {
     "busy": 2,
-    "memory": 9,
+    "memory": 10,
     "flow": 1
    }
   },
@@ -175,9 +175,9 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 2,
+    "busy": 1,
     "memory": 10,
-    "flow": 2
+    "flow": 1
    }
   },
   {
@@ -276,7 +276,7 @@
    "activity": {
     "busy": 0,
     "memory": 4,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -299,7 +299,7 @@
    "plain": "Test a new checking script",
    "activity": {
     "busy": 1,
-    "memory": 6,
+    "memory": 8,
     "flow": 1
    }
   },
@@ -323,7 +323,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "candidate estimators",
    "doing": "",
    "plain": "Prepare three new candidate methods",
@@ -363,9 +363,9 @@
    "doing": "",
    "plain": "Check the note's numbers and citations",
    "activity": {
-    "busy": 2,
+    "busy": 1,
     "memory": 9,
-    "flow": 2
+    "flow": 1
    }
   },
   {
@@ -427,7 +427,7 @@
    "activity": {
     "busy": 3,
     "memory": 5,
-    "flow": 3
+    "flow": 2
    }
   },
   {
@@ -498,9 +498,9 @@
    "plain_name": "Access builder",
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
-    "busy": 3,
+    "busy": 1,
     "memory": 9,
-    "flow": 2
+    "flow": 1
    }
   },
   {
@@ -532,7 +532,7 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 3,
+    "busy": 2,
     "memory": 4,
     "flow": 2
    }
