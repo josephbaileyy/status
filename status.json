@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-24T02:24:10Z",
+ "heartbeat_utc": "2026-12-24T02:26:59Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -93,8 +93,8 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 3,
-    "memory": 5,
+    "busy": 4,
+    "memory": 6,
     "flow": 4
    }
   },
@@ -131,7 +131,7 @@
    "plain": "Keep the analysis note up to date",
    "activity": {
     "busy": 3,
-    "memory": 9,
+    "memory": 10,
     "flow": 4
    }
   },
@@ -161,7 +161,7 @@
    "plain": "Prepare supercomputer safety checks",
    "activity": {
     "busy": 4,
-    "memory": 3,
+    "memory": 4,
     "flow": 4
    }
   },
@@ -299,7 +299,7 @@
    "plain": "Test a new checking script",
    "activity": {
     "busy": 3,
-    "memory": 6,
+    "memory": 7,
     "flow": 2
    }
   },
@@ -426,7 +426,7 @@
    ],
    "activity": {
     "busy": 5,
-    "memory": 3,
+    "memory": 4,
     "flow": 4
    }
   },
@@ -482,7 +482,7 @@
    "plain_role": "Designs the page you are looking at.",
    "activity": {
     "busy": 3,
-    "memory": 3,
+    "memory": 4,
     "flow": 3
    }
   },
@@ -533,7 +533,7 @@
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
     "busy": 5,
-    "memory": 6,
+    "memory": 8,
     "flow": 4
    }
   },
