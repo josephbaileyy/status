@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-24T05:14:23Z",
+ "heartbeat_utc": "2026-12-24T05:16:23Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -131,7 +131,7 @@
    "plain": "Keep the analysis note up to date",
    "activity": {
     "busy": 3,
-    "memory": 5,
+    "memory": 6,
     "flow": 4
    }
   },
