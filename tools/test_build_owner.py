@@ -47,6 +47,7 @@ class Build(unittest.TestCase):
                        'share.png', 'property="og:', 'twitter:card', 'name="description"', 'export const '):
             self.assertNotIn(marker, page)
         self.assertEqual(page.count('</script>'), 2)
+        self.assertEqual((self.site / 'owner.html').read_text(), page)
         self.assertIn('location.replace("research.html"', page)
 
     def test_missing_and_invalid_snapshots(self):
