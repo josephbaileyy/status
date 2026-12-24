@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-24T17:24:19Z",
+ "heartbeat_utc": "2026-12-24T17:26:17Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -116,7 +116,7 @@
    ],
    "activity": {
     "busy": 5,
-    "memory": 9,
+    "memory": 10,
     "flow": 4
    }
   },
@@ -215,7 +215,7 @@
    "plain": "Finish a data-package update",
    "activity": {
     "busy": 4,
-    "memory": 6,
+    "memory": 7,
     "flow": 3
    }
   },
@@ -540,7 +540,7 @@
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
     "busy": 5,
-    "memory": 8,
+    "memory": 9,
     "flow": 4
    }
   },
@@ -790,7 +790,7 @@
      "label": "Try three more ideas in quick tests",
      "state": "running",
      "on_utc": "2027-01-06T18:00Z",
-     "note": "A neural network, an averaged start, more detector information. Rules 27 Dec, results 3 Jan"
+     "note": "A neural network, an averaged start, more detector information. Rules fixed on 24 Dec, three days early; results 3 Jan"
     },
     {
      "label": "Joseph chooses the estimator",
