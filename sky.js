@@ -3,7 +3,7 @@
 const { createTimeline, taskMap, lateHours, lateWords } = await import(
   './timeline.js' + new URL(import.meta.url).search
 )
-const { particleMap } = await import(
+const { particleMap, joinPast } = await import(
   './particles.js' + new URL(import.meta.url).search
 )
 // The offline build supplies these two values at the same entry point.
@@ -1426,23 +1426,48 @@ function mapMode() {
 function markMode(chip) {
   const old = Date.now() - (replay.start + replay.end) * 1000 > 7200000
   chip.classList.remove('past', 'paused')
+  // One clock at a time: in a replay the time of the last update steps aside for the moment being shown.
+  $('pulse').classList.toggle('replaying', mapState !== 'live')
   if (mapState === 'live') chip.textContent = old && chip.dataset.label === 'Live' ? 'Latest' : chip.dataset.label
   else {
     chip.textContent = mapState
-    chip.classList.add(mapState === 'Paused' ? 'paused' : 'past')
+    chip.classList.add(mapState === 'Replay paused' ? 'paused' : 'past')
   }
+  agentMap?.word(old || chip.dataset.label !== 'Live' ? 'Latest' : 'Live')
+}
+// Messages were not yet kept for every agent in the first days.
+const COMPLETE_FROM = Date.parse('2026-12-14T08:00Z') / 1000
+let recent = null, past = null
+// Older days are fetched only when somebody asks for them, and once.
+async function mapRange(long, atEnd) {
+  const b = $('pm').querySelector('.p-span')
+  if (!long) return openMap(recent, atEnd)
+  b.disabled = true
+  try {
+    past ??= await json('replay-past')
+    openMap(joinPast(past, recent))
+  } catch (err) {
+    b.textContent = 'Not available'
+  }
+  b.disabled = false
 }
 function openMap(data, atEnd) {
   if (data?.schema !== 'omnifold-replay/1') throw Error('No replay')
+  const big = document.body.classList.contains('immersive')
   agentMap?.close()
   replay = data
+  if (data.end <= 86400) recent = data
   const find = (name) => Object.keys(latest?.agents || {}).find((id) => label(id) === name)
   agentMap = particleMap($('pm'), data, {
     still: atEnd || still,
+    big,
+    range: mapRange,
+    partial: COMPLETE_FROM,
     mode(state) {
       mapState = state
       markTime()
     },
+    left: () => document.querySelectorAll('#camps .on-map').forEach((b) => b.classList.remove('on-map')),
     role: (name) => (name === 'Joseph' ? roles.project[3] : roles[find(name)]?.[3]),
     // What an agent is doing now and who it works with; signed in, also the owner's details.
     details(box, name, pick) {
@@ -1472,7 +1497,7 @@ function openMap(data, atEnd) {
       }
       const boss = latest.agents[id]?.[0]
       if (boss) people('Reports to', [latest.agents[boss] ? boss : 'project'])
-      const team = Object.keys(latest.agents).filter((k) => (latest.agents[k][0] === 'Joseph' ? 'project' : latest.agents[k][0]) === id)
+      const team = Object.keys(latest.agents).filter((k) => (latest.agents[latest.agents[k][0]] ? latest.agents[k][0] : 'project') === id && k !== id)
       people((id === 'project' ? 'Directs ' : 'Leads ') + team.length, team)
       if (box.childElementCount) box.prepend(el('h3', 'Now'))
     },
@@ -1631,6 +1656,27 @@ function campaignCards() {
         el('span', caption, 'step' + (step && step === failedStep ? ' bad' : '')),
         el('small', done + ' of ' + c.steps.length + (owner ? '' : ' done') + (failed ? ', ' + failed + ' failed' : ''), 'count' + (failed ? ' bad' : '')),
       )
+      // Opening a project lights up its agents on the map. Messages carry no project, so the button promises no more than that.
+      const crew = () => (agentMap ? (c.agents || []).map((name) => agentMap.A.findIndex((a) => a.name === name)).filter((i) => i >= 0) : [])
+      const light = (on) => {
+        if (!document.body.classList.contains('particles')) return
+        document.querySelectorAll('#camps .on-map').forEach((b) => b.classList.remove('on-map'))
+        box.classList.toggle('on-map', on)
+        agentMap.team(on ? c.name : null, crew())
+      }
+      head.onclick = () => {
+        if (!box.open && crew().length) light(true)
+        else if (agentMap?.crew === c.name) light(false)
+      }
+      box.classList.toggle('on-map', !!agentMap && agentMap.crew === c.name)
+      const who = el('div', null, 'crew')
+      if (c.agents?.length) {
+        who.append(el('p', 'Agents: ' + c.agents.join(', ')), button('Replay their last 24 hours', () => {
+          light(true)
+          $('pm').querySelector('.p-again').click()
+          if ($('pm').getBoundingClientRect().top < -80) $('pm').scrollIntoView({ behavior: still ? 'auto' : 'smooth' })
+        }), el('small', 'All messages between these agents, whatever they were about'))
+      }
       const list = el('ol')
       for (const s of c.steps) {
         const li = el('li', null, stepClass(s))
@@ -1645,7 +1691,7 @@ function campaignCards() {
         if (s.note) li.append(el('span', s.note, 'why'))
         list.append(li)
       }
-      box.append(head, el('p', c.now, 'said'), list)
+      box.append(head, el('p', c.now, 'said'), ...(c.agents?.length ? [who] : []), list)
       for (const [k, v] of [['Waiting on', c.waits_on], ['Owner', c.owner], ['Original date', date(c.original_utc)], ['Why it moved', c.why_moved]])
         if (v) {
           const p = el('p')

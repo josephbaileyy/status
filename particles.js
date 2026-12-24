@@ -1,23 +1,35 @@
 /* Agents as particles: circle = context, core = activity, moving lights = messages, threads = recent exchanges, place = who works with whom.
    Everything drawn comes from recorded messages, context readings and start or stop times. */
+/* One file for the days before today, one for the last 24 hours: joined when a visitor asks for the longer timeline. Same agents, same saved places. */
+export function joinPast(P,D){
+const off=D.start-P.start,A=P.agents.map(a=>({...a,log:a.log.slice(),paused:a.paused.slice()})),at=A.map(()=>-1),ix=D.agents.map((a,i)=>{let j=A.findIndex(b=>b.name===a.name);if(j<0){j=A.push({...a,born:a.born+off,gone:null,log:[],paused:[]})-1}at[j]=i;const b=A[j],end=b.log.length?b.log.at(-1)[0]:-1e12,was=b.paused.length?b.paused.at(-1)[0]:-1e12;b.team=a.team;b.lead=a.lead;b.quiet&=a.quiet;b.gone=a.gone==null?null:a.gone+off;for(const[t,v]of a.log)if(t+off>end)b.log.push([t+off,v]);for(const[t,v]of a.paused)if(t+off>was)b.paused.push([t+off,v]);return j});
+const N=A.length,n=P.agents.length,m=D.agents.length,later=(a,f)=>(a||[]).filter(x=>x[0]+off>P.end).map(f),read=(d,k)=>{const o=Float64Array.from(d);for(let i=2*k;i<o.length;i++)o[i]+=o[i-2*k];return o};
+const path=key=>{const p=read(P[key],n),q=read(D[key],m),rows=[],u=p.length/(2*n),v=q.length/(2*m);for(let r=0;r<u;r++)rows.push(A.flatMap((_,j)=>j<n?[p[r*2*n+2*j],p[r*2*n+2*j+1]]:[NaN,NaN]));
+ for(let r=0;r<v;r++){const t=D.t0+off+r*D.step;if(t<=P.t0+(u-1)*P.step||(t-P.t0)%P.step)continue;const last=rows.at(-1);rows.push(A.flatMap((_,j)=>at[j]<0?[last[2*j],last[2*j+1]]:[q[r*2*m+2*at[j]],q[r*2*m+2*at[j]+1]]))}
+ for(let k=0;k<2*N;k++){const f=rows.findIndex(r=>r[k]===r[k]);for(let r=0;r<f;r++)rows[r][k]=rows[f][k]}
+ return rows.flatMap((r,i)=>i?r.map((x,k)=>x-rows[i-1][k]):r)};
+return{...P,end:off+D.end,agents:A,messages:P.messages.filter(x=>x[0]<=P.end).concat(later(D.messages,x=>[x[0]+off,ix[x[1]],ix[x[2]],x[3]])),...(D.joseph&&P.joseph?{joseph:P.joseph.concat(later(D.joseph,x=>[x[0]+off,ix[x[1]],x[2],x[3]]))}:{}),wide:path('wide'),tall:path('tall')}}
 export function particleMap(root,D,host){
 const $=k=>root.querySelector('.p-'+k),COL={science:[185,160,255],compute:[84,205,236],writing:[255,172,112],operations:[112,230,176],assistant:[246,142,178]},GOLD=[254,221,77];
 const ICON={human:'M8 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0M4 21v-2a8 6 0 0 1 16 0v2',compute:'M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 19v3m6-3v3',operations:'M2 12h5l3-8 4 16 3-8h5',writing:'M4 20l1-5L17 3l4 4L9 19zM14 6l4 4',science:'M9 3h6M10 3v6L4.6 18.6A1.6 1.6 0 0 0 6 21h12a1.6 1.6 0 0 0 1.4-2.4L14 9V3M7.4 14.5h9.2',assistant:'M10 5a2 2 0 1 0 4 0a2 2 0 1 0-4 0M3 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0M17 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0M11 7l-5 9m7-9 5 9M7 18h10'},PATHS=Object.fromEntries(Object.entries(ICON).map(([k,v])=>[k,new Path2D(v)]));
-const A=D.agents,N=A.length,HUB=A.map(a=>!!a.lead),STEP=D.step,END=D.end,off=new AbortController(),live=(t,k,f)=>t.addEventListener(k,f,{signal:off.signal}),M=D.messages,RGB=A.map(a=>COL[a.team]||[160,172,186]);
+const A=D.agents,N=A.length,HUB=A.map(a=>!!a.lead),STEP=D.step,END=D.end,off=new AbortController(),live=(t,k,f)=>t.addEventListener(k,f,{signal:off.signal}),RGB=A.map(a=>COL[a.team]||[160,172,186]),JO=-1,TALK=!!D.joseph;
+/* Joseph is number -1. Their messages, if the file has them: [time, agent, 1 = from Joseph, size]. */
+RGB[JO]=GOLD;const M=TALK?D.messages.concat(D.joseph.map(([t,i,out,n])=>out?[t,JO,i,n]:[t,i,JO,n])).sort((a,b)=>a[0]-b[0]):D.messages,called=i=>i===JO?'Joseph':A[i].name;
 /* Area follows context tokens, for agents and for messages, each on its own scale. */
 const rad=c=>Math.max(6.5,.041*Math.sqrt(c)),mrad=t=>Math.max(1.5,.13*Math.sqrt(t)),JR=25;
 /* Context is measured about every 15 minutes. Growth between two readings is drawn as a straight line; a drop as a quick contraction halfway. */
 function ctx(i,t){const L=A[i].log;let lo=0,hi=L.length-1;if(hi<0)return 0;while(lo<hi){const m=(lo+hi+1)>>1;L[m][0]<=t?lo=m:hi=m-1}
- const p=L[lo],q=L[lo+1];if(!q||t<p[0]||q[0]-p[0]>3600)return p[1];const f=(t-p[0])/(q[0]-p[0]);if(q[1]>=p[1])return p[1]+(q[1]-p[1])*f;const s=Math.max(0,Math.min(1,(f-.42)/.16));return p[1]+(q[1]-p[1])*s*s*(3-2*s)}
+ const p=L[lo],q=L[lo+1];if(t<p[0]-1800)return 9e4;if(!q||t<p[0]||q[0]-p[0]>3600)return p[1];const f=(t-p[0])/(q[0]-p[0]);if(q[1]>=p[1])return p[1]+(q[1]-p[1])*f;const s=Math.max(0,Math.min(1,(f-.42)/.16));return p[1]+(q[1]-p[1])*s*s*(3-2*s)}
 const alive=(i,t)=>t>=A[i].born&&!(A[i].gone&&t>=A[i].gone);
 function awake(i,t){let s=0,at=-1e9;for(const[u,p]of A[i].paused){if(u>t)break;if(p!==s){s=p;at=u}}const f=Math.min(1,(t-at)/900);return s?1-f:f}
 /* ---- positions: saved every two minutes as time passes (tools outside this site), never worked out again, so an update cannot move the past ---- */
-const pairs=[];for(let i=0;i<N;i++)for(let j=0;j<i;j++)pairs.push([j,i]);const pid=(a,b)=>a>b?a*(a-1)/2+b:b*(b-1)/2+a,cache={};
+const pid=(a,b)=>(Math.min(a,b)+1)*1000+Math.max(a,b)+1,pair=p=>[Math.floor(p/1000)-1,p%1000-1],cache={};
 function track(tall){const key=tall?'tall':'wide';if(cache[key])return cache[key];const d=D[key],out=new Float32Array(d.length);for(let i=0;i<d.length;i++)out[i]=d[i]+(i>=2*N?out[i-2*N]:0);
  let x0=-60,x1=60,y0=-60,y1=60;for(let u=0,n=d.length/(2*N);u<n;u++)for(let i=0;i<N;i++)if(alive(i,D.t0+u*STEP)){const x=out[u*2*N+2*i],y=out[u*2*N+2*i+1];x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
  out.box=[x0-44,x1+44,y0-34,y1+50];return cache[key]=out}
 /* ---- state ---- */
-let T=host.still?END:END-3*3600,speed=60,playing=!host.still,names=0,pick=null,note=null,hover=null,stop=END,hits=[],view={k:1,x:0,y:0},fine=true,slow=0,shown=true;const JO=-1;
+const LONG=END>2*86400,RATES=[[1,'Real time','in real time'],[60,'1 min/s','1 minute per second'],[600,'10 min/s','10 minutes per second'],[3600,'1 h/s','1 hour per second'],[14400,'4 h/s','4 hours per second']].slice(LONG?1:0,LONG?5:4);
+let T=LONG?0:host.still?END:END-3*3600,speed=LONG?14400:60,playing=!host.still,names=0,pick=null,note=null,hover=null,stop=END,hits=[],view={k:1,x:0,y:0},fine=true,slow=0,shown=true,crew=null,word='Live';
 const c=$('c'),g=c.getContext('2d'),l=$('line'),lg=l.getContext('2d'),big=()=>document.body.classList.contains('immersive');let sw=0,sh=0,S,cx,cy,DPR,area,sky=null,FONT='system-ui';
 function size(){const r=root.getBoundingClientRect();if(!r.width)return;DPR=fine?Math.min(2,devicePixelRatio||1):1;sw=r.width;sh=r.height;const dg=document.getElementById('digest'),d=dg&&dg.getBoundingClientRect(),beside=!big()&&d&&d.width&&d.left>r.left+sw*.4&&d.top<r.bottom-80;root.style.setProperty('--pr',beside?r.right-d.left+14+'px':'3%');
  const it=document.querySelector('.intro'),ib=!big()&&it?it.getBoundingClientRect().bottom-r.top:14,tb=$('tools').getBoundingClientRect().top-r.top;area=[sw*.02,beside?d.left-r.left-8:sw*.98,Math.max(14,ib-(sw>960?14:-4)),tb-6];
@@ -34,50 +46,54 @@ const halo=(rgb,x,y,r,a,soft='')=>{if(a<=.004)return;g.globalAlpha=Math.min(1,a)
 function stars(){sky=document.createElement('canvas');sky.width=c.width;sky.height=c.height;const x=sky.getContext('2d');x.scale(DPR,DPR);const mx=(area[0]+area[1])/2,my=(area[2]+area[3])/2;for(const[u,v,r,a]of[[mx,my,sw*.42,.36],[mx-sw*.14,my-30,sw*.26,.22],[mx+sw*.16,my+40,sw*.24,.2]]){const q=x.createRadialGradient(u,v,0,u,v,r);q.addColorStop(0,`rgba(38,86,146,${a})`);q.addColorStop(.5,`rgba(28,62,110,${a*.42})`);q.addColorStop(1,'rgba(20,40,80,0)');x.fillStyle=q;x.fillRect(0,0,sw,sh)}
  let seed=35;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;for(let i=0;i<sw*sh/2600;i++){x.globalAlpha=rnd()*.5;x.fillStyle='#adceff';x.beginPath();x.arc(rnd()*sw,rnd()*sh,rnd()*.85+.25,0,7);x.fill()}}
 /* A message reaches its receiver exactly at its recorded time; the dot leaves 0.8 seconds of viewing earlier. */
-const FLY=.8,TOUCH=.125,inPlay=m=>pick==null||m[1]===pick||m[2]===pick;
+const FLY=.8,inPlay=m=>crew?crew.on.has(m[1])&&crew.on.has(m[2]):pick==null||m[1]===pick||m[2]===pick;
 /* one curve per pair, used in both directions, so messages follow the thread they leave */
 function link(a,b,X,R){const f=a<b,P=X[f?a:b],Q=X[f?b:a],ra=R[f?a:b],rb=R[f?b:a];let dx=Q[0]-P[0],dy=Q[1]-P[1];const d=Math.hypot(dx,dy)||1,e=Math.min(52,d*.15);let mx=(P[0]+Q[0])/2-dy/d*e,my=(P[1]+Q[1])/2+dx/d*e;
- /* no messages with Joseph are recorded, so no curve may run through their circle: it bends around instead */
- if(JP){let b=1e9,bx=0,by=0,bt=.5;for(let i=2;i<19;i++){const t=i/20,h=on([P[0],P[1],mx,my,Q[0],Q[1]],t),w=Math.hypot(h[0]-JP[0],h[1]-JP[1]);if(w<b){b=w;bx=h[0]-JP[0];by=h[1]-JP[1];bt=t}}const c=JP[2]-b;if(c>0){const k=c/(2*bt*(1-bt))/(b||1);mx+=bx*k;my+=by*k}}
+ /* a curve between two agents never runs through Joseph's circle: it would look like a message to them */
+ if(JP&&a!==JO&&b!==JO){let b=1e9,bx=0,by=0,bt=.5;for(let i=2;i<19;i++){const t=i/20,h=on([P[0],P[1],mx,my,Q[0],Q[1]],t),w=Math.hypot(h[0]-JP[0],h[1]-JP[1]);if(w<b){b=w;bx=h[0]-JP[0];by=h[1]-JP[1];bt=t}}const c=JP[2]-b;if(c>0){const k=c/(2*bt*(1-bt))/(b||1);mx+=bx*k;my+=by*k}}
  const u=Math.hypot(mx-P[0],my-P[1])||1,v=Math.hypot(mx-Q[0],my-Q[1])||1,p=[P[0]+(mx-P[0])/u*ra,P[1]+(my-P[1])/u*ra],q=[Q[0]+(mx-Q[0])/v*rb,Q[1]+(my-Q[1])/v*rb];return f?[...p,mx,my,...q]:[...q,mx,my,...p]}
 let JP=null;const on=(q,u)=>{const v=1-u;return[v*v*q[0]+2*u*v*q[2]+u*u*q[4],v*v*q[1]+2*u*v*q[3]+u*u*q[5]]};
 const arc=(x,y,r)=>{g.beginPath();g.arc(x,y,r,0,7)};
 function glyph(k,x,y,s,col,w=1.5){g.save();g.translate(x-s/2,y-s/2);g.scale(s/24,s/24);g.lineWidth=w*24/s;g.lineCap=g.lineJoin='round';g.strokeStyle=col;g.stroke(PATHS[k]);g.restore()}
-let busy=false;const spots=new Map();
+let busy=false;const spots=new Map(),lamp=document.createElement('canvas'),lx=lamp.getContext('2d');
 function draw(snap=true){if(!sw)return;busy=fit(snap);const o=now(),n=o.length/(2*N),f=Math.max(0,Math.min(n-1,(T-D.t0)/STEP)),a0=Math.floor(f),b0=Math.min(n-1,a0+1),fr=f-a0,z=S*view.k,X=[],R=[],E=[],W=[];
  g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.clearRect(0,0,c.width,c.height);g.drawImage(sky,0,0);g.setTransform(DPR,0,0,DPR,0,0);hits=[];
  for(let i=0;i<N;i++){const p=k=>o[a0*2*N+2*i+k]*(1-fr)+o[b0*2*N+2*i+k]*fr;X[i]=[cx+view.x+p(0)*z,cy+view.y+p(1)*z];
   const grow=A[i].born>0?Math.max(0,Math.min(1,(T-A[i].born)/(1.4*speed))):1,go=A[i].gone?Math.max(0,Math.min(1,(A[i].gone+1.4*speed-T)/(1.4*speed))):1,e=alive(i,T)||(A[i].gone&&T<A[i].gone+1.4*speed)?grow*grow*(3-2*grow)*go:0;E[i]=e;R[i]=rad(ctx(i,T))*z*(.25+.75*e);W[i]=awake(i,T)}
- const J=[cx+view.x,cy+view.y],jr=JR*z;JP=[...J,jr+15*z];
- const near=new Map();if(pick!=null&&pick!==JO)for(let k=first(T-10800);k<M.length&&M[k][0]<=T;k++){const m=M[k],j=m[1]===pick?m[2]:m[2]===pick?m[1]:-1;if(j>=0)near.set(j,(near.get(j)||0)+1)}
- const dim=i=>pick==null||i===pick?1:near.has(i)?.8:.16;
- const act=new Float64Array(N),neb=new Float64Array(N),nt=Math.max(600,3*speed);for(let k=first(T-4*nt);k<M.length&&M[k][0]<=T;k++){const m=M[k],age=T-m[0];if(!inPlay(m))continue;const e=Math.exp(-age/nt);neb[m[1]]+=e;neb[m[2]]+=e;if(age<600){act[m[1]]+=1-age/600;act[m[2]]+=1-age/600}}
+ const J=[cx+view.x,cy+view.y],jr=JR*z;JP=[...J,jr+15*z];X[JO]=J;R[JO]=jr;E[JO]=1;
+ const near=new Map();if(pick!=null)for(let k=first(T-10800);k<M.length&&M[k][0]<=T;k++){const m=M[k],j=m[1]===pick?m[2]:m[2]===pick?m[1]:null;if(j!=null)near.set(j,(near.get(j)||0)+1)}
+ const dim=i=>crew?crew.on.has(i)?1:.14:pick==null||i===pick?1:near.has(i)?.8:.16;
+ const act=new Float64Array(N),neb=new Float64Array(N),nt=Math.max(600,(speed>600?1.5:3)*speed),nw=speed>600?Math.min(1,1200/nt):1,aw=Math.max(600,speed);for(let k=first(T-4*nt);k<M.length&&M[k][0]<=T;k++){const m=M[k],age=T-m[0];if(!inPlay(m))continue;const e=nw*Math.exp(-age/nt);neb[m[1]]+=e;neb[m[2]]+=e;if(age<aw){const v=(1-age/aw)*(speed>600?360:600)/aw;act[m[1]]+=v;act[m[2]]+=v}}
  g.globalCompositeOperation='lighter';
  /* light: every active agent lights the space around it in its team's color */
- for(let i=0;i<N;i++)if(E[i])halo(RGB[i],X[i][0],X[i][1],(105+R[i]*1.6/z)*z,.3*(1-Math.exp(-neb[i]/3.5))*E[i]*dim(i),'soft');
- /* threads: what was said in the last minutes, fading. They last at least 4 seconds of viewing at high speed. */
- const th=Math.max(300,4*speed),sum=new Map();for(let k=first(T-4.5*th);k<M.length&&M[k][0]<=T;k++){const m=M[k];if(!inPlay(m)||!E[m[1]]||!E[m[2]])continue;const age=T-m[0],p=pid(m[1],m[2]);sum.set(p,(sum.get(p)||0)+Math.exp(-age/th)*Math.min(1,.25+age/(.3*speed)))}
- for(const[p,v]of sum){const I=1-Math.exp(-v);if(I<.02)continue;const[a,b]=pairs[p],q=link(a,b,X,R);let col;if(fine){col=g.createLinearGradient(q[0],q[1],q[4],q[5]);col.addColorStop(0,rgba(RGB[a],.62*I));col.addColorStop(1,rgba(RGB[b],.62*I))}else col=rgba(RGB[a],.5*I);g.beginPath();g.moveTo(q[0],q[1]);g.quadraticCurveTo(q[2],q[3],q[4],q[5]);if(fine){g.strokeStyle=rgba(RGB[a],.07*I);g.lineWidth=6;g.stroke()}g.strokeStyle=col;g.lineWidth=.8+1.1*I;g.stroke()}
+ /* drawn small and enlarged: it is soft anyway, and a phone fills far fewer pixels */
+ lamp.width=Math.ceil(sw/6);lamp.height=Math.ceil(sh/6);lx.setTransform(1/6,0,0,1/6,0,0);lx.globalCompositeOperation='lighter';
+ for(let i=0;i<N;i++)if(E[i]){const v=(1-Math.exp(-neb[i]/3.5))*E[i]*dim(i),[x,y]=X[i];if(v<.01)continue;for(const[r,a]of[[(105+R[i]*1.6/z)*z,.39],[250*z,.12]]){lx.globalAlpha=a*v;lx.drawImage(sprite(RGB[i],'soft'),x-r,y-r,2*r,2*r)}}
+ g.drawImage(lamp,0,0,lamp.width*6,lamp.height*6);
+ /* threads: what was said in the last minutes, fading. They last at least 6 seconds of viewing at high speed. */
+ const th=speed>600?2.5*speed:Math.max(480,6*speed),tw=speed>600?1500/th:1,sum=new Map();for(let k=first(T-4.5*th);k<M.length&&M[k][0]<=T;k++){const m=M[k];if(!inPlay(m)||!E[m[1]]||!E[m[2]])continue;const age=T-m[0],p=pid(m[1],m[2]);sum.set(p,(sum.get(p)||0)+tw*Math.exp(-age/th)*Math.min(1,.25+age/(.3*speed)))}
+ for(const[p,v]of sum){const I=1-Math.exp(-v);if(I<(speed>600?.05:.02))continue;const[a,b]=pair(p),q=link(a,b,X,R);let col;if(fine){col=g.createLinearGradient(q[0],q[1],q[4],q[5]);col.addColorStop(0,rgba(RGB[a],.82*I));col.addColorStop(1,rgba(RGB[b],.82*I))}else col=rgba(RGB[a],.66*I);g.beginPath();g.moveTo(q[0],q[1]);g.quadraticCurveTo(q[2],q[3],q[4],q[5]);if(fine){g.strokeStyle=rgba(RGB[a],.1*I);g.lineWidth=7;g.stroke()}g.strokeStyle=col;g.lineWidth=1+1.3*I;g.stroke()}
  if(near.size){const mx=Math.max(...near.values());for(const[j,k]of near)if(E[j]){const q=link(pick,j,X,R);g.strokeStyle=rgba(RGB[j],.1+.3*k/mx);g.lineWidth=.8+2.2*Math.sqrt(k/mx);g.beginPath();g.moveTo(q[0],q[1]);g.quadraticCurveTo(q[2],q[3],q[4],q[5]);g.stroke()}}
- /* Joseph: gold, always in the same place. Their messages are not recorded, so none are drawn. */
- {const al=pick==null||pick===JO?1:.3;halo(GOLD,J[0],J[1],jr*3,.2*al,'soft');g.fillStyle=rgba(GOLD,.13*al);arc(...J,jr);g.fill();g.lineWidth=1.3;g.strokeStyle=rgba(GOLD,.95*al);g.stroke();g.lineWidth=1;g.strokeStyle=rgba(GOLD,.4*al);arc(...J,jr+5*z);g.stroke();g.setLineDash([1.5,5]);g.strokeStyle=rgba(GOLD,.5*al);arc(...J,jr+12*z);g.stroke();g.setLineDash([]);glyph('human',J[0],J[1],jr*.95,rgba(GOLD,al));hits.push({i:JO,x:J[0],y:J[1],r:Math.max(jr,16)})}
+ /* Joseph: gold, always in the middle, wherever their messages go. */
+ {const al=crew?.3:pick==null||pick===JO?1:near.has(JO)?.8:.3;halo(GOLD,J[0],J[1],jr*3.6,.3*al,'soft');g.fillStyle=rgba(GOLD,.13*al);arc(...J,jr);g.fill();g.lineWidth=1.3;g.strokeStyle=rgba(GOLD,.95*al);g.stroke();g.lineWidth=1;g.strokeStyle=rgba(GOLD,.4*al);arc(...J,jr+5*z);g.stroke();g.setLineDash([1.5,5]);g.strokeStyle=rgba(GOLD,.5*al);arc(...J,jr+12*z);g.stroke();g.setLineDash([]);glyph('human',J[0],J[1],jr*.95,rgba(GOLD,al));hits.push({i:JO,x:J[0],y:J[1],r:Math.max(jr,16)})}
  for(let i=0;i<N;i++){if(!E[i])continue;const[x,y]=X[i],r=R[i],lum=1-Math.exp(-act[i]/2.2),aw=W[i],al=E[i]*dim(i),rgb=RGB[i],k=.35+.65*aw,hub=HUB[i];
-  const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,rgba(rgb,(.12+.3*lum)*k*al));q.addColorStop(.55,rgba(rgb,(.09+.12*lum)*k*al));q.addColorStop(1,rgba(rgb,(.17+.12*lum)*k*al));g.fillStyle=q;arc(x,y,r);g.fill();
-  g.strokeStyle=rgba(rgb,(hub?.85:.5+.3*lum)*k*al);g.lineWidth=hub?1.6:1;if(aw<.5)g.setLineDash([3,3]);g.stroke();g.setLineDash([]);
-  if(hub){halo(rgb,x,y,r*1.7,(.16+.3*lum)*k*al);g.lineWidth=1;g.strokeStyle=rgba(rgb,.4*k*al);arc(x,y,r+4.5*z);g.stroke();g.setLineDash([1.5,5]);g.strokeStyle=rgba(rgb,.42*k*al);arc(x,y,r+10*z);g.stroke();g.setLineDash([]);glyph(A[i].team,x,y,Math.max(12,Math.min(30,r*.95)),rgba(white(rgb,.3+.5*lum),(.6+.4*lum)*k*al),1.6)}
-  else{const s=(1.5+1.5*lum)*Math.min(1.3,Math.max(.75,z));halo(rgb,x,y,s*(4+4.5*lum),(.3+.65*lum)*k*al);if(aw>.5){g.fillStyle=rgba(white(rgb,.8),(.55+.45*lum)*al);arc(x,y,s);g.fill()}}
+  /* the light of a director lies around its circle; the circle itself stays dark enough for the icon */
+  if(hub){halo(rgb,x,y,r*2.7,(.45+.55*lum)*k*al);g.globalCompositeOperation='source-over';g.fillStyle=`rgba(7,16,27,${.72*al})`;arc(x,y,r);g.fill();g.globalCompositeOperation='lighter'}
+  const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,rgba(rgb,(.13+(hub?.06:.42)*lum)*k*al));q.addColorStop(.55,rgba(rgb,(.1+(hub?.12:.18)*lum)*k*al));q.addColorStop(1,rgba(rgb,(.18+(hub?.3:.18)*lum)*k*al));g.fillStyle=q;arc(x,y,r);g.fill();
+  g.strokeStyle=rgba(rgb,(hub?.85:.5+.3*lum)*k*al);g.lineWidth=hub?2.2:1;if(aw<.5)g.setLineDash([3,3]);g.stroke();g.setLineDash([]);
+  if(hub){g.lineWidth=1.2;g.strokeStyle=rgba(rgb,.6*k*al);arc(x,y,r+4.5*z);g.stroke();g.setLineDash([1.5,5]);g.strokeStyle=rgba(rgb,.6*k*al);arc(x,y,r+10*z);g.stroke();g.setLineDash([]);glyph(A[i].team,x,y,Math.max(13,Math.min(32,r)),rgba(white(rgb,.45+.45*lum),(.75+.25*lum)*k*al),1.9)}
+  else{const s=(1.5+1.5*lum)*Math.min(1.3,Math.max(.75,z));halo(rgb,x,y,s*(4.3+5.6*lum),(.33+.67*lum)*k*al);if(aw>.5){g.fillStyle=rgba(white(rgb,.8),(.55+.45*lum)*al);arc(x,y,s);g.fill()}}
   if(A[i].born>0&&T-A[i].born<3*speed&&T>=A[i].born){const u=(T-A[i].born)/(3*speed);halo(rgb,x,y,r*3.4,.8*(1-u)*dim(i))}
   hits.push({i,x,y,r:Math.max(r,sw<661?16:11)})}
- /* arrivals: a short glow where the message touched the circle, an eighth of a second of viewing */
- for(let k=first(T-TOUCH*speed);k<M.length&&M[k][0]<=T;k++){const m=M[k];if(!inPlay(m)||!E[m[1]]||!E[m[2]])continue;const q=link(m[1],m[2],X,R);halo(RGB[m[1]],q[4],q[5],9+2*mrad(m[3]),.7*(1-(T-m[0])/(TOUCH*speed)))}
  /* messages: leave the sender's edge, speed up, and shrink into the receiver's edge */
- const fly=FLY*speed;for(let k=first(T);k<M.length&&M[k][0]<=T+fly;k++){const m=M[k],a=m[1],b=m[2];if(!inPlay(m)||!E[a])continue;const p=1-(m[0]-T)/fly,u=.35*p+.65*p*p,q=link(a,b,X,R),rgb=RGB[a],r=mrad(m[3])*Math.min(1.25,Math.max(.8,z)),s=Math.min(1,p/.14)*Math.min(1,.08+(1-p)/.22),H=on(q,u),back=Math.max(0,u-.1-.22*p),L=[],Q=[];
+ /* from one hour per second on, single messages would only flicker: lines and light show the activity */
+ const fly=FLY*speed;if(speed<=600)for(let k=first(T);k<M.length&&M[k][0]<=T+fly;k++){const m=M[k],a=m[1],b=m[2];if(!inPlay(m)||!E[a])continue;const p=1-(m[0]-T)/fly,u=.35*p+.65*p*p,q=link(a,b,X,R),rgb=RGB[a],r=mrad(m[3])*Math.min(1.25,Math.max(.8,z)),s=Math.min(1,p/.14)*Math.min(1,.08+(1-p)/.22),H=on(q,u),back=Math.max(0,u-.1-.22*p),L=[],Q=[];
   for(let j=0;j<=12;j++){const v=back+(u-back)*j/12,h=on(q,v),h2=on(q,Math.min(1,v+.01)),dx=h2[0]-h[0],dy=h2[1]-h[1],d=Math.hypot(dx,dy)||1,wd=r*.85*s*(j/12);L.push([h[0]-dy/d*wd,h[1]+dx/d*wd]);Q.push([h[0]+dy/d*wd,h[1]-dx/d*wd])}
   const t0=on(q,back),gr=g.createLinearGradient(t0[0],t0[1],H[0]+.01,H[1]);gr.addColorStop(0,rgba(rgb,0));gr.addColorStop(1,rgba(white(rgb,.35),.85));g.fillStyle=gr;g.beginPath();g.moveTo(...L[0]);for(const v of L)g.lineTo(...v);for(const v of Q.reverse())g.lineTo(...v);g.fill();
   halo(rgb,H[0],H[1],r*6*s,.8);if(p<.3)halo(rgb,q[0],q[1],r*4,.5*(1-p/.3));g.fillStyle=rgba(white(rgb,.85),1);arc(H[0],H[1],r*s);g.fill();hits.push({m,x:H[0],y:H[1],r:8})}
  g.globalCompositeOperation='source-over';
  /* names look for free room around their circle: never on another agent if any spot is clear */
- const put=[[JO,0]];for(let i=0;i<N;i++){if(E[i]<.3||dim(i)<.2)continue;const fresh=A[i].born>0&&T-A[i].born<5*speed;if(HUB[i]||names||hover===i||pick===i||near.has(i)||view.k>1.7||fresh)put.push([i,HUB[i]||hover===i||pick===i?0:1])}
+ const put=[[JO,0]];for(let i=0;i<N;i++){if(E[i]<.3||dim(i)<.2)continue;const fresh=A[i].born>0&&T-A[i].born<5*speed;if(HUB[i]||names||hover===i||pick===i||near.has(i)||crew||view.k>1.7||fresh)put.push([i,HUB[i]||hover===i||pick===i?0:1])}
  const disks=[[...J,jr+3,JO],...X.map((p,i)=>[p[0],p[1],E[i]>.2?R[i]+(HUB[i]?5*z:1):-99,i])],boxes=[],wide=sw>660;labels=[];
  for(const[i]of put.sort((a,b)=>a[1]-b[1])){const lead=i===JO||HUB[i],nm=i===JO?'Joseph':lead&&!wide?A[i].name.replace(/^Joseph's a/,'A').replace(/ director$/,''):A[i].name,[x,y]=i===JO?J:X[i],r=i===JO?jr+13*z:R[i]+(HUB[i]?11*z:2);g.font=(lead?(wide?'600 14.5px ':'600 12.5px '):(wide?'12.5px ':'11.5px '))+FONT;const w=g.measureText(nm).width/2+2,h=lead?8.5:7.5;
   const opt=[[0,r+h+2],[0,-r-h-2],[r+w+4,0],[-r-w-4,0]];for(const far of[0,14,28,44])for(const[a,b]of[[.8,1],[-.8,1],[.8,-1],[-.8,-1],[0,1],[0,-1],[.4,1],[-.4,1],[.4,-1],[-.4,-1]])opt.push([a*w,b*(r+h+2+far)]);for(const v of[17,-17,32,-32])opt.push([r+w+4,v],[-r-w-4,v]);const old=snap?null:spots.get(i);let best=null,bc=1e9;
@@ -87,38 +103,45 @@ function draw(snap=true){if(!sw)return;busy=fit(snap);const o=now(),n=o.length/(
   spots.set(i,best);const u=x+opt[best][0],v=y+opt[best][1];boxes.push([u,v,w,h]);labels.push({i,u,v,w,h,lead});
   /* a name that had to move away gets a thin line back to its circle */
   {const nx=Math.max(u-w,Math.min(u+w,x)),ny=Math.max(v-h,Math.min(v+h,y)),d=Math.hypot(nx-x,ny-y);if(d>r+9){g.globalAlpha=.6;g.lineWidth=1;g.strokeStyle=i===JO?'#fedd4d':rgba(white(RGB[i],.4),1);g.beginPath();g.moveTo(x+(nx-x)/d*(r+1),y+(ny-y)/d*(r+1));g.lineTo(nx,ny);g.stroke()}}
-  g.textAlign='center';g.textBaseline='middle';g.globalAlpha=i===JO&&pick!=null&&pick!==JO?.4:lead||hover===i||pick===i?1:.85;g.lineWidth=3.5;g.lineJoin='round';g.strokeStyle='#07101bcc';g.strokeText(nm,u,v);g.fillStyle=i===JO?'#fedd4d':lead?rgba(white(RGB[i],.72),1):'#c3d0dd';g.fillText(nm,u,v)}
- last_={X,R,E,J,jr};g.globalAlpha=1;const w=$('when');w.firstChild.textContent=pt(T,{hour:'numeric',minute:'2-digit',...(speed<=10?{second:'2-digit'}:{})});w.lastChild.textContent=pt(T,{weekday:'short',day:'numeric',month:'short'});mark();mini()}
+  g.textAlign='center';g.textBaseline='middle';g.globalAlpha=i===JO&&(crew||pick!=null&&pick!==JO&&!near.has(JO))?.4:lead||hover===i||pick===i?1:.85;g.lineWidth=3.5;g.lineJoin='round';g.strokeStyle='#07101bcc';g.strokeText(nm,u,v);g.fillStyle=i===JO?'#fedd4d':lead?rgba(white(RGB[i],.72),1):'#c3d0dd';g.fillText(nm,u,v)}
+ last_={X,R,E,J,jr};g.globalAlpha=1;/* one clock at a time: the page's update time when live, the moment shown and how long ago it was in a replay */
+ const w=$('when'),live=mode==='live',ago=Math.max(0,Math.round((Date.now()/1000-D.start-T)/60));w.firstChild.textContent=live?word:pt(T,{...(LONG?{month:'short',day:'numeric'}:{}),hour:'numeric',...(LONG&&speed>600&&playing?{}:{minute:'2-digit'}),...(speed===1&&!LONG?{second:'2-digit'}:{})});w.lastChild.textContent=live?pt(T,{weekday:'short',day:'numeric',month:'short'}):ago>2879?Math.floor(ago/1440)+' days ago':(ago>59?Math.floor(ago/60)+' h ':'')+ago%60+' min ago';mark();mini()}
 let labels=[],last_=null,mode='';
 /* ---- timeline ---- */
 const bins=144,hist=new Array(bins).fill(0);for(const m of M)hist[Math.min(bins-1,Math.floor(m[0]/END*bins))]++;const hm=Math.max(...hist);
 let base=[];function strip(){base=['#46586c','#7fb3ec'].map(col=>{const w=l.clientWidth,q=document.createElement('canvas');q.width=l.width||1;q.height=l.height||1;const b=q.getContext('2d');b.scale(DPR,DPR);const n=Math.min(bins,Math.floor((w-14)/4)),per=bins/n;b.fillStyle=col;for(let i=0;i<n;i++){let s=0,k=0;for(let j=Math.floor(i*per);j<Math.max(Math.floor(i*per)+1,Math.floor((i+1)*per));j++){s+=hist[j]||0;k++}const h=Math.max(2,s/k/hm*32);b.beginPath();b.roundRect(7+i*(w-14)/n,19-h/2,2.4,h,1.2);b.fill()}
-  b.fillStyle='#8296aa';b.font='10.5px '+FONT;b.textAlign='center';const every=w<420?6:3;for(let t=0;t<END;t+=60){const h=+pt(t,{hour:'numeric',hourCycle:'h23'}),mi=+pt(t,{minute:'numeric'});if(mi===0&&h%every===0&&t>1500&&t<END-1500)b.fillText(pt(t,{hour:'numeric'}),7+t/END*(w-14),49)}return q})}
-function mark(){const w=l.clientWidth,x=7+T/END*(w-14);lg.setTransform(1,0,0,1,0,0);lg.clearRect(0,0,l.width,l.height);lg.drawImage(base[0],0,0);lg.save();lg.beginPath();lg.rect(0,0,x*DPR,39*DPR);lg.clip();lg.clearRect(0,0,x*DPR,39*DPR);lg.drawImage(base[1],0,0);lg.restore();lg.setTransform(DPR,0,0,DPR,0,0);lg.fillStyle='#7fb3ec55';lg.beginPath();lg.arc(x,19,9,0,7);lg.fill();lg.fillStyle='#fff';lg.beginPath();lg.arc(x,19,5.5,0,7);lg.fill();l.setAttribute('aria-valuetext',pt(T,{weekday:'short',hour:'numeric',minute:'2-digit'}))}
+  b.fillStyle='#8296aa';b.font='10.5px '+FONT;b.textAlign='center';const every=w<420?6:3,X=t=>7+t/END*(w-14);
+  if(LONG){const first=Date.parse(pt(0,{year:'numeric',month:'short',day:'numeric'})+' 08:00Z')/1000-D.start,skip=Math.ceil(46/(86400/END*(w-14)));for(let i=1,t=first+86400;t<END-30000;t+=86400,i++)if(i%skip===0)b.fillText(pt(t+3600,{month:'short',day:'numeric'}),X(t),49);if(host.partial){const e=X(Math.min(END,host.partial-D.start));b.globalCompositeOperation='destination-out';b.fillStyle='#000a';for(let x=0;x<e;x+=6)b.fillRect(x,0,3,38);b.globalCompositeOperation='source-over'}}
+  else for(let t=0;t<END;t+=60){const h=+pt(t,{hour:'numeric',hourCycle:'h23'}),mi=+pt(t,{minute:'numeric'});if(mi===0&&h%every===0&&t>1500&&t<END-1500)b.fillText(pt(t,{hour:'numeric'}),7+t/END*(w-14),49)}return q})}
+function mark(){const w=l.clientWidth,x=7+T/END*(w-14);lg.setTransform(1,0,0,1,0,0);lg.clearRect(0,0,l.width,l.height);lg.drawImage(base[0],0,0);lg.save();lg.beginPath();lg.rect(0,0,x*DPR,39*DPR);lg.clip();lg.clearRect(0,0,x*DPR,39*DPR);lg.drawImage(base[1],0,0);lg.restore();lg.setTransform(DPR,0,0,DPR,0,0);lg.fillStyle=mode==='live'?'#3dd6a355':'#7fb3ec55';lg.beginPath();lg.arc(x,19,9,0,7);lg.fill();lg.fillStyle=mode==='live'?'#3dd6a3':'#fff';lg.beginPath();lg.arc(x,19,5.5,0,7);lg.fill();l.setAttribute('aria-valuetext',pt(T,{weekday:'short',hour:'numeric',minute:'2-digit'}))}
 /* ---- details ---- */
 const press=(box,list,set)=>{for(const[v,t]of list){const b=document.createElement('button');b.textContent=t;b.dataset.v=v;b.onclick=()=>{set(v);ui();draw()};$(box).append(b)}};
-press('speed',[[1,'1×'],[10,'10×'],[60,'60×'],[120,'120×'],[600,'600×']],v=>speed=v);press('names',[[0,'Directors'],[1,'Everyone']],v=>names=v);
+press('speed',RATES.map(r=>r.slice(0,2)),v=>speed=v);press('names',[[0,'Directors'],[1,'Everyone']],v=>names=v);
 const svg=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg>`;let key='',was=null;
-function ui(){for(const[b,v]of[['speed',speed],['names',names]])for(const e of $(b).children)e.setAttribute('aria-pressed',e.dataset.v===String(v));if(was!==playing){was=playing;$('play').innerHTML=playing?svg('M9 6v12m6-12v12'):svg('M8 5v14l11-7z').replace('fill="none"','fill="currentColor"');$('play').setAttribute('aria-label',playing?'Pause':'Play')}const m=playing?'Replay · '+speed+'×':T>=END?'live':'Paused';if(m!==mode)host.mode(mode=m);panel()}
+function ui(){for(const[b,v]of[['speed',speed],['names',names]])for(const e of $(b).children)e.setAttribute('aria-pressed',e.dataset.v===String(v));if(was!==playing){was=playing;$('play').innerHTML=playing?svg('M9 6v12m6-12v12'):svg('M8 5v14l11-7z').replace('fill="none"','fill="currentColor"');$('play').setAttribute('aria-label',playing?'Pause':'Play')}const m=playing?'Replay · '+(RATES.find(r=>r[0]===speed)||[0,0,speed+'×'])[2]:T>=END?'live':'Replay paused';if(m!==mode){host.mode(mode=m);root.classList.toggle('is-live',m==='live')}$('latest').textContent=m==='live'?word:word==='Live'?'Go live':'Latest';$('crew').hidden=!crew;$('key').hidden=!!crew;if(crew)$('crew').querySelector('span').textContent=crew.name+': '+crew.on.size+' agents';panel()}
 const el=(p,tag,t,cl)=>{const e=document.createElement(tag);if(t!=null)e.textContent=t;if(cl)e.className=cl;p.append(e);return e};
 let dyn=null;const minute=t=>Math.floor(t/60);
 function panel(){const s=$('side'),who=[pick,note&&note.join()].join(),k=who+(playing?minute(T/5):minute(T))+playing;if(k===key)return;const same=dyn&&key&&s.dataset.who===who;key=k;
  if(pick==null&&!note){s.hidden=true;s.replaceChildren();dyn=null;return}
  if(!same){s.hidden=false;s.dataset.who=who;s.replaceChildren();s.scrollTop=0;const x=el(s,'button','×','p-x');x.setAttribute('aria-label','Close');x.onclick=()=>choose(null);
-  if(note){el(s,'h2','Message');for(const t of['From: '+A[note[1]].name,'To: '+A[note[2]].name,'Arrived: '+pt(note[0],{weekday:'short',hour:'numeric',minute:'2-digit',second:'2-digit'}),'Size: about '+note[3].toLocaleString('en-US')+' tokens (estimated from its length)'])el(s,'p',t);dyn=el(s,'div');return}
-  const nm=pick===JO?'Joseph':A[pick].name;el(s,'h2',pick===JO?'Joseph Bailey':nm);const role=host.role(nm);if(role)el(s,'p',role);if(pick===JO)el(s,'p','Joseph\'s own messages aren\'t recorded, so none are shown.');
+  if(note){el(s,'h2','Message');for(const t of['From: '+called(note[1]),'To: '+called(note[2]),'Arrived: '+pt(note[0],{weekday:'short',hour:'numeric',minute:'2-digit',second:'2-digit'}),'Size: about '+note[3].toLocaleString('en-US')+' tokens (estimated from its length)'])el(s,'p',t);dyn=el(s,'div');return}
+  const nm=pick===JO?'Joseph':A[pick].name;el(s,'h2',pick===JO?'Joseph Bailey':nm);const role=host.role(nm);if(role)el(s,'p',role);if(pick===JO&&!TALK)el(s,'p','Joseph\'s own messages aren\'t recorded, so none are shown.');
   dyn=el(s,'div');host.details(el(s,'div',null,'p-now'),nm,n=>{const j=n==='Joseph'?JO:A.findIndex(a=>a.name===n);if(n==='Joseph'||j>=0)choose(j)})}
- if(note||pick===JO)return;dyn.replaceChildren();const i=pick,L=[];for(let q=first(T-10800);q<M.length&&M[q][0]<=T;q++)if(M[q][1]===i||M[q][2]===i)L.push(M[q]);const by=new Map();let sent=0;for(const m of L){const j=m[1]===i?m[2]:m[1];by.set(j,(by.get(j)||0)+1);sent+=m[1]===i}
- if(!alive(i,T)){el(dyn,'p',T<A[i].born?'Not started yet at this moment.':'Closed.');return}
+ if(note||pick===JO&&!TALK)return;dyn.replaceChildren();const i=pick,L=[];for(let q=first(T-10800);q<M.length&&M[q][0]<=T;q++)if(M[q][1]===i||M[q][2]===i)L.push(M[q]);const by=new Map();let sent=0;for(const m of L){const j=m[1]===i?m[2]:m[1];by.set(j,(by.get(j)||0)+1);sent+=m[1]===i}
+ if(i!==JO){if(!alive(i,T)){el(dyn,'p',T<A[i].born?'Not started yet at this moment.':'Closed.');return}
  el(dyn,'p',A[i].log.length&&T>=A[i].log[0][0]-900?'Context: about '+Math.round(ctx(i,T)/1000)+'k tokens'+(awake(i,T)<.5?' · paused':''):'Context: not measured');if(A[i].quiet){el(dyn,'p','No messages recorded, so it is shown near its director.');return}
- const cv=el(dyn,'canvas',null,'p-mini');cv.setAttribute('aria-label','Context over the day, with messages below');cv.onclick=e=>{const r=cv.getBoundingClientRect();T=Math.max(0,Math.min(END,(e.clientX-r.left)/r.width*END));stop=END;ui();draw()};
- el(dyn,'p','Last 3 hours: '+sent+' sent, '+(L.length-sent)+' received');const b=el(dyn,'button','Replay these 3 hours','p-go');b.onclick=()=>{stop=T;T=Math.max(0,A[i].born,T-10800);playing=true;ui()};
- for(const[j,q]of[...by].sort((a,b)=>b[1]-a[1]).slice(0,6)){const e=el(dyn,'button',null,'p-l');el(e,'b',A[j].name);el(e,'span',q);e.onclick=()=>choose(j)}}
+ const cv=el(dyn,'canvas',null,'p-mini');cv.setAttribute('aria-label','Context over the day, with messages below');cv.onclick=e=>{const r=cv.getBoundingClientRect();T=Math.max(0,Math.min(END,(e.clientX-r.left)/r.width*END));stop=END;ui();draw()}}
+ el(dyn,'p','Last 3 hours: '+sent+' sent, '+(L.length-sent)+' received');const b=el(dyn,'button','Replay these 3 hours','p-go');b.onclick=()=>{stop=T;T=Math.max(0,i===JO?0:A[i].born,T-10800);playing=true;ui()};
+ for(const[j,q]of[...by].sort((a,b)=>b[1]-a[1]).slice(0,6)){const e=el(dyn,'button',null,'p-l');el(e,'b',called(j));el(e,'span',q);e.onclick=()=>choose(j)}}
 function mini(){const v=$('mini');if(!v||pick==null||pick===JO)return;const w=v.clientWidth;if(v.width!==w*DPR){v.width=w*DPR;v.height=74*DPR}const x=v.getContext('2d'),L=A[pick].log;x.setTransform(DPR,0,0,DPR,0,0);x.clearRect(0,0,w,74);const X=t=>t/END*w,mx=Math.max(1,...L.map(p=>p[1]));x.fillStyle=rgba(RGB[pick],.2);x.strokeStyle=rgba(RGB[pick],.9);x.beginPath();L.forEach(p=>x.lineTo(X(p[0]),50-p[1]/mx*46));x.stroke();if(L.length){x.lineTo(X(L.at(-1)[0]),50);x.lineTo(X(L[0][0]),50);x.fill()}
  x.fillStyle=rgba(RGB[pick],.55);for(const m of M)if(m[1]===pick)x.fillRect(X(m[0]),55,.8,8);else if(m[2]===pick)x.fillRect(X(m[0]),64,.8,8);x.fillStyle='#fff';x.fillRect(X(T)-.5,0,1.2,74)}
-function choose(i){pick=i;note=null;stop=END;key='';dyn=null;ui();draw(false)}
+/* a project: its agents stay lit, and only the messages between them move */
+function team(name,list){crew=name&&list.length?{name,on:new Set(list)}:null;pick=note=null;stop=END;key='';dyn=null;ui();draw(false)}
+$('crew').querySelector('.p-again').onclick=()=>{T=0;stop=END;speed=LONG?14400:600;playing=true;ui()};$('crew').querySelector('.p-off').onclick=()=>{team();host.left?.()};
+function choose(i){if(crew&&i!=null){crew=null;host.left?.()}pick=i;note=null;stop=END;key='';dyn=null;ui();draw(false)}
 /* ---- controls ---- */
-$('play').onclick=()=>{if(!playing&&T>=stop){if(stop>=END)T=0;stop=END}playing=!playing;ui()};$('latest').onclick=()=>{T=stop=END;playing=false;ui();draw()};
+$('play').onclick=()=>{if(!playing&&T>=stop){if(stop>=END)T=0;stop=END}playing=!playing;ui()};$('span').textContent=LONG?'Last 24 h':'Earlier days';$('span').hidden=!host.range;$('span').onclick=()=>host.range(!LONG);root.classList.toggle('is-long',LONG);$('part').hidden=!(LONG&&host.partial);if(LONG&&host.partial)$('part').textContent='Records before '+new Date(host.partial*1000).toLocaleString('en-US',{timeZone:'America/Los_Angeles',month:'short',day:'numeric'})+' are probably incomplete';$('crew').querySelector('.p-again').textContent=LONG?'Replay all days':'Replay 24 hours';
+$('latest').onclick=()=>{if(LONG)return host.range(false,true);T=stop=END;playing=false;ui();draw()};
 $('gear').onclick=()=>{$('pop').hidden=!$('pop').hidden;$('gear').setAttribute('aria-pressed',!$('pop').hidden)};
 const full=v=>{document.body.classList.toggle('immersive',v);$('full').innerHTML=svg(v?'M9 4v5H4m11-5v5h5M9 20v-5H4m11 5v-5h5':'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5');$('full').setAttribute('aria-label',v?'Leave full screen':'Full screen');view={k:1,x:0,y:0};size();draw()};
 $('full').onclick=()=>{const v=!big();full(v);const d=document;if(v)d.documentElement.requestFullscreen?.().catch(()=>{});else if(d.fullscreenElement)d.exitFullscreen()};live(document,'fullscreenchange',()=>{if(!document.fullscreenElement&&big())full(false)});
@@ -130,13 +153,13 @@ c.onpointermove=e=>{const p=P.get(e.pointerId),q=at(e);if(!p){const h=find(...q)
 c.onpointerup=c.onpointercancel=e=>{P.delete(e.pointerId);if(!P.size&&moved<=6&&e.type==='pointerup'){const h=find(...at(e));if(h&&h.m){choose(null);note=h.m;key='';dyn=null;ui();draw(false)}else choose(h&&h.i!==pick?h.i:null)}};c.onpointerleave=()=>{hover=null};
 c.onwheel=e=>{if(!big()&&!e.ctrlKey&&!e.metaKey)return;e.preventDefault();zoom(view.k*Math.exp(-e.deltaY*.0015),...at(e))};c.ondblclick=()=>{view={k:1,x:0,y:0};draw()};
 const seek=e=>{const r=l.getBoundingClientRect();T=Math.max(0,Math.min(END,(e.clientX-r.left-7)/(r.width-14)*END));stop=END;ui();draw()};l.onpointerdown=e=>{l.setPointerCapture(e.pointerId);seek(e)};l.onpointermove=e=>{if(e.buttons)seek(e)};
-l.onkeydown=e=>{const d={ArrowLeft:-300,ArrowRight:300}[e.key];if(d){e.preventDefault();T=Math.max(0,Math.min(END,T+d));stop=END;ui();draw()}};
-live(window,'keydown',e=>{if(!shown||/INPUT|SELECT|DIALOG/.test(e.target.tagName))return;if(e.key==='Escape'){if(pick!=null||note)choose(null);else if(big())full(false)}});const ro=new ResizeObserver(()=>{size();draw()});ro.observe(root);ro.observe(l);document.fonts?.ready.then(()=>{size();draw()});
+l.onkeydown=e=>{const d={ArrowLeft:LONG?-3600:-300,ArrowRight:LONG?3600:300}[e.key];if(d){e.preventDefault();T=Math.max(0,Math.min(END,T+d));stop=END;ui();draw()}};
+live(window,'keydown',e=>{if(!shown||/INPUT|SELECT|DIALOG/.test(e.target.tagName))return;if(e.key==='Escape'){if(pick!=null||note)choose(null);else if(crew){team();host.left?.()}else if(big())full(false)}});const ro=new ResizeObserver(()=>{size();draw()});ro.observe(root);ro.observe(l);document.fonts?.ready.then(()=>{size();draw()});
 let last=0;function tick(t){if(off.signal.aborted)return;const real=t-last,dt=Math.min(.1,real/1000);last=t;if(shown&&playing){T+=dt*speed;if(T>=stop){T=stop;playing=false}ui();draw(false);
   /* a slow device drops to simpler drawing once, instead of stuttering */
   slow=slow*.95+Math.min(100,real)*.05;if(fine&&t>4000&&slow>30&&!document.hidden){fine=false;size()}}else if(shown&&busy)draw(false);requestAnimationFrame(tick)}
-full(false);ui();draw();requestAnimationFrame(t=>{last=t;tick(t)});
-return{A,N,D,M,HUB,STEP,END,JO,track,rad,ctx,alive,draw,full,pick:choose,at:t=>{T=t;playing=false;ui();draw()},set:o=>{if(o.speed)speed=o.speed;if(o.names!=null)names=o.names;if(o.fine!=null){fine=o.fine;size()}ui();draw()},
+if(host.begin!=null)playing=host.begin&&!host.still;full(host.big||false);ui();draw();requestAnimationFrame(t=>{last=t;tick(t)});
+return{A,N,D,M,HUB,STEP,END,JO,track,rad,ctx,alive,draw,full,pick:choose,team,word:t=>{if(t!==word){word=t;ui();draw()}},get crew(){return crew&&crew.name},at:t=>{T=t;playing=false;ui();draw()},set:o=>{if(o.speed)speed=o.speed;if(o.names!=null)names=o.names;if(o.fine!=null){fine=o.fine;size()}ui();draw()},
  show:v=>{shown=v;if(!v&&big())full(false);if(v){size();draw()}},hits:()=>hits,labels:()=>labels,geo:()=>last_,play:v=>{playing=v;ui()},get T(){return T},get fine(){return fine},
  /* safe to swap for newer data: at the end, with nothing open */
- idle:()=>!playing&&T>=END&&pick==null&&!note&&!big()&&view.k===1,close:()=>{off.abort();ro.disconnect();for(const k of['speed','names'])$(k).replaceChildren()}}}
+ idle:()=>!LONG&&!playing&&T>=END&&pick==null&&!note&&!crew&&!big()&&view.k===1,close:()=>{off.abort();ro.disconnect();for(const k of['speed','names'])$(k).replaceChildren()}}}
