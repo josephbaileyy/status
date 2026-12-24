@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-24T15:31:59Z",
+ "heartbeat_utc": "2026-12-24T16:23:23Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -94,7 +94,7 @@
    ],
    "activity": {
     "busy": 2,
-    "memory": 3,
+    "memory": 4,
     "flow": 1
    }
   },
@@ -130,9 +130,9 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 2,
+    "busy": 1,
     "memory": 7,
-    "flow": 2
+    "flow": 1
    }
   },
   {
@@ -145,9 +145,9 @@
    "doing": "",
    "plain": "List what is ready to merge",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 3,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -160,9 +160,9 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 1,
-    "memory": 5,
-    "flow": 1
+    "busy": 3,
+    "memory": 6,
+    "flow": 3
    }
   },
   {
@@ -176,7 +176,7 @@
    "plain": "Package a physics-model probe",
    "activity": {
     "busy": 2,
-    "memory": 2,
+    "memory": 3,
     "flow": 1
    }
   },
@@ -199,9 +199,9 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 3,
-    "memory": 7,
-    "flow": 4
+    "busy": 2,
+    "memory": 9,
+    "flow": 3
    }
   },
   {
@@ -209,7 +209,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "statistical samples",
    "doing": "",
    "plain": "Finish a data-package update",
@@ -276,7 +276,7 @@
    "activity": {
     "busy": 0,
     "memory": 6,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -354,9 +354,9 @@
    "doing": "",
    "plain": "Check the note's numbers and citations",
    "activity": {
-    "busy": 2,
-    "memory": 10,
-    "flow": 2
+    "busy": 1,
+    "memory": 2,
+    "flow": 1
    }
   },
   {
@@ -433,8 +433,8 @@
    ],
    "activity": {
     "busy": 2,
-    "memory": 5,
-    "flow": 1
+    "memory": 8,
+    "flow": 2
    }
   },
   {
@@ -522,9 +522,9 @@
    "plain_name": "Method planner",
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
-    "busy": 0,
+    "busy": 4,
     "memory": 4,
-    "flow": 0
+    "flow": 2
    }
   },
   {
@@ -539,9 +539,9 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 2,
-    "memory": 9,
-    "flow": 2
+    "busy": 4,
+    "memory": 3,
+    "flow": 3
    }
   },
   {
@@ -558,7 +558,7 @@
    "activity": {
     "busy": 0,
     "memory": 2,
-    "flow": 1
+    "flow": 0
    }
   },
   {
