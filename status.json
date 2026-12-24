@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-24T16:58:31Z",
+ "heartbeat_utc": "2026-12-24T17:02:24Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -94,7 +94,7 @@
    ],
    "activity": {
     "busy": 2,
-    "memory": 8,
+    "memory": 9,
     "flow": 3
    }
   },
@@ -115,7 +115,7 @@
     "Write a plan for running the agents"
    ],
    "activity": {
-    "busy": 4,
+    "busy": 5,
     "memory": 7,
     "flow": 3
    }
@@ -176,7 +176,7 @@
    "plain": "Package a physics-model probe",
    "activity": {
     "busy": 3,
-    "memory": 8,
+    "memory": 9,
     "flow": 2
    }
   },
@@ -200,7 +200,7 @@
    "plain": "Plan the estimator fix work",
    "activity": {
     "busy": 3,
-    "memory": 6,
+    "memory": 7,
     "flow": 2
    }
   },
@@ -331,8 +331,8 @@
    "plain_role": "Reviews and prepares three candidate methods for the next choice.",
    "activity": {
     "busy": 3,
-    "memory": 8,
-    "flow": 1
+    "memory": 9,
+    "flow": 2
    }
   },
   {
@@ -386,8 +386,8 @@
    "plain": "Run supercomputer jobs and read results",
    "activity": {
     "busy": 4,
-    "memory": 6,
-    "flow": 1
+    "memory": 7,
+    "flow": 2
    }
   },
   {
@@ -395,7 +395,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "code for a new test",
    "doing": "",
    "plain": "Write the code for a new test",
@@ -505,9 +505,9 @@
    "plain_name": "Access builder",
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
-    "busy": 3,
-    "memory": 10,
-    "flow": 1
+    "busy": 4,
+    "memory": 5,
+    "flow": 2
    }
   },
   {
@@ -524,7 +524,7 @@
    "activity": {
     "busy": 4,
     "memory": 8,
-    "flow": 3
+    "flow": 4
    }
   },
   {
@@ -590,8 +590,8 @@
    "plain_name": "Method tests",
    "plain_role": "Runs quick, cheap tests on simulated data to see which changes to the method are worth a full test.",
    "activity": {
-    "busy": 4,
-    "memory": 10,
+    "busy": 5,
+    "memory": 4,
     "flow": 2
    }
   },
