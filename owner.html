@@ -3647,7 +3647,7 @@ h1{font-weight:550}nav button{font-weight:500}.camp summary b{font-weight:600}
       <div id="pm">
         <canvas class="p-c" aria-label="Agents as glowing circles; messages travel between them"></canvas>
         <div class="p-tools"><button class="p-plus" aria-label="Zoom in">+</button><button class="p-minus" aria-label="Zoom out">−</button><button class="p-full" aria-label="Full screen"></button><button class="p-gear" aria-label="Map settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9m5 0h2M4 17h2m5 0h9M13 7a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M6 17a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0"/></svg></button></div>
-        <div class="p-key" aria-hidden="true"><span><svg viewBox="0 0 26 14" fill="none" stroke="#91c5ff"><circle cx="4" cy="7" r="2.6"/><circle cx="18" cy="7" r="6"/></svg>Bigger: more memory</span><span><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="#91c5ff33"/><circle cx="7" cy="7" r="2.4" fill="#fff"/></svg>Brighter: busier</span><span><svg viewBox="0 0 26 14" fill="none" stroke="#91c5ff"><path d="M1 11Q13 0 25 7"/></svg>Recent messages</span><span><svg viewBox="0 0 26 14" fill="#91c5ff33" stroke="#91c5ff"><circle cx="8" cy="7" r="4.4"/><circle cx="18" cy="7" r="4.4"/></svg>Closer<i> together</i>: communicate more</span></div>
+        <div class="p-key" aria-hidden="true"><span><svg viewBox="0 0 26 14" fill="none" stroke="#91c5ff"><circle cx="4" cy="7" r="2.6"/><circle cx="18" cy="7" r="6"/></svg>Bigger: more memory</span><span><svg viewBox="0 0 14 14"><radialGradient id="busy-key"><stop stop-color="#f4faff"/><stop offset=".3" stop-color="#c4e0ff" stop-opacity=".9"/><stop offset=".65" stop-color="#91c5ff" stop-opacity=".4"/><stop offset="1" stop-color="#91c5ff" stop-opacity=".12"/></radialGradient><circle cx="7" cy="7" r="6" fill="url(#busy-key)" stroke="#91c5ff" stroke-opacity=".6"/></svg>Brighter: busier</span><span><svg viewBox="0 0 26 14" fill="none" stroke="#91c5ff"><path d="M1 11Q13 0 25 7"/></svg>Recent messages</span><span><svg viewBox="0 0 26 14" fill="#91c5ff33" stroke="#91c5ff"><circle cx="8" cy="7" r="4.4"/><circle cx="18" cy="7" r="4.4"/></svg>Closer<i> together</i>: communicate more</span></div>
         <div class="p-crew" hidden><span></span><button class="p-off" aria-label="Show all agents">×</button></div>
         <div class="p-pop" hidden><p>Names</p><span class="p-names"></span></div>
         <p class="p-part" hidden></p>
@@ -3731,7 +3731,7 @@ h1{font-weight:550}nav button{font-weight:500}.camp summary b{font-weight:600}
       neutrino did.
     </p>
     <h3>Now</h3>
-    <p>Each circle is an AI agent, and its color is its team. The bigger the circle, the more it holds in its working memory<span class="ring-note" hidden></span>. When that fills up, the agent sums up its work and carries on. The brighter its center, the busier it is. Icons mark the directors, gold is Joseph, and dashed circles are paused.</p>
+    <p>Each circle is an AI agent, and its color is its team. The bigger the circle, the more it holds in its working memory<span class="ring-note" hidden></span>. When that fills up, the agent sums up its work and carries on. The brighter it glows inside, the busier it is. Icons mark the directors, gold is Joseph, and dashed circles are paused.</p>
     <p>Moving lights are messages between agents, or between Joseph and an agent. You can see who wrote to whom, when, and roughly how much, but never the text. Each message leaves a line that fades within minutes. Agents that talk a lot drift together, so the groups show who works with whom. Joseph always stays in the middle.</p>
     <p>Press play to replay the last 24 hours. Click the timeline to jump to a moment and drag it to move through time. Choose 7d or All to see every day back to 7 December. Go live returns to the present. Times are Pacific.</p>
     <p>In the project list, each row is a project and each circle one of its steps, in order. Gold steps are Joseph's. Open a row to read the steps and light up its agents on the map.</p>
@@ -4821,7 +4821,8 @@ const arc=(x,y,r)=>{g.beginPath();g.arc(x,y,r,0,7)};
 function glyph(k,x,y,s,col,w=1.5){g.save();g.translate(x-s/2,y-s/2);g.scale(s/24,s/24);g.lineWidth=w*24/s;g.lineCap=g.lineJoin='round';g.strokeStyle=col;g.stroke(PATHS[k]);g.restore()}
 const LEAD=()=>(sw>660?'500 13.5px ':'500 12.5px ')+FONT,REST=()=>(sw>660?'400 12px ':'400 11.5px ')+FONT;
 /* the brightest things are the messages on their way, then active centers, icons and names, edges, recent lines, light, grid */
-let LIGHT=.8;let busy=false;const web=document.createElement('canvas'),wx=web.getContext('2d'),spots=new Map(),lamp=document.createElement('canvas'),lx=lamp.getContext('2d');
+let LIGHT=.8;const inner=(rgb,x,y,r,lum,a)=>{const q=g.createRadialGradient(x,y,0,x,y,r),w=.5+.12*lum;for(let i=0;i<=8;i++){const u=i/8;q.addColorStop(u,rgba(white(rgb,.92*Math.pow(lum,1.3)*Math.exp(-((u/.36)**2))),Math.min(1,.22*(1-.6*u*u)+.95*Math.pow(lum,.8)*Math.exp(-((u/w)**2)))*a))}g.fillStyle=q;g.fill()};
+let busy=false;const web=document.createElement('canvas'),wx=web.getContext('2d'),spots=new Map(),lamp=document.createElement('canvas'),lx=lamp.getContext('2d');
 /* takes light away around every name, softly */
 function clear(x,a){for(const n of labels){const rw=n.w+16,rh=n.h+11;x.globalAlpha=a;for(const f of[.35,.7,1])x.drawImage(pill,n.u-rw*f-(1-f)*n.w,n.v-rh,2*(rw*f+(1-f)*n.w),2*rh)}x.globalAlpha=1}
 const pill=(()=>{const s=document.createElement('canvas');s.width=128;s.height=48;const x=s.getContext('2d');x.filter='blur(7px)';x.fillStyle='#000';x.beginPath();x.roundRect(14,11,100,26,13);x.fill();return s})();
@@ -4860,10 +4861,13 @@ function draw(snap=true){if(!sw)return;busy=fit(snap);const o=now(),n=o.length/(
   if(hub)halo(rgb,x,y,r*2.1,(.35+.6*lum)*LIGHT*k*al);
   /* inside, a circle is darker than the space around it and still lets the lines show through */
   g.globalCompositeOperation='source-over';g.fillStyle=`rgba(8,13,21,${(hub?.66:.5)*al*(.25+.75*aw)})`;arc(x,y,r);g.fill();
-  const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,rgba(rgb,(.07+(hub?.03:.36)*lum)*k*al));q.addColorStop(.6,rgba(rgb,(.06+(hub?.05:.11)*lum)*k*al));q.addColorStop(1,rgba(rgb,(.13+.12*lum)*k*al));g.fillStyle=q;g.fill();
+  if(hub){const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,rgba(rgb,(.07+.03*lum)*k*al));q.addColorStop(.6,rgba(rgb,(.06+.05*lum)*k*al));q.addColorStop(1,rgba(rgb,(.13+.12*lum)*k*al));g.fillStyle=q;g.fill()}
+  /* the state of an agent is its inner light: none when paused, a tint when idle, a soft core at work, nearly white when very busy.
+     It never has a sharp edge: small white dots are messages, nothing else. */
+  else if(aw>.02)inner(rgb,x,y,r,lum,aw*al);
   g.strokeStyle=rgba(rgb,(hub?.8:.45+.25*lum)*Math.max(k,.6)*al);g.lineWidth=hub?1.6:1;if(aw<.5)g.setLineDash([3,3]);g.stroke();g.setLineDash([]);
-  if(hub){g.lineWidth=1;g.strokeStyle=rgba(rgb,.17*k*al);arc(x,y,r+4.5*z);g.stroke();glyph(A[i].team,x,y,Math.max(13,Math.min(32,r)),`rgba(240,245,251,${(.45+.5*aw)*al})`,1.7);g.globalCompositeOperation='lighter'}
-  else{g.globalCompositeOperation='lighter';const s=(1.5+1.5*lum)*Math.min(1.3,Math.max(.75,z));halo(rgb,x,y,s*(3.6+4.2*lum),(.3+.65*lum)*k*al);if(aw>.5){g.fillStyle=rgba(white(rgb,.85),(.55+.45*lum)*al);arc(x,y,s);g.fill()}}
+  if(hub){g.lineWidth=1;g.strokeStyle=rgba(rgb,.17*k*al);arc(x,y,r+4.5*z);g.stroke();glyph(A[i].team,x,y,Math.max(14,Math.min(37,r*1.15)),`rgba(240,245,251,${(.45+.5*aw)*al})`,1.7);g.globalCompositeOperation='lighter'}
+  else g.globalCompositeOperation='lighter';
   if(A[i].born>0&&T-A[i].born<3*speed&&T>=A[i].born){const u=(T-A[i].born)/(3*speed);halo(rgb,x,y,r*3.4,.8*(1-u)*dim(i))}
   hits.push({i,x,y,r:Math.max(r,sw<661?16:11)})}
  /* messages: leave the sender's edge, speed up, and shrink into the receiver's edge */
