@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-23T23:26:34Z",
+ "heartbeat_utc": "2026-12-24T00:26:16Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -116,8 +116,8 @@
    ],
    "activity": {
     "busy": 2,
-    "memory": 5,
-    "flow": 2
+    "memory": 9,
+    "flow": 4
    }
   },
   {
@@ -131,8 +131,8 @@
    "plain": "Keep the analysis note up to date",
    "activity": {
     "busy": 2,
-    "memory": 4,
-    "flow": 2
+    "memory": 7,
+    "flow": 3
    }
   },
   {
@@ -162,7 +162,7 @@
    "activity": {
     "busy": 3,
     "memory": 9,
-    "flow": 3
+    "flow": 4
    }
   },
   {
@@ -175,8 +175,8 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 3,
-    "memory": 6,
+    "busy": 2,
+    "memory": 10,
     "flow": 2
    }
   },
@@ -199,8 +199,8 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 2,
-    "memory": 10,
+    "busy": 3,
+    "memory": 7,
     "flow": 3
    }
   },
@@ -214,9 +214,9 @@
    "doing": "",
    "plain": "Finish a data-package update",
    "activity": {
-    "busy": 0,
+    "busy": 2,
     "memory": 5,
-    "flow": 0
+    "flow": 1
    }
   },
   {
@@ -275,7 +275,7 @@
    "plain": "Relay Joseph's questions and answers",
    "activity": {
     "busy": 2,
-    "memory": 4,
+    "memory": 5,
     "flow": 1
    }
   },
@@ -293,7 +293,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "energy measurement inputs",
    "doing": "",
    "plain": "Test a new checking script",
@@ -308,14 +308,14 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "paused",
+   "state": "running",
    "area": "estimator fix code",
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 0,
-    "memory": 4,
-    "flow": 0
+    "busy": 2,
+    "memory": 5,
+    "flow": 1
    }
   },
   {
@@ -330,8 +330,8 @@
    "plain_name": "Estimator builder",
    "plain_role": "Reviews and prepares three candidate methods for the next choice.",
    "activity": {
-    "busy": 0,
-    "memory": 10,
+    "busy": 2,
+    "memory": 4,
     "flow": 1
    }
   },
@@ -363,9 +363,9 @@
    "doing": "",
    "plain": "Check the note's numbers and citations",
    "activity": {
-    "busy": 4,
-    "memory": 4,
-    "flow": 4
+    "busy": 2,
+    "memory": 7,
+    "flow": 2
    }
   },
   {
@@ -373,14 +373,14 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "paused",
+   "state": "running",
    "area": "reading job results",
    "doing": "",
    "plain": "Run supercomputer jobs and read results",
    "activity": {
-    "busy": 0,
-    "memory": 8,
-    "flow": 0
+    "busy": 2,
+    "memory": 3,
+    "flow": 1
    }
   },
   {
@@ -388,16 +388,16 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "paused",
+   "state": "running",
    "area": "code for a new test",
    "doing": "",
    "plain": "Write the code for a new test",
    "plain_name": "Test builder",
    "plain_role": "Writes the code for a test of the result's error bars.",
    "activity": {
-    "busy": 0,
-    "memory": 3,
-    "flow": 0
+    "busy": 3,
+    "memory": 9,
+    "flow": 3
    }
   },
   {
@@ -425,9 +425,9 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 2,
-    "memory": 9,
-    "flow": 2
+    "busy": 3,
+    "memory": 6,
+    "flow": 3
    }
   },
   {
@@ -481,9 +481,9 @@
    "plain_name": "Page designer",
    "plain_role": "Designs the page you are looking at.",
    "activity": {
-    "busy": 0,
-    "memory": 3,
-    "flow": 0
+    "busy": 3,
+    "memory": 8,
+    "flow": 2
    }
   },
   {
@@ -498,9 +498,9 @@
    "plain_name": "Access builder",
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 8,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -515,9 +515,9 @@
    "plain_name": "Method planner",
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
-    "busy": 2,
-    "memory": 8,
-    "flow": 3
+    "busy": 1,
+    "memory": 9,
+    "flow": 1
    }
   },
   {
@@ -532,9 +532,9 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 5,
-    "memory": 5,
-    "flow": 4
+    "busy": 2,
+    "memory": 10,
+    "flow": 3
    }
   },
   {
@@ -549,9 +549,9 @@
    "plain_name": "Science director",
    "plain_role": "Finds out if a difference comes from a model, the method, physics or the detector.",
    "activity": {
-    "busy": 2,
-    "memory": 3,
-    "flow": 2
+    "busy": 1,
+    "memory": 5,
+    "flow": 1
    }
   },
   {
@@ -752,7 +752,7 @@
    "waits_on": "A software check, and the last three of four batches of repeat runs.",
    "original_utc": "",
    "end_utc": "",
-   "why_moved": "The software check moved from 22 Dec to 23 Dec: it waits on a safety check and an approval.",
+   "why_moved": "The software check wasn't done on 23 Dec: it still waits on a safety check and an approval. A new date follows.",
    "steps": [
     {
      "label": "Check two finished sets of results",
@@ -763,8 +763,8 @@
     {
      "label": "Check the installed software",
      "state": "next",
-     "on_utc": "2026-12-23T22:00Z",
-     "note": "Provisional: waits on a safety check and an approval"
+     "on_utc": "",
+     "note": "Not done by 23 Dec. A new date follows; it waits on a safety check and an approval"
     },
     {
      "label": "Repeat the earlier test run",
