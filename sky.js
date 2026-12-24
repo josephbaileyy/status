@@ -1386,7 +1386,7 @@ const date = (n) =>
       })
     : 'Overview'
 const ledes = {
-  network: 'Joseph Bailey leads these AI agents on neutrino research, around the clock. Each circle is one agent.',
+  network: 'Joseph Bailey leads these AI agents on neutrino research, around the clock.' + (owner ? ' Each circle is one agent.' : ''),
   stories: 'Real examples from the agents’ records.',
   timeline: 'Every change to the research code since April.',
 }
@@ -1583,8 +1583,8 @@ function summary() {
     ...(late ? [] : [el('span', 'Updated ' + ptClock(now.time) + ' Pacific', 'now')]),
     // Visitors read the agent count in the big numbers above.
     ...(owner ? [el('span', count + '/' + Object.keys(now.agents).length + ' agents active', 'now count')] : []),
-    // Shown while the live map repeats the messages of the hour before the update.
-    el('span', 'Moving lights: messages from the hour before', 'now lights-note'),
+    // Shown while the live map repeats the messages of the hour before the update. Visitors read it in the key under the map.
+    ...(owner ? [el('span', 'Moving lights: messages from the hour before', 'now lights-note')] : []),
   ]
   $('pulse').replaceChildren(...parts)
   figures()

@@ -3524,6 +3524,10 @@ h1{font-weight:550}nav button{font-weight:500}.camp summary b{font-weight:600}
 @media(max-width:660px){#figures:not([hidden]){flex-wrap:nowrap;justify-content:space-between;gap:8px;margin-top:14px;max-width:420px}#figures dd{font-size:clamp(20px,6vw,24px)}#figures dt{font-size:12px;line-height:1.3;max-width:80px}#figures b{display:block}#figures div:not([hidden]){justify-content:flex-end}}
 /* The older map of who reports to whom fills the room under the title on wide screens, so the row steps aside there. */
 @media(min-width:961px){body:not(.particles) #figures{display:none}}
+/* Visitors first read what a circle and a moving light are; what lines and closeness mean is in the Guide. On phones the key keeps four marks. */
+#pm .p-key .k-one{order:-2}#pm .p-key .k-light{order:-1}
+#pm .p-key span:nth-child(3),#pm .p-key span:nth-child(4){display:none}
+@media(max-width:660px){#pm .p-key{column-gap:12px}#pm .p-key span:nth-child(1),#pm .p-key span:nth-child(2){display:none}}
 
 /* Owner-only additions inherit the public dashboard's palette and layout. */
 .owner-locked > :not(header), .owner-locked header > :not(#lock) { display: none !important; }
@@ -3625,6 +3629,9 @@ h1{font-weight:550}nav button{font-weight:500}.camp summary b{font-weight:600}
 
 /* The big numbers are for visitors; the signed-in page keeps its own counts. */
 #figures{display:none!important}
+/* The key keeps its six marks here. */
+#pm .p-key .k-one,#pm .p-key .k-light{display:none}#pm .p-key span:nth-child(3),#pm .p-key span:nth-child(4){display:block}
+@media(max-width:660px){#pm .p-key span:nth-child(1),#pm .p-key span:nth-child(2){display:block}#pm .p-key span:nth-child(3),#pm .p-key span:nth-child(4){display:none}}
 </style>
   <body class="owner-locked">
   <header>
@@ -3697,7 +3704,7 @@ h1{font-weight:550}nav button{font-weight:500}.camp summary b{font-weight:600}
         <canvas class="p-c" role="img" aria-label="Agents as glowing circles; messages travel between them"></canvas>
         <div class="p-list" role="group" aria-label="Agents on the map. Arrow keys move between them."></div>
         <div class="p-tools"><button class="p-plus" aria-label="Zoom in">+</button><button class="p-minus" aria-label="Zoom out">−</button><button class="p-full" aria-label="Full screen"></button><button class="p-gear" aria-label="Map settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9m5 0h2M4 17h2m5 0h9M13 7a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M6 17a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0"/></svg></button></div>
-        <div class="p-key" aria-hidden="true"><span><svg viewBox="0 0 26 14" fill="none" stroke="#91c5ff"><circle cx="4" cy="7" r="2.6"/><circle cx="18" cy="7" r="6"/></svg>Bigger: more memory</span><span><svg viewBox="0 0 14 14"><radialGradient id="busy-key"><stop stop-color="#f4faff"/><stop offset=".3" stop-color="#c4e0ff" stop-opacity=".9"/><stop offset=".65" stop-color="#91c5ff" stop-opacity=".4"/><stop offset="1" stop-color="#91c5ff" stop-opacity=".12"/></radialGradient><circle cx="7" cy="7" r="6" fill="url(#busy-key)" stroke="#91c5ff" stroke-opacity=".6"/></svg>Brighter: busier</span><span><svg viewBox="0 0 26 14" fill="none" stroke="#91c5ff"><path d="M1 11Q13 0 25 7"/></svg>Line: recent messages</span><span><svg viewBox="0 0 26 14" fill="#91c5ff33" stroke="#91c5ff"><circle cx="8" cy="7" r="4.4"/><circle cx="18" cy="7" r="4.4"/></svg>Closer: talk more</span><span><svg viewBox="0 0 34 14" fill="none" stroke-width="1.6"><circle cx="6" cy="7" r="4.4" stroke="#65cbe8"/><circle cx="17" cy="7" r="4.4" stroke="#dfe6ee"/><circle cx="28" cy="7" r="4.4" stroke="#f0b885"/></svg>Color: team</span><span><svg viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.4" stroke="#9ea9b6" stroke-width="1.4" stroke-dasharray="3 2.4"/></svg>Dashed: paused</span></div>
+        <div class="p-key" aria-hidden="true"><span><svg viewBox="0 0 26 14" fill="none" stroke="#91c5ff"><circle cx="4" cy="7" r="2.6"/><circle cx="18" cy="7" r="6"/></svg>Bigger: more memory</span><span><svg viewBox="0 0 14 14"><radialGradient id="busy-key"><stop stop-color="#f4faff"/><stop offset=".3" stop-color="#c4e0ff" stop-opacity=".9"/><stop offset=".65" stop-color="#91c5ff" stop-opacity=".4"/><stop offset="1" stop-color="#91c5ff" stop-opacity=".12"/></radialGradient><circle cx="7" cy="7" r="6" fill="url(#busy-key)" stroke="#91c5ff" stroke-opacity=".6"/></svg>Brighter: busier</span><span><svg viewBox="0 0 26 14" fill="none" stroke="#91c5ff"><path d="M1 11Q13 0 25 7"/></svg>Line: recent messages</span><span><svg viewBox="0 0 26 14" fill="#91c5ff33" stroke="#91c5ff"><circle cx="8" cy="7" r="4.4"/><circle cx="18" cy="7" r="4.4"/></svg>Closer: talk more</span><span><svg viewBox="0 0 34 14" fill="none" stroke-width="1.6"><circle cx="6" cy="7" r="4.4" stroke="#65cbe8"/><circle cx="17" cy="7" r="4.4" stroke="#dfe6ee"/><circle cx="28" cy="7" r="4.4" stroke="#f0b885"/></svg>Color: team</span><span><svg viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.4" stroke="#9ea9b6" stroke-width="1.4" stroke-dasharray="3 2.4"/></svg>Dashed: paused</span><span class="k-one"><svg viewBox="0 0 14 14" fill="#91c5ff33" stroke="#91c5ff"><circle cx="7" cy="7" r="5.4"/></svg>Circle: one AI agent</span><span class="k-light"><svg viewBox="0 0 26 14"><path d="M2 9.5L20 5.4L20 8.6Z" fill="#91c5ff" fill-opacity=".55"/><circle cx="20" cy="7" r="2.6" fill="#f4faff"/></svg>Light: recent message</span></div>
         <div class="p-crew" hidden><span></span><button class="p-off" aria-label="Show all agents">×</button></div>
         <div class="p-pop" hidden><p>Names</p><span class="p-names"></span><p>Moving lights</p><span class="p-lights"></span></div>
         <p class="p-part" hidden></p>
@@ -7019,7 +7026,7 @@ const date = (n) =>
       })
     : 'Overview'
 const ledes = {
-  network: 'Joseph Bailey leads these AI agents on neutrino research, around the clock. Each circle is one agent.',
+  network: 'Joseph Bailey leads these AI agents on neutrino research, around the clock.' + (owner ? ' Each circle is one agent.' : ''),
   stories: 'Real examples from the agents’ records.',
   timeline: 'Every change to the research code since April.',
 }
@@ -7216,8 +7223,8 @@ function summary() {
     ...(late ? [] : [el('span', 'Updated ' + ptClock(now.time) + ' Pacific', 'now')]),
     // Visitors read the agent count in the big numbers above.
     ...(owner ? [el('span', count + '/' + Object.keys(now.agents).length + ' agents active', 'now count')] : []),
-    // Shown while the live map repeats the messages of the hour before the update.
-    el('span', 'Moving lights: messages from the hour before', 'now lights-note'),
+    // Shown while the live map repeats the messages of the hour before the update. Visitors read it in the key under the map.
+    ...(owner ? [el('span', 'Moving lights: messages from the hour before', 'now lights-note')] : []),
   ]
   $('pulse').replaceChildren(...parts)
   figures()
