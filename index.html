@@ -34,12 +34,12 @@
   <!-- GitHub Pages lets browsers keep files for 10 minutes. Change v in the
        lines below whenever sky.css, sky.js, timeline.js or particles.js changes, so a reload
        picks up the new files at once. -->
-  <link rel="stylesheet" href="sky.css?v=2026-12-24k" />
+  <link rel="stylesheet" href="sky.css?v=2026-12-24l" />
   <!-- Fetch the font and the second script alongside the stylesheet, instead of
        waiting for sky.css and sky.js to ask for them. -->
   <link rel="preload" href="geist.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="modulepreload" href="timeline.js?v=2026-12-24k" />
-  <link rel="modulepreload" href="particles.js?v=2026-12-24k" />
+  <link rel="modulepreload" href="timeline.js?v=2026-12-24l" />
+  <link rel="modulepreload" href="particles.js?v=2026-12-24l" />
   <header>
     <a href="/" class="brand"
       ><svg
@@ -100,11 +100,12 @@
         </div>
       </section>
       <div id="pm">
-        <canvas class="p-c" aria-label="Agents as glowing circles; messages travel between them"></canvas>
+        <canvas class="p-c" role="img" aria-label="Agents as glowing circles; messages travel between them"></canvas>
+        <div class="p-list" role="group" aria-label="Agents on the map. Arrow keys move between them."></div>
         <div class="p-tools"><button class="p-plus" aria-label="Zoom in">+</button><button class="p-minus" aria-label="Zoom out">−</button><button class="p-full" aria-label="Full screen"></button><button class="p-gear" aria-label="Map settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9m5 0h2M4 17h2m5 0h9M13 7a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M6 17a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0"/></svg></button></div>
-        <div class="p-key" aria-hidden="true"><span><svg viewBox="0 0 26 14" fill="none" stroke="#91c5ff"><circle cx="4" cy="7" r="2.6"/><circle cx="18" cy="7" r="6"/></svg>Bigger: more memory</span><span><svg viewBox="0 0 14 14"><radialGradient id="busy-key"><stop stop-color="#f4faff"/><stop offset=".3" stop-color="#c4e0ff" stop-opacity=".9"/><stop offset=".65" stop-color="#91c5ff" stop-opacity=".4"/><stop offset="1" stop-color="#91c5ff" stop-opacity=".12"/></radialGradient><circle cx="7" cy="7" r="6" fill="url(#busy-key)" stroke="#91c5ff" stroke-opacity=".6"/></svg>Brighter: busier</span><span><svg viewBox="0 0 26 14" fill="none" stroke="#91c5ff"><path d="M1 11Q13 0 25 7"/></svg>Recent messages</span><span><svg viewBox="0 0 26 14" fill="#91c5ff33" stroke="#91c5ff"><circle cx="8" cy="7" r="4.4"/><circle cx="18" cy="7" r="4.4"/></svg>Closer<i> together</i>: communicate more</span></div>
+        <div class="p-key" aria-hidden="true"><span><svg viewBox="0 0 26 14" fill="none" stroke="#91c5ff"><circle cx="4" cy="7" r="2.6"/><circle cx="18" cy="7" r="6"/></svg>Bigger: more memory</span><span><svg viewBox="0 0 14 14"><radialGradient id="busy-key"><stop stop-color="#f4faff"/><stop offset=".3" stop-color="#c4e0ff" stop-opacity=".9"/><stop offset=".65" stop-color="#91c5ff" stop-opacity=".4"/><stop offset="1" stop-color="#91c5ff" stop-opacity=".12"/></radialGradient><circle cx="7" cy="7" r="6" fill="url(#busy-key)" stroke="#91c5ff" stroke-opacity=".6"/></svg>Brighter: busier</span><span><svg viewBox="0 0 26 14" fill="none" stroke="#91c5ff"><path d="M1 11Q13 0 25 7"/></svg>Line: recent messages</span><span><svg viewBox="0 0 26 14" fill="#91c5ff33" stroke="#91c5ff"><circle cx="8" cy="7" r="4.4"/><circle cx="18" cy="7" r="4.4"/></svg>Closer: talk more</span><span><svg viewBox="0 0 34 14" fill="none" stroke-width="1.6"><circle cx="6" cy="7" r="4.4" stroke="#65cbe8"/><circle cx="17" cy="7" r="4.4" stroke="#dfe6ee"/><circle cx="28" cy="7" r="4.4" stroke="#f0b885"/></svg>Color: team</span><span><svg viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.4" stroke="#9ea9b6" stroke-width="1.4" stroke-dasharray="3 2.4"/></svg>Dashed: paused</span></div>
         <div class="p-crew" hidden><span></span><button class="p-off" aria-label="Show all agents">×</button></div>
-        <div class="p-pop" hidden><p>Names</p><span class="p-names"></span></div>
+        <div class="p-pop" hidden><p>Names</p><span class="p-names"></span><p>Moving lights</p><span class="p-lights"></span></div>
         <p class="p-part" hidden></p>
         <div class="p-side" role="region" aria-label="Details" hidden></div>
         <div class="p-bar"><button class="p-play"></button><div class="p-when"><span></span><small></small></div><canvas class="p-line" tabindex="0" role="slider" aria-label="Time. Arrow keys move, plus and minus change the range"></canvas><select class="p-span" aria-label="Time range"></select><select class="p-speed" aria-label="Playback speed"></select><button class="p-latest">Latest</button></div>
@@ -178,8 +179,8 @@
     </p>
     <h3>Now</h3>
     <p>Each circle is an AI agent, and its color is its team. The bigger the circle, the more it holds in its working memory<span class="ring-note" hidden></span>. When that fills up, the agent sums up its work and carries on. The brighter it glows inside, the busier it is. Icons mark the directors, gold is Joseph, and dashed circles are paused.</p>
-    <p>Moving lights are messages between agents, or between Joseph and an agent. You can see who wrote to whom, when, and roughly how much, but never the text. Each message leaves a line that fades within minutes. Agents that talk a lot drift together, so the groups show who works with whom. Joseph always stays in the middle.</p>
-    <p>The map opens live. Press play to replay the last 24 hours. Click the timeline to jump to a moment and drag it to move through time. Choose 7d or All to see every day back to 7 December. Go live returns to the present. Times are Pacific.</p>
+    <p>Moving lights are messages between agents, or between Joseph and an agent. Live, the map repeats the messages of the hour before the last update; the map settings turn them off. You can see who wrote to whom, when, and roughly how much, but never the text. Each message leaves a line that fades within minutes. Agents that talk a lot drift together, so the groups show who works with whom. Joseph always stays in the middle.</p>
+    <p>The map opens live. Press play to replay the last 24 hours in about two and a half minutes. Click the timeline to jump to a moment and drag it to move through time. Choose 7d or All to see every day back to December 7. Go live returns to the present. Times are Pacific.</p>
     <p>In the project list, each row is a project and each circle one of its steps, finished ones first. Gold steps are Joseph's. Open a row to read the steps and light up its agents on the map.</p>
     <h3>Research</h3>
     <p>
@@ -190,5 +191,5 @@
 
     <a href="research.json">Evidence data ↗</a>
   </dialog>
-  <script type="module" src="sky.js?v=2026-12-24k"></script>
+  <script type="module" src="sky.js?v=2026-12-24l"></script>
 </html>

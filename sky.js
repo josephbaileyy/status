@@ -310,7 +310,7 @@ function position(id) {
 // Who an agent is shows through its icon, size and label (roles[id][5] is kept
 // as reference but no longer drawn).
 const colors = (id) =>
-  roles[id]?.[4] === 'human' ? '#f4d875' : idle(id) ? '#8a96a3' : '#3dd6a3'
+  roles[id]?.[4] === 'human' ? '#fedd4d' : idle(id) ? '#8a96a3' : '#3dd6a3'
 let frames = [],
   current,
   selected = 'compute-director',
@@ -322,11 +322,12 @@ let frames = [],
 const running = (f) =>
   Object.values(f.agents).filter((a) => a[1] === 'running').length
 const time = (f) =>
-  new Date(f.time).toLocaleString('en-GB', {
+  new Date(f.time).toLocaleString('en-US', {
     day: 'numeric',
     month: 'short',
     hour: '2-digit',
     minute: '2-digit',
+    hourCycle: 'h23',
     timeZone: 'UTC',
   }) + ' UTC'
 const channels = () => Object.keys(current.agents)
@@ -1372,7 +1373,7 @@ let inTimeline = false,
 const hue = (name) =>
   chapter.people.includes(name)
     ? /joseph/i.test(name)
-      ? '#f4d875'
+      ? '#fedd4d'
       : '#9cacbf'
     : '#91c5ff'
 const date = (n) =>
@@ -1436,6 +1437,11 @@ function markMode(chip) {
   }
   agentMap?.word(old || chip.dataset.label !== 'Live' ? 'Latest' : 'Live')
 }
+// The first day the replay holds, in Pacific time.
+const REPLAY_FROM = '2026-12-07'
+// Two pairs of agents have names that are easy to mix up. Visitors see a clearer one; the signed-in page keeps the working names.
+const CLEARER = { 'Code review': 'Code auditor', 'Director assistant': 'Compute assistant' }
+const clearer = (name) => (!owner && CLEARER[name]) || name
 // Messages were not yet kept for every agent in the first days.
 const COMPLETE_FROM = Date.parse('2026-12-14T08:00Z') / 1000
 let recent = null, past = null
@@ -1458,6 +1464,9 @@ function openMap(data) {
       mapState = state
       markTime()
     },
+    memory: !!owner,
+    name: clearer,
+    lights: (on) => document.body.classList.toggle('lights', on),
     left: () => document.querySelectorAll('#camps .on-map').forEach((b) => b.classList.remove('on-map')),
     role: (name) => (name === 'Joseph' ? roles.project[3] : roles[find(name)]?.[3]),
     // What an agent is doing now and who it works with; signed in, also the owner's details.
@@ -1471,16 +1480,18 @@ function openMap(data) {
         owner.agent(box, id)
       }
       const items = work[id] ? tasks(work[id]) : []
-      if (items.length) {
+      for (const [kind, title] of [['now', 'Now'], ['next', 'Next'], ['done', 'Done']]) {
+        const list = items.filter((x) => x[0] === kind)
+        if (!list.length) continue
         const ul = el('ul', null, 'tasks')
-        ul.append(...items.map(([kind, t]) => el('li', t, kind)))
-        box.append(ul)
+        ul.append(...list.map(([, t]) => el('li', t, kind)))
+        box.append(el('h3', title), ul)
       }
       const people = (title, ids) => {
         if (!ids.length) return
         const row = el('div', null, 'bpeople')
         row.append(el('small', title), ...ids.map((k) => {
-          const b = button(k === 'project' ? 'Joseph' : label(k), () => pick(k === 'project' ? 'Joseph' : label(k)), 'chip')
+          const b = button(k === 'project' ? 'Joseph' : clearer(label(k)), () => pick(k === 'project' ? 'Joseph' : label(k)), 'chip')
           b.style.setProperty('--c', colors(k))
           return b
         }))
@@ -1490,7 +1501,6 @@ function openMap(data) {
       if (boss) people('Reports to', [latest.agents[boss] ? boss : 'project'])
       const team = Object.keys(latest.agents).filter((k) => (latest.agents[latest.agents[k][0]] ? latest.agents[k][0] : 'project') === id && k !== id)
       people((id === 'project' ? 'Directs ' : 'Leads ') + team.length, team)
-      if (box.childElementCount) box.prepend(el('h3', 'Now'))
     },
   })
 }
@@ -1529,8 +1539,9 @@ function changeView(active) {
   document.body.classList.toggle('wide-now', pop() && active === 'network')
   place()
 }
+// Dates read month first everywhere on the page, like "Dec 23".
 const day = (v) =>
-  new Date(v).toLocaleDateString('en-GB', {
+  new Date(v).toLocaleDateString('en-US', {
     day: 'numeric',
     month: 'short',
     timeZone: 'UTC',
@@ -1538,8 +1549,13 @@ const day = (v) =>
 // Campaigns and the update time read in Joseph's own time zone, Pacific. A date without a
 // time is that calendar day. The replay and the commit strip stay in UTC, and say so.
 const PT = 'America/Los_Angeles'
+// Midnight Pacific time at the start of a calendar day, in seconds.
+const ptMidnight = (key) => {
+  const t = Date.parse(key + 'T08:00Z')
+  return t / 1000 - 3600 * new Date(t).toLocaleString('en-US', { hour: 'numeric', hourCycle: 'h23', timeZone: PT })
+}
 const ptDay = (v) =>
-  new Date(v).toLocaleDateString('en-GB', {
+  new Date(v).toLocaleDateString('en-US', {
     day: 'numeric',
     month: 'short',
     timeZone: /^\d{4}-\d{2}-\d{2}$/.test(v) ? 'UTC' : PT,
@@ -1562,6 +1578,8 @@ function summary() {
     live,
     ...(late ? [] : [el('span', 'Updated ' + ptClock(now.time) + ' Pacific', 'now')]),
     el('span', count + '/' + Object.keys(now.agents).length + ' agents active', 'now count'),
+    // Shown while the live map repeats the messages of the hour before the update.
+    el('span', 'Moving lights: messages from the hour before', 'now lights-note'),
   ]
   $('pulse').replaceChildren(...parts)
   markTime()
@@ -1660,9 +1678,9 @@ function campaignCards() {
     else {
       box.append(el('span', (!likely ? 'By ' : passed ? 'Was expected ' : 'Expected ') + (likely || latest)))
       if (likely && latest && (passed || latest !== likely)) {
-        const [d1, m1] = likely.split(' '), [, m2] = latest.split(' ')
+        const [m1] = likely.split(' '), [m2, d2] = latest.split(' ')
         // One short line for the public side column, which has no room for two until the card is open.
-        const short = passed ? 'Late, by ' + latest : 'Due ' + (m1 === m2 ? d1 : likely) + '–' + latest
+        const short = passed ? 'Late, by ' + latest : 'Due ' + likely + '–' + (m1 === m2 ? d2 : latest)
         box.append(' ', el('span', 'Latest ' + latest), el('span', short, 'brief'))
         box.classList.add('two')
       }
@@ -1836,8 +1854,19 @@ function commitStrip(rows, daily) {
       a.rel = 'noopener'
       info.append(' · ', a)
     }
-    const last = frames.filter((f) => f.time.slice(0, 10) === k).at(-1)
-    if (last)
+    // Days the replay holds play on the map itself. The signed-in page still opens the older map for days before that.
+    const last = owner && frames.filter((f) => f.time.slice(0, 10) === k).at(-1)
+    if (k >= REPLAY_FROM && agentMap)
+      info.append(
+        ' · ',
+        button('Replay that day', () => {
+          if (current !== latest) sessions()
+          const next = new Date(Date.parse(k) + 86400000).toISOString().slice(0, 10)
+          agentMap.day(ptMidnight(k), ptMidnight(next))
+          if ($('pm').getBoundingClientRect().top < 0) $('pm').scrollIntoView({ behavior: still ? 'auto' : 'smooth' })
+        }),
+      )
+    else if (last)
       info.append(
         ' · ',
         button('Agents that day', () => {

@@ -254,14 +254,11 @@ export function createTimeline(ui) {
     $('coverage').replaceChildren(
       el(
         'p',
-        fmt(data.rows.length) +
-          ' commits reachable from the public main branch through ' +
-          clock(data.rows.at(-1)[0] * 1000) +
-          ' UTC on ' +
+        'The chart counts ' +
+          fmt(data.rows.length) +
+          ' changes to the public research code, up to ' +
           dayName(iso(data.rows.at(-1)[0] * 1000)) +
-          '. ' +
-          frames.length +
-          ' archived dashboard revisions. Repeated timestamps are retained. The latest check-in refreshes separately. Private conversations are excluded.',
+          '. Private conversations are never shown.',
       ),
       source('Research snapshot', repo + 'tree/' + data.head),
     )

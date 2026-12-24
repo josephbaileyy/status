@@ -67,7 +67,24 @@ message who sent it, to whom, when and its approximate size. It holds no
 message text. The hourly update writes it; positions are saved as time passes
 and never worked out again, so an update cannot move the past. Without
 `replay.json` the pages show the older map of who reports to whom, which also
-opens for an older check-in ("Agents that day").
+opens for an older check-in's link.
+
+While the map is live and nothing is playing, the messages of the hour before
+the update travel along it once a minute, and the line under the title says so.
+Circles, places and lines stay those of the newest moment. The map settings turn
+the lights off, and they start off for visitors who ask for less motion. Play
+shows a day in about two and a half minutes. "Replay that day" under the code
+chart plays one Pacific day, from 7 December on.
+
+Colors on the map are teams: Operations is silver, because green means running
+in the project list. Gold (`#fedd4d`) is Joseph only, and paused agents are gray
+and dashed whatever their team. A new team needs a color that stays clear of
+these, also for color-blind visitors.
+
+Agents are drawn on a canvas, so `.p-list` holds a button for each, for the
+keyboard and screen readers. In an agent's details its work comes first; the
+memory reading and its graph show only on the signed-in page. `CLEARER` in
+`sky.js` gives visitors clearer names for agents that are easy to mix up.
 
 The template is `index.html`. Both pages use `sky.js`, `timeline.js`,
 `particles.js` and `sky.css`. Edit those sources and the owner additions in `owner.js` and

@@ -1528,7 +1528,7 @@ output {
   border: 2px solid var(--joseph);
   background: #1d190a;
   color: var(--joseph);
-  box-shadow: 0 0 10px #f4d87555;
+  box-shadow: 0 0 10px #fedd4d55;
 }
 .mark.josephs svg {
   stroke-width: 2;
@@ -2371,7 +2371,7 @@ aside .tasks li.next::before {
   --cyan: #91c5ff;
   --running: #3dd6a3;
   --paused: #8a96a3;
-  --joseph: #f4d875;
+  --joseph: #fedd4d;
   --closed: #5b6673;
   --alert: #f27a72;
   --line: #26303c;
@@ -2507,7 +2507,7 @@ aside::after {
 .k-dot.big {
   background: #0b1421;
   border-color: var(--joseph);
-  box-shadow: 0 0 8px #f4d87566;
+  box-shadow: 0 0 8px #fedd4d66;
 }
 .k-line {
   background: var(--dim);
@@ -3472,3 +3472,26 @@ h1{font-weight:550}nav button{font-weight:500}.camp summary b{font-weight:600}
 @media(min-width:961px) and (max-width:1300px){#pm .p-key span:nth-child(3),#pm .p-key i{display:none}}
 @media(min-width:1101px) and (min-height:700px){body.wide-now #digest>div{padding-block:14px}}
 #signin{font-size:14px;color:#a9b9ca;text-decoration:none;padding:8px 10px;margin:0 8px 0 auto;white-space:nowrap}#signin:hover{color:#fff}
+
+/* Review fixes, Dec 24. */
+/* The key says what color and dashes mean too. It wraps beside the map buttons, and on phones and tablets it has rows of its own above them. */
+#pm .p-key{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;align-content:center;gap:2px 18px;line-height:1.3;height:auto;min-height:40px}
+#pm .p-key span,#pm .p-key span:nth-child(3){display:block}
+#pm .p-key span:nth-child(5) svg{width:34px}
+@media(max-width:960px){#pm .p-key{left:12px;right:12px;bottom:236px;min-height:0;font-size:12.5px}#pm .p-key svg{width:auto}
+ #pm .p-tools button{height:44px;min-width:44px}#pm .p-tools{height:46px}#pm .p-pop{bottom:236px}#pm .p-part{right:14px;left:206px;bottom:182px;height:46px;display:flex;align-items:center}#pm .p-crew{left:206px;height:46px}#pm .p-crew:not([hidden])~.p-part{left:14px;bottom:234px;height:auto}}
+/* Phones: the four marks a newcomer meets first; the Guide explains the rest. The map is a little taller, to keep its upright arrangement. */
+@media(max-width:660px){#pm .p-key{grid-template-columns:repeat(2,auto)}#pm .p-key span:nth-child(3),#pm .p-key span:nth-child(4){display:none}body.particles #map:not([hidden]){min-height:750px}}
+/* One "Live" in the bar: the way back shows only once a replay has started. */
+#pm.is-live .p-latest{display:none}
+#pulse .lights-note{display:none}body.particles.lights #pulse .lights-note{display:inline}
+@media(max-width:480px){#pulse>.lights-note{flex-basis:100%;padding-top:0}#pulse>.lights-note::before{content:none}}
+/* The buttons for the keyboard and for screen readers; the map draws the ring around the circle. */
+#pm .p-list{position:absolute;left:3%;top:50%;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* An agent's details: what it does and is doing, then its messages. */
+#pm .p-side h2:focus{outline:none}
+#pm .p-now:not(:empty),#pm .p-talk:not(:empty){border-top:1px solid #243649;margin-top:12px;padding-top:4px}
+#pm .p-side h3{font-size:12px;font-weight:550;color:#9cacbf;margin:10px 0 6px}
+#pm .p-now .tasks{list-style:none;margin:0;padding:0}#pm .p-now .tasks li{font-size:14px;line-height:1.45;color:#eaf2fc;padding:3px 0}
+/* Upright tablets: the project list follows the map without an empty screenful between them. */
+@media(max-width:960px){main:has(#map:not([hidden])){min-height:0}}
