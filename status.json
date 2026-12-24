@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-24T12:23:25Z",
+ "heartbeat_utc": "2026-12-24T12:28:58Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -95,7 +95,7 @@
    "activity": {
     "busy": 3,
     "memory": 5,
-    "flow": 2
+    "flow": 3
    }
   },
   {
@@ -116,7 +116,7 @@
    ],
    "activity": {
     "busy": 2,
-    "memory": 8,
+    "memory": 9,
     "flow": 2
    }
   },
@@ -175,9 +175,9 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 3,
-    "memory": 9,
-    "flow": 2
+    "busy": 4,
+    "memory": 3,
+    "flow": 3
    }
   },
   {
@@ -498,7 +498,7 @@
    "plain_name": "Access builder",
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 5,
     "flow": 1
    }
@@ -515,7 +515,7 @@
    "plain_name": "Method planner",
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
-    "busy": 2,
+    "busy": 1,
     "memory": 4,
     "flow": 1
    }
@@ -542,16 +542,16 @@
    "role": "director",
    "host": "omni-fleet",
    "controlled_by": "-",
-   "state": "paused",
+   "state": "running",
    "area": "why results look the way they do",
    "doing": "",
    "plain": "Find out why results look as they do",
    "plain_name": "Science director",
    "plain_role": "Finds out if a difference comes from a model, the method, physics or the detector.",
    "activity": {
-    "busy": 0,
-    "memory": 2,
-    "flow": 0
+    "busy": 2,
+    "memory": 5,
+    "flow": 1
    }
   },
   {
@@ -569,6 +569,23 @@
     "busy": 0,
     "memory": 4,
     "flow": 0
+   }
+  },
+  {
+   "name": "loop-tests",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "compute-director",
+   "state": "running",
+   "area": "new ideas for the method",
+   "doing": "",
+   "plain": "Test three changes to the method",
+   "plain_name": "Method tests",
+   "plain_role": "Runs quick, cheap tests on simulated data to see which changes to the method are worth a full test.",
+   "activity": {
+    "busy": 2,
+    "memory": 5,
+    "flow": 1
    }
   },
   {
@@ -767,6 +784,12 @@
      "state": "next",
      "on_utc": "2027-01-05T18:00Z",
      "note": ""
+    },
+    {
+     "label": "Try three more ideas in quick tests",
+     "state": "running",
+     "on_utc": "2027-01-08T18:00Z",
+     "note": "A neural network, an averaged start, more detector information. Rules by 28 Dec, results 5 Jan"
     }
    ],
    "agents": [
