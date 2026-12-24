@@ -154,7 +154,9 @@ if __name__ == "__main__":
     parser.add_argument("--counts", type=Path, help="precomputed public UTC counts for offline review")
     args = parser.parse_args()
     result = build(args)
-    with tempfile.NamedTemporaryFile(dir=SITE, delete=False) as f:
-        f.write(result.encode())
-    os.chmod(f.name, 0o644)
-    os.replace(f.name, SITE / "index.html")
+    # The signed-in page moves to owner.html. index.html stays the same page until the private site reads owner.html.
+    for name in ("owner.html", "index.html"):
+        with tempfile.NamedTemporaryFile(dir=SITE, delete=False) as f:
+            f.write(result.encode())
+        os.chmod(f.name, 0o644)
+        os.replace(f.name, SITE / name)
