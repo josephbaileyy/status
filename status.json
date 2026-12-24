@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-24T19:17:27Z",
+ "heartbeat_utc": "2026-12-24T19:30:21Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -93,8 +93,8 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 1,
-    "memory": 9,
+    "busy": 2,
+    "memory": 10,
     "flow": 2
    }
   },
@@ -116,7 +116,7 @@
    ],
    "activity": {
     "busy": 2,
-    "memory": 7,
+    "memory": 8,
     "flow": 2
    }
   },
@@ -145,9 +145,9 @@
    "doing": "",
    "plain": "List what is ready to merge",
    "activity": {
-    "busy": 2,
-    "memory": 5,
-    "flow": 1
+    "busy": 4,
+    "memory": 6,
+    "flow": 2
    }
   },
   {
@@ -175,9 +175,9 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 1,
-    "memory": 10,
-    "flow": 1
+    "busy": 2,
+    "memory": 3,
+    "flow": 2
    }
   },
   {
@@ -201,7 +201,7 @@
    "activity": {
     "busy": 2,
     "memory": 9,
-    "flow": 2
+    "flow": 1
    }
   },
   {
@@ -215,7 +215,7 @@
    "plain": "Finish a data-package update",
    "activity": {
     "busy": 3,
-    "memory": 4,
+    "memory": 5,
     "flow": 2
    }
   },
@@ -313,9 +313,9 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 2,
-    "memory": 7,
-    "flow": 1
+    "busy": 3,
+    "memory": 6,
+    "flow": 2
    }
   },
   {
@@ -330,9 +330,9 @@
    "plain_name": "Estimator builder",
    "plain_role": "Reviews and prepares three candidate methods for the next choice.",
    "activity": {
-    "busy": 2,
-    "memory": 9,
-    "flow": 1
+    "busy": 3,
+    "memory": 4,
+    "flow": 2
    }
   },
   {
@@ -385,9 +385,9 @@
    "doing": "",
    "plain": "Run supercomputer jobs and read results",
    "activity": {
-    "busy": 1,
-    "memory": 7,
-    "flow": 1
+    "busy": 2,
+    "memory": 9,
+    "flow": 2
    }
   },
   {
@@ -403,8 +403,8 @@
    "plain_role": "Writes the code for a test of the result's error bars.",
    "activity": {
     "busy": 3,
-    "memory": 8,
-    "flow": 1
+    "memory": 9,
+    "flow": 2
    }
   },
   {
@@ -539,9 +539,9 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 2,
-    "memory": 6,
-    "flow": 2
+    "busy": 4,
+    "memory": 9,
+    "flow": 3
    }
   },
   {
@@ -574,7 +574,7 @@
    "plain_role": "Works out which parts of preparing a computer job can be shared by all jobs.",
    "activity": {
     "busy": 2,
-    "memory": 4,
+    "memory": 5,
     "flow": 1
    }
   },
