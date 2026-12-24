@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-24T00:28:19Z",
+ "heartbeat_utc": "2026-12-24T00:30:59Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -117,7 +117,7 @@
    "activity": {
     "busy": 2,
     "memory": 9,
-    "flow": 4
+    "flow": 3
    }
   },
   {
@@ -131,7 +131,7 @@
    "plain": "Keep the analysis note up to date",
    "activity": {
     "busy": 2,
-    "memory": 7,
+    "memory": 8,
     "flow": 3
    }
   },
@@ -293,14 +293,14 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "paused",
+   "state": "running",
    "area": "energy measurement inputs",
    "doing": "",
    "plain": "Test a new checking script",
    "activity": {
-    "busy": 0,
-    "memory": 5,
-    "flow": 0
+    "busy": 2,
+    "memory": 6,
+    "flow": 1
    }
   },
   {
@@ -397,7 +397,7 @@
    "activity": {
     "busy": 3,
     "memory": 10,
-    "flow": 3
+    "flow": 4
    }
   },
   {
@@ -498,9 +498,9 @@
    "plain_name": "Access builder",
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
-    "busy": 0,
-    "memory": 8,
-    "flow": 0
+    "busy": 1,
+    "memory": 2,
+    "flow": 1
    }
   },
   {
@@ -532,8 +532,8 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 2,
-    "memory": 10,
+    "busy": 3,
+    "memory": 5,
     "flow": 3
    }
   },
@@ -551,7 +551,7 @@
    "activity": {
     "busy": 1,
     "memory": 5,
-    "flow": 1
+    "flow": 2
    }
   },
   {
@@ -788,7 +788,7 @@
    "waits_on": "A software check, and the last three of four batches of repeat runs.",
    "original_utc": "",
    "end_utc": "",
-   "why_moved": "The software check wasn't done on 23 Dec: it still waits on a safety check and an approval. A new date follows.",
+   "why_moved": "The software check moved from 23 Dec to 31 Dec: version 2 goes first, then it needs a safety check and an approval.",
    "steps": [
     {
      "label": "Check two finished sets of results",
@@ -799,8 +799,8 @@
     {
      "label": "Check the installed software",
      "state": "next",
-     "on_utc": "",
-     "note": "Not done by 23 Dec. A new date follows; it waits on a safety check and an approval"
+     "on_utc": "2026-12-31T18:00Z",
+     "note": "Provisional: waits for version 2, a safety check and an approval"
     },
     {
      "label": "Repeat the earlier test run",
