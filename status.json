@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-24T13:16:56Z",
+ "heartbeat_utc": "2026-12-24T13:24:16Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -94,7 +94,7 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 4,
+    "memory": 5,
     "flow": 4
    }
   },
@@ -116,8 +116,8 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 4,
-    "flow": 2
+    "memory": 5,
+    "flow": 3
    }
   },
   {
@@ -161,7 +161,7 @@
    "plain": "Prepare supercomputer safety checks",
    "activity": {
     "busy": 3,
-    "memory": 5,
+    "memory": 8,
     "flow": 3
    }
   },
@@ -275,7 +275,7 @@
    "plain": "Relay Joseph's questions and answers",
    "activity": {
     "busy": 3,
-    "memory": 4,
+    "memory": 5,
     "flow": 3
    }
   },
@@ -331,7 +331,7 @@
    "plain_role": "Reviews and prepares three candidate methods for the next choice.",
    "activity": {
     "busy": 3,
-    "memory": 5,
+    "memory": 6,
     "flow": 3
    }
   },
@@ -425,7 +425,7 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 2,
+    "busy": 1,
     "memory": 4,
     "flow": 2
    }
@@ -500,7 +500,7 @@
    "activity": {
     "busy": 0,
     "memory": 5,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -532,9 +532,9 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 4,
-    "memory": 8,
-    "flow": 3
+    "busy": 5,
+    "memory": 4,
+    "flow": 4
    }
   },
   {
@@ -550,7 +550,7 @@
    "plain_role": "Finds out if a difference comes from a model, the method, physics or the detector.",
    "activity": {
     "busy": 4,
-    "memory": 5,
+    "memory": 6,
     "flow": 4
    }
   },
