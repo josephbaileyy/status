@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-24T00:30:59Z",
+ "heartbeat_utc": "2026-12-24T00:32:07Z",
  "heartbeat_interval_min": 60,
  "private_url": "https://omnifold-status.josephbailey.workers.dev",
  "top_line": {
@@ -426,7 +426,7 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 7,
+    "memory": 8,
     "flow": 3
    }
   },
@@ -533,7 +533,7 @@
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
     "busy": 3,
-    "memory": 5,
+    "memory": 6,
     "flow": 3
    }
   },
@@ -592,7 +592,7 @@
    "area": "writing programs",
    "doing": "",
    "plain": "Write programs for the other agents",
-   "plain_name": "Code writer",
+   "plain_name": "Program writer",
    "plain_role": "Writes programs that other agents then read, test and correct."
   },
   {
