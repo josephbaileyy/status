@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-24T23:23:32Z",
+ "heartbeat_utc": "2026-12-24T23:25:52Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -116,7 +116,7 @@
    ],
    "activity": {
     "busy": 1,
-    "memory": 7,
+    "memory": 8,
     "flow": 2
    }
   },
@@ -201,7 +201,7 @@
    "activity": {
     "busy": 1,
     "memory": 3,
-    "flow": 1
+    "flow": 2
    }
   },
   {
@@ -215,7 +215,7 @@
    "plain": "Finish a data-package update",
    "activity": {
     "busy": 2,
-    "memory": 4,
+    "memory": 5,
     "flow": 2
    }
   },
@@ -315,7 +315,7 @@
    "activity": {
     "busy": 3,
     "memory": 8,
-    "flow": 3
+    "flow": 4
    }
   },
   {
@@ -540,7 +540,7 @@
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
     "busy": 4,
-    "memory": 4,
+    "memory": 5,
     "flow": 4
    }
   },
