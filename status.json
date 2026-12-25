@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-25T16:56:08Z",
+ "heartbeat_utc": "2026-12-25T16:59:20Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -93,7 +93,7 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 2,
+    "busy": 3,
     "memory": 6,
     "flow": 2
    }
@@ -131,7 +131,7 @@
    "plain": "Keep the analysis note up to date",
    "activity": {
     "busy": 2,
-    "memory": 4,
+    "memory": 5,
     "flow": 2
    }
   },
@@ -522,7 +522,7 @@
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
     "busy": 3,
-    "memory": 10,
+    "memory": 2,
     "flow": 3
    }
   },
@@ -539,7 +539,7 @@
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
     "busy": 3,
-    "memory": 9,
+    "memory": 10,
     "flow": 2
    }
   },
@@ -589,8 +589,8 @@
    "plain_name": "Method tests",
    "plain_role": "Runs quick, cheap tests on simulated data to see which changes to the method are worth a full test.",
    "activity": {
-    "busy": 2,
-    "memory": 3,
+    "busy": 3,
+    "memory": 5,
     "flow": 1
    }
   },
@@ -719,7 +719,7 @@
   {
    "name": "Estimator choice",
    "owner": "Director; the choice is Joseph's",
-   "now": "The third and fourth fixes didn't pass; the second was already out. The first fix's full test is finished; its answer is expected about 29 Dec. Three more ideas get quick tests. A test with larger trees is read about 6 Jan.",
+   "now": "Fixes two to four didn't pass. The first fix's full test is finished; its answer is expected about 29 Dec. The search is wider since 25 Dec: four quick tests, three larger ones, and a list of ideas for a second round.",
    "waits_on": "The answer for the first fix, about 29 Dec.",
    "original_utc": "2026-12-11",
    "end_utc": "2027-01-07T18:00Z",
@@ -732,16 +732,10 @@
      "note": "The current estimator fails the stability limits, as expected"
     },
     {
-     "label": "Stability test of the first fix",
-     "state": "failed",
-     "on_utc": "2026-12-21T18:13Z",
-     "note": "Out of memory; 32 of 32 jobs on the other four machines finished"
-    },
-    {
-     "label": "Trial run and second try of that test",
+     "label": "First two tries of the stability test",
      "state": "failed",
      "on_utc": "2026-12-24T04:47Z",
-     "note": "23 Dec: out of memory. 24 Dec: a library crashed after a job had saved its result. Finished results are not affected"
+     "note": "21 and 23 Dec: out of memory. 24 Dec: a library crashed after a job had saved its result. Finished results are not affected"
     },
     {
      "label": "Stability test, third try",
@@ -750,40 +744,28 @@
      "note": "All results are here. Our reading program needs a small repair before anyone sees the outcome"
     },
     {
+     "label": "Test the second, third and fourth fixes",
+     "state": "failed",
+     "on_utc": "2026-12-24T13:12Z",
+     "note": "None passed. The fourth was recalculated by a second program, with the same answer"
+    },
+    {
      "label": "Pass or fail for the first fix",
      "state": "running",
      "on_utc": "2026-12-29T18:00Z",
      "note": "About 29 Dec; 3 Jan if the supercomputer job fails once"
     },
     {
-     "label": "Trial on real data, if it passes",
+     "label": "List the ideas for a second round, with prices",
      "state": "next",
-     "on_utc": "2027-01-08T18:00Z",
-     "note": "About 8 Jan, four days earlier than last planned"
+     "on_utc": "2026-12-28T18:00Z",
+     "note": "More detector information, networks on particle clouds, the missed events, ideas from papers and from an outside assistant"
     },
     {
-     "label": "Test of the second fix",
-     "state": "failed",
-     "on_utc": "2026-12-23T14:16Z",
-     "note": "None of nine settings passed. Two more candidates follow"
-    },
-    {
-     "label": "Code for the third and fourth candidates",
-     "state": "done",
-     "on_utc": "2026-12-23T19:29Z",
-     "note": "Written by an outside assistant; the agent that asked for it read, tested and corrected it"
-    },
-    {
-     "label": "Test the third and fourth fixes",
-     "state": "failed",
-     "on_utc": "2026-12-24T13:12Z",
-     "note": "Neither passed. The fourth was recalculated by a second program, with the same answer"
-    },
-    {
-     "label": "Try three more ideas in quick tests",
+     "label": "Try four ideas in quick tests",
      "state": "running",
-     "on_utc": "2027-01-06T18:00Z",
-     "note": "A neural network, an averaged start, more detector information. Rules fixed on 24 Dec, three days early; results 3 Jan"
+     "on_utc": "2027-01-03T18:00Z",
+     "note": "A network in the last fit, an average over starting simulations, summaries of energy clusters, the last fit continued"
     },
     {
      "label": "Find the weakest of the method's three parts",
@@ -792,10 +774,28 @@
      "note": "First step, second step, or the events the detector missed. Half a page by the science director"
     },
     {
+     "label": "Test larger trees and two other variants",
+     "state": "next",
+     "on_utc": "2027-01-06T18:00Z",
+     "note": "Larger trees, more iterations, and a direct fit to the counts. About 6 Jan"
+    },
+    {
+     "label": "Pre-test the number of protons as an input",
+     "state": "next",
+     "on_utc": "2027-01-07T18:00Z",
+     "note": "A small one"
+    },
+    {
      "label": "Joseph chooses the estimator",
      "state": "next",
      "on_utc": "2027-01-07T18:00Z",
-     "note": "The page with the choices is ready since 25 Dec, three days early. Also: does the weakest part need one more test?"
+     "note": "Proposal, two tracks: the best method that passed gets its full error bars before 19 Jan; the search goes on for the next version"
+    },
+    {
+     "label": "Trial on real data, if it passes",
+     "state": "next",
+     "on_utc": "2027-01-08T18:00Z",
+     "note": "About 8 Jan, four days earlier than last planned"
     }
    ],
    "agents": [
