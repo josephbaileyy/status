@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-25T00:49:23Z",
+ "heartbeat_utc": "2026-12-25T00:52:17Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -117,7 +117,7 @@
    "activity": {
     "busy": 3,
     "memory": 5,
-    "flow": 2
+    "flow": 3
    }
   },
   {
@@ -175,8 +175,8 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 2,
-    "memory": 10,
+    "busy": 3,
+    "memory": 2,
     "flow": 3
    }
   },
@@ -355,7 +355,7 @@
    "plain": "Check the note's numbers and citations",
    "activity": {
     "busy": 2,
-    "memory": 9,
+    "memory": 10,
     "flow": 2
    }
   },
@@ -432,8 +432,8 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 3,
-    "memory": 8,
+    "busy": 4,
+    "memory": 9,
     "flow": 4
    }
   },
@@ -489,7 +489,7 @@
    "plain_role": "Designs the page you are looking at.",
    "activity": {
     "busy": 2,
-    "memory": 5,
+    "memory": 6,
     "flow": 1
    }
   },
@@ -506,7 +506,7 @@
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
     "busy": 2,
-    "memory": 5,
+    "memory": 6,
     "flow": 1
    }
   },
@@ -573,7 +573,7 @@
    "plain_name": "Shared tools",
    "plain_role": "Works out which parts of preparing a computer job can be shared by all jobs.",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 5,
     "flow": 1
    }
