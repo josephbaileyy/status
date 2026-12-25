@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-25T14:51:08Z",
+ "heartbeat_utc": "2026-12-25T14:53:58Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -116,7 +116,7 @@
    ],
    "activity": {
     "busy": 1,
-    "memory": 7,
+    "memory": 8,
     "flow": 1
    }
   },
@@ -292,7 +292,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "energy measurement inputs",
    "doing": "",
    "plain": "Test a new checking script",
@@ -307,7 +307,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "estimator fix code",
    "doing": "",
    "plain": "Build the estimator fix pieces",
@@ -322,7 +322,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "candidate estimators",
    "doing": "",
    "plain": "Prepare three new candidate methods",
@@ -348,7 +348,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "note-director",
-   "state": "running",
+   "state": "paused",
    "area": "note edits",
    "doing": "",
    "plain": "Check the note's numbers and citations",
@@ -379,7 +379,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "reading job results",
    "doing": "",
    "plain": "Run supercomputer jobs and read results",
@@ -487,9 +487,9 @@
    "plain_name": "Page designer",
    "plain_role": "Designs the page you are looking at.",
    "activity": {
-    "busy": 0,
+    "busy": 1,
     "memory": 2,
-    "flow": 0
+    "flow": 1
    }
   },
   {
@@ -504,9 +504,9 @@
    "plain_name": "Access builder",
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 6,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -514,7 +514,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "plans for a later version",
    "doing": "",
    "plain": "Plan how to improve the next version",
@@ -565,7 +565,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "shared code",
    "doing": "",
    "plain": "Find out which code all jobs can share",
