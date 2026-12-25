@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-25T00:52:17Z",
+ "heartbeat_utc": "2026-12-25T01:19:24Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -93,8 +93,8 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 4,
-    "memory": 6,
+    "busy": 3,
+    "memory": 8,
     "flow": 4
    }
   },
@@ -115,9 +115,9 @@
     "Write a plan for running the agents"
    ],
    "activity": {
-    "busy": 3,
-    "memory": 5,
-    "flow": 3
+    "busy": 4,
+    "memory": 9,
+    "flow": 4
    }
   },
   {
@@ -130,9 +130,9 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 2,
+    "busy": 1,
     "memory": 10,
-    "flow": 3
+    "flow": 2
    }
   },
   {
@@ -145,9 +145,8 @@
    "doing": "",
    "plain": "List what is ready to merge",
    "activity": {
-    "busy": 2,
-    "memory": 4,
-    "flow": 1
+    "busy": 3,
+    "flow": 2
    }
   },
   {
@@ -160,9 +159,9 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 4,
-    "memory": 8,
-    "flow": 4
+    "busy": 3,
+    "memory": 9,
+    "flow": 3
    }
   },
   {
@@ -175,9 +174,9 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 3,
-    "memory": 2,
-    "flow": 3
+    "busy": 2,
+    "memory": 3,
+    "flow": 2
    }
   },
   {
@@ -199,9 +198,9 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 2,
+    "busy": 1,
     "memory": 5,
-    "flow": 2
+    "flow": 1
    }
   },
   {
@@ -214,9 +213,9 @@
    "doing": "",
    "plain": "Finish a data-package update",
    "activity": {
-    "busy": 3,
+    "busy": 2,
     "memory": 8,
-    "flow": 3
+    "flow": 2
    }
   },
   {
@@ -274,9 +273,9 @@
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
    "activity": {
-    "busy": 2,
-    "memory": 6,
-    "flow": 2
+    "busy": 3,
+    "memory": 7,
+    "flow": 3
    }
   },
   {
@@ -298,7 +297,7 @@
    "doing": "",
    "plain": "Test a new checking script",
    "activity": {
-    "busy": 2,
+    "busy": 1,
     "memory": 4,
     "flow": 1
    }
@@ -313,9 +312,9 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 3,
-    "memory": 10,
-    "flow": 3
+    "busy": 2,
+    "memory": 3,
+    "flow": 2
    }
   },
   {
@@ -331,8 +330,8 @@
    "plain_role": "Reviews and prepares three candidate methods for the next choice.",
    "activity": {
     "busy": 4,
-    "memory": 9,
-    "flow": 3
+    "memory": 4,
+    "flow": 4
    }
   },
   {
@@ -355,7 +354,7 @@
    "plain": "Check the note's numbers and citations",
    "activity": {
     "busy": 2,
-    "memory": 10,
+    "memory": 3,
     "flow": 2
    }
   },
@@ -371,8 +370,8 @@
    "plain_name": "Close reading",
    "plain_role": "Goes through the note passage by passage with its author and suggests clearer wording.",
    "activity": {
-    "busy": 0,
-    "flow": 0
+    "busy": 2,
+    "flow": 1
    }
   },
   {
@@ -385,9 +384,9 @@
    "doing": "",
    "plain": "Run supercomputer jobs and read results",
    "activity": {
-    "busy": 1,
-    "memory": 10,
-    "flow": 2
+    "busy": 3,
+    "memory": 6,
+    "flow": 3
    }
   },
   {
@@ -404,7 +403,7 @@
    "activity": {
     "busy": 0,
     "memory": 8,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -433,7 +432,7 @@
    ],
    "activity": {
     "busy": 4,
-    "memory": 9,
+    "memory": 6,
     "flow": 4
    }
   },
@@ -505,9 +504,9 @@
    "plain_name": "Access builder",
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
-    "busy": 2,
-    "memory": 6,
-    "flow": 1
+    "busy": 3,
+    "memory": 9,
+    "flow": 2
    }
   },
   {
@@ -539,9 +538,9 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 4,
-    "memory": 5,
-    "flow": 4
+    "busy": 3,
+    "memory": 7,
+    "flow": 2
    }
   },
   {
@@ -575,7 +574,7 @@
    "activity": {
     "busy": 0,
     "memory": 5,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -591,8 +590,8 @@
    "plain_role": "Runs quick, cheap tests on simulated data to see which changes to the method are worth a full test.",
    "activity": {
     "busy": 2,
-    "memory": 4,
-    "flow": 3
+    "memory": 6,
+    "flow": 2
    }
   },
   {
@@ -620,16 +619,16 @@
    "plain_role": "Writes programs that other agents then read, test and correct."
   },
   {
-   "name": "text-reader",
+   "name": "program-reader",
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "ops-director",
-   "state": "paused",
-   "area": "reading texts with fresh eyes",
+   "state": "closed",
+   "area": "reading programs and their physics",
    "doing": "",
-   "plain": "Read texts as a newcomer would",
-   "plain_name": "Text reader",
-   "plain_role": "Reads finished texts as a newcomer and says what is unclear."
+   "plain": "Read programs, check the physics",
+   "plain_name": "Program reader",
+   "plain_role": "Reads other agents' programs and checks the physics in them."
   }
  ],
  "campaigns": [
@@ -1066,7 +1065,7 @@
   {
    "name": "Agent access",
    "owner": "Operations",
-   "now": "Goal: every AI assistant works from the same files and rules, whichever company made it. Since 23 Dec both outside assistants have a workspace of their own and can send messages. The first one wrote three sets of programs that day.",
+   "now": "Goal: every AI assistant works from the same files and rules, whichever company made it. Since 25 Dec the second assistant has open internet too, and two agents of its kind work side by side. They read programs and check the physics.",
    "waits_on": "Two real reading jobs, to test whether they can run at the same time.",
    "original_utc": "2026-12-22T18:00Z",
    "end_utc": "2026-12-30T02:00Z",
