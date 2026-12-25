@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-25T03:06:06Z",
+ "heartbeat_utc": "2026-12-25T03:13:04Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -93,8 +93,8 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 1,
-    "memory": 7,
+    "busy": 2,
+    "memory": 8,
     "flow": 2
    }
   },
@@ -116,8 +116,8 @@
    ],
    "activity": {
     "busy": 1,
-    "memory": 4,
-    "flow": 1
+    "memory": 5,
+    "flow": 2
    }
   },
   {
@@ -159,7 +159,7 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 0,
+    "busy": 1,
     "memory": 4,
     "flow": 1
    }
@@ -174,9 +174,9 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 2,
-    "memory": 10,
-    "flow": 3
+    "busy": 3,
+    "memory": 5,
+    "flow": 4
    }
   },
   {
@@ -213,8 +213,8 @@
    "doing": "",
    "plain": "Finish a data-package update",
    "activity": {
-    "busy": 1,
-    "memory": 2,
+    "busy": 2,
+    "memory": 4,
     "flow": 1
    }
   },
@@ -273,9 +273,9 @@
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
    "activity": {
-    "busy": 0,
+    "busy": 2,
     "memory": 7,
-    "flow": 0
+    "flow": 1
    }
   },
   {
@@ -297,9 +297,9 @@
    "doing": "",
    "plain": "Test a new checking script",
    "activity": {
-    "busy": 0,
-    "memory": 4,
-    "flow": 0
+    "busy": 3,
+    "memory": 7,
+    "flow": 1
    }
   },
   {
@@ -504,8 +504,8 @@
    "plain_name": "Access builder",
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
-    "busy": 2,
-    "memory": 10,
+    "busy": 3,
+    "memory": 4,
     "flow": 3
    }
   },
@@ -572,9 +572,9 @@
    "plain_name": "Shared tools",
    "plain_role": "Works out which parts of preparing a computer job can be shared by all jobs.",
    "activity": {
-    "busy": 0,
-    "memory": 5,
-    "flow": 0
+    "busy": 1,
+    "memory": 2,
+    "flow": 1
    }
   },
   {
