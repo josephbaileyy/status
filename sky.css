@@ -3544,4 +3544,4 @@ header h1::before{content:"/";content:"/" / "";margin:0 10px;color:#4b6076;font-
 #pm .p-home:hover{text-decoration:underline}
 /* Phones: the two tabs share the full width, and the numbers start right under them, so no empty band opens above the map. */
 @media(max-width:660px){header{height:90px}nav{left:5%;right:5%;transform:none;gap:0;height:42px}nav button{flex:1;justify-content:center;font-size:14px}nav button::after{inset:0}.intro{padding-top:14px}#figures:not([hidden]){margin-top:0}#figures div{flex:none}#figures b{white-space:nowrap}#pulse:not([hidden]){margin-top:6px}}
-@media(max-width:374px){#figures dd{font-size:19px}#figures dt{font-size:11px}}
+@media(max-width:374px){#figures dd{font-size:19px}#figures dt{font-size:11px;max-width:72px}}
