@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-25T00:44:48Z",
+ "heartbeat_utc": "2026-12-25T00:49:23Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -94,7 +94,7 @@
    ],
    "activity": {
     "busy": 4,
-    "memory": 5,
+    "memory": 6,
     "flow": 4
    }
   },
@@ -116,7 +116,7 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 4,
+    "memory": 5,
     "flow": 2
    }
   },
@@ -145,8 +145,8 @@
    "doing": "",
    "plain": "List what is ready to merge",
    "activity": {
-    "busy": 1,
-    "memory": 2,
+    "busy": 2,
+    "memory": 4,
     "flow": 1
    }
   },
@@ -364,7 +364,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "note-director",
-   "state": "paused",
+   "state": "running",
    "area": "wording of the note",
    "doing": "",
    "plain": "Make the note easier to read",
@@ -433,7 +433,7 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 7,
+    "memory": 8,
     "flow": 4
    }
   },
@@ -539,7 +539,7 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 5,
+    "busy": 4,
     "memory": 5,
     "flow": 4
    }
@@ -558,7 +558,7 @@
    "activity": {
     "busy": 3,
     "memory": 7,
-    "flow": 4
+    "flow": 3
    }
   },
   {
@@ -1179,61 +1179,6 @@
      "on_utc": "",
      "note": "From 28 Dec"
     }
-   ]
-  },
-  {
-   "name": "Missed-event test at 139.57 MeV",
-   "owner": "Bias agent",
-   "now": "All runs are done, the result has been read by the rules fixed beforehand, and it's in version 2's text.",
-   "waits_on": "Nothing. It comes out with version 2.",
-   "original_utc": "",
-   "end_utc": "2026-12-29T02:00Z",
-   "why_moved": "",
-   "steps": [
-    {
-     "label": "Write the plan and the rules for reading it",
-     "state": "done",
-     "on_utc": "2026-12-22T20:36Z",
-     "note": "The rules were fixed before any result exists"
-    },
-    {
-     "label": "Write and review the code",
-     "state": "done",
-     "on_utc": "2026-12-23T05:25Z",
-     "note": "Three separate reviews"
-    },
-    {
-     "label": "First run: a short trial at NERSC",
-     "state": "done",
-     "on_utc": "2026-12-23T08:55Z",
-     "note": "All 8 parts passed their checks; 0.21 node-hours"
-    },
-    {
-     "label": "Main run: the other 81 parts",
-     "state": "done",
-     "on_utc": "2026-12-23T13:42Z",
-     "note": "Logs checked"
-    },
-    {
-     "label": "Second part: the uncertainties",
-     "state": "done",
-     "on_utc": "2026-12-23T13:42Z",
-     "note": "Logs checked"
-    },
-    {
-     "label": "Result",
-     "state": "done",
-     "on_utc": "2026-12-23T15:29Z",
-     "note": "Read by the fixed rules; part of version 2's text"
-    }
-   ],
-   "agents": [
-    "Compute director",
-    "Method planner",
-    "Rerun tools",
-    "2D uncertainty",
-    "Code reviewer",
-    "Science director"
    ]
   }
  ]
