@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-25T17:08:42Z",
+ "heartbeat_utc": "2026-12-25T17:11:48Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -522,7 +522,7 @@
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
     "busy": 4,
-    "memory": 5,
+    "memory": 6,
     "flow": 4
    }
   },
@@ -555,7 +555,7 @@
    "plain_name": "Science director",
    "plain_role": "Finds out if a difference comes from a model, the method, physics or the detector.",
    "activity": {
-    "busy": 3,
+    "busy": 2,
     "memory": 7,
     "flow": 2
    }
@@ -589,8 +589,8 @@
    "plain_name": "Method tests",
    "plain_role": "Runs quick, cheap tests on simulated data to see which changes to the method are worth a full test.",
    "activity": {
-    "busy": 4,
-    "memory": 3,
+    "busy": 5,
+    "memory": 2,
     "flow": 2
    }
   },
