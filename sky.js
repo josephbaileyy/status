@@ -1406,12 +1406,14 @@ const date = (n) =>
       })
     : 'Overview'
 const ledes = {
-  network: 'Joseph Bailey leads these AI agents on neutrino research, around the clock.' + (owner ? ' Each circle is one agent.' : ''),
+  network: owner
+    ? 'Joseph Bailey leads these AI agents on neutrino research, around the clock. Each circle is one agent.'
+    : '',
   stories: 'Real examples from the agents’ records.',
   timeline: 'Every change to the research code since April.',
 }
-// Why each Research investigation matters, in one line. It replaces the lede while the
-// investigation is open; a title not listed here keeps the general Research lede.
+// Why each story matters, in one line. It replaces the lede while the
+// story is open; a title not listed here keeps the general lede for stories.
 const whys = {
   'The pion mass': 'The code used the wrong particle mass. Did it change the result?',
   'Hidden bias': 'A result can look right overall and still be wrong in the details.',
@@ -1514,6 +1516,11 @@ function openMap(data) {
         ul.append(...list.map(([, t]) => el('li', t, kind)))
         box.append(el('h3', title), ul)
       }
+      if (id === 'project' && !owner) {
+        const home = el('a', 'Joseph’s homepage →', 'p-home')
+        home.href = '/'
+        box.append(home)
+      }
       const people = (title, ids) => {
         if (!ids.length) return
         const row = el('div', null, 'bpeople')
@@ -1552,11 +1559,13 @@ function changeView(active) {
   $('topics').hidden = !storyMode
   $('pulse').hidden = $('digest').hidden = active !== 'network'
   figures()
-  // Research shows each story as a short row of panels, not the lane map.
+  // Stories shows each one as a short row of panels, not the lane map.
   if (owner) $('attention').hidden = active !== 'network'
   $('map').hidden = storyMode
   $('comic').hidden = $('storyRecord').hidden = !storyMode
-  $('lede').textContent = ledes[active] || ledes.network
+  // Visitors' Now view opens on the numbers, with no line above them.
+  $('lede').textContent = ledes[active] ?? ledes.network
+  $('lede').hidden = !$('lede').textContent
   $('map').classList.toggle('chronicle', inTimeline)
   $('map').classList.toggle('story', storyMode)
   if (!inTimeline) {
@@ -1619,7 +1628,7 @@ function summary() {
 // The big numbers visitors see first. Each is counted from the page's own data files, so it stays true by itself:
 // agents from the last check-in, messages from the 24 hours up to the last update of replay.json, code changes from
 // the commit archive. A number whose file is missing is left out, never guessed. ANALYZED is a settled fact.
-const ANALYZED = ['4.1 million', 'collisions analyzed']
+const ANALYZED = ['4.1 million', 'neutrino collisions analyzed']
 let codeChanges = null
 // Settled: the file has arrived or is known to be missing. Until then the number's place stays empty.
 const settled = { analyzed: true }
@@ -1646,8 +1655,8 @@ function figures() {
   let sent = 0
   if (recent) for (const list of [recent.messages, recent.joseph || []]) for (const m of list) if (m[0] > recent.end - 86400) sent++
   put('messages', n(sent), ['messages in 24 hours'])
-  // Four numbers share one row on a phone, so the longest is written short there.
-  put('analyzed', narrow.matches ? ANALYZED[0].replace(' million', 'M') : ANALYZED[0], [ANALYZED[1]])
+  // Four numbers share one row on a phone, so the longest and its label are written short there.
+  put('analyzed', narrow.matches ? ANALYZED[0].replace(' million', 'M') : ANALYZED[0], [narrow.matches ? ANALYZED[1].replace(' analyzed', '') : ANALYZED[1]])
   const since = codeChanges && new Date(codeChanges.since)
   put('changes', n(codeChanges?.total), since ? ['code changes since ' + since.toLocaleString('en-US', { month: 'long', timeZone: 'UTC', ...(since.getUTCFullYear() === new Date().getUTCFullYear() ? {} : { year: 'numeric' }) })] : [])
   box.hidden = storyMode || inTimeline
@@ -2090,6 +2099,7 @@ function openStory(id) {
   }
 
   $('lede').textContent = chapter.why || whys[chapter.title] || ledes.stories
+  $('lede').hidden = false
   strips(chapter)
   $('range').setAttribute('aria-label', 'Investigation step')
   for (const [i, b] of [...$('topics').children].entries())
@@ -2176,14 +2186,14 @@ function strips(c) {
   // The next story sits where the reader finishes, so nobody has to go back up to the picker.
   const next = chapters[(chapters.indexOf(c) + 1) % chapters.length]
   if (next && next !== c) {
-    // Say where the button goes; after the last story it starts the set again.
+    // Say where the button goes; after the last story it leads to the live map.
     const last = chapters.indexOf(next) === 0
     // It also says where the next story sits in the set, so readers know how many are left.
     const place = ' (' + (chapters.indexOf(next) + 1) + ' of ' + chapters.length + ')'
-    const b = el('button', (last ? 'Start again: ' : 'Next: ') + next.title + place + ' →', 'next')
+    const b = el('button', last ? 'See the agents live →' : 'Next: ' + next.title + place + ' →', 'next')
     b.type = 'button'
     b.onclick = () => {
-      visit(() => openStory(next.events[0].id))
+      visit(() => (last ? sessions() : openStory(next.events[0].id)))
       scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
     }
     line.append(b)
@@ -2778,7 +2788,7 @@ async function load() {
   // is drawn first; the replay history and commit archive fill in when they land.
   const hash = location.hash.slice(1)
   const early = !hash || hash === 'sessions'
-  // A link to a Research step shows Research from the first frame, not the Now map,
+  // A link to a story's step shows Stories from the first frame, not the Now map,
   // and opens the step as soon as the small research file lands.
   let opened = false
   if (!early && !/^(check-|commit-|latest$|\d{4}-)/.test(hash)) changeView('stories')
