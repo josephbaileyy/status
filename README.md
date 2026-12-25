@@ -89,6 +89,10 @@ places, sizes and pauses over about a third of a second of viewing, and light an
 lines rise and fade softly (`fast`, `steady` and `glide` in `particles.js`). Up to 10 minutes
 per second it is exact, and pausing always ends on the exact places and sizes.
 
+Signed in, an open campaign with every step done has a button that takes it off the
+list on that device (`REMOVED` in `sky.js`, kept in the browser as numbers, not names);
+"Show" under the list brings it back. The data files don't change.
+
 Colors on the map are teams: Operations is silver, because green means running
 in the project list. Gold (`#fedd4d`) is Joseph only, and paused agents are gray
 and dashed whatever their team. A new team needs a color that stays clear of
