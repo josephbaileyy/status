@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-25T14:37:25Z",
+ "heartbeat_utc": "2026-12-25T14:39:09Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -487,9 +487,9 @@
    "plain_name": "Page designer",
    "plain_role": "Designs the page you are looking at.",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 2,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -738,16 +738,10 @@
      "note": "Out of memory; 32 of 32 jobs on the other four machines finished"
     },
     {
-     "label": "Trial run with the new job layout",
-     "state": "failed",
-     "on_utc": "2026-12-23T04:59Z",
-     "note": "Ran out of memory after 17 minutes"
-    },
-    {
-     "label": "Stability test, second try",
+     "label": "Trial run and second try of that test",
      "state": "failed",
      "on_utc": "2026-12-24T04:47Z",
-     "note": "A library crashed after a job had saved its result, which stopped the rest. Finished results are not affected"
+     "note": "23 Dec: out of memory. 24 Dec: a library crashed after a job had saved its result. Finished results are not affected"
     },
     {
      "label": "Stability test, third try",
@@ -792,10 +786,16 @@
      "note": "A neural network, an averaged start, more detector information. Rules fixed on 24 Dec, three days early; results 3 Jan"
     },
     {
+     "label": "Find the weakest of the method's three parts",
+     "state": "next",
+     "on_utc": "2027-01-05T18:00Z",
+     "note": "First step, second step, or the events the detector missed. Half a page by the science director"
+    },
+    {
      "label": "Joseph chooses the estimator",
      "state": "next",
      "on_utc": "2027-01-07T18:00Z",
-     "note": "A day after the rules and prices for the ideas that survive the quick tests"
+     "note": "A day after the rules and prices for the ideas that survive. Also: does the weakest part need one more test?"
     }
    ],
    "agents": [
