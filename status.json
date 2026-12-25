@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-25T16:25:12Z",
+ "heartbeat_utc": "2026-12-25T16:31:17Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -273,7 +273,7 @@
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
    "activity": {
-    "busy": 0,
+    "busy": 1,
     "memory": 5,
     "flow": 1
    }
