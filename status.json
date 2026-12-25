@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-25T14:53:58Z",
+ "heartbeat_utc": "2026-12-25T15:18:34Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -159,9 +159,9 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 4,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -176,7 +176,7 @@
    "activity": {
     "busy": 0,
     "memory": 6,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -273,9 +273,9 @@
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
    "activity": {
-    "busy": 1,
-    "memory": 10,
-    "flow": 1
+    "busy": 2,
+    "memory": 4,
+    "flow": 2
    }
   },
   {
@@ -307,14 +307,14 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "paused",
+   "state": "running",
    "area": "estimator fix code",
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 0,
+    "busy": 2,
     "memory": 4,
-    "flow": 0
+    "flow": 1
    }
   },
   {
@@ -431,7 +431,7 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 3,
+    "busy": 2,
     "memory": 5,
     "flow": 2
    }
@@ -514,16 +514,16 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "paused",
+   "state": "running",
    "area": "plans for a later version",
    "doing": "",
    "plain": "Plan how to improve the next version",
    "plain_name": "Method planner",
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
-    "busy": 0,
+    "busy": 1,
     "memory": 2,
-    "flow": 0
+    "flow": 1
    }
   },
   {
