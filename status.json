@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-25T17:23:49Z",
+ "heartbeat_utc": "2026-12-25T17:27:17Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -175,7 +175,7 @@
    "plain": "Package a physics-model probe",
    "activity": {
     "busy": 4,
-    "memory": 3,
+    "memory": 4,
     "flow": 2
    }
   },
@@ -273,7 +273,7 @@
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
    "activity": {
-    "busy": 2,
+    "busy": 1,
     "memory": 7,
     "flow": 2
    }
@@ -590,7 +590,7 @@
    "plain_role": "Runs quick, cheap tests on simulated data to see which changes to the method are worth a full test.",
    "activity": {
     "busy": 5,
-    "memory": 7,
+    "memory": 3,
     "flow": 4
    }
   },
