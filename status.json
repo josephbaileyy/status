@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-25T22:25:39Z",
+ "heartbeat_utc": "2026-12-25T23:24:25Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -93,9 +93,9 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 1,
-    "memory": 10,
-    "flow": 2
+    "busy": 2,
+    "memory": 5,
+    "flow": 1
    }
   },
   {
@@ -115,9 +115,9 @@
     "Write a plan for running the agents"
    ],
    "activity": {
-    "busy": 2,
-    "memory": 6,
-    "flow": 2
+    "busy": 1,
+    "memory": 7,
+    "flow": 1
    }
   },
   {
@@ -131,7 +131,7 @@
    "plain": "Keep the analysis note up to date",
    "activity": {
     "busy": 1,
-    "memory": 3,
+    "memory": 4,
     "flow": 1
    }
   },
@@ -145,8 +145,8 @@
    "doing": "",
    "plain": "List what is ready to merge",
    "activity": {
-    "busy": 4,
-    "flow": 1
+    "busy": 0,
+    "flow": 0
    }
   },
   {
@@ -160,7 +160,7 @@
    "plain": "Prepare supercomputer safety checks",
    "activity": {
     "busy": 1,
-    "memory": 7,
+    "memory": 2,
     "flow": 1
    }
   },
@@ -174,9 +174,9 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 3,
+    "busy": 0,
     "memory": 6,
-    "flow": 2
+    "flow": 0
    }
   },
   {
@@ -198,9 +198,9 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 5,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -213,9 +213,9 @@
    "doing": "",
    "plain": "Finish a data-package update",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 9,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -273,7 +273,7 @@
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
    "activity": {
-    "busy": 3,
+    "busy": 0,
     "memory": 7,
     "flow": 1
    }
@@ -312,9 +312,9 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 4,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -348,7 +348,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "note-director",
-   "state": "running",
+   "state": "paused",
    "area": "note edits",
    "doing": "",
    "plain": "Check the note's numbers and citations",
@@ -370,8 +370,8 @@
    "plain_name": "Close reading",
    "plain_role": "Goes through the note passage by passage with its author and suggests clearer wording.",
    "activity": {
-    "busy": 1,
-    "flow": 1
+    "busy": 0,
+    "flow": 0
    }
   },
   {
@@ -394,7 +394,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "code for a new test",
    "doing": "",
    "plain": "Write the code for a new test",
@@ -431,9 +431,9 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 3,
+    "busy": 1,
     "memory": 8,
-    "flow": 2
+    "flow": 1
    }
   },
   {
@@ -504,9 +504,9 @@
    "plain_name": "Access builder",
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
-    "busy": 2,
-    "memory": 3,
-    "flow": 1
+    "busy": 3,
+    "memory": 7,
+    "flow": 2
    }
   },
   {
@@ -521,9 +521,9 @@
    "plain_name": "Method planner",
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
-    "busy": 5,
+    "busy": 1,
     "memory": 4,
-    "flow": 4
+    "flow": 1
    }
   },
   {
@@ -538,8 +538,8 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 4,
-    "memory": 4,
+    "busy": 3,
+    "memory": 3,
     "flow": 2
    }
   },
@@ -555,9 +555,9 @@
    "plain_name": "Science director",
    "plain_role": "Finds out if a difference comes from a model, the method, physics or the detector.",
    "activity": {
-    "busy": 4,
-    "memory": 6,
-    "flow": 4
+    "busy": 1,
+    "memory": 7,
+    "flow": 1
    }
   },
   {
@@ -590,8 +590,8 @@
    "plain_role": "Runs quick, cheap tests on simulated data to see which changes to the method are worth a full test.",
    "activity": {
     "busy": 2,
-    "memory": 5,
-    "flow": 1
+    "memory": 4,
+    "flow": 2
    }
   },
   {
