@@ -33,12 +33,12 @@
   <!-- GitHub Pages lets browsers keep files for 10 minutes. Change v in the
        lines below whenever sky.css, sky.js, timeline.js or particles.js changes, so a reload
        picks up the new files at once. -->
-  <link rel="stylesheet" href="sky.css?v=2026-12-25a" />
+  <link rel="stylesheet" href="sky.css?v=2026-12-25b" />
   <!-- Fetch the font and the second script alongside the stylesheet, instead of
        waiting for sky.css and sky.js to ask for them. -->
   <link rel="preload" href="geist.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="modulepreload" href="timeline.js?v=2026-12-25a" />
-  <link rel="modulepreload" href="particles.js?v=2026-12-25a" />
+  <link rel="modulepreload" href="timeline.js?v=2026-12-25b" />
+  <link rel="modulepreload" href="particles.js?v=2026-12-25b" />
   <header>
     <a href="/" class="brand"
       ><svg
@@ -56,7 +56,7 @@
       <button id="network" aria-pressed="true">
         <i data-icon="chip"></i>Now</button
       ><button id="stories" aria-pressed="false">
-        <i data-icon="net"></i>Research</button
+        <i data-icon="net"></i>Stories</button
       ><button id="timeline" aria-pressed="false" hidden>
         <i data-icon="ops"></i>Timeline
       </button>
@@ -68,7 +68,7 @@
     <div class="intro">
       <h1>Mission control</h1>
       <p id="lede">
-        Joseph Bailey and AI agents study how neutrinos collide with matter.
+        Stanford student <a href="/">Joseph Bailey</a> leads AI agents that measure how neutrinos collide with matter.
       </p>
       <!-- The places are kept while the files load, so nothing below moves when the numbers arrive. figures() in sky.js fills them. -->
       <dl id="figures">
@@ -169,7 +169,7 @@
     </div>
     <div id="strip">
       <h2><span id="stripTotal">Code changes</span
-        ><small class="key" aria-hidden="true"><i></i>Has a Research story</small></h2>
+        ><small class="key" aria-hidden="true"><i></i>Has a story</small></h2>
       <div id="days" role="group" aria-label="Commits per day. Use the arrow keys to move between days."></div>
       <div id="months" aria-hidden="true"></div>
       <p id="dayinfo" aria-live="polite"></p>
@@ -188,7 +188,7 @@
     <p>Moving lights are messages between agents, or between Joseph and an agent. Live, the map repeats the messages of the hour before the last update; the map settings turn them off. You can see who wrote to whom, when, and roughly how much, but never the text. Each message leaves a line that fades within minutes. Agents that talk a lot drift together, so the groups show who works with whom. Joseph always stays in the middle.</p>
     <p>The map opens live. Press play to replay the last 24 hours in about two and a half minutes. Click the timeline to jump to a moment and drag it to move through time. Choose 7d or All to see every day back to December 7. Go live returns to the present. Times are Pacific.</p>
     <p>In the project list, each row is a project and each circle one of its steps, finished ones first. Gold steps are Joseph's. Open a row to read the steps and light up its agents on the map.</p>
-    <h3>Research</h3>
+    <h3>Stories</h3>
     <p>
       Each story shows agents finding and fixing a real problem. The link
       under it opens the agents’ own notes.
@@ -197,5 +197,5 @@
 
     <a href="research.json">Evidence data ↗</a>
   </dialog>
-  <script type="module" src="sky.js?v=2026-12-25a"></script>
+  <script type="module" src="sky.js?v=2026-12-25b"></script>
 </html>

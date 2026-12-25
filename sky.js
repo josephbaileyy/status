@@ -1406,12 +1406,23 @@ const date = (n) =>
       })
     : 'Overview'
 const ledes = {
-  network: 'Joseph Bailey leads these AI agents on neutrino research, around the clock.' + (owner ? ' Each circle is one agent.' : ''),
+  network: owner
+    ? 'Joseph Bailey leads these AI agents on neutrino research, around the clock. Each circle is one agent.'
+    : ['Stanford student ', 'Joseph Bailey', ' leads AI agents that measure how neutrinos collide with matter.'],
   stories: 'Real examples from the agents’ records.',
   timeline: 'Every change to the research code since April.',
 }
-// Why each Research investigation matters, in one line. It replaces the lede while the
-// investigation is open; a title not listed here keeps the general Research lede.
+// The line under the title. Visitors can arrive from a search without seeing the homepage, so on
+// the public page Joseph's name in it opens the homepage.
+function setLede(line) {
+  if (typeof line === 'string') return void ($('lede').textContent = line)
+  const [before, name, after] = line,
+    home = el('a', name)
+  home.href = '/'
+  $('lede').replaceChildren(before, home, after)
+}
+// Why each story matters, in one line. It replaces the lede while the
+// story is open; a title not listed here keeps the general lede for stories.
 const whys = {
   'The pion mass': 'The code used the wrong particle mass. Did it change the result?',
   'Hidden bias': 'A result can look right overall and still be wrong in the details.',
@@ -1514,6 +1525,11 @@ function openMap(data) {
         ul.append(...list.map(([, t]) => el('li', t, kind)))
         box.append(el('h3', title), ul)
       }
+      if (id === 'project' && !owner) {
+        const home = el('a', 'Joseph’s homepage →', 'p-home')
+        home.href = '/'
+        box.append(home)
+      }
       const people = (title, ids) => {
         if (!ids.length) return
         const row = el('div', null, 'bpeople')
@@ -1552,11 +1568,11 @@ function changeView(active) {
   $('topics').hidden = !storyMode
   $('pulse').hidden = $('digest').hidden = active !== 'network'
   figures()
-  // Research shows each story as a short row of panels, not the lane map.
+  // Stories shows each one as a short row of panels, not the lane map.
   if (owner) $('attention').hidden = active !== 'network'
   $('map').hidden = storyMode
   $('comic').hidden = $('storyRecord').hidden = !storyMode
-  $('lede').textContent = ledes[active] || ledes.network
+  setLede(ledes[active] || ledes.network)
   $('map').classList.toggle('chronicle', inTimeline)
   $('map').classList.toggle('story', storyMode)
   if (!inTimeline) {
@@ -2176,14 +2192,14 @@ function strips(c) {
   // The next story sits where the reader finishes, so nobody has to go back up to the picker.
   const next = chapters[(chapters.indexOf(c) + 1) % chapters.length]
   if (next && next !== c) {
-    // Say where the button goes; after the last story it starts the set again.
+    // Say where the button goes; after the last story it leads to the live map.
     const last = chapters.indexOf(next) === 0
     // It also says where the next story sits in the set, so readers know how many are left.
     const place = ' (' + (chapters.indexOf(next) + 1) + ' of ' + chapters.length + ')'
-    const b = el('button', (last ? 'Start again: ' : 'Next: ') + next.title + place + ' →', 'next')
+    const b = el('button', last ? 'See the agents live →' : 'Next: ' + next.title + place + ' →', 'next')
     b.type = 'button'
     b.onclick = () => {
-      visit(() => openStory(next.events[0].id))
+      visit(() => (last ? sessions() : openStory(next.events[0].id)))
       scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
     }
     line.append(b)
@@ -2778,7 +2794,7 @@ async function load() {
   // is drawn first; the replay history and commit archive fill in when they land.
   const hash = location.hash.slice(1)
   const early = !hash || hash === 'sessions'
-  // A link to a Research step shows Research from the first frame, not the Now map,
+  // A link to a story's step shows Stories from the first frame, not the Now map,
   // and opens the step as soon as the small research file lands.
   let opened = false
   if (!early && !/^(check-|commit-|latest$|\d{4}-)/.test(hash)) changeView('stories')

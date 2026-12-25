@@ -3531,3 +3531,8 @@ nav button::after{inset:0 -8px}
 }
 /* Back on Now, the last story's Next button leaves with the story. */
 #storyRecord[hidden]{display:none}
+/* Joseph's name leads to the homepage, in the line under the title and in the details of the gold circle. */
+.intro #lede a,#pm .p-home{color:var(--accent);text-decoration:none}
+.intro #lede a{pointer-events:auto}
+.intro #lede a:hover,#pm .p-home:hover{text-decoration:underline}
+#pm .p-home{display:inline-block;padding:6px 0;font-size:14px}

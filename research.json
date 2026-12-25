@@ -1041,7 +1041,7 @@
               "from": "testing",
               "to": null,
               "verb": "Which fix works?",
-              "text": "The result was off, and there were two ways it might be fixed. The agent tested each one alone, then both together.",
+              "text": "The neutrino result was off, and there were two ways it might be fixed. The agent tested each one alone, then both together.",
               "node": "twofixes"
             },
             {
