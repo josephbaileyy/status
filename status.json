@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-25T16:50:41Z",
+ "heartbeat_utc": "2026-12-25T16:53:23Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -94,7 +94,7 @@
    ],
    "activity": {
     "busy": 2,
-    "memory": 5,
+    "memory": 6,
     "flow": 2
    }
   },
@@ -174,8 +174,8 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 2,
-    "memory": 6,
+    "busy": 3,
+    "memory": 7,
     "flow": 1
    }
   },
@@ -214,8 +214,8 @@
    "plain": "Finish a data-package update",
    "activity": {
     "busy": 2,
-    "memory": 4,
-    "flow": 1
+    "memory": 5,
+    "flow": 2
    }
   },
   {
@@ -522,7 +522,7 @@
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
     "busy": 3,
-    "memory": 7,
+    "memory": 8,
     "flow": 3
    }
   },
@@ -538,8 +538,8 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 2,
-    "memory": 5,
+    "busy": 3,
+    "memory": 8,
     "flow": 1
    }
   },
