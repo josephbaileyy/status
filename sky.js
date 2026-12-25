@@ -1408,18 +1408,9 @@ const date = (n) =>
 const ledes = {
   network: owner
     ? 'Joseph Bailey leads these AI agents on neutrino research, around the clock. Each circle is one agent.'
-    : ['Stanford student ', 'Joseph Bailey', ' leads AI agents that measure how neutrinos collide with matter.'],
+    : 'Led by a Stanford student, these AI agents measure how neutrinos collide with matter.',
   stories: 'Real examples from the agents’ records.',
   timeline: 'Every change to the research code since April.',
-}
-// The line under the title. Visitors can arrive from a search without seeing the homepage, so on
-// the public page Joseph's name in it opens the homepage.
-function setLede(line) {
-  if (typeof line === 'string') return void ($('lede').textContent = line)
-  const [before, name, after] = line,
-    home = el('a', name)
-  home.href = '/'
-  $('lede').replaceChildren(before, home, after)
 }
 // Why each story matters, in one line. It replaces the lede while the
 // story is open; a title not listed here keeps the general lede for stories.
@@ -1572,7 +1563,7 @@ function changeView(active) {
   if (owner) $('attention').hidden = active !== 'network'
   $('map').hidden = storyMode
   $('comic').hidden = $('storyRecord').hidden = !storyMode
-  setLede(ledes[active] || ledes.network)
+  $('lede').textContent = ledes[active] || ledes.network
   $('map').classList.toggle('chronicle', inTimeline)
   $('map').classList.toggle('story', storyMode)
   if (!inTimeline) {
