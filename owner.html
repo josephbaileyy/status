@@ -3553,7 +3553,11 @@ header h1::before{content:"/";margin:0 10px;color:#4b6076;font-weight:400}
 @media(max-width:960px){.intro{padding-top:18px}}
 /* Phones: the two names stack, so Sign in and Guide keep their places. */
 @media(max-width:560px){header{position:relative}.brand{align-items:flex-start;font-size:12.5px;letter-spacing:-.1px;line-height:16px;height:36px}.brand svg{width:34px;height:34px}header h1{position:absolute;left:calc(5% + 43px);top:28px;font-size:17px}header h1::before{content:none}#signin{margin-left:auto}}
-#pm .p-home{display:inline-block;margin:8px 0 2px;font-size:13.5px;color:#91c5ff;text-decoration:none}#pm .p-home:hover{color:#fff}
+/* The link to the homepage in the details of the gold circle, Joseph's. */
+#pm .p-home{display:inline-block;padding:6px 0;font-size:14px;color:var(--accent);text-decoration:none}
+#pm .p-home:hover{text-decoration:underline}
+/* Back on Now, the last story's button leaves with the story. */
+#storyRecord[hidden]{display:none}
 
 /* Owner-only additions inherit the public dashboard's palette and layout. */
 .owner-locked > :not(header), .owner-locked header > :not(#lock) { display: none !important; }
