@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-25T16:59:20Z",
+ "heartbeat_utc": "2026-12-25T17:04:51Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -95,7 +95,7 @@
    "activity": {
     "busy": 3,
     "memory": 6,
-    "flow": 2
+    "flow": 3
    }
   },
   {
@@ -116,7 +116,7 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 10,
+    "memory": 3,
     "flow": 3
    }
   },
@@ -521,9 +521,9 @@
    "plain_name": "Method planner",
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
-    "busy": 3,
-    "memory": 2,
-    "flow": 3
+    "busy": 4,
+    "memory": 4,
+    "flow": 4
    }
   },
   {
@@ -538,8 +538,8 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 3,
-    "memory": 10,
+    "busy": 4,
+    "memory": 4,
     "flow": 2
    }
   },
@@ -589,9 +589,9 @@
    "plain_name": "Method tests",
    "plain_role": "Runs quick, cheap tests on simulated data to see which changes to the method are worth a full test.",
    "activity": {
-    "busy": 3,
-    "memory": 5,
-    "flow": 1
+    "busy": 4,
+    "memory": 3,
+    "flow": 2
    }
   },
   {
