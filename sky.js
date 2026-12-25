@@ -1726,6 +1726,26 @@ const WORDS = new Map(Object.entries({
   'Result': 'Read the result',
 }))
 const inWords = (c) => (owner ? c : { ...c, steps: c.steps.map((s) => ({ ...s, label: WORDS.get(s.label) ?? s.label })) })
+// Signed in, a finished campaign can be taken off the list, on this device only, and put back. What is kept is a
+// number made from its name and its count of steps, never the name; with a new step the campaign shows again.
+const REMOVED = 'removed-campaigns'
+let removed = new Set(), showRemoved = false
+try {
+  removed = new Set(JSON.parse(localStorage.getItem(REMOVED) || '[]'))
+} catch { /* storage off: removed until the page is reloaded */ }
+const removeKey = (c) => [...c.name + '|' + c.steps.length].reduce((h, x) => (h * 31 + x.codePointAt(0)) | 0, 7)
+const isFinished = (c) => c.steps.length > 0 && c.steps.every((s) => s.state === 'done')
+const isRemoved = (c) => !!owner && isFinished(c) && removed.has(removeKey(c))
+function removeCampaign(c, on) {
+  removed[on ? 'add' : 'delete'](removeKey(c))
+  try {
+    localStorage.setItem(REMOVED, JSON.stringify([...removed]))
+  } catch { /* as above */ }
+  if (!campaigns.some(isRemoved)) showRemoved = false
+  campaignCards()
+  const next = $('campsBox').querySelector('.removed button') || $('camps').querySelector('summary')
+  next?.focus()
+}
 // One lane per campaign: its steps in order, evenly spaced because most have no date. On tap, the
 // steps by name, what it waits on and why its date moved.
 function campaignCards() {
@@ -1793,7 +1813,7 @@ function campaignCards() {
   // Every lane shares one column width, so a longer lane means more steps.
   $('camps').style.setProperty('--cols', Math.max(1, ...campaigns.map((c) => c.steps.length)))
   $('camps').replaceChildren(
-    ...campaigns.map((c) => {
+    ...campaigns.filter((c) => showRemoved || !isRemoved(c)).map((c) => {
       const box = el('details', null, 'camp')
       box.dataset.name = c.name
       box.open = open.has(c.name)
@@ -1813,7 +1833,7 @@ function campaignCards() {
       const running = c.steps.find((s) => s.state === 'running')
       const next = c.steps.find((s) => s.state === 'next')
       const step = running || failedStep || next
-      const finished = c.steps.length > 0 && done === c.steps.length
+      const finished = isFinished(c)
       const caption = step ? (running ? 'Now: ' : failedStep ? 'Failed: ' : 'Next: ') + step.label
         : finished ? 'All steps done' : 'No update yet'
       head.append(
@@ -1877,9 +1897,27 @@ function campaignCards() {
           p.append(el('b', k + ': '), v)
           box.append(p)
         }
+      if (finished) {
+        const gone = isRemoved(c), p = el('p', null, 'removal')
+        p.append(button(gone ? 'Put back on the list' : 'Remove from the list', () => removeCampaign(c, !gone)), el('small', 'On this device'))
+        head.after(p)
+      }
       return box
     }),
   )
+  $('campsBox').querySelector('.removed')?.remove()
+  const away = campaigns.filter(isRemoved).length
+  if (away) {
+    const row = el('p', away + ' removed', 'removed')
+    const show = button(showRemoved ? 'Hide' : 'Show', () => {
+      showRemoved = !showRemoved
+      campaignCards()
+      $('campsBox').querySelector('.removed button')?.focus()
+    })
+    show.setAttribute('aria-label', (showRemoved ? 'Hide' : 'Show') + ' removed campaigns')
+    row.append(' ', show)
+    $('camps').after(row)
+  }
 }
 // Every commit since the first one, counted per UTC day. Days with check-ins open that day's last check-in.
 function commitStrip(rows, daily) {

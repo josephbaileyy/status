@@ -3461,6 +3461,8 @@ body.immersive #pm .p-crew{left:calc(3% + 176px)}
 #pm select{font:12px var(--mono);color:#d5e0ec;background:#0f1c2c;border:1px solid #243649;border-radius:7px;height:32px;padding:0 6px;cursor:pointer;flex-shrink:0}#pm select:hover{color:#fff;border-color:#3a5470}#pm .p-when{width:118px}#pm .p-latest{white-space:nowrap}
 #pm .p-part{position:absolute;right:calc(var(--pr,3%) + 4px);bottom:106px;margin:0;font-size:11.5px;color:#9cacbf;pointer-events:none}
 @media(max-width:960px){#pm .p-part{right:14px;bottom:226px}}
+/* Signed in: take a finished campaign off the list, and see what was taken off. */
+.camp .removal{display:flex;align-items:center;gap:10px;margin:14px 0 4px}.camp .removal button,#campsBox .removed button{font:inherit;font-size:13px;color:#fff;background:#91c5ff26;border:0;border-radius:7px;padding:7px 10px;cursor:pointer}.camp .removal small{text-transform:none;letter-spacing:0;font-family:inherit}#campsBox .removed{margin:12px 0 0;font-size:13px;color:var(--dim)}#campsBox .removed button{margin-left:6px}
 /* Type: Geist for words, Geist Mono for times, deadlines and speeds. Quiet deadlines and more air in the side column. */
 h1{font-weight:550}nav button{font-weight:500}.camp summary b{font-weight:600}
 .camp .end,.camp li small,.camp .count{text-transform:none;letter-spacing:0;font-size:12px;color:var(--dim)}
