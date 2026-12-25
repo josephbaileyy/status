@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-25T16:31:17Z",
+ "heartbeat_utc": "2026-12-25T16:34:32Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -115,8 +115,8 @@
     "Write a plan for running the agents"
    ],
    "activity": {
-    "busy": 2,
-    "memory": 5,
+    "busy": 3,
+    "memory": 7,
     "flow": 2
    }
   },
@@ -159,7 +159,7 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 2,
+    "busy": 1,
     "memory": 5,
     "flow": 1
    }
@@ -329,7 +329,7 @@
    "plain_name": "Estimator builder",
    "plain_role": "Reviews and prepares three candidate methods for the next choice.",
    "activity": {
-    "busy": 2,
+    "busy": 1,
     "memory": 3,
     "flow": 1
    }
@@ -505,7 +505,7 @@
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
     "busy": 3,
-    "memory": 9,
+    "memory": 10,
     "flow": 4
    }
   },
@@ -538,7 +538,7 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 3,
+    "busy": 2,
     "memory": 7,
     "flow": 1
    }
@@ -589,7 +589,7 @@
    "plain_name": "Method tests",
    "plain_role": "Runs quick, cheap tests on simulated data to see which changes to the method are worth a full test.",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 3,
     "flow": 1
    }
