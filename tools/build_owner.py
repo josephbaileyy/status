@@ -103,7 +103,7 @@ class Resources(HTMLParser):
 def build(args):
     html = source("index.html")
     html = re.sub(r'  <title>.*?</title>.*?(?=  <link rel="icon")',
-                  '  <title>Mission Control · Owner view</title>\n', html, flags=re.S)
+                  '  <meta name="robots" content="noindex" />\n  <title>Mission Control · Owner view</title>\n', html, flags=re.S)
     check(not re.search(r'og:|twitter:|share\.png|name="description"', html), "Public share metadata")
     html = once(html, '  <meta charset="utf-8" />\n', '  <meta charset="utf-8" />\n  ' + RULES + '\n')
     html, n = re.subn(r"  <!-- Joseph's own browser.*?</script>\n", "", html, flags=re.S)
