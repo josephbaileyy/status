@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-25T16:41:48Z",
+ "heartbeat_utc": "2026-12-25T16:45:48Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -94,8 +94,8 @@
    ],
    "activity": {
     "busy": 2,
-    "memory": 4,
-    "flow": 1
+    "memory": 5,
+    "flow": 2
    }
   },
   {
@@ -116,8 +116,8 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 8,
-    "flow": 2
+    "memory": 9,
+    "flow": 3
    }
   },
   {
@@ -145,7 +145,7 @@
    "doing": "",
    "plain": "List what is ready to merge",
    "activity": {
-    "busy": 2,
+    "busy": 3,
     "flow": 1
    }
   },
@@ -174,9 +174,9 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 0,
-    "memory": 6,
-    "flow": 0
+    "busy": 2,
+    "memory": 3,
+    "flow": 1
    }
   },
   {
@@ -213,7 +213,7 @@
    "doing": "",
    "plain": "Finish a data-package update",
    "activity": {
-    "busy": 1,
+    "busy": 2,
     "memory": 3,
     "flow": 1
    }
@@ -384,9 +384,9 @@
    "doing": "",
    "plain": "Run supercomputer jobs and read results",
    "activity": {
-    "busy": 0,
-    "memory": 1,
-    "flow": 0
+    "busy": 1,
+    "memory": 2,
+    "flow": 1
    }
   },
   {
@@ -521,9 +521,9 @@
    "plain_name": "Method planner",
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
-    "busy": 1,
-    "memory": 3,
-    "flow": 1
+    "busy": 2,
+    "memory": 5,
+    "flow": 2
    }
   },
   {
@@ -719,8 +719,8 @@
   {
    "name": "Estimator choice",
    "owner": "Director; the choice is Joseph's",
-   "now": "The third and fourth fixes were tested and didn't pass; the second was already out. The first fix's full test is finished and will be read once our reading program is repaired. Quick tests of three more ideas are being prepared.",
-   "waits_on": "Supercomputer time for the restarted test of the first fix.",
+   "now": "The third and fourth fixes didn't pass; the second was already out. The first fix's full test is finished; its answer is expected about 29 Dec. Three more ideas get quick tests. A test with larger trees is read about 6 Jan.",
+   "waits_on": "The answer for the first fix, about 29 Dec.",
    "original_utc": "2026-12-11",
    "end_utc": "2027-01-07T18:00Z",
    "why_moved": "No candidate had been tested by the first date. If the first fix passes, the choice could come in late December; that estimate was made before the test failed.",
@@ -752,14 +752,14 @@
     {
      "label": "Pass or fail for the first fix",
      "state": "running",
-     "on_utc": "",
-     "note": "Was 23 Dec before the failure"
+     "on_utc": "2026-12-29T18:00Z",
+     "note": "About 29 Dec; 3 Jan if the supercomputer job fails once"
     },
     {
      "label": "Trial on real data, if it passes",
      "state": "next",
-     "on_utc": "",
-     "note": "Was 27 to 28 Dec before the failure"
+     "on_utc": "2027-01-08T18:00Z",
+     "note": "About 8 Jan, four days earlier than last planned"
     },
     {
      "label": "Test of the second fix",
@@ -795,7 +795,7 @@
      "label": "Joseph chooses the estimator",
      "state": "next",
      "on_utc": "2027-01-07T18:00Z",
-     "note": "A day after the rules and prices for the ideas that survive. Also: does the weakest part need one more test?"
+     "note": "The page with the choices is ready since 25 Dec, three days early. Also: does the weakest part need one more test?"
     }
    ],
    "agents": [
@@ -906,7 +906,7 @@
    "name": "Proton multiplicity",
    "owner": "Design agent",
    "now": "The second data check ran through for the simulation, but stopped at the real data. A small further run with a stricter rule is next. Joseph counts it as more detector information, so it's part of the estimator work now.",
-   "waits_on": "The stricter rule, by 30 Dec.",
+   "waits_on": "The stricter rule, by 30 Dec or earlier.",
    "original_utc": "",
    "end_utc": "",
    "why_moved": "",
@@ -933,7 +933,7 @@
      "label": "Check that the proton data are usable",
      "state": "running",
      "on_utc": "2027-01-04T18:00Z",
-     "note": "Can our data count protons well enough? Stricter rule 30 Dec, small run 2 Jan. Simulation part done"
+     "note": "Can our data count protons well enough? The stricter rule is being written since 25 Dec; small run 2 Jan"
     },
     {
      "label": "First test",
