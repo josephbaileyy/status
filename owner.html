@@ -3545,9 +3545,6 @@ nav button::after{inset:0 -8px}
 }
 /* Back on Now, the last story's Next button leaves with the story. */
 #storyRecord[hidden]{display:none}
-/* The link to the homepage in the details of the gold circle, Joseph's. */
-#pm .p-home{display:inline-block;padding:6px 0;font-size:14px;color:var(--accent);text-decoration:none}
-#pm .p-home:hover{text-decoration:underline}
 
 /* Owner-only additions inherit the public dashboard's palette and layout. */
 .owner-locked > :not(header), .owner-locked header > :not(#lock) { display: none !important; }
@@ -3683,7 +3680,7 @@ nav button::after{inset:0 -8px}
     <div class="intro">
       <h1>Mission control</h1>
       <p id="lede">
-        Led by a Stanford student, these AI agents measure how neutrinos collide with matter.
+        Around the clock, these AI agents measure how neutrinos collide with matter.
       </p>
       <!-- The places are kept while the files load, so nothing below moves when the numbers arrive. figures() in sky.js fills them. -->
       <dl id="figures">
@@ -7089,7 +7086,7 @@ const date = (n) =>
 const ledes = {
   network: owner
     ? 'Joseph Bailey leads these AI agents on neutrino research, around the clock. Each circle is one agent.'
-    : 'Led by a Stanford student, these AI agents measure how neutrinos collide with matter.',
+    : 'Around the clock, these AI agents measure how neutrinos collide with matter.',
   stories: 'Real examples from the agents’ records.',
   timeline: 'Every change to the research code since April.',
 }
@@ -7196,11 +7193,6 @@ function openMap(data) {
         const ul = el('ul', null, 'tasks')
         ul.append(...list.map(([, t]) => el('li', t, kind)))
         box.append(el('h3', title), ul)
-      }
-      if (id === 'project' && !owner) {
-        const home = el('a', 'Joseph’s homepage →', 'p-home')
-        home.href = '/'
-        box.append(home)
       }
       const people = (title, ids) => {
         if (!ids.length) return

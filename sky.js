@@ -1408,7 +1408,7 @@ const date = (n) =>
 const ledes = {
   network: owner
     ? 'Joseph Bailey leads these AI agents on neutrino research, around the clock. Each circle is one agent.'
-    : 'Led by a Stanford student, these AI agents measure how neutrinos collide with matter.',
+    : 'Around the clock, these AI agents measure how neutrinos collide with matter.',
   stories: 'Real examples from the agents’ records.',
   timeline: 'Every change to the research code since April.',
 }
@@ -1515,11 +1515,6 @@ function openMap(data) {
         const ul = el('ul', null, 'tasks')
         ul.append(...list.map(([, t]) => el('li', t, kind)))
         box.append(el('h3', title), ul)
-      }
-      if (id === 'project' && !owner) {
-        const home = el('a', 'Joseph’s homepage →', 'p-home')
-        home.href = '/'
-        box.append(home)
       }
       const people = (title, ids) => {
         if (!ids.length) return

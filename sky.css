@@ -3531,6 +3531,3 @@ nav button::after{inset:0 -8px}
 }
 /* Back on Now, the last story's Next button leaves with the story. */
 #storyRecord[hidden]{display:none}
-/* The link to the homepage in the details of the gold circle, Joseph's. */
-#pm .p-home{display:inline-block;padding:6px 0;font-size:14px;color:var(--accent);text-decoration:none}
-#pm .p-home:hover{text-decoration:underline}
