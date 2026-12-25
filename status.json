@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-25T17:27:17Z",
+ "heartbeat_utc": "2026-12-25T17:48:05Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -93,9 +93,9 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 3,
-    "memory": 8,
-    "flow": 3
+    "busy": 2,
+    "memory": 9,
+    "flow": 2
    }
   },
   {
@@ -117,7 +117,7 @@
    "activity": {
     "busy": 3,
     "memory": 5,
-    "flow": 4
+    "flow": 3
    }
   },
   {
@@ -145,8 +145,8 @@
    "doing": "",
    "plain": "List what is ready to merge",
    "activity": {
-    "busy": 5,
-    "flow": 4
+    "busy": 4,
+    "flow": 3
    }
   },
   {
@@ -174,7 +174,7 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 4,
+    "busy": 3,
     "memory": 4,
     "flow": 2
    }
@@ -275,7 +275,7 @@
    "activity": {
     "busy": 1,
     "memory": 7,
-    "flow": 2
+    "flow": 1
    }
   },
   {
@@ -297,9 +297,9 @@
    "doing": "",
    "plain": "Test a new checking script",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 4,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -329,9 +329,9 @@
    "plain_name": "Estimator builder",
    "plain_role": "Reviews and prepares three candidate methods for the next choice.",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 3,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -353,7 +353,7 @@
    "doing": "",
    "plain": "Check the note's numbers and citations",
    "activity": {
-    "busy": 2,
+    "busy": 1,
     "memory": 5,
     "flow": 1
    }
@@ -384,7 +384,7 @@
    "doing": "",
    "plain": "Run supercomputer jobs and read results",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 3,
     "flow": 1
    }
@@ -504,7 +504,7 @@
    "plain_name": "Access builder",
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 10,
     "flow": 1
    }
@@ -521,9 +521,9 @@
    "plain_name": "Method planner",
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
-    "busy": 4,
+    "busy": 3,
     "memory": 6,
-    "flow": 4
+    "flow": 3
    }
   },
   {
@@ -555,9 +555,9 @@
    "plain_name": "Science director",
    "plain_role": "Finds out if a difference comes from a model, the method, physics or the detector.",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 7,
-    "flow": 2
+    "flow": 0
    }
   },
   {
@@ -572,9 +572,9 @@
    "plain_name": "Shared tools",
    "plain_role": "Works out which parts of preparing a computer job can be shared by all jobs.",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 2,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -590,7 +590,7 @@
    "plain_role": "Runs quick, cheap tests on simulated data to see which changes to the method are worth a full test.",
    "activity": {
     "busy": 5,
-    "memory": 3,
+    "memory": 7,
     "flow": 4
    }
   },
@@ -750,6 +750,12 @@
      "note": "None passed. The fourth was recalculated by a second program, with the same answer"
     },
     {
+     "label": "List the ideas for a second round, with prices",
+     "state": "done",
+     "on_utc": "2026-12-25T17:48Z",
+     "note": "First tests mostly 4 to 12 January, for the next version"
+    },
+    {
      "label": "Pass or fail for the first fix",
      "state": "running",
      "on_utc": "2026-12-29T18:00Z",
@@ -760,12 +766,6 @@
      "state": "running",
      "on_utc": "2027-01-03T18:00Z",
      "note": "A network in the last fit, an average over starting simulations, summaries of energy clusters, the last fit continued"
-    },
-    {
-     "label": "List the ideas for a second round, with prices",
-     "state": "next",
-     "on_utc": "2026-12-26T18:00Z",
-     "note": "More detector information, networks on particle clouds, the missed events, ideas from papers and from an outside assistant"
     },
     {
      "label": "Find the weakest of the method's three parts",
