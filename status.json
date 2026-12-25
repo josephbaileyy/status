@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-25T08:23:35Z",
+ "heartbeat_utc": "2026-12-25T09:23:27Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -93,9 +93,9 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 2,
-    "memory": 9,
-    "flow": 2
+    "busy": 1,
+    "memory": 10,
+    "flow": 1
    }
   },
   {
@@ -115,9 +115,9 @@
     "Write a plan for running the agents"
    ],
    "activity": {
-    "busy": 2,
+    "busy": 1,
     "memory": 8,
-    "flow": 2
+    "flow": 1
    }
   },
   {
@@ -130,9 +130,9 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 0,
-    "memory": 3,
-    "flow": 0
+    "busy": 2,
+    "memory": 5,
+    "flow": 2
    }
   },
   {
@@ -159,9 +159,9 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 5,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -174,8 +174,8 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 3,
-    "memory": 9,
+    "busy": 2,
+    "memory": 4,
     "flow": 3
    }
   },
@@ -198,7 +198,7 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 2,
+    "busy": 1,
     "memory": 3,
     "flow": 1
    }
@@ -213,9 +213,9 @@
    "doing": "",
    "plain": "Finish a data-package update",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 6,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -273,9 +273,9 @@
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
    "activity": {
-    "busy": 3,
+    "busy": 0,
     "memory": 7,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -297,9 +297,9 @@
    "doing": "",
    "plain": "Test a new checking script",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 4,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -312,9 +312,9 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 4,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -370,7 +370,7 @@
    "plain_name": "Close reading",
    "plain_role": "Goes through the note passage by passage with its author and suggests clearer wording.",
    "activity": {
-    "busy": 2,
+    "busy": 1,
     "flow": 1
    }
   },
@@ -431,9 +431,9 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 3,
-    "memory": 7,
-    "flow": 3
+    "busy": 2,
+    "memory": 9,
+    "flow": 2
    }
   },
   {
@@ -504,9 +504,9 @@
    "plain_name": "Access builder",
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
-    "busy": 2,
-    "memory": 3,
-    "flow": 2
+    "busy": 1,
+    "memory": 4,
+    "flow": 1
    }
   },
   {
@@ -538,9 +538,9 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 6,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -572,9 +572,9 @@
    "plain_name": "Shared tools",
    "plain_role": "Works out which parts of preparing a computer job can be shared by all jobs.",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 7,
-    "flow": 2
+    "flow": 0
    }
   },
   {
