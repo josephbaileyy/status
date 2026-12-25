@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-25T17:04:51Z",
+ "heartbeat_utc": "2026-12-25T17:08:42Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -94,7 +94,7 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 6,
+    "memory": 8,
     "flow": 3
    }
   },
@@ -116,7 +116,7 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 3,
+    "memory": 4,
     "flow": 3
    }
   },
@@ -146,7 +146,7 @@
    "plain": "List what is ready to merge",
    "activity": {
     "busy": 3,
-    "flow": 3
+    "flow": 4
    }
   },
   {
@@ -175,8 +175,8 @@
    "plain": "Package a physics-model probe",
    "activity": {
     "busy": 3,
-    "memory": 8,
-    "flow": 1
+    "memory": 9,
+    "flow": 2
    }
   },
   {
@@ -273,8 +273,8 @@
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
    "activity": {
-    "busy": 1,
-    "memory": 6,
+    "busy": 2,
+    "memory": 7,
     "flow": 2
    }
   },
@@ -371,7 +371,7 @@
    "plain_role": "Goes through the note passage by passage with its author and suggests clearer wording.",
    "activity": {
     "busy": 1,
-    "flow": 3
+    "flow": 2
    }
   },
   {
@@ -432,7 +432,7 @@
    ],
    "activity": {
     "busy": 1,
-    "memory": 6,
+    "memory": 7,
     "flow": 1
    }
   },
@@ -506,7 +506,7 @@
    "activity": {
     "busy": 2,
     "memory": 10,
-    "flow": 3
+    "flow": 2
    }
   },
   {
@@ -522,7 +522,7 @@
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
     "busy": 4,
-    "memory": 4,
+    "memory": 5,
     "flow": 4
    }
   },
@@ -539,8 +539,8 @@
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
     "busy": 4,
-    "memory": 4,
-    "flow": 2
+    "memory": 6,
+    "flow": 3
    }
   },
   {
