@@ -1408,7 +1408,7 @@ const date = (n) =>
 const ledes = {
   network: owner
     ? 'Joseph Bailey leads these AI agents on neutrino research, around the clock. Each circle is one agent.'
-    : 'Around the clock, these AI agents measure how neutrinos collide with matter.',
+    : '',
   stories: 'Real examples from the agents’ records.',
   timeline: 'Every change to the research code since April.',
 }
@@ -1516,6 +1516,11 @@ function openMap(data) {
         ul.append(...list.map(([, t]) => el('li', t, kind)))
         box.append(el('h3', title), ul)
       }
+      if (id === 'project' && !owner) {
+        const home = el('a', 'Joseph’s homepage →', 'p-home')
+        home.href = '/'
+        box.append(home)
+      }
       const people = (title, ids) => {
         if (!ids.length) return
         const row = el('div', null, 'bpeople')
@@ -1558,7 +1563,9 @@ function changeView(active) {
   if (owner) $('attention').hidden = active !== 'network'
   $('map').hidden = storyMode
   $('comic').hidden = $('storyRecord').hidden = !storyMode
-  $('lede').textContent = ledes[active] || ledes.network
+  // Visitors' Now view opens on the numbers, with no line above them.
+  $('lede').textContent = ledes[active] ?? ledes.network
+  $('lede').hidden = !$('lede').textContent
   $('map').classList.toggle('chronicle', inTimeline)
   $('map').classList.toggle('story', storyMode)
   if (!inTimeline) {
@@ -1621,7 +1628,7 @@ function summary() {
 // The big numbers visitors see first. Each is counted from the page's own data files, so it stays true by itself:
 // agents from the last check-in, messages from the 24 hours up to the last update of replay.json, code changes from
 // the commit archive. A number whose file is missing is left out, never guessed. ANALYZED is a settled fact.
-const ANALYZED = ['4.1 million', 'collisions analyzed']
+const ANALYZED = ['4.1 million', 'neutrino collisions analyzed']
 let codeChanges = null
 // Settled: the file has arrived or is known to be missing. Until then the number's place stays empty.
 const settled = { analyzed: true }
@@ -2092,6 +2099,7 @@ function openStory(id) {
   }
 
   $('lede').textContent = chapter.why || whys[chapter.title] || ledes.stories
+  $('lede').hidden = false
   strips(chapter)
   $('range').setAttribute('aria-label', 'Investigation step')
   for (const [i, b] of [...$('topics').children].entries())

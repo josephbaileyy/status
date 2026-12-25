@@ -33,12 +33,12 @@
   <!-- GitHub Pages lets browsers keep files for 10 minutes. Change v in the
        lines below whenever sky.css, sky.js, timeline.js or particles.js changes, so a reload
        picks up the new files at once. -->
-  <link rel="stylesheet" href="sky.css?v=2026-12-25d" />
+  <link rel="stylesheet" href="sky.css?v=2026-12-25e" />
   <!-- Fetch the font and the second script alongside the stylesheet, instead of
        waiting for sky.css and sky.js to ask for them. -->
   <link rel="preload" href="geist.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="modulepreload" href="timeline.js?v=2026-12-25d" />
-  <link rel="modulepreload" href="particles.js?v=2026-12-25d" />
+  <link rel="modulepreload" href="timeline.js?v=2026-12-25e" />
+  <link rel="modulepreload" href="particles.js?v=2026-12-25e" />
   <header>
     <a href="/" class="brand"
       ><svg
@@ -50,8 +50,9 @@
         <ellipse cx="20" cy="20" rx="19" ry="7" transform="rotate(-40 20 20)" />
         <ellipse cx="20" cy="20" rx="19" ry="7" transform="rotate(40 20 20)" />
         <circle cx="20" cy="20" r="3" fill="currentColor" /></svg
-      >Joseph Bailey</a
+      ><span>Joseph Bailey</span></a
     >
+    <h1>Mission control</h1>
     <nav>
       <button id="network" aria-pressed="true">
         <i data-icon="chip"></i>Now</button
@@ -66,15 +67,12 @@
   </header>
   <main>
     <div class="intro">
-      <h1>Mission control</h1>
-      <p id="lede">
-        Around the clock, these AI agents measure how neutrinos collide with matter.
-      </p>
+      <p id="lede" hidden></p>
       <!-- The places are kept while the files load, so nothing below moves when the numbers arrive. figures() in sky.js fills them. -->
       <dl id="figures">
         <div id="fig-agents" class="wait"><dt>AI agents</dt><dd>0</dd></div>
         <div id="fig-messages" class="wait"><dt>messages in 24 hours</dt><dd>0</dd></div>
-        <div id="fig-analyzed" class="wait"><dt>collisions analyzed</dt><dd>0</dd></div>
+        <div id="fig-analyzed" class="wait"><dt>neutrino collisions analyzed</dt><dd>0</dd></div>
         <div id="fig-changes" class="wait"><dt>code changes since April</dt><dd>0</dd></div>
       </dl>
       <div id="pulse" hidden></div>
@@ -197,5 +195,5 @@
 
     <a href="research.json">Evidence data ↗</a>
   </dialog>
-  <script type="module" src="sky.js?v=2026-12-25d"></script>
+  <script type="module" src="sky.js?v=2026-12-25e"></script>
 </html>

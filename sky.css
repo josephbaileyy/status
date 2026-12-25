@@ -3531,3 +3531,12 @@ nav button::after{inset:0 -8px}
 }
 /* Back on Now, the last story's Next button leaves with the story. */
 #storyRecord[hidden]{display:none}
+/* The page's name sits in the header beside Joseph's, like a path: his name leads home, the page's name is where you are. */
+header h1{font-size:17px;line-height:1.2;letter-spacing:-.6px;font-weight:570;margin:0 auto 0 0;color:#f1f6fc;white-space:nowrap}
+header h1::before{content:"/";margin:0 10px;color:#4b6076;font-weight:400}
+.brand{color:#a9b9ca;white-space:nowrap}
+#signin{margin-left:0}
+@media(max-width:960px){.intro{padding-top:18px}}
+/* Phones: the two names stack, so Sign in and Guide keep their places. */
+@media(max-width:560px){header{position:relative}.brand{align-items:flex-start;font-size:12.5px;letter-spacing:-.1px;line-height:16px;height:36px}.brand svg{width:34px;height:34px}header h1{position:absolute;left:calc(5% + 43px);top:28px;font-size:17px}header h1::before{content:none}#signin{margin-left:auto}}
+#pm .p-home{display:inline-block;margin:8px 0 2px;font-size:13.5px;color:#91c5ff;text-decoration:none}#pm .p-home:hover{color:#fff}
