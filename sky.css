@@ -3533,7 +3533,7 @@ nav button::after{inset:0 -8px}
 #storyRecord[hidden]{display:none}
 /* The page's name sits in the header beside Joseph's, like a path: his name leads home, the page's name is where you are. */
 header h1{font-size:17px;line-height:1.2;letter-spacing:-.6px;font-weight:570;margin:0 auto 0 0;color:#f1f6fc;white-space:nowrap}
-header h1::before{content:"/";margin:0 10px;color:#4b6076;font-weight:400}
+header h1::before{content:"/";content:"/" / "";margin:0 10px;color:#4b6076;font-weight:400}
 .brand{color:#a9b9ca;white-space:nowrap}
 #signin{margin-left:0}
 @media(max-width:960px){.intro{padding-top:18px}}
@@ -3542,5 +3542,3 @@ header h1::before{content:"/";margin:0 10px;color:#4b6076;font-weight:400}
 /* The link to the homepage in the details of the gold circle, Joseph's. */
 #pm .p-home{display:inline-block;padding:6px 0;font-size:14px;color:var(--accent);text-decoration:none}
 #pm .p-home:hover{text-decoration:underline}
-/* Back on Now, the last story's button leaves with the story. */
-#storyRecord[hidden]{display:none}

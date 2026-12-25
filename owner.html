@@ -3547,7 +3547,7 @@ nav button::after{inset:0 -8px}
 #storyRecord[hidden]{display:none}
 /* The page's name sits in the header beside Joseph's, like a path: his name leads home, the page's name is where you are. */
 header h1{font-size:17px;line-height:1.2;letter-spacing:-.6px;font-weight:570;margin:0 auto 0 0;color:#f1f6fc;white-space:nowrap}
-header h1::before{content:"/";margin:0 10px;color:#4b6076;font-weight:400}
+header h1::before{content:"/";content:"/" / "";margin:0 10px;color:#4b6076;font-weight:400}
 .brand{color:#a9b9ca;white-space:nowrap}
 #signin{margin-left:0}
 @media(max-width:960px){.intro{padding-top:18px}}
@@ -3556,8 +3556,6 @@ header h1::before{content:"/";margin:0 10px;color:#4b6076;font-weight:400}
 /* The link to the homepage in the details of the gold circle, Joseph's. */
 #pm .p-home{display:inline-block;padding:6px 0;font-size:14px;color:var(--accent);text-decoration:none}
 #pm .p-home:hover{text-decoration:underline}
-/* Back on Now, the last story's button leaves with the story. */
-#storyRecord[hidden]{display:none}
 
 /* Owner-only additions inherit the public dashboard's palette and layout. */
 .owner-locked > :not(header), .owner-locked header > :not(#lock) { display: none !important; }
@@ -7344,8 +7342,8 @@ function figures() {
   let sent = 0
   if (recent) for (const list of [recent.messages, recent.joseph || []]) for (const m of list) if (m[0] > recent.end - 86400) sent++
   put('messages', n(sent), ['messages in 24 hours'])
-  // Four numbers share one row on a phone, so the longest is written short there.
-  put('analyzed', narrow.matches ? ANALYZED[0].replace(' million', 'M') : ANALYZED[0], [ANALYZED[1]])
+  // Four numbers share one row on a phone, so the longest and its label are written short there.
+  put('analyzed', narrow.matches ? ANALYZED[0].replace(' million', 'M') : ANALYZED[0], [narrow.matches ? ANALYZED[1].replace(' analyzed', '') : ANALYZED[1]])
   const since = codeChanges && new Date(codeChanges.since)
   put('changes', n(codeChanges?.total), since ? ['code changes since ' + since.toLocaleString('en-US', { month: 'long', timeZone: 'UTC', ...(since.getUTCFullYear() === new Date().getUTCFullYear() ? {} : { year: 'numeric' }) })] : [])
   box.hidden = storyMode || inTimeline

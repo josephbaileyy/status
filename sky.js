@@ -1655,8 +1655,8 @@ function figures() {
   let sent = 0
   if (recent) for (const list of [recent.messages, recent.joseph || []]) for (const m of list) if (m[0] > recent.end - 86400) sent++
   put('messages', n(sent), ['messages in 24 hours'])
-  // Four numbers share one row on a phone, so the longest is written short there.
-  put('analyzed', narrow.matches ? ANALYZED[0].replace(' million', 'M') : ANALYZED[0], [ANALYZED[1]])
+  // Four numbers share one row on a phone, so the longest and its label are written short there.
+  put('analyzed', narrow.matches ? ANALYZED[0].replace(' million', 'M') : ANALYZED[0], [narrow.matches ? ANALYZED[1].replace(' analyzed', '') : ANALYZED[1]])
   const since = codeChanges && new Date(codeChanges.since)
   put('changes', n(codeChanges?.total), since ? ['code changes since ' + since.toLocaleString('en-US', { month: 'long', timeZone: 'UTC', ...(since.getUTCFullYear() === new Date().getUTCFullYear() ? {} : { year: 'numeric' }) })] : [])
   box.hidden = storyMode || inTimeline
