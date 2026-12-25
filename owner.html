@@ -3556,6 +3556,8 @@ header h1::before{content:"/";content:"/" / "";margin:0 10px;color:#4b6076;font-
 /* The link to the homepage in the details of the gold circle, Joseph's. */
 #pm .p-home{display:inline-block;padding:6px 0;font-size:14px;color:var(--accent);text-decoration:none}
 #pm .p-home:hover{text-decoration:underline}
+/* Phones: the two tabs share the full width, and the numbers start right under them, so no empty band opens above the map. */
+@media(max-width:660px){header{height:90px}nav{left:5%;right:5%;transform:none;gap:0;height:42px}nav button{flex:1;justify-content:center;font-size:14px}nav button::after{inset:0}.intro{padding-top:14px}#figures:not([hidden]){margin-top:0}#pulse:not([hidden]){margin-top:6px}}
 
 /* Owner-only additions inherit the public dashboard's palette and layout. */
 .owner-locked > :not(header), .owner-locked header > :not(#lock) { display: none !important; }
