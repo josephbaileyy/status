@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-26T17:25:06Z",
+ "heartbeat_utc": "2026-12-26T18:06:49Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -93,8 +93,8 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 2,
-    "memory": 6,
+    "busy": 3,
+    "memory": 8,
     "flow": 2
    }
   },
@@ -116,7 +116,7 @@
    ],
    "activity": {
     "busy": 2,
-    "memory": 5,
+    "memory": 7,
     "flow": 2
    }
   },
@@ -130,9 +130,9 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 2,
-    "memory": 7,
-    "flow": 3
+    "busy": 1,
+    "memory": 8,
+    "flow": 1
    }
   },
   {
@@ -140,13 +140,13 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "paused",
+   "state": "running",
    "area": "preparing merges and forms",
    "doing": "",
    "plain": "List what is ready to merge",
    "activity": {
-    "busy": 0,
-    "flow": 0
+    "busy": 3,
+    "flow": 1
    }
   },
   {
@@ -160,7 +160,7 @@
    "plain": "Prepare supercomputer safety checks",
    "activity": {
     "busy": 2,
-    "memory": 3,
+    "memory": 6,
     "flow": 1
    }
   },
@@ -169,14 +169,14 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "paused",
+   "state": "running",
    "area": "plans and their changes",
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 0,
-    "memory": 5,
-    "flow": 0
+    "busy": 3,
+    "memory": 10,
+    "flow": 2
    }
   },
   {
@@ -198,9 +198,9 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 0,
-    "memory": 9,
-    "flow": 0
+    "busy": 3,
+    "memory": 7,
+    "flow": 1
    }
   },
   {
@@ -214,8 +214,8 @@
    "plain": "Finish a data-package update",
    "activity": {
     "busy": 3,
-    "memory": 7,
-    "flow": 1
+    "memory": 9,
+    "flow": 2
    }
   },
   {
@@ -273,7 +273,7 @@
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
    "activity": {
-    "busy": 0,
+    "busy": 3,
     "memory": 7,
     "flow": 1
    }
@@ -292,14 +292,14 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "paused",
+   "state": "running",
    "area": "energy measurement inputs",
    "doing": "",
    "plain": "Test a new checking script",
    "activity": {
-    "busy": 0,
-    "memory": 5,
-    "flow": 0
+    "busy": 3,
+    "memory": 7,
+    "flow": 1
    }
   },
   {
@@ -307,14 +307,14 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "paused",
+   "state": "running",
    "area": "estimator fix code",
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 0,
-    "memory": 5,
-    "flow": 0
+    "busy": 3,
+    "memory": 10,
+    "flow": 2
    }
   },
   {
@@ -322,16 +322,16 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "paused",
+   "state": "running",
    "area": "candidate estimators",
    "doing": "",
    "plain": "Prepare three new candidate methods",
    "plain_name": "Estimator builder",
    "plain_role": "Reviews and prepares three candidate methods for the next choice.",
    "activity": {
-    "busy": 0,
-    "memory": 9,
-    "flow": 0
+    "busy": 3,
+    "memory": 3,
+    "flow": 1
    }
   },
   {
@@ -348,14 +348,14 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "note-director",
-   "state": "paused",
+   "state": "running",
    "area": "note edits",
    "doing": "",
    "plain": "Check the note's numbers and citations",
    "activity": {
-    "busy": 0,
-    "memory": 9,
-    "flow": 0
+    "busy": 4,
+    "memory": 5,
+    "flow": 1
    }
   },
   {
@@ -371,7 +371,7 @@
    "plain_role": "Goes through the note passage by passage with its author and suggests clearer wording.",
    "activity": {
     "busy": 1,
-    "flow": 3
+    "flow": 1
    }
   },
   {
@@ -420,7 +420,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "ops-director",
-   "state": "paused",
+   "state": "running",
    "area": "machines and tool reviews",
    "doing": "",
    "plain": "Speed up the automatic checks",
@@ -431,9 +431,9 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 0,
-    "memory": 8,
-    "flow": 0
+    "busy": 3,
+    "memory": 10,
+    "flow": 1
    }
   },
   {
@@ -497,16 +497,16 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "ops-director",
-   "state": "paused",
+   "state": "running",
    "area": "tools for outside helpers",
    "doing": "",
    "plain": "Connect helpers to the team",
    "plain_name": "Access builder",
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
-    "busy": 0,
+    "busy": 3,
     "memory": 8,
-    "flow": 0
+    "flow": 1
    }
   },
   {
@@ -514,16 +514,16 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "paused",
+   "state": "running",
    "area": "plans for a later version",
    "doing": "",
    "plain": "Plan how to improve the next version",
    "plain_name": "Method planner",
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
-    "busy": 0,
-    "memory": 9,
-    "flow": 0
+    "busy": 3,
+    "memory": 4,
+    "flow": 2
    }
   },
   {
@@ -538,9 +538,9 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 0,
-    "memory": 6,
-    "flow": 0
+    "busy": 4,
+    "memory": 4,
+    "flow": 1
    }
   },
   {
@@ -548,16 +548,16 @@
    "role": "director",
    "host": "omni-fleet",
    "controlled_by": "-",
-   "state": "paused",
+   "state": "running",
    "area": "why results look the way they do",
    "doing": "",
    "plain": "Find out why results look as they do",
    "plain_name": "Science director",
    "plain_role": "Finds out if a difference comes from a model, the method, physics or the detector.",
    "activity": {
-    "busy": 0,
-    "memory": 10,
-    "flow": 0
+    "busy": 4,
+    "memory": 5,
+    "flow": 1
    }
   },
   {
@@ -565,16 +565,16 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "paused",
+   "state": "running",
    "area": "shared code",
    "doing": "",
    "plain": "Find out which code all jobs can share",
    "plain_name": "Shared tools",
    "plain_role": "Works out which parts of preparing a computer job can be shared by all jobs.",
    "activity": {
-    "busy": 0,
-    "memory": 5,
-    "flow": 0
+    "busy": 3,
+    "memory": 8,
+    "flow": 1
    }
   },
   {
@@ -582,16 +582,16 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "paused",
+   "state": "running",
    "area": "new ideas for the method",
    "doing": "",
    "plain": "Test three changes to the method",
    "plain_name": "Method tests",
    "plain_role": "Runs quick, cheap tests on simulated data to see which changes to the method are worth a full test.",
    "activity": {
-    "busy": 0,
-    "memory": 3,
-    "flow": 0
+    "busy": 3,
+    "memory": 2,
+    "flow": 2
    }
   },
   {
@@ -917,8 +917,8 @@
   {
    "name": "Proton multiplicity",
    "owner": "Design agent",
-   "now": "The second data check ran through for the simulation, but stopped at the real data. A small further run with a stricter rule is next. Joseph counts it as more detector information, so it's part of the estimator work now.",
-   "waits_on": "The stricter rule, by 30 Dec or earlier.",
+   "now": "The first small run is done, but its test couldn't tell us whether the data count protons well enough. A better test comes next. Joseph counts it as more detector information, so it's part of the estimator work.",
+   "waits_on": "The better test, about 8 January.",
    "original_utc": "",
    "end_utc": "",
    "why_moved": "",
@@ -944,14 +944,14 @@
     {
      "label": "Check that the proton data are usable",
      "state": "running",
-     "on_utc": "2027-01-04T18:00Z",
-     "note": "Can our data count protons well enough? The small run's programs are checked; the stricter rule is being written"
+     "on_utc": "2027-01-08T18:00Z",
+     "note": "The first small run is done, but its test couldn't answer the question. A better test comes next"
     },
     {
      "label": "First test",
      "state": "next",
      "on_utc": "",
-     "note": "If the check passes. Price and date come with its answer on 4 Jan"
+     "note": "If the check passes. Price and date come with its answer on 8 Jan"
     },
     {
      "label": "Full run, if the first test passes",
@@ -1010,14 +1010,14 @@
     {
      "label": "Plan the package, tested from a user's side",
      "state": "running",
-     "on_utc": "",
-     "note": "Started 26 December by Note edits. Date to come"
+     "on_utc": "2026-12-28T18:00Z",
+     "note": "Note edits: programs and guide ready to be read. The whole package about 7 to 9 January, if the method stays. Estimates"
     },
     {
      "label": "Copy the files to safe storage and verify the copies",
      "state": "next",
      "on_utc": "2027-01-15T18:00Z",
-     "note": "2,299 files, 302 GB. List and tests by 7 January, the copy from 8 January, earlier if ready"
+     "note": "Now only the fallback: list and tests by 15 January, no date yet for the copy itself. 2,299 files, 302 GB"
     },
     {
      "label": "Redo four starting-shape runs, saving weights",
@@ -1158,13 +1158,13 @@
     {
      "label": "First assistant runs several jobs at once",
      "state": "next",
-     "on_utc": "2026-12-26T18:00Z",
-     "note": "The queue is ready and its login was renewed on 23 Dec. The test with two real jobs is next"
+     "on_utc": "2026-12-29T18:00Z",
+     "note": "Its agents can work side by side since 26 December. The test with two real jobs waits for its new week, 29 December"
     },
     {
      "label": "Every difference between the companies' agents has a reason",
-     "state": "next",
-     "on_utc": "2026-12-28T18:00Z",
+     "state": "done",
+     "on_utc": "2026-12-26T03:23Z",
      "note": ""
     },
     {
@@ -1251,8 +1251,8 @@
     {
      "label": "Small folder that makes the 2D and 5D results",
      "state": "running",
-     "on_utc": "2026-12-30T18:00Z",
-     "note": "First runs work with only 13 program files. A second agent begins reading it on 27 December"
+     "on_utc": "2026-12-29T18:00Z",
+     "note": "Done, and with a second agent. It goes in by about 29 December, after version 2's permanent copies. Estimate"
     },
     {
      "label": "Try: what breaks without the 3D program?",
@@ -1263,8 +1263,8 @@
     {
      "label": "One-page plan for the unfolding programs",
      "state": "next",
-     "on_utc": "2027-01-02T18:00Z",
-     "note": "Separate parts for loading, background, training, binning and uncertainties. Joseph sees it"
+     "on_utc": "2026-12-30T18:00Z",
+     "note": "To a second agent by 28 December, to the director by the 30th. Separate parts for loading, background, training and so on. Joseph sees it"
     },
     {
      "label": "List of all unfolding programs",
