@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-26T01:03:27Z",
+ "heartbeat_utc": "2026-12-26T01:06:24Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -200,7 +200,7 @@
    "activity": {
     "busy": 3,
     "memory": 8,
-    "flow": 2
+    "flow": 3
    }
   },
   {
@@ -314,7 +314,7 @@
    "activity": {
     "busy": 1,
     "memory": 7,
-    "flow": 2
+    "flow": 1
    }
   },
   {
@@ -539,8 +539,8 @@
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
     "busy": 3,
-    "memory": 9,
-    "flow": 2
+    "memory": 10,
+    "flow": 3
    }
   },
   {
@@ -556,8 +556,8 @@
    "plain_role": "Finds out if a difference comes from a model, the method, physics or the detector.",
    "activity": {
     "busy": 3,
-    "memory": 8,
-    "flow": 2
+    "memory": 9,
+    "flow": 3
    }
   },
   {
