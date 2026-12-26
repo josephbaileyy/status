@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-26T07:26:36Z",
+ "heartbeat_utc": "2026-12-26T08:13:40Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -93,9 +93,9 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 0,
-    "memory": 6,
-    "flow": 0
+    "busy": 3,
+    "memory": 9,
+    "flow": 3
    }
   },
   {
@@ -115,9 +115,9 @@
     "Write a plan for running the agents"
    ],
    "activity": {
-    "busy": 1,
-    "memory": 2,
-    "flow": 1
+    "busy": 3,
+    "memory": 7,
+    "flow": 4
    }
   },
   {
@@ -130,9 +130,9 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 0,
-    "memory": 9,
-    "flow": 0
+    "busy": 3,
+    "memory": 6,
+    "flow": 2
    }
   },
   {
@@ -140,13 +140,13 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "paused",
+   "state": "running",
    "area": "preparing merges and forms",
    "doing": "",
    "plain": "List what is ready to merge",
    "activity": {
-    "busy": 0,
-    "flow": 0
+    "busy": 3,
+    "flow": 1
    }
   },
   {
@@ -159,9 +159,9 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 0,
+    "busy": 3,
     "memory": 10,
-    "flow": 1
+    "flow": 2
    }
   },
   {
@@ -169,14 +169,14 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "paused",
+   "state": "running",
    "area": "plans and their changes",
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 0,
-    "memory": 5,
-    "flow": 0
+    "busy": 3,
+    "memory": 9,
+    "flow": 2
    }
   },
   {
@@ -198,9 +198,9 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 0,
-    "memory": 3,
-    "flow": 0
+    "busy": 2,
+    "memory": 4,
+    "flow": 1
    }
   },
   {
@@ -213,9 +213,9 @@
    "doing": "",
    "plain": "Finish a data-package update",
    "activity": {
-    "busy": 0,
-    "memory": 8,
-    "flow": 0
+    "busy": 2,
+    "memory": 5,
+    "flow": 1
    }
   },
   {
@@ -273,9 +273,9 @@
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
    "activity": {
-    "busy": 0,
-    "memory": 5,
-    "flow": 0
+    "busy": 2,
+    "memory": 6,
+    "flow": 1
    }
   },
   {
@@ -292,14 +292,14 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "paused",
+   "state": "running",
    "area": "energy measurement inputs",
    "doing": "",
    "plain": "Test a new checking script",
    "activity": {
-    "busy": 0,
-    "memory": 7,
-    "flow": 0
+    "busy": 3,
+    "memory": 9,
+    "flow": 2
    }
   },
   {
@@ -307,14 +307,14 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "paused",
+   "state": "running",
    "area": "estimator fix code",
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 0,
-    "memory": 4,
-    "flow": 0
+    "busy": 3,
+    "memory": 9,
+    "flow": 1
    }
   },
   {
@@ -322,16 +322,16 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "paused",
+   "state": "running",
    "area": "candidate estimators",
    "doing": "",
    "plain": "Prepare three new candidate methods",
    "plain_name": "Estimator builder",
    "plain_role": "Reviews and prepares three candidate methods for the next choice.",
    "activity": {
-    "busy": 0,
-    "memory": 8,
-    "flow": 0
+    "busy": 4,
+    "memory": 7,
+    "flow": 2
    }
   },
   {
@@ -348,14 +348,14 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "note-director",
-   "state": "paused",
+   "state": "running",
    "area": "note edits",
    "doing": "",
    "plain": "Check the note's numbers and citations",
    "activity": {
-    "busy": 0,
-    "memory": 9,
-    "flow": 0
+    "busy": 3,
+    "memory": 10,
+    "flow": 1
    }
   },
   {
@@ -363,15 +363,15 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "note-director",
-   "state": "paused",
+   "state": "running",
    "area": "wording of the note",
    "doing": "",
    "plain": "Make the note easier to read",
    "plain_name": "Close reading",
    "plain_role": "Goes through the note passage by passage with its author and suggests clearer wording.",
    "activity": {
-    "busy": 0,
-    "flow": 0
+    "busy": 2,
+    "flow": 1
    }
   },
   {
@@ -384,9 +384,9 @@
    "doing": "",
    "plain": "Run supercomputer jobs and read results",
    "activity": {
-    "busy": 0,
-    "memory": 5,
-    "flow": 0
+    "busy": 3,
+    "memory": 8,
+    "flow": 2
    }
   },
   {
@@ -401,9 +401,9 @@
    "plain_name": "Test builder",
    "plain_role": "Writes the code for a test of the result's error bars.",
    "activity": {
-    "busy": 0,
-    "memory": 10,
-    "flow": 0
+    "busy": 4,
+    "memory": 5,
+    "flow": 2
    }
   },
   {
@@ -420,7 +420,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "ops-director",
-   "state": "paused",
+   "state": "running",
    "area": "machines and tool reviews",
    "doing": "",
    "plain": "Speed up the automatic checks",
@@ -431,9 +431,9 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 0,
-    "memory": 7,
-    "flow": 0
+    "busy": 4,
+    "memory": 5,
+    "flow": 2
    }
   },
   {
@@ -504,9 +504,9 @@
    "plain_name": "Access builder",
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
-    "busy": 0,
-    "memory": 8,
-    "flow": 0
+    "busy": 3,
+    "memory": 6,
+    "flow": 1
    }
   },
   {
@@ -514,16 +514,16 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "paused",
+   "state": "running",
    "area": "plans for a later version",
    "doing": "",
    "plain": "Plan how to improve the next version",
    "plain_name": "Method planner",
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
-    "busy": 0,
-    "memory": 4,
-    "flow": 0
+    "busy": 3,
+    "memory": 8,
+    "flow": 2
    }
   },
   {
@@ -531,16 +531,16 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "paused",
+   "state": "running",
    "area": "code reviews",
    "doing": "",
    "plain": "Check code before it is used",
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 0,
-    "memory": 7,
-    "flow": 0
+    "busy": 5,
+    "memory": 8,
+    "flow": 3
    }
   },
   {
@@ -548,16 +548,16 @@
    "role": "director",
    "host": "omni-fleet",
    "controlled_by": "-",
-   "state": "paused",
+   "state": "running",
    "area": "why results look the way they do",
    "doing": "",
    "plain": "Find out why results look as they do",
    "plain_name": "Science director",
    "plain_role": "Finds out if a difference comes from a model, the method, physics or the detector.",
    "activity": {
-    "busy": 0,
-    "memory": 7,
-    "flow": 0
+    "busy": 4,
+    "memory": 6,
+    "flow": 2
    }
   },
   {
@@ -565,16 +565,16 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "paused",
+   "state": "running",
    "area": "shared code",
    "doing": "",
    "plain": "Find out which code all jobs can share",
    "plain_name": "Shared tools",
    "plain_role": "Works out which parts of preparing a computer job can be shared by all jobs.",
    "activity": {
-    "busy": 0,
-    "memory": 5,
-    "flow": 0
+    "busy": 3,
+    "memory": 9,
+    "flow": 2
    }
   },
   {
@@ -582,16 +582,16 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "paused",
+   "state": "running",
    "area": "new ideas for the method",
    "doing": "",
    "plain": "Test three changes to the method",
    "plain_name": "Method tests",
    "plain_role": "Runs quick, cheap tests on simulated data to see which changes to the method are worth a full test.",
    "activity": {
-    "busy": 0,
-    "memory": 4,
-    "flow": 0
+    "busy": 3,
+    "memory": 6,
+    "flow": 3
    }
   },
   {
@@ -1163,9 +1163,9 @@
     },
     {
      "label": "The same check on commands for every company's agents",
-     "state": "next",
-     "on_utc": "2026-12-30T02:00Z",
-     "note": ""
+     "state": "done",
+     "on_utc": "2026-12-26T03:32Z",
+     "note": "Installed four days early. Another agent checked it first"
     }
    ]
   },
@@ -1237,33 +1237,33 @@
      "note": "Ten days early"
     },
     {
-     "label": "Small folder that makes the 2D and 5D results",
-     "state": "running",
-     "on_utc": "2026-12-26T18:00Z",
-     "note": "First runs work with only 13 program files. Then a second agent reads it"
-    },
-    {
-     "label": "Try: what breaks without the 3D program?",
-     "state": "next",
-     "on_utc": "2026-12-27T12:00Z",
-     "note": "On a copy, so nothing changes for the others"
-    },
-    {
-     "label": "One-page plan for the unfolding programs",
-     "state": "next",
-     "on_utc": "2026-12-28T12:00Z",
-     "note": "Separate parts for loading, background, training, binning and uncertainties. Joseph sees it"
-    },
-    {
      "label": "Table: which program made which result",
      "state": "running",
      "on_utc": "2026-12-28T18:00Z",
      "note": "In the project's front page"
     },
     {
-     "label": "List of all unfolding programs",
+     "label": "Small folder that makes the 2D and 5D results",
      "state": "running",
      "on_utc": "2026-12-30T18:00Z",
+     "note": "First runs work with only 13 program files. A second agent begins reading it on 27 December"
+    },
+    {
+     "label": "Try: what breaks without the 3D program?",
+     "state": "next",
+     "on_utc": "2026-12-31T18:00Z",
+     "note": "On a copy, so nothing changes for the others"
+    },
+    {
+     "label": "One-page plan for the unfolding programs",
+     "state": "next",
+     "on_utc": "2027-01-02T18:00Z",
+     "note": "Separate parts for loading, background, training, binning and uncertainties. Joseph sees it"
+    },
+    {
+     "label": "List of all unfolding programs",
+     "state": "running",
+     "on_utc": "2027-01-03T18:00Z",
      "note": "Used by version 2, needed for older results, or unused. Started on 25 December"
     },
     {
