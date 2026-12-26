@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-26T14:23:47Z",
+ "heartbeat_utc": "2026-12-26T15:25:11Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -93,9 +93,9 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 3,
-    "memory": 7,
-    "flow": 3
+    "busy": 1,
+    "memory": 8,
+    "flow": 1
    }
   },
   {
@@ -116,7 +116,7 @@
    ],
    "activity": {
     "busy": 1,
-    "memory": 7,
+    "memory": 3,
     "flow": 1
    }
   },
@@ -130,9 +130,9 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 0,
-    "memory": 4,
-    "flow": 0
+    "busy": 2,
+    "memory": 5,
+    "flow": 1
    }
   },
   {
@@ -160,8 +160,8 @@
    "plain": "Prepare supercomputer safety checks",
    "activity": {
     "busy": 2,
-    "memory": 7,
-    "flow": 2
+    "memory": 9,
+    "flow": 1
    }
   },
   {
@@ -174,9 +174,9 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 5,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -213,9 +213,9 @@
    "doing": "",
    "plain": "Finish a data-package update",
    "activity": {
-    "busy": 3,
-    "memory": 6,
-    "flow": 3
+    "busy": 2,
+    "memory": 8,
+    "flow": 1
    }
   },
   {
@@ -275,7 +275,7 @@
    "activity": {
     "busy": 0,
     "memory": 7,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -307,12 +307,12 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "estimator fix code",
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 5,
     "flow": 1
    }
@@ -370,8 +370,8 @@
    "plain_name": "Close reading",
    "plain_role": "Goes through the note passage by passage with its author and suggests clearer wording.",
    "activity": {
-    "busy": 0,
-    "flow": 0
+    "busy": 1,
+    "flow": 1
    }
   },
   {
@@ -431,9 +431,9 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 8,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -506,7 +506,7 @@
    "activity": {
     "busy": 0,
     "memory": 8,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -523,7 +523,7 @@
    "activity": {
     "busy": 0,
     "memory": 9,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -591,7 +591,7 @@
    "activity": {
     "busy": 0,
     "memory": 3,
-    "flow": 1
+    "flow": 0
    }
   },
   {
