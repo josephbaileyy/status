@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-26T02:23:46Z",
+ "heartbeat_utc": "2026-12-26T02:25:30Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -117,7 +117,7 @@
    "activity": {
     "busy": 2,
     "memory": 7,
-    "flow": 3
+    "flow": 2
    }
   },
   {
@@ -313,7 +313,7 @@
    "plain": "Build the estimator fix pieces",
    "activity": {
     "busy": 3,
-    "memory": 6,
+    "memory": 7,
     "flow": 4
    }
   },
@@ -1010,8 +1010,8 @@
     {
      "label": "New run in 2D, every event's weight saved",
      "state": "next",
-     "on_utc": "",
-     "note": "Jobs ready to be read on 31 December and 4 January; the runs follow. The result replaces the separate 2D result"
+     "on_utc": "2027-01-06T18:00Z",
+     "note": "First run about 1 January, uncertainties about 6 January, more replicas after the method is chosen on 7 January"
     },
     {
      "label": "Check every set",
