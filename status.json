@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-26T01:46:43Z",
+ "heartbeat_utc": "2026-12-26T02:00:38Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -94,7 +94,7 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 4,
+    "memory": 6,
     "flow": 3
    }
   },
@@ -117,7 +117,7 @@
    "activity": {
     "busy": 3,
     "memory": 6,
-    "flow": 4
+    "flow": 3
    }
   },
   {
@@ -130,9 +130,9 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 0,
-    "memory": 4,
-    "flow": 0
+    "busy": 3,
+    "memory": 7,
+    "flow": 2
    }
   },
   {
@@ -159,7 +159,7 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 4,
+    "busy": 3,
     "memory": 7,
     "flow": 4
    }
@@ -174,9 +174,9 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 0,
-    "memory": 2,
-    "flow": 0
+    "busy": 2,
+    "memory": 3,
+    "flow": 1
    }
   },
   {
@@ -200,7 +200,7 @@
    "activity": {
     "busy": 2,
     "memory": 10,
-    "flow": 3
+    "flow": 2
    }
   },
   {
@@ -214,7 +214,7 @@
    "plain": "Finish a data-package update",
    "activity": {
     "busy": 1,
-    "memory": 3,
+    "memory": 5,
     "flow": 1
    }
   },
@@ -275,7 +275,7 @@
    "activity": {
     "busy": 1,
     "memory": 9,
-    "flow": 2
+    "flow": 1
    }
   },
   {
@@ -313,7 +313,7 @@
    "plain": "Build the estimator fix pieces",
    "activity": {
     "busy": 3,
-    "memory": 3,
+    "memory": 4,
     "flow": 4
    }
   },
@@ -353,9 +353,9 @@
    "doing": "",
    "plain": "Check the note's numbers and citations",
    "activity": {
-    "busy": 0,
+    "busy": 1,
     "memory": 2,
-    "flow": 0
+    "flow": 1
    }
   },
   {
@@ -370,8 +370,8 @@
    "plain_name": "Close reading",
    "plain_role": "Goes through the note passage by passage with its author and suggests clearer wording.",
    "activity": {
-    "busy": 0,
-    "flow": 1
+    "busy": 1,
+    "flow": 2
    }
   },
   {
@@ -385,7 +385,7 @@
    "plain": "Run supercomputer jobs and read results",
    "activity": {
     "busy": 2,
-    "memory": 7,
+    "memory": 8,
     "flow": 3
    }
   },
@@ -401,9 +401,9 @@
    "plain_name": "Test builder",
    "plain_role": "Writes the code for a test of the result's error bars.",
    "activity": {
-    "busy": 3,
+    "busy": 1,
     "memory": 7,
-    "flow": 3
+    "flow": 1
    }
   },
   {
@@ -431,7 +431,7 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 2,
+    "busy": 1,
     "memory": 8,
     "flow": 2
    }
@@ -538,9 +538,9 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 3,
+    "busy": 2,
     "memory": 2,
-    "flow": 3
+    "flow": 2
    }
   },
   {
@@ -555,9 +555,9 @@
    "plain_name": "Science director",
    "plain_role": "Finds out if a difference comes from a model, the method, physics or the detector.",
    "activity": {
-    "busy": 3,
+    "busy": 2,
     "memory": 2,
-    "flow": 4
+    "flow": 2
    }
   },
   {
@@ -971,7 +971,7 @@
   {
    "name": "Unbinned release",
    "owner": "Director",
-   "now": "Version 2 is planned to come with event weights for its five-observable result, so other physicists can choose their own bins. The spread between physics models will be given in bins. The replicas and both smaller sets are made and checked.",
+   "now": "After version 2: weights for each event, with their uncertainties, so other physicists can choose their own bins. Version 2's own data package holds only the central weights. The replicas and both smaller sets are made and checked.",
    "waits_on": "Safe copies of the files, and Joseph's choice of how to release them.",
    "original_utc": "",
    "end_utc": "",
@@ -1002,6 +1002,18 @@
      "note": "All 11 runs passed their check"
     },
     {
+     "label": "Space needed to save weights in 2D as well",
+     "state": "next",
+     "on_utc": "2026-12-27T18:00Z",
+     "note": "For the separate 2D unfolding. Then the director decides whether its rerun saves every event's weight"
+    },
+    {
+     "label": "Rerun of the separate 2D unfolding",
+     "state": "next",
+     "on_utc": "",
+     "note": "After that decision; early January"
+    },
+    {
      "label": "Check every set",
      "state": "next",
      "on_utc": "",
@@ -1010,8 +1022,14 @@
     {
      "label": "Copy the files to safe storage and verify the copies",
      "state": "next",
-     "on_utc": "",
-     "note": ""
+     "on_utc": "2027-01-15T18:00Z",
+     "note": "2,299 files, 302 GB, between 8 and 15 January"
+    },
+    {
+     "label": "Release plan brought up to date",
+     "state": "next",
+     "on_utc": "2027-01-09T18:00Z",
+     "note": "Contents, and a test from a reader's side. If the method changes on 7 January, the runs are made again"
     },
     {
      "label": "Joseph chooses the way to release it",
@@ -1183,6 +1201,56 @@
      "state": "next",
      "on_utc": "",
      "note": "From 28 Dec"
+    }
+   ]
+  },
+  {
+   "name": "Shared launch code",
+   "owner": "Shared tools",
+   "now": "One set of launch and test programs for supercomputer jobs, instead of a new copy each time. The small version is written, tested and read by two agents. Next is its first use.",
+   "waits_on": "The proton work, which uses it first.",
+   "original_utc": "",
+   "end_utc": "2027-01-05T18:00Z",
+   "why_moved": "",
+   "agents": [
+    "Shared tools"
+   ],
+   "steps": [
+    {
+     "label": "Plan decided: a small version, tried once",
+     "state": "done",
+     "on_utc": "2026-12-23T13:15Z",
+     "note": ""
+    },
+    {
+     "label": "First draft and its tests",
+     "state": "done",
+     "on_utc": "2026-12-24T04:11Z",
+     "note": "All 19 tests passed; all 12 planted faults were caught"
+    },
+    {
+     "label": "Small version written",
+     "state": "done",
+     "on_utc": "2026-12-24T17:39Z",
+     "note": "35 of 35 tests pass; every planted fault is caught"
+    },
+    {
+     "label": "Read by two agents",
+     "state": "done",
+     "on_utc": "2026-12-24T19:30Z",
+     "note": "Ten days early"
+    },
+    {
+     "label": "First use, on the proton work",
+     "state": "next",
+     "on_utc": "2027-01-05T18:00Z",
+     "note": "If it isn't ready, that job copies an older launcher"
+    },
+    {
+     "label": "Decide whether to extend it",
+     "state": "next",
+     "on_utc": "",
+     "note": "After the first use"
     }
    ]
   }
