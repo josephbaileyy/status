@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-26T02:25:30Z",
+ "heartbeat_utc": "2026-12-26T02:28:08Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -117,7 +117,7 @@
    "activity": {
     "busy": 2,
     "memory": 7,
-    "flow": 2
+    "flow": 3
    }
   },
   {
@@ -131,7 +131,7 @@
    "plain": "Keep the analysis note up to date",
    "activity": {
     "busy": 3,
-    "memory": 9,
+    "memory": 10,
     "flow": 3
    }
   },
@@ -169,7 +169,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "plans and their changes",
    "doing": "",
    "plain": "Package a physics-model probe",
@@ -214,7 +214,7 @@
    "plain": "Finish a data-package update",
    "activity": {
     "busy": 4,
-    "memory": 9,
+    "memory": 3,
     "flow": 3
    }
   },
@@ -274,7 +274,7 @@
    "plain": "Relay Joseph's questions and answers",
    "activity": {
     "busy": 2,
-    "memory": 3,
+    "memory": 4,
     "flow": 3
    }
   },
@@ -506,7 +506,7 @@
    "activity": {
     "busy": 1,
     "memory": 4,
-    "flow": 1
+    "flow": 2
    }
   },
   {
