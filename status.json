@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-26T02:08:00Z",
+ "heartbeat_utc": "2026-12-26T02:10:48Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -116,7 +116,7 @@
    ],
    "activity": {
     "busy": 2,
-    "memory": 6,
+    "memory": 7,
     "flow": 2
    }
   },
@@ -198,9 +198,9 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 1,
-    "memory": 10,
-    "flow": 2
+    "busy": 2,
+    "memory": 3,
+    "flow": 1
    }
   },
   {
@@ -213,8 +213,8 @@
    "doing": "",
    "plain": "Finish a data-package update",
    "activity": {
-    "busy": 3,
-    "memory": 5,
+    "busy": 4,
+    "memory": 7,
     "flow": 2
    }
   },
@@ -348,7 +348,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "note-director",
-   "state": "running",
+   "state": "paused",
    "area": "note edits",
    "doing": "",
    "plain": "Check the note's numbers and citations",
@@ -420,7 +420,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "ops-director",
-   "state": "running",
+   "state": "paused",
    "area": "machines and tool reviews",
    "doing": "",
    "plain": "Speed up the automatic checks",
@@ -555,7 +555,7 @@
    "plain_name": "Science director",
    "plain_role": "Finds out if a difference comes from a model, the method, physics or the detector.",
    "activity": {
-    "busy": 2,
+    "busy": 1,
     "memory": 2,
     "flow": 1
    }
@@ -1011,7 +1011,7 @@
      "label": "Rerun of the separate 2D unfolding",
      "state": "next",
      "on_utc": "",
-     "note": "Two programs are compared first, by 5 January at the latest. The date follows after 27 December"
+     "note": "Three programs are compared first, by 2 January. The date follows after 27 December"
     },
     {
      "label": "Check every set",
@@ -1205,15 +1205,17 @@
    ]
   },
   {
-   "name": "Shared launch and unfolding code",
+   "name": "One shared code, cleaned up",
    "owner": "Shared tools",
-   "now": "One set of launch programs for supercomputer jobs is written, tested and read by two agents. Now the unfolding programs join it: one package with separate parts, where the variables and the method are settings.",
+   "now": "One set of launch programs is written, tested and read by two agents. Now the unfolding programs follow: list them, plan one package for all, then take unused ones away. Nothing is taken away before version 2 is out.",
    "waits_on": "The first use, on the proton work, and a one-page plan for the unfolding programs.",
    "original_utc": "",
    "end_utc": "",
    "why_moved": "",
    "agents": [
-    "Shared tools"
+    "Shared tools",
+    "Note edits",
+    "Writing director"
    ],
    "steps": [
     {
@@ -1241,16 +1243,34 @@
      "note": "Ten days early"
     },
     {
+     "label": "Table: which program made which result",
+     "state": "next",
+     "on_utc": "2026-12-28T18:00Z",
+     "note": "In the project's front page"
+    },
+    {
+     "label": "List of all unfolding programs",
+     "state": "next",
+     "on_utc": "2026-12-30T18:00Z",
+     "note": "Used by version 2, needed for older results, or unused. Started on 25 December"
+    },
+    {
      "label": "One-page plan for the unfolding programs",
      "state": "next",
-     "on_utc": "2027-01-04T18:00Z",
-     "note": "Separate parts for loading, background, training, binning and uncertainties. Joseph sees it"
+     "on_utc": "2027-01-02T18:00Z",
+     "note": "Was 4 January. Separate parts for loading, background, training, binning and uncertainties. Joseph sees it"
     },
     {
      "label": "First use, on the proton work",
      "state": "next",
      "on_utc": "2027-01-05T18:00Z",
      "note": "If it isn't ready, that job copies an older launcher"
+    },
+    {
+     "label": "First unused programs taken away",
+     "state": "next",
+     "on_utc": "2027-01-05T18:00Z",
+     "note": "Only once version 2 is released. They stay in the project's history"
     },
     {
      "label": "Decide whether to extend it",
@@ -1262,7 +1282,7 @@
      "label": "One program for results in 2D to 5D",
      "state": "next",
      "on_utc": "",
-     "note": "If a test shows the same results. In small steps after version 2, each compared with the old program; old programs stay"
+     "note": "Version 2's own 5D program, if a test shows the same results. Small steps, each compared with the old programs, which stay"
     }
    ]
   }
