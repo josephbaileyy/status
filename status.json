@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-26T01:12:20Z",
+ "heartbeat_utc": "2026-12-26T01:23:47Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -116,7 +116,7 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 4,
+    "memory": 5,
     "flow": 4
    }
   },
@@ -198,7 +198,7 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 3,
+    "busy": 2,
     "memory": 9,
     "flow": 3
    }
@@ -313,8 +313,8 @@
    "plain": "Build the estimator fix pieces",
    "activity": {
     "busy": 1,
-    "memory": 7,
-    "flow": 1
+    "memory": 8,
+    "flow": 2
    }
   },
   {
@@ -433,7 +433,7 @@
    "activity": {
     "busy": 3,
     "memory": 7,
-    "flow": 2
+    "flow": 3
    }
   },
   {
