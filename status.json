@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-26T09:45:39Z",
+ "heartbeat_utc": "2026-12-26T09:53:20Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -116,7 +116,7 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 6,
+    "memory": 7,
     "flow": 3
    }
   },
@@ -131,7 +131,7 @@
    "plain": "Keep the analysis note up to date",
    "activity": {
     "busy": 4,
-    "memory": 8,
+    "memory": 9,
     "flow": 4
    }
   },
@@ -213,8 +213,8 @@
    "doing": "",
    "plain": "Finish a data-package update",
    "activity": {
-    "busy": 0,
-    "memory": 8,
+    "busy": 1,
+    "memory": 9,
     "flow": 1
    }
   },
@@ -274,7 +274,7 @@
    "plain": "Relay Joseph's questions and answers",
    "activity": {
     "busy": 1,
-    "memory": 6,
+    "memory": 7,
     "flow": 1
    }
   },
@@ -401,9 +401,9 @@
    "plain_name": "Test builder",
    "plain_role": "Writes the code for a test of the result's error bars.",
    "activity": {
-    "busy": 1,
-    "memory": 8,
-    "flow": 1
+    "busy": 2,
+    "memory": 9,
+    "flow": 2
    }
   },
   {
