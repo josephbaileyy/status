@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-26T06:25:42Z",
+ "heartbeat_utc": "2026-12-26T07:26:36Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -93,9 +93,9 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 6,
-    "flow": 2
+    "flow": 0
    }
   },
   {
@@ -116,7 +116,7 @@
    ],
    "activity": {
     "busy": 1,
-    "memory": 7,
+    "memory": 2,
     "flow": 1
    }
   },
@@ -159,9 +159,9 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 10,
-    "flow": 2
+    "flow": 1
    }
   },
   {
@@ -275,7 +275,7 @@
    "activity": {
     "busy": 0,
     "memory": 5,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -307,7 +307,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "estimator fix code",
    "doing": "",
    "plain": "Build the estimator fix pieces",
@@ -363,7 +363,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "note-director",
-   "state": "running",
+   "state": "paused",
    "area": "wording of the note",
    "doing": "",
    "plain": "Make the note easier to read",
@@ -384,9 +384,9 @@
    "doing": "",
    "plain": "Run supercomputer jobs and read results",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 5,
-    "flow": 2
+    "flow": 0
    }
   },
   {
