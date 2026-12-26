@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-26T13:16:52Z",
+ "heartbeat_utc": "2026-12-26T13:24:11Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -94,7 +94,7 @@
    ],
    "activity": {
     "busy": 4,
-    "memory": 7,
+    "memory": 9,
     "flow": 4
    }
   },
@@ -117,7 +117,7 @@
    "activity": {
     "busy": 2,
     "memory": 6,
-    "flow": 2
+    "flow": 3
    }
   },
   {
@@ -159,8 +159,8 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 3,
-    "memory": 10,
+    "busy": 4,
+    "memory": 4,
     "flow": 3
    }
   },
@@ -175,7 +175,7 @@
    "plain": "Package a physics-model probe",
    "activity": {
     "busy": 5,
-    "memory": 2,
+    "memory": 4,
     "flow": 4
    }
   },
@@ -213,8 +213,8 @@
    "doing": "",
    "plain": "Finish a data-package update",
    "activity": {
-    "busy": 2,
-    "memory": 6,
+    "busy": 3,
+    "memory": 8,
     "flow": 2
    }
   },
@@ -331,7 +331,7 @@
    "activity": {
     "busy": 3,
     "memory": 9,
-    "flow": 1
+    "flow": 2
    }
   },
   {
@@ -523,7 +523,7 @@
    "activity": {
     "busy": 3,
     "memory": 9,
-    "flow": 1
+    "flow": 2
    }
   },
   {
@@ -539,7 +539,7 @@
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
     "busy": 4,
-    "memory": 5,
+    "memory": 6,
     "flow": 3
    }
   },
