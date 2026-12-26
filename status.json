@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-26T03:00:05Z",
+ "heartbeat_utc": "2026-12-26T03:08:09Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -94,7 +94,7 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 6,
+    "memory": 7,
     "flow": 4
    }
   },
@@ -115,9 +115,9 @@
     "Write a plan for running the agents"
    ],
    "activity": {
-    "busy": 2,
-    "memory": 9,
-    "flow": 2
+    "busy": 3,
+    "memory": 3,
+    "flow": 3
    }
   },
   {
@@ -131,7 +131,7 @@
    "plain": "Keep the analysis note up to date",
    "activity": {
     "busy": 4,
-    "memory": 6,
+    "memory": 7,
     "flow": 4
    }
   },
@@ -160,7 +160,7 @@
    "plain": "Prepare supercomputer safety checks",
    "activity": {
     "busy": 4,
-    "memory": 10,
+    "memory": 5,
     "flow": 4
    }
   },
@@ -174,9 +174,9 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 2,
-    "memory": 6,
-    "flow": 1
+    "busy": 3,
+    "memory": 8,
+    "flow": 2
    }
   },
   {
@@ -198,8 +198,8 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 2,
-    "memory": 6,
+    "busy": 3,
+    "memory": 8,
     "flow": 2
    }
   },
@@ -213,8 +213,8 @@
    "doing": "",
    "plain": "Finish a data-package update",
    "activity": {
-    "busy": 5,
-    "memory": 7,
+    "busy": 4,
+    "memory": 8,
     "flow": 4
    }
   },
@@ -298,7 +298,7 @@
    "plain": "Test a new checking script",
    "activity": {
     "busy": 2,
-    "memory": 5,
+    "memory": 6,
     "flow": 1
    }
   },
@@ -312,8 +312,8 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 2,
-    "memory": 9,
+    "busy": 3,
+    "memory": 5,
     "flow": 3
    }
   },
@@ -329,9 +329,9 @@
    "plain_name": "Estimator builder",
    "plain_role": "Reviews and prepares three candidate methods for the next choice.",
    "activity": {
-    "busy": 2,
-    "memory": 5,
-    "flow": 1
+    "busy": 3,
+    "memory": 9,
+    "flow": 2
    }
   },
   {
@@ -353,8 +353,8 @@
    "doing": "",
    "plain": "Check the note's numbers and citations",
    "activity": {
-    "busy": 3,
-    "memory": 8,
+    "busy": 4,
+    "memory": 5,
     "flow": 2
    }
   },
@@ -371,7 +371,7 @@
    "plain_role": "Goes through the note passage by passage with its author and suggests clearer wording.",
    "activity": {
     "busy": 1,
-    "flow": 3
+    "flow": 2
    }
   },
   {
@@ -386,7 +386,7 @@
    "activity": {
     "busy": 1,
     "memory": 9,
-    "flow": 1
+    "flow": 2
    }
   },
   {
@@ -401,8 +401,8 @@
    "plain_name": "Test builder",
    "plain_role": "Writes the code for a test of the result's error bars.",
    "activity": {
-    "busy": 1,
-    "memory": 8,
+    "busy": 2,
+    "memory": 9,
     "flow": 1
    }
   },
@@ -432,8 +432,8 @@
    ],
    "activity": {
     "busy": 2,
-    "memory": 10,
-    "flow": 1
+    "memory": 4,
+    "flow": 2
    }
   },
   {
@@ -488,7 +488,7 @@
    "plain_role": "Designs the page you are looking at.",
    "activity": {
     "busy": 2,
-    "memory": 5,
+    "memory": 6,
     "flow": 1
    }
   },
@@ -506,7 +506,7 @@
    "activity": {
     "busy": 1,
     "memory": 5,
-    "flow": 1
+    "flow": 2
    }
   },
   {
@@ -522,7 +522,7 @@
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
     "busy": 2,
-    "memory": 5,
+    "memory": 7,
     "flow": 1
    }
   },
@@ -538,8 +538,8 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 2,
-    "memory": 8,
+    "busy": 3,
+    "memory": 5,
     "flow": 2
    }
   },
@@ -556,7 +556,7 @@
    "plain_role": "Finds out if a difference comes from a model, the method, physics or the detector.",
    "activity": {
     "busy": 3,
-    "memory": 8,
+    "memory": 9,
     "flow": 2
    }
   },
@@ -573,8 +573,8 @@
    "plain_role": "Works out which parts of preparing a computer job can be shared by all jobs.",
    "activity": {
     "busy": 3,
-    "memory": 8,
-    "flow": 1
+    "memory": 10,
+    "flow": 2
    }
   },
   {
@@ -589,9 +589,9 @@
    "plain_name": "Method tests",
    "plain_role": "Runs quick, cheap tests on simulated data to see which changes to the method are worth a full test.",
    "activity": {
-    "busy": 2,
+    "busy": 3,
     "memory": 6,
-    "flow": 1
+    "flow": 2
    }
   },
   {
@@ -1237,34 +1237,34 @@
      "note": "Ten days early"
     },
     {
-     "label": "Table: which program made which result",
-     "state": "next",
-     "on_utc": "2026-12-28T18:00Z",
-     "note": "In the project's front page"
-    },
-    {
-     "label": "List of all unfolding programs",
-     "state": "next",
-     "on_utc": "2026-12-30T18:00Z",
-     "note": "Used by version 2, needed for older results, or unused. Started on 25 December"
-    },
-    {
      "label": "Small folder that makes the 2D and 5D results",
-     "state": "next",
-     "on_utc": "2026-12-30T18:00Z",
-     "note": "Exactly the files needed, copied by a script and tested from there alone. In version 2's front page if read by 28 December"
+     "state": "running",
+     "on_utc": "2026-12-26T18:00Z",
+     "note": "First runs work with only 13 program files. Then a second agent reads it"
     },
     {
      "label": "Try: what breaks without the 3D program?",
      "state": "next",
-     "on_utc": "2026-12-30T18:00Z",
+     "on_utc": "2026-12-27T12:00Z",
      "note": "On a copy, so nothing changes for the others"
     },
     {
      "label": "One-page plan for the unfolding programs",
      "state": "next",
-     "on_utc": "2027-01-02T18:00Z",
-     "note": "Was 4 January. Separate parts for loading, background, training, binning and uncertainties. Joseph sees it"
+     "on_utc": "2026-12-28T12:00Z",
+     "note": "Separate parts for loading, background, training, binning and uncertainties. Joseph sees it"
+    },
+    {
+     "label": "Table: which program made which result",
+     "state": "running",
+     "on_utc": "2026-12-28T18:00Z",
+     "note": "In the project's front page"
+    },
+    {
+     "label": "List of all unfolding programs",
+     "state": "running",
+     "on_utc": "2026-12-30T18:00Z",
+     "note": "Used by version 2, needed for older results, or unused. Started on 25 December"
     },
     {
      "label": "First use, on the proton work",
