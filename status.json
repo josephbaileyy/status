@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-26T02:18:02Z",
+ "heartbeat_utc": "2026-12-26T02:23:46Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -94,7 +94,7 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 7,
+    "memory": 8,
     "flow": 4
    }
   },
@@ -117,7 +117,7 @@
    "activity": {
     "busy": 2,
     "memory": 7,
-    "flow": 2
+    "flow": 3
    }
   },
   {
@@ -131,7 +131,7 @@
    "plain": "Keep the analysis note up to date",
    "activity": {
     "busy": 3,
-    "memory": 8,
+    "memory": 9,
     "flow": 3
    }
   },
@@ -140,7 +140,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "preparing merges and forms",
    "doing": "",
    "plain": "List what is ready to merge",
@@ -214,7 +214,7 @@
    "plain": "Finish a data-package update",
    "activity": {
     "busy": 4,
-    "memory": 8,
+    "memory": 9,
     "flow": 3
    }
   },
@@ -275,7 +275,7 @@
    "activity": {
     "busy": 2,
     "memory": 3,
-    "flow": 2
+    "flow": 3
    }
   },
   {
@@ -531,7 +531,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "code reviews",
    "doing": "",
    "plain": "Check code before it is used",
@@ -1010,8 +1010,8 @@
     {
      "label": "New run in 2D, every event's weight saved",
      "state": "next",
-     "on_utc": "2027-01-02T18:00Z",
-     "note": "First part 30 or 31 December, the rest about 2 January, after tests on simulated data. It replaces the separate 2D result"
+     "on_utc": "",
+     "note": "Jobs ready to be read on 31 December and 4 January; the runs follow. The result replaces the separate 2D result"
     },
     {
      "label": "Check every set",
@@ -1023,7 +1023,7 @@
      "label": "Copy the files to safe storage and verify the copies",
      "state": "next",
      "on_utc": "2027-01-15T18:00Z",
-     "note": "2,299 files, 302 GB. List and tests ready to be read by 30 December; the copy can start on 2 January"
+     "note": "2,299 files, 302 GB. List and tests by 7 January, the copy from 8 January. The new 2D run goes first"
     },
     {
      "label": "Release plan brought up to date",
