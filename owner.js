@@ -20,7 +20,7 @@ function createOwner() {
   var API = OWN_SITE ? "https://api.josephrbailey.com" : "";
   // This browser goes from /status/ straight to the signed-in page while a session lasts. It is a note for the page, not a key.
   function remember(on) { try { if (on) localStorage.setItem("signed-in", "1"); else localStorage.removeItem("signed-in"); } catch (e) { /* storage off: sign in from the public page each time */ } }
-  function toPublic() { remember(false); location.replace("./"); }
+  function toPublic() { remember(false); $("lock").hidden = true; location.replace("./"); }
 
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
