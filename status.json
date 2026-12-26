@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-26T01:45:07Z",
+ "heartbeat_utc": "2026-12-26T01:46:43Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -312,8 +312,8 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 2,
-    "memory": 10,
+    "busy": 3,
+    "memory": 3,
     "flow": 4
    }
   },
@@ -691,6 +691,12 @@
      "note": ""
     },
     {
+     "label": "Copy the 62 input files to safe storage",
+     "state": "done",
+     "on_utc": "2026-12-26T01:43Z",
+     "note": "37 GB, every checksum agrees. Five small files follow; the release doesn't wait for them"
+    },
+    {
      "label": "Version 2 ready for release: text, files and checks",
      "state": "running",
      "on_utc": "2026-12-30T02:00Z",
@@ -759,7 +765,7 @@
      "label": "Pass or fail for the first fix",
      "state": "running",
      "on_utc": "2026-12-29T18:00Z",
-     "note": "About 29 Dec; 3 Jan if the supercomputer job fails once"
+     "note": "Its last reading is paused at a clean-up step, which is being repaired. That says nothing about the outcome. 3 Jan if a job fails"
     },
     {
      "label": "Try four ideas in quick tests",
