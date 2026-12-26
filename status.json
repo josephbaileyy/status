@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-26T11:23:23Z",
+ "heartbeat_utc": "2026-12-26T12:24:23Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -116,7 +116,7 @@
    ],
    "activity": {
     "busy": 1,
-    "memory": 8,
+    "memory": 2,
     "flow": 1
    }
   },
@@ -130,9 +130,9 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 6,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -159,9 +159,9 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 0,
-    "memory": 4,
-    "flow": 0
+    "busy": 1,
+    "memory": 5,
+    "flow": 1
    }
   },
   {
@@ -273,9 +273,9 @@
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
    "activity": {
-    "busy": 0,
+    "busy": 2,
     "memory": 7,
-    "flow": 0
+    "flow": 1
    }
   },
   {
@@ -370,8 +370,8 @@
    "plain_name": "Close reading",
    "plain_role": "Goes through the note passage by passage with its author and suggests clearer wording.",
    "activity": {
-    "busy": 1,
-    "flow": 1
+    "busy": 0,
+    "flow": 0
    }
   },
   {
