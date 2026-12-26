@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-26T02:02:15Z",
+ "heartbeat_utc": "2026-12-26T02:04:34Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -145,8 +145,8 @@
    "doing": "",
    "plain": "List what is ready to merge",
    "activity": {
-    "busy": 1,
-    "flow": 1
+    "busy": 0,
+    "flow": 0
    }
   },
   {
@@ -198,7 +198,7 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 2,
+    "busy": 1,
     "memory": 10,
     "flow": 2
    }
@@ -213,9 +213,9 @@
    "doing": "",
    "plain": "Finish a data-package update",
    "activity": {
-    "busy": 2,
-    "memory": 7,
-    "flow": 1
+    "busy": 3,
+    "memory": 10,
+    "flow": 2
    }
   },
   {
@@ -275,7 +275,7 @@
    "activity": {
     "busy": 1,
     "memory": 9,
-    "flow": 1
+    "flow": 2
    }
   },
   {
@@ -540,7 +540,7 @@
    "activity": {
     "busy": 2,
     "memory": 2,
-    "flow": 2
+    "flow": 1
    }
   },
   {
@@ -694,7 +694,7 @@
      "label": "Copy the 62 input files to safe storage",
      "state": "done",
      "on_utc": "2026-12-26T01:43Z",
-     "note": "37 GB, every checksum agrees. Five small files follow; the release doesn't wait for them"
+     "note": "37 GB, every checksum agrees. Five small extra files follow after the release, which doesn't need them"
     },
     {
      "label": "Version 2 ready for release: text, files and checks",
@@ -1011,7 +1011,7 @@
      "label": "Rerun of the separate 2D unfolding",
      "state": "next",
      "on_utc": "",
-     "note": "After that decision; early January"
+     "note": "Not before the estimator is chosen on 7 January, or with the older program. The director sets the date after a comparison on 5 January"
     },
     {
      "label": "Check every set",
@@ -1023,7 +1023,7 @@
      "label": "Copy the files to safe storage and verify the copies",
      "state": "next",
      "on_utc": "2027-01-15T18:00Z",
-     "note": "2,299 files, 302 GB. From 2 January if its list and tests are ready; done by 15 January"
+     "note": "2,299 files, 302 GB. List and tests ready to be read by 30 December; the copy can start on 2 January"
     },
     {
      "label": "Release plan brought up to date",
@@ -1251,6 +1251,12 @@
      "state": "next",
      "on_utc": "",
      "note": "After the first use"
+    },
+    {
+     "label": "One program for results in 2D to 5D",
+     "state": "next",
+     "on_utc": "",
+     "note": "After 7 January, when the estimator is chosen"
     }
    ]
   }
