@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-26T12:59:22Z",
+ "heartbeat_utc": "2026-12-26T13:04:19Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -94,8 +94,8 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 7,
-    "flow": 2
+    "memory": 9,
+    "flow": 3
    }
   },
   {
@@ -160,7 +160,7 @@
    "plain": "Prepare supercomputer safety checks",
    "activity": {
     "busy": 2,
-    "memory": 5,
+    "memory": 6,
     "flow": 1
    }
   },
@@ -174,9 +174,9 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 3,
-    "memory": 10,
-    "flow": 1
+    "busy": 4,
+    "memory": 6,
+    "flow": 2
    }
   },
   {
@@ -213,9 +213,9 @@
    "doing": "",
    "plain": "Finish a data-package update",
    "activity": {
-    "busy": 0,
-    "memory": 9,
-    "flow": 0
+    "busy": 2,
+    "memory": 6,
+    "flow": 2
    }
   },
   {
@@ -313,8 +313,8 @@
    "plain": "Build the estimator fix pieces",
    "activity": {
     "busy": 4,
-    "memory": 5,
-    "flow": 1
+    "memory": 8,
+    "flow": 2
    }
   },
   {
@@ -354,7 +354,7 @@
    "plain": "Check the note's numbers and citations",
    "activity": {
     "busy": 4,
-    "memory": 5,
+    "memory": 7,
     "flow": 1
    }
   },
@@ -432,8 +432,8 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 6,
-    "flow": 1
+    "memory": 7,
+    "flow": 2
    }
   },
   {
@@ -538,9 +538,9 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 2,
-    "memory": 6,
-    "flow": 1
+    "busy": 3,
+    "memory": 8,
+    "flow": 2
    }
   },
   {
@@ -565,16 +565,16 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "paused",
+   "state": "running",
    "area": "shared code",
    "doing": "",
    "plain": "Find out which code all jobs can share",
    "plain_name": "Shared tools",
    "plain_role": "Works out which parts of preparing a computer job can be shared by all jobs.",
    "activity": {
-    "busy": 0,
+    "busy": 3,
     "memory": 9,
-    "flow": 0
+    "flow": 1
    }
   },
   {
@@ -590,7 +590,7 @@
    "plain_role": "Runs quick, cheap tests on simulated data to see which changes to the method are worth a full test.",
    "activity": {
     "busy": 3,
-    "memory": 3,
+    "memory": 4,
     "flow": 1
    }
   },
@@ -1016,8 +1016,8 @@
     {
      "label": "Redo four starting-shape runs, saving weights",
      "state": "next",
-     "on_utc": "",
-     "note": "Ensemble tools. Date to come"
+     "on_utc": "2026-12-31T18:00Z",
+     "note": "Ensemble tools. Trial on 29 December, all of them on the 30th. Estimate"
     },
     {
      "label": "Rule for the uncertainties in new bins",
