@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-26T09:32:25Z",
+ "heartbeat_utc": "2026-12-26T09:41:53Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -94,8 +94,8 @@
    ],
    "activity": {
     "busy": 2,
-    "memory": 8,
-    "flow": 3
+    "memory": 9,
+    "flow": 2
    }
   },
   {
@@ -130,8 +130,8 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 5,
-    "memory": 5,
+    "busy": 4,
+    "memory": 7,
     "flow": 4
    }
   },
@@ -160,7 +160,7 @@
    "plain": "Prepare supercomputer safety checks",
    "activity": {
     "busy": 2,
-    "memory": 7,
+    "memory": 8,
     "flow": 2
    }
   },
@@ -174,9 +174,9 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 7,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -199,7 +199,7 @@
    "plain": "Plan the estimator fix work",
    "activity": {
     "busy": 2,
-    "memory": 5,
+    "memory": 6,
     "flow": 1
    }
   },
@@ -213,7 +213,7 @@
    "doing": "",
    "plain": "Finish a data-package update",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 8,
     "flow": 1
    }
@@ -297,9 +297,9 @@
    "doing": "",
    "plain": "Test a new checking script",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 4,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -314,7 +314,7 @@
    "activity": {
     "busy": 0,
     "memory": 9,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -538,9 +538,9 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 4,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -548,7 +548,7 @@
    "role": "director",
    "host": "omni-fleet",
    "controlled_by": "-",
-   "state": "running",
+   "state": "paused",
    "area": "why results look the way they do",
    "doing": "",
    "plain": "Find out why results look as they do",
@@ -971,8 +971,8 @@
   {
    "name": "Unbinned release",
    "owner": "Director",
-   "now": "After version 2: weights for each event, with their uncertainties, so other physicists can choose their own bins. Version 2's own data package holds only the central weights. The replicas and both smaller sets are made and checked.",
-   "waits_on": "Safe copies of the files, and Joseph's choice of how to release them.",
+   "now": "Weights for each event, for every variation, so other physicists can choose their own bins. They come with version 2 or as its first update; Joseph decides. All sets of repeat runs so far are made and checked.",
+   "waits_on": "Safe copies of the files, and Joseph's choice. If the method changes on 7 January, the runs are made again.",
    "original_utc": "",
    "end_utc": "",
    "why_moved": "",
@@ -984,22 +984,10 @@
      "note": ""
     },
     {
-     "label": "Make the 2,000 statistical replicas",
+     "label": "Make and check the sets of repeat runs",
      "state": "done",
      "on_utc": "2026-12-23T00:07Z",
-     "note": "All 2,000 made and checked. The same runs version 2 needs"
-    },
-    {
-     "label": "Redo the running-period set",
-     "state": "done",
-     "on_utc": "2026-12-22T23:44Z",
-     "note": "All 30 replicas remade and checked"
-    },
-    {
-     "label": "Make the detector-response set",
-     "state": "done",
-     "on_utc": "2026-12-22T07:10Z",
-     "note": "All 11 runs passed their check"
+     "note": "2,000 replicas, 30 for the running periods and 11 for the detector response"
     },
     {
      "label": "Space needed to save weights in 2D as well",
@@ -1014,28 +1002,40 @@
      "note": "First run about 1 January, uncertainties about 6 January, more replicas after the method is chosen on 7 January"
     },
     {
-     "label": "Check every set",
-     "state": "next",
+     "label": "Plan the package, tested from a user's side",
+     "state": "running",
      "on_utc": "",
-     "note": "Each set passed its own check; a last check comes before packing"
+     "note": "Started 26 December by Note edits. Date to come"
     },
     {
      "label": "Copy the files to safe storage and verify the copies",
      "state": "next",
      "on_utc": "2027-01-15T18:00Z",
-     "note": "2,299 files, 302 GB. List and tests by 7 January, the copy from 8 January. The new 2D run goes first"
+     "note": "2,299 files, 302 GB. List and tests by 7 January, the copy from 8 January, earlier if ready"
     },
     {
-     "label": "Release plan brought up to date",
-     "state": "next",
-     "on_utc": "2027-01-09T18:00Z",
-     "note": "Contents, and a test from a reader's side. If the method changes on 7 January, the runs are made again"
-    },
-    {
-     "label": "Joseph chooses the way to release it",
+     "label": "Redo four starting-shape runs, saving weights",
      "state": "next",
      "on_utc": "",
-     "note": "Can be decided at any time before packing"
+     "note": "Ensemble tools. Date to come"
+    },
+    {
+     "label": "Rule for the uncertainties in new bins",
+     "state": "next",
+     "on_utc": "",
+     "note": "Study design, after version 2's last readings; a second agent checks it. Date to come"
+    },
+    {
+     "label": "Check every set",
+     "state": "next",
+     "on_utc": "",
+     "note": "Each set passed its own check; a last check comes before packing. Missed events get their own weights first"
+    },
+    {
+     "label": "Joseph chooses how and when to release it",
+     "state": "next",
+     "on_utc": "",
+     "note": "With version 2, or as its first update"
     },
     {
      "label": "Pack and check the files, with instructions",
