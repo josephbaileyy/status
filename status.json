@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-26T02:06:17Z",
+ "heartbeat_utc": "2026-12-26T02:08:00Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -94,7 +94,7 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 6,
+    "memory": 7,
     "flow": 3
    }
   },
@@ -214,7 +214,7 @@
    "plain": "Finish a data-package update",
    "activity": {
     "busy": 3,
-    "memory": 3,
+    "memory": 5,
     "flow": 2
    }
   },
@@ -274,7 +274,7 @@
    "plain": "Relay Joseph's questions and answers",
    "activity": {
     "busy": 1,
-    "memory": 9,
+    "memory": 10,
     "flow": 2
    }
   },
@@ -514,16 +514,16 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "plans for a later version",
    "doing": "",
    "plain": "Plan how to improve the next version",
    "plain_name": "Method planner",
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
-    "busy": 0,
+    "busy": 2,
     "memory": 4,
-    "flow": 0
+    "flow": 1
    }
   },
   {
@@ -557,7 +557,7 @@
    "activity": {
     "busy": 2,
     "memory": 2,
-    "flow": 2
+    "flow": 1
    }
   },
   {
@@ -565,16 +565,16 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "shared code",
    "doing": "",
    "plain": "Find out which code all jobs can share",
    "plain_name": "Shared tools",
    "plain_role": "Works out which parts of preparing a computer job can be shared by all jobs.",
    "activity": {
-    "busy": 0,
+    "busy": 1,
     "memory": 2,
-    "flow": 0
+    "flow": 1
    }
   },
   {
@@ -1205,12 +1205,12 @@
    ]
   },
   {
-   "name": "Shared launch code",
+   "name": "Shared launch and unfolding code",
    "owner": "Shared tools",
-   "now": "One set of launch and test programs for supercomputer jobs, instead of a new copy each time. The small version is written, tested and read by two agents. Next is its first use.",
-   "waits_on": "The proton work, which uses it first.",
+   "now": "One set of launch programs for supercomputer jobs is written, tested and read by two agents. Now the unfolding programs join it: one package with separate parts, where the variables and the method are settings.",
+   "waits_on": "The first use, on the proton work, and a one-page plan for the unfolding programs.",
    "original_utc": "",
-   "end_utc": "2027-01-05T18:00Z",
+   "end_utc": "",
    "why_moved": "",
    "agents": [
     "Shared tools"
@@ -1241,6 +1241,12 @@
      "note": "Ten days early"
     },
     {
+     "label": "One-page plan for the unfolding programs",
+     "state": "next",
+     "on_utc": "2027-01-04T18:00Z",
+     "note": "Separate parts for loading, background, training, binning and uncertainties. Joseph sees it"
+    },
+    {
      "label": "First use, on the proton work",
      "state": "next",
      "on_utc": "2027-01-05T18:00Z",
@@ -1256,7 +1262,7 @@
      "label": "One program for results in 2D to 5D",
      "state": "next",
      "on_utc": "",
-     "note": "If a test shows the same results. From the final method on, after 7 January; old programs stay for repeating old results"
+     "note": "If a test shows the same results. In small steps after version 2, each compared with the old program; old programs stay"
     }
    ]
   }
