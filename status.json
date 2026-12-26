@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-26T08:13:40Z",
+ "heartbeat_utc": "2026-12-26T08:25:34Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -94,7 +94,7 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 9,
+    "memory": 10,
     "flow": 3
    }
   },
@@ -116,7 +116,7 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 7,
+    "memory": 8,
     "flow": 4
    }
   },
@@ -131,8 +131,8 @@
    "plain": "Keep the analysis note up to date",
    "activity": {
     "busy": 3,
-    "memory": 6,
-    "flow": 2
+    "memory": 8,
+    "flow": 3
    }
   },
   {
@@ -159,9 +159,9 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 3,
-    "memory": 10,
-    "flow": 2
+    "busy": 4,
+    "memory": 4,
+    "flow": 3
    }
   },
   {
@@ -174,9 +174,9 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 3,
-    "memory": 9,
-    "flow": 2
+    "busy": 4,
+    "memory": 4,
+    "flow": 3
    }
   },
   {
@@ -215,7 +215,7 @@
    "activity": {
     "busy": 2,
     "memory": 5,
-    "flow": 1
+    "flow": 2
    }
   },
   {
@@ -402,8 +402,8 @@
    "plain_role": "Writes the code for a test of the result's error bars.",
    "activity": {
     "busy": 4,
-    "memory": 5,
-    "flow": 2
+    "memory": 6,
+    "flow": 3
    }
   },
   {
@@ -432,8 +432,8 @@
    ],
    "activity": {
     "busy": 4,
-    "memory": 5,
-    "flow": 2
+    "memory": 8,
+    "flow": 3
    }
   },
   {
@@ -539,7 +539,7 @@
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
     "busy": 5,
-    "memory": 8,
+    "memory": 9,
     "flow": 3
    }
   },
@@ -589,8 +589,8 @@
    "plain_name": "Method tests",
    "plain_role": "Runs quick, cheap tests on simulated data to see which changes to the method are worth a full test.",
    "activity": {
-    "busy": 3,
-    "memory": 6,
+    "busy": 4,
+    "memory": 7,
     "flow": 3
    }
   },
