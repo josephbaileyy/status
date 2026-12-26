@@ -8624,14 +8624,11 @@ async function signIn(link) {
   } catch (e) {
     // Refused at once, or for another reason than "not allowed": the browser never showed its window. The lock screen asks instead.
     if (asked && (e.name !== 'NotAllowedError' || performance.now() - asked < 400)) return location.assign(link.href)
-    const note = el('p', asked ? "Sign-in wasn't completed. You can try again." : "Sign-in didn't work. Try again, or ")
+    const note = el('p', (asked ? "Sign-in wasn't completed." : "Sign-in didn't work.") + ' Try again, or '), other = el('a', 'open the sign-in page')
     note.id = 'signin-note'
     note.setAttribute('role', 'status')
-    if (!asked) {
-      const other = el('a', 'open the sign-in page')
-      other.href = link.href
-      note.append(other, '.')
-    }
+    other.href = link.href
+    note.append(other, '.')
     document.body.append(note)
     setTimeout(() => note.remove(), 12000)
   } finally {
