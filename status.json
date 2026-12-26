@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-26T15:25:11Z",
+ "heartbeat_utc": "2026-12-26T16:23:29Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -93,9 +93,9 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 8,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -159,9 +159,9 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 9,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -198,9 +198,9 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 0,
-    "memory": 4,
-    "flow": 0
+    "busy": 3,
+    "memory": 9,
+    "flow": 2
    }
   },
   {
@@ -213,9 +213,9 @@
    "doing": "",
    "plain": "Finish a data-package update",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 8,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -273,9 +273,9 @@
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
    "activity": {
-    "busy": 0,
+    "busy": 3,
     "memory": 7,
-    "flow": 0
+    "flow": 1
    }
   },
   {
@@ -292,7 +292,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "energy measurement inputs",
    "doing": "",
    "plain": "Test a new checking script",
@@ -314,7 +314,7 @@
    "activity": {
     "busy": 0,
     "memory": 5,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -322,7 +322,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "candidate estimators",
    "doing": "",
    "plain": "Prepare three new candidate methods",
@@ -348,7 +348,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "note-director",
-   "state": "running",
+   "state": "paused",
    "area": "note edits",
    "doing": "",
    "plain": "Check the note's numbers and citations",
@@ -379,7 +379,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "reading job results",
    "doing": "",
    "plain": "Run supercomputer jobs and read results",
@@ -394,7 +394,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "code for a new test",
    "doing": "",
    "plain": "Write the code for a new test",
@@ -540,7 +540,7 @@
    "activity": {
     "busy": 0,
     "memory": 6,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -548,7 +548,7 @@
    "role": "director",
    "host": "omni-fleet",
    "controlled_by": "-",
-   "state": "running",
+   "state": "paused",
    "area": "why results look the way they do",
    "doing": "",
    "plain": "Find out why results look as they do",
@@ -565,7 +565,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "shared code",
    "doing": "",
    "plain": "Find out which code all jobs can share",
