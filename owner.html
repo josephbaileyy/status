@@ -7435,24 +7435,60 @@ const WORDS = new Map(Object.entries({
   'Result': 'Read the result',
 }))
 const inWords = (c) => (owner ? c : { ...c, steps: c.steps.map((s) => ({ ...s, label: WORDS.get(s.label) ?? s.label })) })
-// Signed in, a finished campaign can be taken off the list, on this device only, and put back. What is kept is a
-// number made from its name and its count of steps, never the name; with a new step the campaign shows again.
-const REMOVED = 'removed-campaigns'
-let removed = new Set(), showRemoved = false
-try {
-  removed = new Set(JSON.parse(localStorage.getItem(REMOVED) || '[]'))
-} catch { /* storage off: removed until the page is reloaded */ }
+// Signed in, a finished campaign can be taken off the list and put back, for all of Joseph's devices. The sign-in service
+// keeps a number made from its name and its count of steps, never the name; with a new step the campaign shows again.
+const REMOVED = 'removed-campaigns' // the list one device kept for itself until 2026-12-26; sent once, then deleted
+const KEEPS = !!owner && location.origin === 'https://josephrbailey.com'
+let removed = new Set(), removedKnown = !KEEPS, showRemoved = false, unsaved = null
+const pressed = new Map() // presses the service's list doesn't show yet: it can lag by a minute or more
 const removeKey = (c) => [...c.name + '|' + c.steps.length].reduce((h, x) => (h * 31 + x.codePointAt(0)) | 0, 7)
 const isFinished = (c) => c.steps.length > 0 && c.steps.every((s) => s.state === 'done')
 const isRemoved = (c) => !!owner && isFinished(c) && removed.has(removeKey(c))
-function removeCampaign(c, on) {
-  removed[on ? 'add' : 'delete'](removeKey(c))
+async function removedCall(body) {
+  const r = await fetch(SIGN_IN + '/api/removed', {
+    credentials: 'include', cache: 'no-store', signal: AbortSignal.timeout?.(8000),
+    ...(body && { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }),
+  })
+  if (!r.ok) throw new Error('removed: HTTP ' + r.status)
+  return r.json()
+}
+async function saveRemoved(key, on) {
+  await removedCall({ key, on })
+  pressed.set(key, { on, at: Date.now() })
+  removed[on ? 'add' : 'delete'](key)
+}
+async function loadRemoved() {
+  if (!KEEPS) return
   try {
-    localStorage.setItem(REMOVED, JSON.stringify([...removed]))
-  } catch { /* as above */ }
+    let old = null
+    try {
+      old = JSON.parse(localStorage.getItem(REMOVED))
+    } catch { /* storage off or unreadable: nothing to carry over */ }
+    if (Array.isArray(old)) {
+      for (const key of old) if (Number.isInteger(key)) await saveRemoved(key, true)
+      localStorage.removeItem(REMOVED)
+    }
+    const list = new Set((await removedCall()).removed)
+    for (const [key, p] of pressed)
+      if (list.has(key) === p.on || Date.now() - p.at > 120000) pressed.delete(key)
+      else list[p.on ? 'add' : 'delete'](key)
+    removed = list
+  } catch { /* not available: what was known stays, and at first every campaign shows */ }
+  removedKnown = true
+  if (campaigns.length) campaignCards()
+}
+async function removeCampaign(c, on, b) {
+  b.disabled = true
+  unsaved = null
+  try {
+    await saveRemoved(removeKey(c), on)
+  } catch {
+    unsaved = c.name
+  }
   if (!campaigns.some(isRemoved)) showRemoved = false
   campaignCards()
-  const next = $('campsBox').querySelector('.removed button') || $('camps').querySelector('summary')
+  const card = unsaved && [...$('camps').children].find((d) => d.dataset.name === c.name)
+  const next = card?.querySelector('.removal button') || $('campsBox').querySelector('.removed button') || $('camps').querySelector('summary')
   next?.focus()
 }
 // One lane per campaign: its steps in order, evenly spaced because most have no date. On tap, the
@@ -7522,7 +7558,7 @@ function campaignCards() {
   // Every lane shares one column width, so a longer lane means more steps.
   $('camps').style.setProperty('--cols', Math.max(1, ...campaigns.map((c) => c.steps.length)))
   $('camps').replaceChildren(
-    ...campaigns.filter((c) => showRemoved || !isRemoved(c)).map((c) => {
+    ...campaigns.filter((c) => (removedKnown || !isFinished(c)) && (showRemoved || !isRemoved(c))).map((c) => {
       const box = el('details', null, 'camp')
       box.dataset.name = c.name
       box.open = open.has(c.name)
@@ -7606,9 +7642,15 @@ function campaignCards() {
           p.append(el('b', k + ': '), v)
           box.append(p)
         }
-      if (finished) {
+      if (finished && KEEPS) {
         const gone = isRemoved(c), p = el('p', null, 'removal')
-        p.append(button(gone ? 'Put back on the list' : 'Remove from the list', () => removeCampaign(c, !gone)), el('small', 'On this device'))
+        const b = button(gone ? 'Put back on the list' : 'Remove from the list', () => removeCampaign(c, !gone, b))
+        p.append(b)
+        if (unsaved === c.name) {
+          const note = el('small', "Couldn't save. Try again.")
+          note.setAttribute('role', 'status')
+          p.append(note)
+        }
         head.after(p)
       }
       return box
@@ -8577,6 +8619,10 @@ async function load() {
   setInterval(owner ? owner.poll : () => refresh().then(renewMap), 120000)
 }
 function startDashboard() {
+  if (KEEPS) {
+    loadRemoved()
+    document.addEventListener('visibilitychange', () => document.hidden || loadRemoved())
+  }
   load().catch((err) => {
     document.body.classList.remove('booting')
     console.error(err.stack)

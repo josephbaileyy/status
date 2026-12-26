@@ -90,7 +90,7 @@ lines rise and fade softly (`fast`, `steady` and `glide` in `particles.js`). Up 
 per second it is exact, and pausing always ends on the exact places and sizes.
 
 Signed in, an open campaign with every step done has a button that takes it off the
-list on that device (`REMOVED` in `sky.js`, kept in the browser as numbers, not names);
+list on all of Joseph's devices (`loadRemoved` in `sky.js`; the sign-in service keeps numbers, not names, for a year);
 "Show" under the list brings it back. The data files don't change.
 
 Colors on the map are teams: Operations is silver, because green means running
