@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-26T09:07:27Z",
+ "heartbeat_utc": "2026-12-26T09:23:28Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -116,7 +116,7 @@
    ],
    "activity": {
     "busy": 2,
-    "memory": 10,
+    "memory": 4,
     "flow": 2
    }
   },
@@ -131,7 +131,7 @@
    "plain": "Keep the analysis note up to date",
    "activity": {
     "busy": 4,
-    "memory": 8,
+    "memory": 4,
     "flow": 4
    }
   },
@@ -146,7 +146,7 @@
    "plain": "List what is ready to merge",
    "activity": {
     "busy": 0,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -159,9 +159,9 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 3,
+    "busy": 2,
     "memory": 6,
-    "flow": 2
+    "flow": 1
    }
   },
   {
@@ -176,7 +176,7 @@
    "activity": {
     "busy": 3,
     "memory": 7,
-    "flow": 3
+    "flow": 2
    }
   },
   {
@@ -215,7 +215,7 @@
    "activity": {
     "busy": 2,
     "memory": 8,
-    "flow": 2
+    "flow": 1
    }
   },
   {
@@ -331,7 +331,7 @@
    "activity": {
     "busy": 0,
     "memory": 7,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -371,7 +371,7 @@
    "plain_role": "Goes through the note passage by passage with its author and suggests clearer wording.",
    "activity": {
     "busy": 2,
-    "flow": 2
+    "flow": 3
    }
   },
   {
@@ -401,8 +401,8 @@
    "plain_name": "Test builder",
    "plain_role": "Writes the code for a test of the result's error bars.",
    "activity": {
-    "busy": 2,
-    "memory": 7,
+    "busy": 1,
+    "memory": 8,
     "flow": 2
    }
   },
@@ -431,9 +431,9 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 3,
+    "busy": 2,
     "memory": 10,
-    "flow": 2
+    "flow": 1
    }
   },
   {
@@ -506,7 +506,7 @@
    "activity": {
     "busy": 0,
     "memory": 6,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -538,9 +538,9 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 3,
+    "busy": 2,
     "memory": 4,
-    "flow": 2
+    "flow": 1
    }
   },
   {
@@ -557,7 +557,7 @@
    "activity": {
     "busy": 0,
     "memory": 6,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -574,7 +574,7 @@
    "activity": {
     "busy": 0,
     "memory": 9,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -589,9 +589,9 @@
    "plain_name": "Method tests",
    "plain_role": "Runs quick, cheap tests on simulated data to see which changes to the method are worth a full test.",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 7,
-    "flow": 2
+    "flow": 1
    }
   },
   {
