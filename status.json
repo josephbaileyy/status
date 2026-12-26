@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-26T08:25:34Z",
+ "heartbeat_utc": "2026-12-26T08:31:06Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -93,9 +93,9 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 3,
-    "memory": 10,
-    "flow": 3
+    "busy": 4,
+    "memory": 4,
+    "flow": 4
    }
   },
   {
@@ -116,7 +116,7 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 8,
+    "memory": 9,
     "flow": 4
    }
   },
@@ -175,8 +175,8 @@
    "plain": "Package a physics-model probe",
    "activity": {
     "busy": 4,
-    "memory": 4,
-    "flow": 3
+    "memory": 6,
+    "flow": 4
    }
   },
   {
@@ -214,7 +214,7 @@
    "plain": "Finish a data-package update",
    "activity": {
     "busy": 2,
-    "memory": 5,
+    "memory": 6,
     "flow": 2
    }
   },
@@ -298,7 +298,7 @@
    "plain": "Test a new checking script",
    "activity": {
     "busy": 3,
-    "memory": 9,
+    "memory": 10,
     "flow": 2
    }
   },
@@ -385,7 +385,7 @@
    "plain": "Run supercomputer jobs and read results",
    "activity": {
     "busy": 3,
-    "memory": 8,
+    "memory": 9,
     "flow": 2
    }
   },
@@ -431,8 +431,8 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 4,
-    "memory": 8,
+    "busy": 5,
+    "memory": 10,
     "flow": 3
    }
   },
@@ -539,8 +539,8 @@
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
     "busy": 5,
-    "memory": 9,
-    "flow": 3
+    "memory": 10,
+    "flow": 4
    }
   },
   {
