@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-26T09:23:28Z",
+ "heartbeat_utc": "2026-12-26T09:25:27Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -174,7 +174,7 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 3,
+    "busy": 2,
     "memory": 7,
     "flow": 2
    }
@@ -403,7 +403,7 @@
    "activity": {
     "busy": 1,
     "memory": 8,
-    "flow": 2
+    "flow": 1
    }
   },
   {
