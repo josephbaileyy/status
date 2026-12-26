@@ -1,11 +1,11 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-26T09:41:53Z",
+ "heartbeat_utc": "2026-12-26T09:45:39Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
   "state": "slipping",
-  "sentence": "Version 2's results and finished text are merged as preliminary, two days early. Ready for release: 29 Dec; release date to be set."
+  "sentence": "Version 2's results and finished text are merged as preliminary. Release on hold; new date to be named by 28 December."
  },
  "running": [
   {
@@ -115,9 +115,9 @@
     "Write a plan for running the agents"
    ],
    "activity": {
-    "busy": 2,
-    "memory": 5,
-    "flow": 2
+    "busy": 3,
+    "memory": 6,
+    "flow": 3
    }
   },
   {
@@ -131,7 +131,7 @@
    "plain": "Keep the analysis note up to date",
    "activity": {
     "busy": 4,
-    "memory": 7,
+    "memory": 8,
     "flow": 4
    }
   },
@@ -200,7 +200,7 @@
    "activity": {
     "busy": 2,
     "memory": 6,
-    "flow": 1
+    "flow": 2
    }
   },
   {
@@ -635,12 +635,12 @@
   {
    "name": "Version 2 of the results",
    "owner": "Director",
-   "now": "The finished text of the write-up is merged, two days early. One last round of small text changes follows by 28 Dec. Ready for release: 29 Dec; release date to be set.",
+   "now": "The finished text of the write-up is merged. One last round of small text changes follows by 28 Dec. Release on hold; new date to be named by 28 December.",
    "waits_on": "The last small text changes and checks. Releasing version 2 stays Joseph's decision.",
    "original_utc": "2026-12-13",
-   "expected_utc": "2026-12-30T02:00Z",
-   "end_utc": "2026-12-30T02:00Z",
-   "why_moved": "The finished text came early. The date shown is now the next goal: ready for release.",
+   "expected_utc": "",
+   "end_utc": "",
+   "why_moved": "",
    "steps": [
     {
      "label": "Systematic variations, main set",
@@ -698,15 +698,15 @@
     },
     {
      "label": "Version 2 ready for release: text, files and checks",
-     "state": "running",
-     "on_utc": "2026-12-30T02:00Z",
-     "note": ""
+     "state": "next",
+     "on_utc": "",
+     "note": "New date to be named by 28 December"
     },
     {
      "label": "Release of version 2",
      "state": "next",
      "on_utc": "",
-     "note": "Release date to be set"
+     "note": "On hold"
     }
    ],
    "agents": [
@@ -971,7 +971,7 @@
   {
    "name": "Unbinned release",
    "owner": "Director",
-   "now": "Weights for each event, for every variation, so other physicists can choose their own bins. They come with version 2 or as its first update; Joseph decides. All sets of repeat runs so far are made and checked.",
+   "now": "Weights for each event, for every variation, so other physicists can choose their own bins. All sets of repeat runs so far are made and checked.",
    "waits_on": "Safe copies of the files, and Joseph's choice. If the method changes on 7 January, the runs are made again.",
    "original_utc": "",
    "end_utc": "",
@@ -1023,7 +1023,7 @@
      "label": "Rule for the uncertainties in new bins",
      "state": "next",
      "on_utc": "",
-     "note": "Study design, after version 2's last readings; a second agent checks it. Date to come"
+     "note": "Study design writes it; a second agent checks it. Date to come"
     },
     {
      "label": "Check every set",
@@ -1032,10 +1032,10 @@
      "note": "Each set passed its own check; a last check comes before packing. Missed events get their own weights first"
     },
     {
-     "label": "Joseph chooses how and when to release it",
+     "label": "Joseph chooses the way to release it",
      "state": "next",
      "on_utc": "",
-     "note": "With version 2, or as its first update"
+     "note": "Can be decided at any time before packing"
     },
     {
      "label": "Pack and check the files, with instructions",
@@ -1197,7 +1197,7 @@
      "note": "Five files, each compared with its original"
     },
     {
-     "label": "Move the rest, after version 2",
+     "label": "Move the rest",
      "state": "next",
      "on_utc": "",
      "note": "From 28 Dec"
@@ -1207,7 +1207,7 @@
   {
    "name": "One shared code, cleaned up",
    "owner": "Shared tools",
-   "now": "One set of launch programs is written, tested and read by two agents. Now the unfolding programs follow: list them, plan one package for all, then take unused ones away. Nothing is taken away before version 2 is out.",
+   "now": "One set of launch programs is written, tested and read by two agents. Now the unfolding programs follow: list them, plan one package for all, then take unused ones away. Nothing is taken away without the director's own yes.",
    "waits_on": "The first use, on the proton work, and a one-page plan for the unfolding programs.",
    "original_utc": "",
    "end_utc": "",
@@ -1276,7 +1276,7 @@
      "label": "Move to one folder, unused programs taken away",
      "state": "next",
      "on_utc": "2027-01-05T18:00Z",
-     "note": "As soon as version 2 is out and all tests pass, the same day if possible; 5 January at the latest"
+     "note": "Needs all tests passed and the director's own yes. 5 January is an estimate"
     },
     {
      "label": "Decide whether to extend it",
