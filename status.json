@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-26T02:00:38Z",
+ "heartbeat_utc": "2026-12-26T02:02:15Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -115,9 +115,9 @@
     "Write a plan for running the agents"
    ],
    "activity": {
-    "busy": 3,
+    "busy": 2,
     "memory": 6,
-    "flow": 3
+    "flow": 2
    }
   },
   {
@@ -160,7 +160,7 @@
    "plain": "Prepare supercomputer safety checks",
    "activity": {
     "busy": 3,
-    "memory": 7,
+    "memory": 8,
     "flow": 4
    }
   },
@@ -213,8 +213,8 @@
    "doing": "",
    "plain": "Finish a data-package update",
    "activity": {
-    "busy": 1,
-    "memory": 5,
+    "busy": 2,
+    "memory": 7,
     "flow": 1
    }
   },
@@ -313,7 +313,7 @@
    "plain": "Build the estimator fix pieces",
    "activity": {
     "busy": 3,
-    "memory": 4,
+    "memory": 5,
     "flow": 4
    }
   },
@@ -401,7 +401,7 @@
    "plain_name": "Test builder",
    "plain_role": "Writes the code for a test of the result's error bars.",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 7,
     "flow": 1
    }
@@ -504,9 +504,9 @@
    "plain_name": "Access builder",
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
-    "busy": 2,
+    "busy": 1,
     "memory": 4,
-    "flow": 2
+    "flow": 1
    }
   },
   {
@@ -1023,7 +1023,7 @@
      "label": "Copy the files to safe storage and verify the copies",
      "state": "next",
      "on_utc": "2027-01-15T18:00Z",
-     "note": "2,299 files, 302 GB, between 8 and 15 January"
+     "note": "2,299 files, 302 GB. From 2 January if its list and tests are ready; done by 15 January"
     },
     {
      "label": "Release plan brought up to date",
