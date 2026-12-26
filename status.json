@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-26T02:04:34Z",
+ "heartbeat_utc": "2026-12-26T02:06:17Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -214,7 +214,7 @@
    "plain": "Finish a data-package update",
    "activity": {
     "busy": 3,
-    "memory": 10,
+    "memory": 3,
     "flow": 2
    }
   },
@@ -538,7 +538,7 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 2,
+    "busy": 1,
     "memory": 2,
     "flow": 1
    }
@@ -1011,7 +1011,7 @@
      "label": "Rerun of the separate 2D unfolding",
      "state": "next",
      "on_utc": "",
-     "note": "Not before the estimator is chosen on 7 January, or with the older program. The director sets the date after a comparison on 5 January"
+     "note": "Two programs are compared first, by 5 January at the latest. The date follows after 27 December"
     },
     {
      "label": "Check every set",
@@ -1256,7 +1256,7 @@
      "label": "One program for results in 2D to 5D",
      "state": "next",
      "on_utc": "",
-     "note": "After 7 January, when the estimator is chosen"
+     "note": "If a test shows the same results. From the final method on, after 7 January; old programs stay for repeating old results"
     }
    ]
   }
