@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-26T02:28:08Z",
+ "heartbeat_utc": "2026-12-26T02:29:51Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -130,9 +130,9 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 3,
-    "memory": 10,
-    "flow": 3
+    "busy": 4,
+    "memory": 4,
+    "flow": 4
    }
   },
   {
@@ -215,7 +215,7 @@
    "activity": {
     "busy": 4,
     "memory": 3,
-    "flow": 3
+    "flow": 4
    }
   },
   {
@@ -505,7 +505,7 @@
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
     "busy": 1,
-    "memory": 4,
+    "memory": 5,
     "flow": 2
    }
   },
