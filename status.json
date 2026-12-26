@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-26T09:25:27Z",
+ "heartbeat_utc": "2026-12-26T09:29:19Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -93,8 +93,8 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 3,
-    "memory": 7,
+    "busy": 2,
+    "memory": 8,
     "flow": 3
    }
   },
@@ -174,9 +174,9 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 2,
+    "busy": 1,
     "memory": 7,
-    "flow": 2
+    "flow": 1
    }
   },
   {
@@ -384,9 +384,9 @@
    "doing": "",
    "plain": "Run supercomputer jobs and read results",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 9,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -431,7 +431,7 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 2,
+    "busy": 1,
     "memory": 10,
     "flow": 1
    }
@@ -591,7 +591,7 @@
    "activity": {
     "busy": 0,
     "memory": 7,
-    "flow": 1
+    "flow": 0
    }
   },
   {
