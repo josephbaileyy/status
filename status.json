@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-26T02:10:48Z",
+ "heartbeat_utc": "2026-12-26T02:18:02Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -95,7 +95,7 @@
    "activity": {
     "busy": 3,
     "memory": 7,
-    "flow": 3
+    "flow": 4
    }
   },
   {
@@ -131,8 +131,8 @@
    "plain": "Keep the analysis note up to date",
    "activity": {
     "busy": 3,
-    "memory": 7,
-    "flow": 2
+    "memory": 8,
+    "flow": 3
    }
   },
   {
@@ -160,7 +160,7 @@
    "plain": "Prepare supercomputer safety checks",
    "activity": {
     "busy": 3,
-    "memory": 8,
+    "memory": 9,
     "flow": 4
    }
   },
@@ -214,8 +214,8 @@
    "plain": "Finish a data-package update",
    "activity": {
     "busy": 4,
-    "memory": 7,
-    "flow": 2
+    "memory": 8,
+    "flow": 3
    }
   },
   {
@@ -273,8 +273,8 @@
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
    "activity": {
-    "busy": 1,
-    "memory": 10,
+    "busy": 2,
+    "memory": 3,
     "flow": 2
    }
   },
@@ -313,7 +313,7 @@
    "plain": "Build the estimator fix pieces",
    "activity": {
     "busy": 3,
-    "memory": 5,
+    "memory": 6,
     "flow": 4
    }
   },
@@ -385,7 +385,7 @@
    "plain": "Run supercomputer jobs and read results",
    "activity": {
     "busy": 2,
-    "memory": 8,
+    "memory": 9,
     "flow": 3
    }
   },
@@ -433,7 +433,7 @@
    "activity": {
     "busy": 1,
     "memory": 8,
-    "flow": 2
+    "flow": 1
    }
   },
   {
@@ -555,7 +555,7 @@
    "plain_name": "Science director",
    "plain_role": "Finds out if a difference comes from a model, the method, physics or the detector.",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 2,
     "flow": 1
    }
@@ -1005,13 +1005,13 @@
      "label": "Space needed to save weights in 2D as well",
      "state": "next",
      "on_utc": "2026-12-27T18:00Z",
-     "note": "For the separate 2D unfolding. Then the director decides whether its rerun saves every event's weight"
+     "note": "How much space every event's weight needs in the new 2D run"
     },
     {
-     "label": "Rerun of the separate 2D unfolding",
+     "label": "New run in 2D, every event's weight saved",
      "state": "next",
-     "on_utc": "",
-     "note": "Three programs are compared first, by 2 January. The date follows after 27 December"
+     "on_utc": "2027-01-02T18:00Z",
+     "note": "First part 30 or 31 December, the rest about 2 January, after tests on simulated data. It replaces the separate 2D result"
     },
     {
      "label": "Check every set",
@@ -1225,16 +1225,10 @@
      "note": ""
     },
     {
-     "label": "First draft and its tests",
-     "state": "done",
-     "on_utc": "2026-12-24T04:11Z",
-     "note": "All 19 tests passed; all 12 planted faults were caught"
-    },
-    {
      "label": "Small version written",
      "state": "done",
      "on_utc": "2026-12-24T17:39Z",
-     "note": "35 of 35 tests pass; every planted fault is caught"
+     "note": "First draft and its tests the same day. 35 of 35 tests pass; every planted fault is caught"
     },
     {
      "label": "Read by two agents",
@@ -1255,6 +1249,18 @@
      "note": "Used by version 2, needed for older results, or unused. Started on 25 December"
     },
     {
+     "label": "Small folder that makes the 2D and 5D results",
+     "state": "next",
+     "on_utc": "2026-12-30T18:00Z",
+     "note": "Exactly the files needed, copied by a script and tested from there alone. In version 2's front page if read by 28 December"
+    },
+    {
+     "label": "Try: what breaks without the 3D program?",
+     "state": "next",
+     "on_utc": "2026-12-30T18:00Z",
+     "note": "On a copy, so nothing changes for the others"
+    },
+    {
      "label": "One-page plan for the unfolding programs",
      "state": "next",
      "on_utc": "2027-01-02T18:00Z",
@@ -1267,10 +1273,10 @@
      "note": "If it isn't ready, that job copies an older launcher"
     },
     {
-     "label": "First unused programs taken away",
+     "label": "Move to one folder, unused programs taken away",
      "state": "next",
      "on_utc": "2027-01-05T18:00Z",
-     "note": "Only once version 2 is released. They stay in the project's history"
+     "note": "As soon as version 2 is out and all tests pass, the same day if possible; 5 January at the latest"
     },
     {
      "label": "Decide whether to extend it",
