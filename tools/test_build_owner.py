@@ -1,6 +1,7 @@
 """Offline release checks, using only a temporary site and synthetic snapshots."""
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -51,6 +52,17 @@ class Build(unittest.TestCase):
         self.assertNotIn('id="signin"', page)
         self.assertEqual(page.count('url(data:font/woff2;base64,'), 2)
         self.assertIn('window.top===window', page)
+
+    def test_search_engines(self):
+        # Joseph's choice, 2026-12-25: search engines may list the public page, under this title, and never the signed-in one.
+        robots = r'<meta\b[^>]*\bname=["\']?robots\b[^>]*>'
+        public = (self.site / 'index.html').read_text()
+        self.assertNotIn('noindex', public.lower())
+        self.assertEqual(re.findall(r'<title>(.*?)</title>', public, re.S),
+                         ['Mission control: AI agents on neutrino research | Joseph Bailey'])
+        tags = re.findall(robots, self.build('--strict').split('<style>')[0], re.I)
+        self.assertEqual(len(tags), 1)
+        self.assertIn('content="noindex"', tags[0])
 
     def test_missing_and_invalid_snapshots(self):
         for name in ('history', 'research', 'commits'):

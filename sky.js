@@ -1763,7 +1763,7 @@ function campaignCards() {
   $('campsBox').classList.toggle('compact', !owner)
   const open = new Set([...$('camps').querySelectorAll('details[open]')].map((d) => d.dataset.name))
   const date = (v) => (Number.isFinite(Date.parse(v)) ? ptDay(v) : '')
-  // The date we expect and, below it, the latest one. A card with only a latest date says "By" that date.
+  // Every date of an open project is an estimate and reads "about": the date we expect and, below it, the latest one.
   // Once the expected date has passed, the card says so. A date without a time lasts until that day is over in Pacific time.
   const ends = (c, finished) => {
     const likely = date(c.expected_utc), latest = date(c.end_utc)
@@ -1772,12 +1772,12 @@ function campaignCards() {
     if (finished) box.append('Complete')
     else if (!likely && !latest) box.append('No end date yet')
     else {
-      box.append(el('span', (!likely ? 'By ' : passed ? 'Was expected ' : 'Expected ') + (likely || latest)))
+      box.append(el('span', (!likely ? 'About ' : passed ? 'Was expected about ' : 'Expected about ') + (likely || latest)))
       if (likely && latest && (passed || latest !== likely)) {
         const [m1] = likely.split(' '), [m2, d2] = latest.split(' ')
         // One short line for the public side column, which has no room for two until the card is open.
-        const short = passed ? 'Late, by ' + latest : 'Due ' + likely + '–' + (m1 === m2 ? d2 : latest)
-        box.append(' ', el('span', 'Latest ' + latest), el('span', short, 'brief'))
+        const short = passed ? 'Late, about ' + latest : 'About ' + likely + '–' + (m1 === m2 ? d2 : latest)
+        box.append(' ', el('span', 'Latest about ' + latest), el('span', short, 'brief'))
         box.classList.add('two')
       }
     }
@@ -2883,5 +2883,63 @@ function startDashboard() {
     $('inspector').textContent = 'Could not load the archive. Reload to retry.'
   })
 }
+// "Sign in" on the public page asks for the passkey right here, from the tap, and opens the signed-in page only after the
+// sign-in service has accepted it. Nothing private is asked for or kept on this page. The link itself still leads to the
+// lock screen, for a browser without passkeys here or one that refuses to ask.
+const SIGN_IN = 'https://api.josephrbailey.com'
+async function signIn(link) {
+  if (link.ariaBusy === 'true') return
+  link.ariaBusy = 'true'
+  $('signin-note')?.remove()
+  const post = async (path, body) => {
+    const r = await fetch(SIGN_IN + path, {
+      method: 'POST', credentials: 'include', cache: 'no-store', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(body), signal: AbortSignal.timeout?.(15000),
+    })
+    if (!r.ok) throw new Error(path + ': HTTP ' + r.status)
+    return r
+  }
+  const bytes = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0))
+  const text = (b) => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+  let asked = 0
+  try {
+    const o = await (await post('/api/login/options', {})).json()
+    const publicKey = {
+      challenge: bytes(o.challenge), rpId: o.rpId, timeout: o.timeout, userVerification: o.userVerification,
+      allowCredentials: (o.allowCredentials || []).map((c) => ({ type: c.type, id: bytes(c.id), transports: c.transports })),
+    }
+    asked = performance.now()
+    const c = await navigator.credentials.get({ publicKey })
+    asked = 0
+    const a = c.response
+    await post('/api/login/verify', {
+      id: c.id, rawId: text(c.rawId), type: c.type, authenticatorAttachment: c.authenticatorAttachment || undefined,
+      clientExtensionResults: c.getClientExtensionResults(),
+      response: {
+        clientDataJSON: text(a.clientDataJSON), authenticatorData: text(a.authenticatorData), signature: text(a.signature),
+        userHandle: a.userHandle ? text(a.userHandle) : undefined,
+      },
+    })
+    location.assign('owner.html')
+  } catch (e) {
+    // Refused at once, or for another reason than "not allowed": the browser never showed its window. The lock screen asks instead.
+    if (asked && (e.name !== 'NotAllowedError' || performance.now() - asked < 400)) return location.assign(link.href)
+    const note = el('p', (asked ? "Sign-in wasn't completed." : "Sign-in didn't work.") + ' Try again, or '), other = el('a', 'open the sign-in page')
+    note.id = 'signin-note'
+    note.setAttribute('role', 'status')
+    other.href = link.href
+    note.append(other, '.')
+    document.body.append(note)
+    setTimeout(() => note.remove(), 12000)
+  } finally {
+    link.ariaBusy = null
+  }
+}
+if (!owner && location.origin === 'https://josephrbailey.com' && window.PublicKeyCredential)
+  $('signin').addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+    e.preventDefault()
+    signIn(e.currentTarget)
+  })
 if (owner) owner.init()
 else startDashboard()

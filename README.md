@@ -115,7 +115,7 @@ For a review checkout without the archive, use
 with an approved public counts snapshot. Omitting `--strict` permits a
 preview with missing snapshots, with links back to the public page.
 
-"Sign in" on the public page opens `owner.html`, which shows itself as `/status/`. The sign-in and the private data come from
+"Sign in" on the public page asks for the passkey there (`signIn` in `sky.js`) and opens `owner.html`, which shows itself as `/status/`, once the service has accepted it. A browser that can't ask there gets the lock screen (`owner.html#signin`). The sign-in and the private data come from
 `https://api.josephrbailey.com`; the file holds no private data. Locking, or a session that has ended, leads back to the public page.
 At the older private address the host switches the mode from public to private. In private mode only the
 unlock screen appears until the authenticated API returns data. Needs you

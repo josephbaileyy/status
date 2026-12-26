@@ -100,3 +100,7 @@
 /* The key keeps its six marks here. */
 #pm .p-key .k-one,#pm .p-key .k-light{display:none}#pm .p-key span:nth-child(3),#pm .p-key span:nth-child(4){display:block}
 @media(max-width:660px){#pm .p-key span:nth-child(1),#pm .p-key span:nth-child(2){display:block}#pm .p-key span:nth-child(3),#pm .p-key span:nth-child(4){display:none}}
+
+/* While the session is checked there is no button yet, so the lock card stays out of sight, unless the answer takes long. */
+#lock.big:not(:has(#unlock)) { animation: lock-late 0s 2s both; }
+@keyframes lock-late { from { visibility: hidden; } to { visibility: visible; } }
