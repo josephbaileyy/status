@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-26T06:23:21Z",
+ "heartbeat_utc": "2026-12-26T06:25:42Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -116,7 +116,7 @@
    ],
    "activity": {
     "busy": 1,
-    "memory": 6,
+    "memory": 7,
     "flow": 1
    }
   },
@@ -939,7 +939,7 @@
      "label": "Check that the proton data are usable",
      "state": "running",
      "on_utc": "2027-01-04T18:00Z",
-     "note": "Can our data count protons well enough? The stricter rule is being written since 25 Dec; small run 2 Jan"
+     "note": "Can our data count protons well enough? The small run's programs are checked; the stricter rule is being written"
     },
     {
      "label": "First test",
