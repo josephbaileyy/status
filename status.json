@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-26T16:37:55Z",
+ "heartbeat_utc": "2026-12-26T16:40:47Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -94,8 +94,8 @@
    ],
    "activity": {
     "busy": 2,
-    "memory": 4,
-    "flow": 1
+    "memory": 6,
+    "flow": 2
    }
   },
   {
@@ -132,7 +132,7 @@
    "activity": {
     "busy": 2,
     "memory": 6,
-    "flow": 1
+    "flow": 2
    }
   },
   {
@@ -582,7 +582,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "new ideas for the method",
    "doing": "",
    "plain": "Test three changes to the method",
