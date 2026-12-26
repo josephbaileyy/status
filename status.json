@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-26T04:13:32Z",
+ "heartbeat_utc": "2026-12-26T04:17:57Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -94,7 +94,7 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 5,
+    "memory": 6,
     "flow": 3
    }
   },
@@ -116,7 +116,7 @@
    ],
    "activity": {
     "busy": 4,
-    "memory": 3,
+    "memory": 4,
     "flow": 3
    }
   },
@@ -160,7 +160,7 @@
    "plain": "Prepare supercomputer safety checks",
    "activity": {
     "busy": 3,
-    "memory": 10,
+    "memory": 3,
     "flow": 4
    }
   },
@@ -215,7 +215,7 @@
    "activity": {
     "busy": 3,
     "memory": 8,
-    "flow": 4
+    "flow": 3
    }
   },
   {
@@ -329,7 +329,7 @@
    "plain_name": "Estimator builder",
    "plain_role": "Reviews and prepares three candidate methods for the next choice.",
    "activity": {
-    "busy": 3,
+    "busy": 2,
     "memory": 8,
     "flow": 2
    }
@@ -353,7 +353,7 @@
    "doing": "",
    "plain": "Check the note's numbers and citations",
    "activity": {
-    "busy": 2,
+    "busy": 1,
     "memory": 9,
     "flow": 1
    }
@@ -433,7 +433,7 @@
    "activity": {
     "busy": 1,
     "memory": 7,
-    "flow": 2
+    "flow": 1
    }
   },
   {
@@ -487,7 +487,7 @@
    "plain_name": "Page designer",
    "plain_role": "Designs the page you are looking at.",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 7,
     "flow": 1
    }
@@ -521,9 +521,9 @@
    "plain_name": "Method planner",
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
-    "busy": 2,
+    "busy": 1,
     "memory": 4,
-    "flow": 2
+    "flow": 1
    }
   },
   {
@@ -572,9 +572,9 @@
    "plain_name": "Shared tools",
    "plain_role": "Works out which parts of preparing a computer job can be shared by all jobs.",
    "activity": {
-    "busy": 2,
+    "busy": 1,
     "memory": 5,
-    "flow": 2
+    "flow": 1
    }
   },
   {
