@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-26T09:53:20Z",
+ "heartbeat_utc": "2026-12-26T09:56:09Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -130,8 +130,8 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 4,
-    "memory": 9,
+    "busy": 5,
+    "memory": 3,
     "flow": 4
    }
   },
@@ -160,7 +160,7 @@
    "plain": "Prepare supercomputer safety checks",
    "activity": {
     "busy": 2,
-    "memory": 8,
+    "memory": 9,
     "flow": 2
    }
   },
@@ -514,7 +514,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "plans for a later version",
    "doing": "",
    "plain": "Plan how to improve the next version",
