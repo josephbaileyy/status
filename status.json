@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-26T03:25:32Z",
+ "heartbeat_utc": "2026-12-26T03:34:19Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -116,8 +116,8 @@
    ],
    "activity": {
     "busy": 4,
-    "memory": 8,
-    "flow": 3
+    "memory": 9,
+    "flow": 4
    }
   },
   {
@@ -132,7 +132,7 @@
    "activity": {
     "busy": 3,
     "memory": 8,
-    "flow": 3
+    "flow": 2
    }
   },
   {
@@ -160,7 +160,7 @@
    "plain": "Prepare supercomputer safety checks",
    "activity": {
     "busy": 4,
-    "memory": 7,
+    "memory": 8,
     "flow": 4
    }
   },
@@ -214,7 +214,7 @@
    "plain": "Finish a data-package update",
    "activity": {
     "busy": 3,
-    "memory": 9,
+    "memory": 4,
     "flow": 4
    }
   },
@@ -322,7 +322,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "candidate estimators",
    "doing": "",
    "plain": "Prepare three new candidate methods",
@@ -385,8 +385,8 @@
    "plain": "Run supercomputer jobs and read results",
    "activity": {
     "busy": 1,
-    "memory": 9,
-    "flow": 1
+    "memory": 10,
+    "flow": 2
    }
   },
   {
@@ -420,7 +420,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "ops-director",
-   "state": "running",
+   "state": "paused",
    "area": "machines and tool reviews",
    "doing": "",
    "plain": "Speed up the automatic checks",
@@ -504,8 +504,8 @@
    "plain_name": "Access builder",
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
-    "busy": 2,
-    "memory": 6,
+    "busy": 3,
+    "memory": 8,
     "flow": 2
    }
   },
@@ -514,7 +514,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "plans for a later version",
    "doing": "",
    "plain": "Plan how to improve the next version",
@@ -565,7 +565,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "compute-director",
-   "state": "running",
+   "state": "paused",
    "area": "shared code",
    "doing": "",
    "plain": "Find out which code all jobs can share",
