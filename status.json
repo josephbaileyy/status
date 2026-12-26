@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-26T13:12:39Z",
+ "heartbeat_utc": "2026-12-26T13:16:52Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -94,7 +94,7 @@
    ],
    "activity": {
     "busy": 4,
-    "memory": 6,
+    "memory": 7,
     "flow": 4
    }
   },
@@ -116,7 +116,7 @@
    ],
    "activity": {
     "busy": 2,
-    "memory": 5,
+    "memory": 6,
     "flow": 2
    }
   },
@@ -132,7 +132,7 @@
    "activity": {
     "busy": 2,
     "memory": 4,
-    "flow": 1
+    "flow": 2
    }
   },
   {
@@ -160,8 +160,8 @@
    "plain": "Prepare supercomputer safety checks",
    "activity": {
     "busy": 3,
-    "memory": 8,
-    "flow": 2
+    "memory": 10,
+    "flow": 3
    }
   },
   {
@@ -174,9 +174,9 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 4,
-    "memory": 10,
-    "flow": 3
+    "busy": 5,
+    "memory": 2,
+    "flow": 4
    }
   },
   {
@@ -273,7 +273,7 @@
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
    "activity": {
-    "busy": 2,
+    "busy": 3,
     "memory": 7,
     "flow": 1
    }
@@ -314,7 +314,7 @@
    "activity": {
     "busy": 5,
     "memory": 4,
-    "flow": 2
+    "flow": 3
    }
   },
   {
@@ -432,8 +432,8 @@
    ],
    "activity": {
     "busy": 4,
-    "memory": 7,
-    "flow": 2
+    "memory": 8,
+    "flow": 3
    }
   },
   {
