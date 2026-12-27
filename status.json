@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-27T04:14:44Z",
+ "heartbeat_utc": "2026-12-27T04:17:43Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -298,7 +298,7 @@
    "plain": "Test a new checking script",
    "activity": {
     "busy": 4,
-    "memory": 8,
+    "memory": 9,
     "flow": 3
    }
   },
@@ -330,8 +330,8 @@
    "plain_role": "Reviews and prepares three candidate methods for the next choice.",
    "activity": {
     "busy": 4,
-    "memory": 4,
-    "flow": 2
+    "memory": 5,
+    "flow": 3
    }
   },
   {
@@ -488,7 +488,7 @@
    "plain_role": "Designs the page you are looking at.",
    "activity": {
     "busy": 3,
-    "memory": 8,
+    "memory": 9,
     "flow": 2
    }
   },
@@ -539,8 +539,8 @@
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
     "busy": 3,
-    "memory": 9,
-    "flow": 1
+    "memory": 10,
+    "flow": 2
    }
   },
   {
@@ -556,8 +556,8 @@
    "plain_role": "Finds out if a difference comes from a model, the method, physics or the detector.",
    "activity": {
     "busy": 3,
-    "memory": 9,
-    "flow": 2
+    "memory": 2,
+    "flow": 3
    }
   },
   {
@@ -572,8 +572,8 @@
    "plain_name": "Shared tools",
    "plain_role": "Works out which parts of preparing a computer job can be shared by all jobs.",
    "activity": {
-    "busy": 2,
-    "memory": 5,
+    "busy": 3,
+    "memory": 8,
     "flow": 1
    }
   },
@@ -950,7 +950,7 @@
     {
      "label": "First test",
      "state": "next",
-     "on_utc": "",
+     "on_utc": "2027-01-09T18:00Z",
      "note": "If the check passes. Price and date come with its answer on 8 Jan"
     },
     {
@@ -1046,7 +1046,7 @@
     {
      "label": "Pack and check the files, with instructions",
      "state": "next",
-     "on_utc": "",
+     "on_utc": "2027-01-09T18:00Z",
      "note": ""
     },
     {
