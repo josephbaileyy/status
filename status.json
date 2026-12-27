@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-27T02:08:52Z",
+ "heartbeat_utc": "2026-12-27T04:14:44Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -78,7 +78,7 @@
  ],
  "hierarchy": [
   {
-   "name": "compute-director",
+   "name": "results-director",
    "role": "director",
    "host": "omni-fleet",
    "controlled_by": "-",
@@ -93,8 +93,8 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 3,
-    "memory": 8,
+    "busy": 4,
+    "memory": 5,
     "flow": 3
    }
   },
@@ -116,8 +116,8 @@
    ],
    "activity": {
     "busy": 2,
-    "memory": 9,
-    "flow": 3
+    "memory": 5,
+    "flow": 2
    }
   },
   {
@@ -130,8 +130,8 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 3,
-    "memory": 8,
+    "busy": 1,
+    "memory": 6,
     "flow": 2
    }
   },
@@ -139,82 +139,82 @@
    "name": "director-assistant",
    "role": "lane",
    "host": "omni-fleet",
-   "controlled_by": "compute-director",
+   "controlled_by": "results-director",
    "state": "paused",
    "area": "preparing merges and forms",
    "doing": "",
    "plain": "List what is ready to merge",
    "activity": {
-    "busy": 3,
-    "flow": 2
+    "busy": 0,
+    "flow": 0
    }
   },
   {
-   "name": "cov2d",
+   "name": "nersc-guard",
    "role": "lane",
    "host": "omni-fleet",
-   "controlled_by": "compute-director",
+   "controlled_by": "results-director",
    "state": "running",
    "area": "safety checks for shared storage",
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 4,
-    "memory": 8,
-    "flow": 3
+    "busy": 2,
+    "memory": 4,
+    "flow": 2
    }
   },
   {
-   "name": "tier3-design",
+   "name": "test-design",
    "role": "lane",
    "host": "omni-fleet",
-   "controlled_by": "compute-director",
-   "state": "paused",
+   "controlled_by": "results-director",
+   "state": "running",
    "area": "plans and their changes",
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
     "busy": 3,
-    "memory": 10,
-    "flow": 3
+    "memory": 8,
+    "flow": 2
    }
   },
   {
    "name": "tune-generator",
    "role": "lane",
    "host": "laptop",
-   "controlled_by": "compute-director",
+   "controlled_by": "results-director",
    "state": "closed",
    "area": "generator tunes",
    "doing": ""
   },
   {
-   "name": "limitation-resolver",
+   "name": "nersc-runner",
    "role": "lane",
    "host": "omni-fleet",
-   "controlled_by": "compute-director",
+   "controlled_by": "results-director",
    "state": "running",
    "area": "estimator fixes",
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 2,
-    "memory": 6,
+    "busy": 3,
+    "memory": 8,
     "flow": 2
    }
   },
   {
-   "name": "ibu-chi",
+   "name": "binned-unfolding",
    "role": "lane",
    "host": "omni-fleet",
-   "controlled_by": "compute-director",
+   "controlled_by": "results-director",
    "state": "running",
    "area": "statistical samples",
    "doing": "",
    "plain": "Finish a data-package update",
    "activity": {
     "busy": 2,
-    "memory": 3,
+    "memory": 4,
     "flow": 1
    }
   },
@@ -222,7 +222,7 @@
    "name": "minerva-lib",
    "role": "lane",
    "host": "laptop",
-   "controlled_by": "compute-director",
+   "controlled_by": "results-director",
    "state": "closed",
    "area": "library",
    "doing": ""
@@ -249,7 +249,7 @@
    "name": "rc12-rewrite",
    "role": "lane",
    "host": "laptop",
-   "controlled_by": "compute-director",
+   "controlled_by": "results-director",
    "state": "closed",
    "area": "notation for the data release",
    "doing": ""
@@ -258,7 +258,7 @@
    "name": "infra",
    "role": "lane",
    "host": "hub-vm",
-   "controlled_by": "compute-director",
+   "controlled_by": "results-director",
    "state": "closed",
    "area": "machine setup",
    "doing": ""
@@ -274,46 +274,46 @@
    "plain": "Relay Joseph's questions and answers",
    "activity": {
     "busy": 3,
-    "memory": 8,
-    "flow": 2
+    "memory": 9,
+    "flow": 1
    }
   },
   {
    "name": "infra-readers",
    "role": "lane",
    "host": "hub-vm",
-   "controlled_by": "compute-director",
+   "controlled_by": "results-director",
    "state": "closed",
    "area": "second readers",
    "doing": ""
   },
   {
-   "name": "eav139",
+   "name": "hadronic-energy",
    "role": "lane",
    "host": "omni-fleet",
-   "controlled_by": "compute-director",
-   "state": "paused",
+   "controlled_by": "results-director",
+   "state": "running",
    "area": "energy measurement inputs",
    "doing": "",
    "plain": "Test a new checking script",
    "activity": {
-    "busy": 3,
-    "memory": 7,
-    "flow": 2
+    "busy": 4,
+    "memory": 8,
+    "flow": 3
    }
   },
   {
-   "name": "ens-build",
+   "name": "uncertainty-runs",
    "role": "lane",
    "host": "omni-fleet",
-   "controlled_by": "compute-director",
-   "state": "paused",
+   "controlled_by": "results-director",
+   "state": "running",
    "area": "estimator fix code",
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
     "busy": 4,
-    "memory": 6,
+    "memory": 5,
     "flow": 3
    }
   },
@@ -321,17 +321,17 @@
    "name": "estimators",
    "role": "lane",
    "host": "omni-fleet",
-   "controlled_by": "compute-director",
-   "state": "paused",
+   "controlled_by": "results-director",
+   "state": "running",
    "area": "candidate estimators",
    "doing": "",
    "plain": "Prepare three new candidate methods",
    "plain_name": "Estimator builder",
    "plain_role": "Reviews and prepares three candidate methods for the next choice.",
    "activity": {
-    "busy": 0,
+    "busy": 4,
     "memory": 4,
-    "flow": 0
+    "flow": 2
    }
   },
   {
@@ -344,7 +344,7 @@
    "doing": ""
   },
   {
-   "name": "note-exec",
+   "name": "note-edits",
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "note-director",
@@ -353,9 +353,9 @@
    "doing": "",
    "plain": "Check the note's numbers and citations",
    "activity": {
-    "busy": 1,
-    "memory": 2,
-    "flow": 1
+    "busy": 2,
+    "memory": 5,
+    "flow": 2
    }
   },
   {
@@ -375,26 +375,26 @@
    }
   },
   {
-   "name": "fs4-readout",
+   "name": "results-reader",
    "role": "lane",
    "host": "omni-fleet",
-   "controlled_by": "compute-director",
-   "state": "running",
+   "controlled_by": "results-director",
+   "state": "paused",
    "area": "reading job results",
    "doing": "",
    "plain": "Run supercomputer jobs and read results",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 2,
-    "flow": 1
+    "flow": 0
    }
   },
   {
-   "name": "test-code",
+   "name": "test-builder",
    "role": "lane",
    "host": "omni-fleet",
-   "controlled_by": "compute-director",
-   "state": "paused",
+   "controlled_by": "results-director",
+   "state": "running",
    "area": "code for a new test",
    "doing": "",
    "plain": "Write the code for a new test",
@@ -410,17 +410,17 @@
    "name": "power-predicate",
    "role": "lane",
    "host": "omni-fleet",
-   "controlled_by": "compute-director",
+   "controlled_by": "results-director",
    "state": "closed",
    "area": "moving tools between machines",
    "doing": ""
   },
   {
-   "name": "infra-247",
+   "name": "tool-builder",
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "ops-director",
-   "state": "paused",
+   "state": "running",
    "area": "machines and tool reviews",
    "doing": "",
    "plain": "Speed up the automatic checks",
@@ -432,7 +432,7 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 8,
+    "memory": 4,
     "flow": 2
    }
   },
@@ -476,20 +476,20 @@
    "plain": "Read note sections on request"
   },
   {
-   "name": "mission-control",
+   "name": "status-page",
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "ops-director",
-   "state": "paused",
+   "state": "running",
    "area": "this status page",
    "doing": "",
    "plain": "Redesign this status page",
-   "plain_name": "Page designer",
+   "plain_name": "Status page",
    "plain_role": "Designs the page you are looking at.",
    "activity": {
-    "busy": 0,
-    "memory": 7,
-    "flow": 0
+    "busy": 3,
+    "memory": 8,
+    "flow": 2
    }
   },
   {
@@ -497,63 +497,12 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "ops-director",
-   "state": "paused",
+   "state": "running",
    "area": "tools for outside helpers",
    "doing": "",
    "plain": "Connect helpers to the team",
-   "plain_name": "Access builder",
+   "plain_name": "Agent access",
    "plain_role": "Connects the outside helpers to the agent team.",
-   "activity": {
-    "busy": 2,
-    "memory": 4,
-    "flow": 2
-   }
-  },
-  {
-   "name": "bias-plan",
-   "role": "lane",
-   "host": "omni-fleet",
-   "controlled_by": "compute-director",
-   "state": "paused",
-   "area": "plans for a later version",
-   "doing": "",
-   "plain": "Plan how to improve the next version",
-   "plain_name": "Method planner",
-   "plain_role": "Plans tests that could improve a later version of the result.",
-   "activity": {
-    "busy": 0,
-    "memory": 4,
-    "flow": 0
-   }
-  },
-  {
-   "name": "review",
-   "role": "lane",
-   "host": "omni-fleet",
-   "controlled_by": "compute-director",
-   "state": "running",
-   "area": "code reviews",
-   "doing": "",
-   "plain": "Check code before it is used",
-   "plain_name": "Code reviewer",
-   "plain_role": "Reads code that other agents wrote before it is used.",
-   "activity": {
-    "busy": 4,
-    "memory": 6,
-    "flow": 4
-   }
-  },
-  {
-   "name": "science",
-   "role": "director",
-   "host": "omni-fleet",
-   "controlled_by": "-",
-   "state": "paused",
-   "area": "why results look the way they do",
-   "doing": "",
-   "plain": "Find out why results look as they do",
-   "plain_name": "Science director",
-   "plain_role": "Finds out if a difference comes from a model, the method, physics or the detector.",
    "activity": {
     "busy": 2,
     "memory": 4,
@@ -561,11 +510,62 @@
    }
   },
   {
-   "name": "launch-kit",
+   "name": "bias-tests",
    "role": "lane",
    "host": "omni-fleet",
-   "controlled_by": "compute-director",
-   "state": "paused",
+   "controlled_by": "results-director",
+   "state": "running",
+   "area": "plans for a later version",
+   "doing": "",
+   "plain": "Plan how to improve the next version",
+   "plain_name": "Bias tests",
+   "plain_role": "Plans tests that could improve a later version of the result.",
+   "activity": {
+    "busy": 4,
+    "memory": 5,
+    "flow": 3
+   }
+  },
+  {
+   "name": "reviewer",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "results-director",
+   "state": "running",
+   "area": "code reviews",
+   "doing": "",
+   "plain": "Check code before it is used",
+   "plain_name": "Code reviewer",
+   "plain_role": "Reads code that other agents wrote before it is used.",
+   "activity": {
+    "busy": 3,
+    "memory": 9,
+    "flow": 1
+   }
+  },
+  {
+   "name": "science",
+   "role": "director",
+   "host": "omni-fleet",
+   "controlled_by": "-",
+   "state": "running",
+   "area": "why results look the way they do",
+   "doing": "",
+   "plain": "Find out why results look as they do",
+   "plain_name": "Science director",
+   "plain_role": "Finds out if a difference comes from a model, the method, physics or the detector.",
+   "activity": {
+    "busy": 3,
+    "memory": 9,
+    "flow": 2
+   }
+  },
+  {
+   "name": "shared-tools",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "results-director",
+   "state": "running",
    "area": "shared code",
    "doing": "",
    "plain": "Find out which code all jobs can share",
@@ -573,15 +573,15 @@
    "plain_role": "Works out which parts of preparing a computer job can be shared by all jobs.",
    "activity": {
     "busy": 2,
-    "memory": 4,
-    "flow": 2
+    "memory": 5,
+    "flow": 1
    }
   },
   {
-   "name": "loop-tests",
+   "name": "method-tests",
    "role": "lane",
    "host": "omni-fleet",
-   "controlled_by": "compute-director",
+   "controlled_by": "results-director",
    "state": "running",
    "area": "new ideas for the method",
    "doing": "",
@@ -589,9 +589,9 @@
    "plain_name": "Method tests",
    "plain_role": "Runs quick, cheap tests on simulated data to see which changes to the method are worth a full test.",
    "activity": {
-    "busy": 2,
-    "memory": 6,
-    "flow": 2
+    "busy": 3,
+    "memory": 7,
+    "flow": 1
    }
   },
   {
@@ -716,14 +716,14 @@
     }
    ],
    "agents": [
-    "Compute director",
-    "Writing director",
+    "Results director",
+    "Note director",
     "Science director",
-    "2D uncertainty",
-    "Study design",
-    "Rerun tools",
-    "Comparison tests",
-    "Ensemble tools",
+    "Supercomputer guard",
+    "Test design",
+    "Supercomputer runs",
+    "Binned unfolding",
+    "Uncertainty runs",
     "Note edits",
     "Code reviewer"
    ]
@@ -811,17 +811,17 @@
     }
    ],
    "agents": [
-    "Compute director",
-    "Rerun tools",
-    "Ensemble tools",
+    "Results director",
+    "Supercomputer runs",
+    "Uncertainty runs",
     "Estimator builder",
     "Code reviewer",
-    "2D uncertainty"
+    "Supercomputer guard"
    ]
   },
   {
    "name": "Note and version 1",
-   "owner": "Writing director",
+   "owner": "Note director",
    "now": "The shared version of the technical write-up is up to date, with the last corrections in.",
    "waits_on": "Sign-offs and the funding text.",
    "original_utc": "",
@@ -866,11 +866,11 @@
     }
    ],
    "agents": [
-    "Writing director",
+    "Note director",
     "Note edits",
     "Test reader",
     "Note wording",
-    "Study design",
+    "Test design",
     "Code reviewer"
    ]
   },
@@ -909,9 +909,9 @@
     }
    ],
    "agents": [
-    "Compute director",
-    "Energy inputs",
-    "2D uncertainty"
+    "Results director",
+    "Hadronic energy",
+    "Supercomputer guard"
    ]
   },
   {
@@ -967,11 +967,11 @@
     }
    ],
    "agents": [
-    "Compute director",
-    "Study design",
+    "Results director",
+    "Test design",
     "Code reviewer",
-    "Rerun tools",
-    "2D uncertainty"
+    "Supercomputer runs",
+    "Supercomputer guard"
    ]
   },
   {
@@ -1023,13 +1023,13 @@
      "label": "Redo four starting-shape runs, saving weights",
      "state": "next",
      "on_utc": "2026-12-31T18:00Z",
-     "note": "Ensemble tools. Trial on 29 December, all of them on the 30th. Estimate"
+     "note": "Uncertainty runs. Trial on 29 December, all of them on the 30th. Estimate"
     },
     {
      "label": "Rule for the uncertainties in new bins",
      "state": "next",
      "on_utc": "",
-     "note": "Study design writes it; a second agent checks it. Date to come"
+     "note": "Test design writes it; a second agent checks it. Date to come"
     },
     {
      "label": "Check every set",
@@ -1059,7 +1059,7 @@
   },
   {
    "name": "Infrastructure",
-   "owner": "Infrastructure",
+   "owner": "Tool builder",
    "now": "The machine that runs all the agents is on a free trial that ends on 11 January. It got more cores and memory on 26 December. Its replacement is not chosen yet.",
    "waits_on": "Joseph decides on 2 January. The comparison of the options and their costs is written.",
    "original_utc": "2027-01-08",
@@ -1201,7 +1201,7 @@
   },
   {
    "name": "Restricted storage",
-   "owner": "Infrastructure",
+   "owner": "Tool builder",
    "now": "Goal: a separate place for files that only some agents need. The first five files were copied there and checked on 22 Dec. The originals stay in place for now.",
    "waits_on": "Version 2. The rest of the files follow from 28 Dec, and full protection comes with the new machine.",
    "original_utc": "2026-12-24T18:00Z",
@@ -1245,7 +1245,7 @@
    "agents": [
     "Shared tools",
     "Note edits",
-    "Writing director"
+    "Note director"
    ],
    "steps": [
     {
