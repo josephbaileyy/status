@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-27T14:25:58Z",
+ "heartbeat_utc": "2026-12-27T14:30:47Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -94,7 +94,7 @@
    ],
    "activity": {
     "busy": 4,
-    "memory": 7,
+    "memory": 8,
     "flow": 4
    }
   },
@@ -115,7 +115,7 @@
     "Write a plan for running the agents"
    ],
    "activity": {
-    "busy": 2,
+    "busy": 3,
     "memory": 6,
     "flow": 3
    }
@@ -175,7 +175,7 @@
    "plain": "Package a physics-model probe",
    "activity": {
     "busy": 4,
-    "memory": 7,
+    "memory": 2,
     "flow": 4
    }
   },
@@ -199,7 +199,7 @@
    "plain": "Plan the estimator fix work",
    "activity": {
     "busy": 3,
-    "memory": 6,
+    "memory": 7,
     "flow": 3
    }
   },
@@ -213,8 +213,8 @@
    "doing": "",
    "plain": "Finish a data-package update",
    "activity": {
-    "busy": 2,
-    "memory": 6,
+    "busy": 3,
+    "memory": 7,
     "flow": 2
    }
   },
@@ -313,8 +313,8 @@
    "plain": "Build the estimator fix pieces",
    "activity": {
     "busy": 5,
-    "memory": 2,
-    "flow": 3
+    "memory": 5,
+    "flow": 4
    }
   },
   {
@@ -539,7 +539,7 @@
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
     "busy": 5,
-    "memory": 2,
+    "memory": 5,
     "flow": 4
    }
   },
@@ -573,7 +573,7 @@
    "plain_role": "Works out which parts of preparing a computer job can be shared by all jobs.",
    "activity": {
     "busy": 4,
-    "memory": 8,
+    "memory": 2,
     "flow": 3
    }
   },
