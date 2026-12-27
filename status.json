@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-27T19:18:08Z",
+ "heartbeat_utc": "2026-12-27T19:26:44Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -93,9 +93,9 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 3,
-    "memory": 9,
-    "flow": 3
+    "busy": 4,
+    "memory": 5,
+    "flow": 4
    }
   },
   {
@@ -116,8 +116,8 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 6,
-    "flow": 3
+    "memory": 7,
+    "flow": 4
    }
   },
   {
@@ -159,9 +159,9 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 2,
-    "memory": 7,
-    "flow": 3
+    "busy": 3,
+    "memory": 9,
+    "flow": 4
    }
   },
   {
@@ -198,8 +198,8 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 2,
-    "memory": 6,
+    "busy": 3,
+    "memory": 7,
     "flow": 2
    }
   },
@@ -214,7 +214,7 @@
    "plain": "Finish a data-package update",
    "activity": {
     "busy": 2,
-    "memory": 3,
+    "memory": 4,
     "flow": 1
    }
   },
@@ -274,7 +274,7 @@
    "plain": "Relay Joseph's questions and answers",
    "activity": {
     "busy": 1,
-    "memory": 2,
+    "memory": 3,
     "flow": 1
    }
   },
@@ -298,7 +298,7 @@
    "plain": "Test a new checking script",
    "activity": {
     "busy": 2,
-    "memory": 4,
+    "memory": 5,
     "flow": 2
    }
   },
@@ -312,8 +312,8 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 4,
-    "memory": 9,
+    "busy": 5,
+    "memory": 4,
     "flow": 4
    }
   },
@@ -402,7 +402,7 @@
    "plain_role": "Writes the code for a test of the result's error bars.",
    "activity": {
     "busy": 3,
-    "memory": 8,
+    "memory": 9,
     "flow": 2
    }
   },
@@ -432,7 +432,7 @@
    ],
    "activity": {
     "busy": 4,
-    "memory": 5,
+    "memory": 6,
     "flow": 3
    }
   },
@@ -523,7 +523,7 @@
    "activity": {
     "busy": 3,
     "memory": 10,
-    "flow": 2
+    "flow": 3
    }
   },
   {
@@ -539,8 +539,8 @@
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
     "busy": 5,
-    "memory": 3,
-    "flow": 2
+    "memory": 7,
+    "flow": 3
    }
   },
   {
@@ -556,8 +556,8 @@
    "plain_role": "Finds out if a difference comes from a model, the method, physics or the detector.",
    "activity": {
     "busy": 3,
-    "memory": 7,
-    "flow": 2
+    "memory": 8,
+    "flow": 3
    }
   },
   {
@@ -574,7 +574,7 @@
    "activity": {
     "busy": 2,
     "memory": 5,
-    "flow": 1
+    "flow": 2
    }
   },
   {
