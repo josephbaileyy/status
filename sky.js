@@ -67,6 +67,21 @@ async function json(file) {
   if (!r.ok) throw Error()
   return r.json()
 }
+// Agents were named by their job on 27 December 2026. Older records, and a file cached from before, still have the earlier names.
+const RENAMED = {
+  'compute-director': 'results-director', cov2d: 'nersc-guard', 'limitation-resolver': 'nersc-runner', 'ibu-chi': 'binned-unfolding',
+  'fs4-readout': 'results-reader', eav139: 'hadronic-energy', 'tier3-design': 'test-design', 'ens-build': 'uncertainty-runs',
+  'loop-tests': 'method-tests', 'bias-plan': 'bias-tests', 'test-code': 'test-builder', 'launch-kit': 'shared-tools',
+  'note-exec': 'note-edits', 'infra-247': 'tool-builder', 'mission-control': 'status-page', review: 'reviewer',
+}
+const renamed = (id) => (Object.hasOwn(RENAMED, id) ? RENAMED[id] : id)
+const renamedFrame = (f) => ({
+  ...f,
+  agents: Object.fromEntries(Object.entries(f.agents || {}).map(([id, [boss, state]]) => [renamed(id), [renamed(boss), state]])),
+  ...(f.closed && { closed: f.closed.map(renamed) }),
+  ...(f.tasks && { tasks: f.tasks.map(([name, owners, state]) => [name, owners.map(renamed), state]) }),
+  ...(f.focus && { focus: renamed(f.focus) }),
+})
 // Fixed positions keep the same job in view as the reporting structure changes.
 const roles = {
   project: [
@@ -77,10 +92,10 @@ const roles = {
     'human',
     '#e2f3ff',
   ],
-  'compute-director': [
+  'results-director': [
     306,
     292,
-    'Compute director',
+    'Results director',
     'Runs the analysis agents and approves every change to the research code.',
     'chip',
     '#59e7db',
@@ -88,7 +103,7 @@ const roles = {
   'note-director': [
     750,
     157,
-    'Writing director',
+    'Note director',
     'Runs the writing, from the technical write-up to the paper.',
     'pen',
     '#bd9bff',
@@ -125,47 +140,47 @@ const roles = {
     null,
     '#8ebdff',
   ],
-  cov2d: [
+  'nersc-guard': [
     107,
     170,
-    '2D uncertainty',
-    'Works out the error bars for the two-variable measurement.',
+    'Supercomputer guard',
+    'Checks that work on the supercomputer is safe before it starts.',
   ],
-  'tier3-design': [
+  'test-design': [
     248,
     74,
-    'Study design',
+    'Test design',
     'Writes the rules for each study before it runs, so results can’t be tuned afterwards.',
   ],
-  'limitation-resolver': [
+  'nersc-runner': [
     401,
     138,
-    'Rerun tools',
-    'Makes sure any analysis can be rerun from scratch.',
+    'Supercomputer runs',
+    'Runs the analysis jobs on the supercomputer.',
   ],
-  'ibu-chi': [
+  'binned-unfolding': [
     90,
     328,
-    'Comparison tests',
-    'Plans tests that compare many simulated runs with one real measurement.',
+    'Binned unfolding',
+    'Works on the version of the measurement that sorts events into bins.',
   ],
-  eav139: [
+  'hadronic-energy': [
     161,
     467,
-    'Energy inputs',
+    'Hadronic energy',
     'Redoes the energy numbers with the correct pion mass.',
   ],
-  'ens-build': [
+  'uncertainty-runs': [
     329,
     514,
-    'Ensemble tools',
+    'Uncertainty runs',
     'Builds tools to run one analysis many times and compare the results.',
   ],
-  'fs4-readout': [
+  'results-reader': [
     442,
     417,
-    'Result readout',
-    'Gathers the results of one analysis step so they can be checked.',
+    'Results reader',
+    'Gathers the results of finished jobs so they can be checked.',
   ],
   'journal-editor': [
     891,
@@ -179,7 +194,7 @@ const roles = {
     'Revisions',
     'Helps rewrite parts of the write-up.',
   ],
-  'note-exec': [
+  'note-edits': [
     819,
     296,
     'Note edits',
@@ -209,22 +224,22 @@ const roles = {
     'Launch guard',
     'Checks the servers are healthy before any supercomputer job starts.',
   ],
-  'infra-247': [
+  'tool-builder': [
     590,
     414,
-    'Infrastructure',
-    'Keeps the servers and logins running around the clock.',
+    'Tool builder',
+    'Builds and checks the tools the agents work with.',
   ],
   'lane-tooling': [752, 564, 'Agent tools', 'Builds the tools that let the agents work safely with other AI models.'],
-  'mission-control': [690, 272, 'Page designer', 'Builds the public and owner views of Mission Control.'],
-  'agent-access': [624, 540, 'Access builder', 'Sets up access to project tools for agents.'],
+  'status-page': [690, 272, 'Status page', 'Builds the public and owner views of Mission Control.'],
+  'agent-access': [624, 540, 'Agent access', 'Sets up access to project tools for agents.'],
   'writer-1': [885, 398, 'Code writer', 'Writes new code to order, for other agents to check.'],
   'writer-2': [905, 506, 'Second writer', 'A second code writer, for busy days.'],
   'note-reader': [928, 200, 'Test reader', 'Reads parts of the write-up with fresh eyes and reports what is unclear.'],
   'code-audit': [500, 500, 'Code review', 'Reviews the research code for mistakes.'],
-  'launch-kit': [80, 96, 'Shared tools', 'Works out which parts of preparing a computer job can be shared by all jobs.'],
+  'shared-tools': [80, 96, 'Shared tools', 'Works out which parts of preparing a computer job can be shared by all jobs.'],
 }
-roles.director = [...roles['compute-director']]
+roles.director = [...roles['results-director']]
 roles.director[2] = 'Director'
 roles['director-note'] = roles['note-director']
 const narrow = matchMedia('(max-width:660px)')
@@ -241,35 +256,35 @@ const vertical = {
   project: [300, 347],
   desk: [108, 365],
   'codex-b': [482, 365],
-  'compute-director': [290, 167],
+  'results-director': [290, 167],
   director: [290, 167],
-  cov2d: [93, 67],
-  'tier3-design': [283, 39],
-  'limitation-resolver': [487, 61],
-  'ibu-chi': [92, 182],
-  eav139: [103, 276],
-  'ens-build': [470, 250],
-  'fs4-readout': [506, 168],
+  'nersc-guard': [93, 67],
+  'test-design': [283, 39],
+  'nersc-runner': [487, 61],
+  'binned-unfolding': [92, 182],
+  'hadronic-energy': [103, 276],
+  'uncertainty-runs': [470, 250],
+  'results-reader': [506, 168],
   'note-director': [175, 492],
   'director-note': [175, 492],
   'ops-director': [435, 502],
   science: [204, 283],
   'journal-editor': [91, 648],
   'rewrite-helper': [286, 641],
-  'note-exec': [298, 540],
+  'note-edits': [298, 540],
   'codex-ops': [484, 615],
   'rc12-rewrite': [350, 270],
   'infra-readers': [250, 286],
   'power-predicate': [185, 115],
-  'infra-247': [445, 405],
+  'tool-builder': [445, 405],
   'lane-tooling': [517, 620],
-  'mission-control': [302, 466],
+  'status-page': [302, 466],
   'agent-access': [424, 594],
   'writer-1': [332, 634],
   'writer-2': [530, 440],
   'note-reader': [85, 580],
   'code-audit': [50, 480],
-  'launch-kit': [385, 335],
+  'shared-tools': [385, 335],
 }
 // A lane the tables above do not name yet still gets a place: a default label, description and a free slot, so lanes
 // are added and removed from the live list without breaking the views. Hand-written entries above always win.
@@ -313,7 +328,7 @@ const colors = (id) =>
   roles[id]?.[4] === 'human' ? '#fedd4d' : idle(id) ? '#8a96a3' : '#3dd6a3'
 let frames = [],
   current,
-  selected = 'compute-director',
+  selected = 'results-director',
   timer,
   latest,
   offline = false,
@@ -489,8 +504,8 @@ function inspector() {
     )
   box.append(
     button(
-      id === 'eav139' ? 'Trace the pion decision' : 'See the research',
-      () => openStory(id === 'eav139' ? 'pilot' : 'pion'),
+      id === 'hadronic-energy' ? 'Trace the pion decision' : 'See the research',
+      () => openStory(id === 'hadronic-energy' ? 'pilot' : 'pion'),
       'cta',
       'arrow',
     ),
@@ -1112,7 +1127,7 @@ function show(index) {
   if (current.tasks) selected = 'project'
   if (current.focus) selected = current.focus
   else if (current === latest && $('stamp').dataset.archive === 'true')
-    selected = 'compute-director'
+    selected = 'results-director'
   $('stamp').dataset.archive = String(current !== latest)
   if (selected !== 'project' && !current.agents[selected])
     selected = channels().find((k) => roles[k] === roles[selected]) || 'project'
@@ -1201,6 +1216,7 @@ async function refresh() {
       !Array.isArray(j.hierarchy)
     )
       throw Error()
+    for (const a of j.hierarchy) if (a) (a.name = renamed(a.name)), (a.controlled_by = renamed(a.controlled_by))
     campaigns = (Array.isArray(j.campaigns) ? j.campaigns : [])
       .concat(owner ? owner.panels(j) : [])
       .filter(
@@ -1468,7 +1484,7 @@ function markMode(chip) {
 // The first day the replay holds, in Pacific time.
 const REPLAY_FROM = '2026-12-07'
 // Two pairs of agents have names that are easy to mix up. Visitors see a clearer one; the signed-in page keeps the working names.
-const CLEARER = { 'Code review': 'Code auditor', 'Director assistant': 'Compute assistant' }
+const CLEARER = { 'Code review': 'Code auditor', 'Director assistant': 'Results assistant' }
 const clearer = (name) => (!owner && CLEARER[name]) || name
 // Messages were not yet kept for every agent in the first days.
 const COMPLETE_FROM = Date.parse('2026-12-14T08:00Z') / 1000
@@ -2790,7 +2806,7 @@ const timeline = createTimeline({
   sessions,
   showTeam(frame) {
     current = frame
-    selected = frame.agents['compute-director'] ? 'compute-director' : 'project'
+    selected = frame.agents['results-director'] ? 'results-director' : 'project'
     if (frame.tasks)
       taskMap(frame, {
         el,
@@ -2876,7 +2892,7 @@ async function load() {
     json('commits').catch(() => null),
     historyP,
   ])
-  frames = recordedFrames
+  frames = recordedFrames.map(renamedFrame)
   for (const f of frames) for (const id of Object.keys(f.agents || {})) ensureRole(id)
   if (archive?.rows?.length) commitStrip(archive.rows)
   else if (snapshots?.daily) commitStrip([], snapshots.daily)
