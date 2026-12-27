@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-27T14:52:31Z",
+ "heartbeat_utc": "2026-12-27T15:02:44Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -94,7 +94,7 @@
    ],
    "activity": {
     "busy": 4,
-    "memory": 10,
+    "memory": 4,
     "flow": 4
    }
   },
@@ -174,9 +174,9 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 4,
+    "busy": 3,
     "memory": 2,
-    "flow": 4
+    "flow": 2
    }
   },
   {
@@ -200,7 +200,7 @@
    "activity": {
     "busy": 3,
     "memory": 10,
-    "flow": 4
+    "flow": 3
    }
   },
   {
@@ -213,7 +213,7 @@
    "doing": "",
    "plain": "Finish a data-package update",
    "activity": {
-    "busy": 3,
+    "busy": 2,
     "memory": 8,
     "flow": 3
    }
@@ -268,14 +268,14 @@
    "role": "desk",
    "host": "omni-fleet",
    "controlled_by": "Joseph",
-   "state": "paused",
+   "state": "running",
    "area": "Joseph's front door",
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
    "activity": {
-    "busy": 0,
+    "busy": 3,
     "memory": 9,
-    "flow": 0
+    "flow": 1
    }
   },
   {
@@ -297,9 +297,9 @@
    "doing": "",
    "plain": "Test a new checking script",
    "activity": {
-    "busy": 4,
+    "busy": 2,
     "memory": 2,
-    "flow": 3
+    "flow": 2
    }
   },
   {
@@ -312,7 +312,7 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 5,
+    "busy": 4,
     "memory": 6,
     "flow": 4
    }
@@ -329,7 +329,7 @@
    "plain_name": "Estimator builder",
    "plain_role": "Reviews and prepares three candidate methods for the next choice.",
    "activity": {
-    "busy": 3,
+    "busy": 1,
     "memory": 2,
     "flow": 1
    }
@@ -353,9 +353,9 @@
    "doing": "",
    "plain": "Check the note's numbers and citations",
    "activity": {
-    "busy": 3,
+    "busy": 2,
     "memory": 10,
-    "flow": 3
+    "flow": 2
    }
   },
   {
@@ -431,9 +431,9 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 3,
+    "busy": 1,
     "memory": 8,
-    "flow": 3
+    "flow": 2
    }
   },
   {
@@ -504,7 +504,7 @@
    "plain_name": "Agent access",
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 3,
     "flow": 1
    }
@@ -521,9 +521,9 @@
    "plain_name": "Bias tests",
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 2,
-    "flow": 2
+    "flow": 1
    }
   },
   {
@@ -555,7 +555,7 @@
    "plain_name": "Science director",
    "plain_role": "Finds out if a difference comes from a model, the method, physics or the detector.",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 2,
     "flow": 1
    }
@@ -572,9 +572,9 @@
    "plain_name": "Shared tools",
    "plain_role": "Works out which parts of preparing a computer job can be shared by all jobs.",
    "activity": {
-    "busy": 4,
+    "busy": 3,
     "memory": 2,
-    "flow": 3
+    "flow": 2
    }
   },
   {
@@ -589,9 +589,9 @@
    "plain_name": "Method tests",
    "plain_role": "Runs quick, cheap tests on simulated data to see which changes to the method are worth a full test.",
    "activity": {
-    "busy": 3,
+    "busy": 0,
     "memory": 8,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -822,10 +822,10 @@
   {
    "name": "Note and version 1",
    "owner": "Note director",
-   "now": "The shared version of the technical write-up is up to date, with the last corrections in.",
+   "now": "The shared version of the technical write-up is up to date, with the last corrections in. Next, its figures get clearer.",
    "waits_on": "Sign-offs and the funding text.",
    "original_utc": "",
-   "end_utc": "",
+   "end_utc": "2027-01-08T18:00Z",
    "why_moved": "",
    "steps": [
     {
@@ -847,6 +847,36 @@
      "note": ""
     },
     {
+     "label": "Have three fresh readers look at every figure",
+     "state": "next",
+     "on_utc": "2026-12-29T18:00Z",
+     "note": "To make the figures clearer. Estimate"
+    },
+    {
+     "label": "Choose the best ideas for clearer figures",
+     "state": "next",
+     "on_utc": "2026-12-31T18:00Z",
+     "note": "Estimate"
+    },
+    {
+     "label": "Joseph picks figures, old and new side by side",
+     "state": "next",
+     "on_utc": "2027-01-04T18:00Z",
+     "note": "Estimate"
+    },
+    {
+     "label": "Put the chosen figures into the write-up",
+     "state": "next",
+     "on_utc": "2027-01-08T18:00Z",
+     "note": "A second agent checks their numbers. The release of version 2 doesn't wait for this. Estimate"
+    },
+    {
+     "label": "Clean-up of the write-up after the release",
+     "state": "next",
+     "on_utc": "2027-01-09T18:00Z",
+     "note": ""
+    },
+    {
      "label": "Sign-offs and funding text",
      "state": "next",
      "on_utc": "",
@@ -856,12 +886,6 @@
      "label": "Joseph publishes the data record and posts the write-up",
      "state": "next",
      "on_utc": "",
-     "note": ""
-    },
-    {
-     "label": "Clean-up of the write-up after the release",
-     "state": "next",
-     "on_utc": "2027-01-09T18:00Z",
      "note": ""
     }
    ],
