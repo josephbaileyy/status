@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-27T01:19:19Z",
+ "heartbeat_utc": "2026-12-27T01:27:27Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -93,8 +93,8 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 2,
-    "memory": 6,
+    "busy": 3,
+    "memory": 7,
     "flow": 2
    }
   },
@@ -116,7 +116,7 @@
    ],
    "activity": {
     "busy": 2,
-    "memory": 8,
+    "memory": 9,
     "flow": 2
    }
   },
@@ -131,7 +131,7 @@
    "plain": "Keep the analysis note up to date",
    "activity": {
     "busy": 2,
-    "memory": 3,
+    "memory": 4,
     "flow": 1
    }
   },
@@ -145,9 +145,8 @@
    "doing": "",
    "plain": "List what is ready to merge",
    "activity": {
-    "busy": 1,
-    "memory": 3,
-    "flow": 1
+    "busy": 3,
+    "flow": 2
    }
   },
   {
@@ -160,9 +159,9 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 3,
-    "memory": 8,
-    "flow": 1
+    "busy": 4,
+    "memory": 4,
+    "flow": 2
    }
   },
   {
@@ -176,8 +175,8 @@
    "plain": "Package a physics-model probe",
    "activity": {
     "busy": 3,
-    "memory": 7,
-    "flow": 2
+    "memory": 9,
+    "flow": 3
    }
   },
   {
@@ -433,7 +432,7 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 7,
+    "memory": 8,
     "flow": 2
    }
   },
@@ -507,7 +506,7 @@
    "activity": {
     "busy": 2,
     "memory": 4,
-    "flow": 1
+    "flow": 2
    }
   },
   {
@@ -539,9 +538,9 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 3,
-    "memory": 9,
-    "flow": 2
+    "busy": 4,
+    "memory": 3,
+    "flow": 3
    }
   },
   {
@@ -1061,16 +1060,16 @@
   {
    "name": "Infrastructure",
    "owner": "Infrastructure",
-   "now": "The machine that runs all the agents is on a free trial that ends about 10 to 12 January. Its replacement is not chosen yet.",
-   "waits_on": "A comparison of the options and their costs, due 29 Dec. Joseph decides on 2 January.",
+   "now": "The machine that runs all the agents is on a free trial that ends on 11 January. It got more cores and memory on 26 December. Its replacement is not chosen yet.",
+   "waits_on": "Joseph decides on 2 January. The comparison of the options and their costs is written.",
    "original_utc": "2027-01-08",
-   "end_utc": "2027-01-08",
-   "why_moved": "",
+   "end_utc": "2027-01-10T18:00Z",
+   "why_moved": "Four checks were added on 27 December that have to run on this machine before its trial ends.",
    "steps": [
     {
      "label": "Compare the options and costs",
-     "state": "next",
-     "on_utc": "2026-12-29T18:00Z",
+     "state": "done",
+     "on_utc": "2026-12-26T13:35Z",
      "note": ""
     },
     {
@@ -1078,6 +1077,12 @@
      "state": "next",
      "on_utc": "2027-01-02",
      "note": ""
+    },
+    {
+     "label": "Repeat the new uncertainties exactly, here",
+     "state": "next",
+     "on_utc": "2027-01-04T18:00Z",
+     "note": "Has to run on this machine, because the next one may differ in the last digits. Estimate"
     },
     {
      "label": "Rehearse the move",
@@ -1090,6 +1095,24 @@
      "state": "next",
      "on_utc": "2027-01-08",
      "note": ""
+    },
+    {
+     "label": "Test the data package on two processors",
+     "state": "next",
+     "on_utc": "2027-01-09T18:00Z",
+     "note": "Once here, bit by bit; once on another processor, within a tolerance fixed beforehand. Estimate"
+    },
+    {
+     "label": "Keep a reference set for the next machine",
+     "state": "next",
+     "on_utc": "2027-01-09T18:00Z",
+     "note": "Outputs and checksums of two exact runs. The tolerance is written down before the first comparison. Estimate"
+    },
+    {
+     "label": "Run one long self-test, here",
+     "state": "next",
+     "on_utc": "2027-01-10T18:00Z",
+     "note": "About 7 to 12 hours. It has to start by 9 January, 10 PM PST. Estimate"
     }
    ]
   },
