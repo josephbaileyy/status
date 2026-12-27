@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-27T04:17:43Z",
+ "heartbeat_utc": "2026-12-27T04:20:12Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -94,8 +94,8 @@
    ],
    "activity": {
     "busy": 4,
-    "memory": 5,
-    "flow": 3
+    "memory": 7,
+    "flow": 4
    }
   },
   {
@@ -116,7 +116,7 @@
    ],
    "activity": {
     "busy": 2,
-    "memory": 5,
+    "memory": 6,
     "flow": 2
    }
   },
@@ -130,8 +130,8 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 1,
-    "memory": 6,
+    "busy": 2,
+    "memory": 7,
     "flow": 2
    }
   },
@@ -175,7 +175,7 @@
    "plain": "Package a physics-model probe",
    "activity": {
     "busy": 3,
-    "memory": 8,
+    "memory": 9,
     "flow": 2
    }
   },
@@ -313,8 +313,8 @@
    "plain": "Build the estimator fix pieces",
    "activity": {
     "busy": 4,
-    "memory": 5,
-    "flow": 3
+    "memory": 7,
+    "flow": 4
    }
   },
   {
@@ -330,7 +330,7 @@
    "plain_role": "Reviews and prepares three candidate methods for the next choice.",
    "activity": {
     "busy": 4,
-    "memory": 5,
+    "memory": 6,
     "flow": 3
    }
   },
@@ -431,8 +431,8 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 3,
-    "memory": 4,
+    "busy": 4,
+    "memory": 5,
     "flow": 2
    }
   },
@@ -555,8 +555,8 @@
    "plain_name": "Science director",
    "plain_role": "Finds out if a difference comes from a model, the method, physics or the detector.",
    "activity": {
-    "busy": 3,
-    "memory": 2,
+    "busy": 4,
+    "memory": 4,
     "flow": 3
    }
   },
