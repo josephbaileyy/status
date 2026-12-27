@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-27T14:40:09Z",
+ "heartbeat_utc": "2026-12-27T14:52:31Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -94,7 +94,7 @@
    ],
    "activity": {
     "busy": 4,
-    "memory": 9,
+    "memory": 10,
     "flow": 4
    }
   },
@@ -115,7 +115,7 @@
     "Write a plan for running the agents"
    ],
    "activity": {
-    "busy": 3,
+    "busy": 2,
     "memory": 7,
     "flow": 3
    }
@@ -199,7 +199,7 @@
    "plain": "Plan the estimator fix work",
    "activity": {
     "busy": 3,
-    "memory": 9,
+    "memory": 10,
     "flow": 4
    }
   },
@@ -292,7 +292,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "running",
+   "state": "paused",
    "area": "energy measurement inputs",
    "doing": "",
    "plain": "Test a new checking script",
@@ -355,7 +355,7 @@
    "activity": {
     "busy": 3,
     "memory": 10,
-    "flow": 4
+    "flow": 3
    }
   },
   {
@@ -504,7 +504,7 @@
    "plain_name": "Agent access",
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
-    "busy": 3,
+    "busy": 2,
     "memory": 3,
     "flow": 1
    }
@@ -521,7 +521,7 @@
    "plain_name": "Bias tests",
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
-    "busy": 3,
+    "busy": 2,
     "memory": 2,
     "flow": 2
    }
