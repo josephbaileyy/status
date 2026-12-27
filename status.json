@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-27T09:05:17Z",
+ "heartbeat_utc": "2026-12-27T09:19:36Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -93,9 +93,9 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 3,
-    "memory": 9,
-    "flow": 2
+    "busy": 4,
+    "memory": 5,
+    "flow": 3
    }
   },
   {
@@ -115,9 +115,9 @@
     "Write a plan for running the agents"
    ],
    "activity": {
-    "busy": 2,
-    "memory": 5,
-    "flow": 2
+    "busy": 3,
+    "memory": 6,
+    "flow": 3
    }
   },
   {
@@ -130,8 +130,8 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 1,
-    "memory": 2,
+    "busy": 2,
+    "memory": 3,
     "flow": 1
    }
   },
@@ -198,8 +198,8 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 1,
-    "memory": 2,
+    "busy": 2,
+    "memory": 3,
     "flow": 1
    }
   },
@@ -213,8 +213,8 @@
    "doing": "",
    "plain": "Finish a data-package update",
    "activity": {
-    "busy": 2,
-    "memory": 5,
+    "busy": 1,
+    "memory": 7,
     "flow": 1
    }
   },
@@ -297,9 +297,9 @@
    "doing": "",
    "plain": "Test a new checking script",
    "activity": {
-    "busy": 3,
-    "memory": 4,
-    "flow": 2
+    "busy": 4,
+    "memory": 6,
+    "flow": 3
    }
   },
   {
@@ -312,9 +312,9 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 4,
-    "memory": 7,
-    "flow": 2
+    "busy": 5,
+    "memory": 6,
+    "flow": 4
    }
   },
   {
@@ -331,7 +331,7 @@
    "activity": {
     "busy": 3,
     "memory": 9,
-    "flow": 1
+    "flow": 2
    }
   },
   {
@@ -354,8 +354,8 @@
    "plain": "Check the note's numbers and citations",
    "activity": {
     "busy": 4,
-    "memory": 4,
-    "flow": 2
+    "memory": 8,
+    "flow": 4
    }
   },
   {
@@ -379,14 +379,14 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "paused",
+   "state": "running",
    "area": "reading job results",
    "doing": "",
    "plain": "Run supercomputer jobs and read results",
    "activity": {
-    "busy": 0,
+    "busy": 1,
     "memory": 2,
-    "flow": 0
+    "flow": 1
    }
   },
   {
@@ -433,7 +433,7 @@
    "activity": {
     "busy": 3,
     "memory": 8,
-    "flow": 1
+    "flow": 2
    }
   },
   {
@@ -505,7 +505,7 @@
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
     "busy": 2,
-    "memory": 4,
+    "memory": 5,
     "flow": 1
    }
   },
@@ -523,7 +523,7 @@
    "activity": {
     "busy": 2,
     "memory": 7,
-    "flow": 1
+    "flow": 2
    }
   },
   {
@@ -538,9 +538,9 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 4,
-    "memory": 6,
-    "flow": 2
+    "busy": 5,
+    "memory": 7,
+    "flow": 3
    }
   },
   {
