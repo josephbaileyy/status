@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-27T22:48:00Z",
+ "heartbeat_utc": "2026-12-27T22:54:46Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -94,8 +94,8 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 3,
-    "flow": 2
+    "memory": 4,
+    "flow": 3
    }
   },
   {
@@ -159,8 +159,8 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 2,
-    "memory": 9,
+    "busy": 3,
+    "memory": 3,
     "flow": 2
    }
   },
@@ -200,7 +200,7 @@
    "activity": {
     "busy": 1,
     "memory": 4,
-    "flow": 2
+    "flow": 1
    }
   },
   {
@@ -213,7 +213,7 @@
    "doing": "",
    "plain": "Finish a data-package update",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 6,
     "flow": 1
    }
@@ -402,7 +402,7 @@
    "plain_role": "Writes the code for a test of the result's error bars.",
    "activity": {
     "busy": 4,
-    "memory": 8,
+    "memory": 10,
     "flow": 4
    }
   },
@@ -1261,7 +1261,7 @@
   {
    "name": "Simpler repository",
    "owner": "Shared tools",
-   "now": "Two parts: a front page and a small copy that a newcomer can use, and one shared set of programs instead of many. The launch programs are done, the front page comes next. Nothing is taken away before version 2 is out.",
+   "now": "Two parts: a front page and a clean branch that a newcomer can use, and one shared set of programs instead of many. The launch programs are done, the front page comes next. Nothing is taken away before version 2 is out.",
    "waits_on": "The draft of the front page, and a one-page plan for the unfolding programs. Dates for each cleanup step follow on 29 December.",
    "original_utc": "",
    "end_utc": "",
@@ -1273,10 +1273,10 @@
    ],
    "steps": [
     {
-     "label": "Draft the front page and a copy for readers",
+     "label": "Draft the front page and a clean branch",
      "state": "next",
      "on_utc": "2027-01-02T18:00Z",
-     "note": "A one-page front page; and a small, still private repository for readers, made by a script from the main one. Estimate"
+     "note": "A one-page front page; and a clean branch for readers in the same repository, filled only by a script. Not public yet. Estimate"
     },
     {
      "label": "Check it, and try it with a newcomer",
@@ -1288,7 +1288,7 @@
      "label": "Joseph reads the new front page",
      "state": "next",
      "on_utc": "2027-01-05T18:00Z",
-     "note": "And decides whether the small repository for readers goes public, and its name. Estimate"
+     "note": "And decides whether the clean branch goes public with version 2. Estimate"
     },
     {
      "label": "Put the new front page online",
@@ -1297,7 +1297,7 @@
      "note": "The link to the data and a figure follow with the release. Estimate"
     },
     {
-     "label": "Publish the copy for readers",
+     "label": "Publish the clean branch",
      "state": "next",
      "on_utc": "2027-01-08T18:00Z",
      "note": "With version 2, and only if Joseph says yes. The release doesn't wait for it. Estimate"
