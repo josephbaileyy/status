@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-27T22:37:48Z",
+ "heartbeat_utc": "2026-12-27T22:45:19Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -94,7 +94,7 @@
    ],
    "activity": {
     "busy": 2,
-    "memory": 8,
+    "memory": 9,
     "flow": 2
    }
   },
@@ -116,7 +116,7 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 6,
+    "memory": 7,
     "flow": 2
    }
   },
@@ -159,7 +159,7 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 3,
+    "busy": 2,
     "memory": 9,
     "flow": 3
    }
@@ -198,8 +198,8 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 2,
-    "memory": 3,
+    "busy": 1,
+    "memory": 4,
     "flow": 2
    }
   },
@@ -215,7 +215,7 @@
    "activity": {
     "busy": 1,
     "memory": 6,
-    "flow": 2
+    "flow": 1
    }
   },
   {
@@ -274,7 +274,7 @@
    "plain": "Relay Joseph's questions and answers",
    "activity": {
     "busy": 2,
-    "memory": 4,
+    "memory": 5,
     "flow": 2
    }
   },
@@ -1259,10 +1259,10 @@
    ]
   },
   {
-   "name": "One shared code, cleaned up",
+   "name": "Simpler repository",
    "owner": "Shared tools",
-   "now": "One set of launch programs is written, tested and read by two agents. Now the unfolding programs follow: list them, plan one package for all, then take unused ones away. Nothing is taken away without the director's own yes.",
-   "waits_on": "The first use, on the proton work, and a one-page plan for the unfolding programs.",
+   "now": "Two parts: a front page that a newcomer can use, and one shared set of programs instead of many. The launch programs are done, the front page comes next. Nothing is taken away before version 2 is out.",
+   "waits_on": "The draft of the front page, and a one-page plan for the unfolding programs. Dates for each cleanup step follow on 29 December.",
    "original_utc": "",
    "end_utc": "",
    "why_moved": "",
@@ -1273,34 +1273,34 @@
    ],
    "steps": [
     {
-     "label": "Plan decided: a small version, tried once",
-     "state": "done",
-     "on_utc": "2026-12-23T13:15Z",
-     "note": ""
+     "label": "Draft a one-page front page",
+     "state": "next",
+     "on_utc": "2027-01-02T18:00Z",
+     "note": "The front page of the repository is too complicated today. The old one moves to its own file, whole. Estimate"
     },
     {
-     "label": "Small version written",
-     "state": "done",
-     "on_utc": "2026-12-24T17:39Z",
-     "note": "First draft and its tests the same day. 35 of 35 tests pass; every planted fault is caught"
+     "label": "Check it, and try it with a newcomer",
+     "state": "next",
+     "on_utc": "2027-01-04T18:00Z",
+     "note": "A second agent checks facts and links. An agent that doesn't know the project tries to work with it. Estimate"
     },
     {
-     "label": "Read by two agents",
-     "state": "done",
-     "on_utc": "2026-12-24T19:30Z",
-     "note": "Ten days early"
+     "label": "Joseph reads the new front page",
+     "state": "next",
+     "on_utc": "2027-01-05T18:00Z",
+     "note": "Also: which contact should it name? Without an answer, only GitHub's issues page. Estimate"
+    },
+    {
+     "label": "Put the new front page online",
+     "state": "next",
+     "on_utc": "2027-01-07T18:00Z",
+     "note": "The link to the data and a figure follow with the release. Estimate"
     },
     {
      "label": "Table: which program made which result",
      "state": "running",
      "on_utc": "2026-12-28T18:00Z",
      "note": "In the project's front page"
-    },
-    {
-     "label": "Small folder that makes the 2D and 5D results",
-     "state": "done",
-     "on_utc": "2026-12-27T01:32Z",
-     "note": "Done: the few files needed to repeat the results, with a small check"
     },
     {
      "label": "Try: what breaks without the 3D program?",
@@ -1329,8 +1329,8 @@
     {
      "label": "Move to one folder, unused programs taken away",
      "state": "next",
-     "on_utc": "2027-01-05T18:00Z",
-     "note": "Needs all tests passed and the director's own yes. 5 January is an estimate"
+     "on_utc": "2027-01-09T18:00Z",
+     "note": "Starts right after the release, one small step at a time. Needs all tests passed and the director's own yes. Estimate"
     },
     {
      "label": "Decide whether to extend it",
