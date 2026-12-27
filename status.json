@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-27T22:26:02Z",
+ "heartbeat_utc": "2026-12-27T22:37:48Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -115,9 +115,9 @@
     "Write a plan for running the agents"
    ],
    "activity": {
-    "busy": 2,
-    "memory": 5,
-    "flow": 1
+    "busy": 3,
+    "memory": 6,
+    "flow": 2
    }
   },
   {
@@ -131,7 +131,7 @@
    "plain": "Keep the analysis note up to date",
    "activity": {
     "busy": 2,
-    "memory": 5,
+    "memory": 6,
     "flow": 1
    }
   },
@@ -215,7 +215,7 @@
    "activity": {
     "busy": 1,
     "memory": 6,
-    "flow": 1
+    "flow": 2
    }
   },
   {
@@ -274,8 +274,8 @@
    "plain": "Relay Joseph's questions and answers",
    "activity": {
     "busy": 2,
-    "memory": 3,
-    "flow": 1
+    "memory": 4,
+    "flow": 2
    }
   },
   {
@@ -402,7 +402,7 @@
    "plain_role": "Writes the code for a test of the result's error bars.",
    "activity": {
     "busy": 4,
-    "memory": 7,
+    "memory": 8,
     "flow": 4
    }
   },
@@ -497,7 +497,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "ops-director",
-   "state": "running",
+   "state": "paused",
    "area": "tools for outside helpers",
    "doing": "",
    "plain": "Connect helpers to the team",
@@ -548,7 +548,7 @@
    "role": "director",
    "host": "omni-fleet",
    "controlled_by": "-",
-   "state": "running",
+   "state": "paused",
    "area": "why results look the way they do",
    "doing": "",
    "plain": "Find out why results look as they do",
