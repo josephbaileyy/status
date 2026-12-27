@@ -1663,10 +1663,11 @@ function figures() {
   const n = (v) => (v > 0 ? v.toLocaleString('en-US') : null)
   const now = latest
   const all = now ? Object.keys(now.agents).length : 0
-  // "Now" needs a check-in from the last two hours. After that the count belongs to the last update.
+  // "Now" needs a check-in from the last two hours. After that the count belongs to the last update,
+  // which a phone says in fewer words, because the update's time stands right under the numbers.
   const live = !!now && !offline && fresh(now.time)
   const active = el('span', ', ')
-  if (now) active.append(el('b', running(now) + (live ? ' active now' : ' active at last update'), live ? 'on' : ''))
+  if (now) active.append(el('b', running(now) + (live ? ' active now' : narrow.matches ? ' were active' : ' active at last update'), live ? 'on' : ''))
   put('agents', n(all), ['AI agents', active])
   let sent = 0
   if (recent) for (const list of [recent.messages, recent.joseph || []]) for (const m of list) if (m[0] > recent.end - 86400) sent++

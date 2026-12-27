@@ -44,7 +44,7 @@ and movies, and rewrite them in every hourly update so they match `doing`.
 - The big numbers under the title fill themselves in (`figures()` in `sky.js`):
   agents and how many are active from the newest check-in, messages from the
   last 24 hours of `replay.json`, code changes from `commits.json`. "Active
-  now" becomes "active at last update" once a check-in is two hours old, and a
+  now" becomes "active at last update" ("were active" on phones) once a check-in is two hours old, and a
   number whose file is missing is left out. Only the collisions are typed by
   hand: `ANALYZED`, used here and in the opened projects, so change it once.
 - Campaign steps that are Joseph's own start with his name, like "Joseph
