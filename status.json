@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-27T15:02:44Z",
+ "heartbeat_utc": "2026-12-27T15:05:06Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -116,7 +116,7 @@
    ],
    "activity": {
     "busy": 2,
-    "memory": 7,
+    "memory": 8,
     "flow": 3
    }
   },
@@ -159,8 +159,8 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 4,
-    "memory": 5,
+    "busy": 3,
+    "memory": 6,
     "flow": 4
    }
   },
@@ -394,16 +394,16 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "paused",
+   "state": "running",
    "area": "code for a new test",
    "doing": "",
    "plain": "Write the code for a new test",
    "plain_name": "Test builder",
    "plain_role": "Writes the code for a test of the result's error bars.",
    "activity": {
-    "busy": 0,
-    "memory": 5,
-    "flow": 0
+    "busy": 3,
+    "memory": 7,
+    "flow": 1
    }
   },
   {
@@ -538,9 +538,9 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 5,
+    "busy": 4,
     "memory": 8,
-    "flow": 4
+    "flow": 3
    }
   },
   {
@@ -825,7 +825,7 @@
    "now": "The shared version of the technical write-up is up to date, with the last corrections in. Next, its figures get clearer.",
    "waits_on": "Sign-offs and the funding text.",
    "original_utc": "",
-   "end_utc": "2027-01-08T18:00Z",
+   "end_utc": "",
    "why_moved": "",
    "steps": [
     {
