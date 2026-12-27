@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-27T19:13:51Z",
+ "heartbeat_utc": "2026-12-27T19:18:08Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -94,7 +94,7 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 8,
+    "memory": 9,
     "flow": 3
    }
   },
@@ -115,7 +115,7 @@
     "Write a plan for running the agents"
    ],
    "activity": {
-    "busy": 2,
+    "busy": 3,
     "memory": 6,
     "flow": 3
    }
@@ -132,7 +132,7 @@
    "activity": {
     "busy": 2,
     "memory": 3,
-    "flow": 1
+    "flow": 2
    }
   },
   {
@@ -160,8 +160,8 @@
    "plain": "Prepare supercomputer safety checks",
    "activity": {
     "busy": 2,
-    "memory": 6,
-    "flow": 2
+    "memory": 7,
+    "flow": 3
    }
   },
   {
@@ -175,8 +175,8 @@
    "plain": "Package a physics-model probe",
    "activity": {
     "busy": 4,
-    "memory": 3,
-    "flow": 3
+    "memory": 4,
+    "flow": 4
    }
   },
   {
@@ -273,9 +273,9 @@
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
    "activity": {
-    "busy": 0,
+    "busy": 1,
     "memory": 2,
-    "flow": 0
+    "flow": 1
    }
   },
   {
@@ -313,7 +313,7 @@
    "plain": "Build the estimator fix pieces",
    "activity": {
     "busy": 4,
-    "memory": 7,
+    "memory": 9,
     "flow": 4
    }
   },
@@ -353,8 +353,8 @@
    "doing": "",
    "plain": "Check the note's numbers and citations",
    "activity": {
-    "busy": 2,
-    "memory": 6,
+    "busy": 3,
+    "memory": 7,
     "flow": 2
    }
   },
@@ -432,8 +432,8 @@
    ],
    "activity": {
     "busy": 4,
-    "memory": 4,
-    "flow": 2
+    "memory": 5,
+    "flow": 3
    }
   },
   {
@@ -522,7 +522,7 @@
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
     "busy": 3,
-    "memory": 9,
+    "memory": 10,
     "flow": 2
    }
   },
@@ -538,7 +538,7 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 4,
+    "busy": 5,
     "memory": 3,
     "flow": 2
    }
@@ -573,7 +573,7 @@
    "plain_role": "Works out which parts of preparing a computer job can be shared by all jobs.",
    "activity": {
     "busy": 2,
-    "memory": 4,
+    "memory": 5,
     "flow": 1
    }
   },
@@ -590,7 +590,7 @@
    "plain_role": "Runs quick, cheap tests on simulated data to see which changes to the method are worth a full test.",
    "activity": {
     "busy": 2,
-    "memory": 4,
+    "memory": 5,
     "flow": 2
    }
   },
@@ -705,8 +705,8 @@
     {
      "label": "Version 2 ready for release: text, files and checks",
      "state": "next",
-     "on_utc": "2027-01-06T18:00Z",
-     "note": "Finished write-up about 5 January, data package a day later. Estimate"
+     "on_utc": "2027-01-05T18:00Z",
+     "note": "Data package about 3 January, finished write-up about the 5th. Estimate"
     },
     {
      "label": "Release of version 2",
@@ -1070,8 +1070,8 @@
     {
      "label": "Pack and check the files, with instructions",
      "state": "next",
-     "on_utc": "2027-01-06T18:00Z",
-     "note": "Waits for the section numbers of the finished write-up. The upload comes after it. Estimate"
+     "on_utc": "2027-01-03T18:00Z",
+     "note": "Packed about 30 December, tested like an outside user about 2 January. The upload comes after it. Estimate"
     },
     {
      "label": "Joseph approves and publishes the release",
