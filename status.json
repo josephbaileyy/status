@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-27T14:16:39Z",
+ "heartbeat_utc": "2026-12-27T14:22:19Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -93,9 +93,9 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 3,
-    "memory": 5,
-    "flow": 3
+    "busy": 4,
+    "memory": 7,
+    "flow": 4
    }
   },
   {
@@ -116,7 +116,7 @@
    ],
    "activity": {
     "busy": 2,
-    "memory": 5,
+    "memory": 6,
     "flow": 2
    }
   },
@@ -130,9 +130,9 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 2,
-    "memory": 4,
-    "flow": 1
+    "busy": 3,
+    "memory": 7,
+    "flow": 2
    }
   },
   {
@@ -159,8 +159,8 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 3,
-    "memory": 9,
+    "busy": 4,
+    "memory": 4,
     "flow": 3
    }
   },
@@ -175,8 +175,8 @@
    "plain": "Package a physics-model probe",
    "activity": {
     "busy": 4,
-    "memory": 5,
-    "flow": 3
+    "memory": 7,
+    "flow": 4
    }
   },
   {
@@ -313,7 +313,7 @@
    "plain": "Build the estimator fix pieces",
    "activity": {
     "busy": 4,
-    "memory": 7,
+    "memory": 9,
     "flow": 3
    }
   },
@@ -354,8 +354,8 @@
    "plain": "Check the note's numbers and citations",
    "activity": {
     "busy": 3,
-    "memory": 9,
-    "flow": 3
+    "memory": 10,
+    "flow": 4
    }
   },
   {
@@ -371,7 +371,7 @@
    "plain_role": "Goes through the note passage by passage with its author and suggests clearer wording.",
    "activity": {
     "busy": 1,
-    "flow": 2
+    "flow": 1
    }
   },
   {
@@ -539,8 +539,8 @@
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
     "busy": 4,
-    "memory": 6,
-    "flow": 3
+    "memory": 9,
+    "flow": 4
    }
   },
   {
