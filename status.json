@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-28T03:19:52Z",
+ "heartbeat_utc": "2026-12-28T03:27:43Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -115,8 +115,8 @@
     "Write a plan for running the agents"
    ],
    "activity": {
-    "busy": 2,
-    "memory": 10,
+    "busy": 3,
+    "memory": 4,
     "flow": 2
    }
   },
@@ -130,8 +130,8 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 0,
-    "memory": 2,
+    "busy": 1,
+    "memory": 3,
     "flow": 1
    }
   },
@@ -213,9 +213,9 @@
    "doing": "",
    "plain": "Finish a data-package update",
    "activity": {
-    "busy": 0,
+    "busy": 2,
     "memory": 3,
-    "flow": 0
+    "flow": 1
    }
   },
   {
@@ -373,8 +373,8 @@
    "plain_name": "Close reading",
    "plain_role": "Goes through the note passage by passage with its author and suggests clearer wording.",
    "activity": {
-    "busy": 0,
-    "flow": 0
+    "busy": 1,
+    "flow": 1
    }
   },
   {
