@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-28T05:01:17Z",
+ "heartbeat_utc": "2026-12-28T05:14:02Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -94,8 +94,8 @@
    ],
    "activity": {
     "busy": 2,
-    "memory": 7,
-    "flow": 2
+    "memory": 8,
+    "flow": 3
    }
   },
   {
@@ -115,9 +115,9 @@
     "Write a plan for running the agents"
    ],
    "activity": {
-    "busy": 1,
-    "memory": 7,
-    "flow": 1
+    "busy": 2,
+    "memory": 8,
+    "flow": 2
    }
   },
   {
@@ -131,7 +131,7 @@
    "plain": "Keep the analysis note up to date",
    "activity": {
     "busy": 2,
-    "memory": 7,
+    "memory": 8,
     "flow": 2
    }
   },
@@ -159,8 +159,8 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 0,
-    "memory": 2,
+    "busy": 1,
+    "memory": 3,
     "flow": 1
    }
   },
@@ -175,8 +175,8 @@
    "plain": "Package a physics-model probe",
    "activity": {
     "busy": 4,
-    "memory": 5,
-    "flow": 2
+    "memory": 4,
+    "flow": 3
    }
   },
   {
@@ -198,9 +198,9 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 1,
-    "memory": 2,
-    "flow": 1
+    "busy": 2,
+    "memory": 5,
+    "flow": 2
    }
   },
   {
@@ -316,8 +316,8 @@
    "plain": "Build the estimator fix pieces",
    "activity": {
     "busy": 3,
-    "memory": 7,
-    "flow": 2
+    "memory": 10,
+    "flow": 3
    }
   },
   {
@@ -357,8 +357,8 @@
    "plain": "Check the note's numbers and citations",
    "activity": {
     "busy": 3,
-    "memory": 7,
-    "flow": 2
+    "memory": 10,
+    "flow": 3
    }
   },
   {
@@ -404,7 +404,7 @@
    "plain_name": "Test builder",
    "plain_role": "Writes the code for a test of the result's error bars.",
    "activity": {
-    "busy": 1,
+    "busy": 2,
     "memory": 3,
     "flow": 1
    }
@@ -500,16 +500,16 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "ops-director",
-   "state": "paused",
+   "state": "running",
    "area": "tools for outside helpers",
    "doing": "",
    "plain": "Connect helpers to the team",
    "plain_name": "Agent access",
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
-    "busy": 0,
-    "memory": 8,
-    "flow": 0
+    "busy": 3,
+    "memory": 9,
+    "flow": 1
    }
   },
   {
@@ -525,8 +525,8 @@
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
     "busy": 4,
-    "memory": 5,
-    "flow": 1
+    "memory": 3,
+    "flow": 2
    }
   },
   {
@@ -541,9 +541,9 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 3,
-    "memory": 9,
-    "flow": 2
+    "busy": 4,
+    "memory": 6,
+    "flow": 3
    }
   },
   {
@@ -560,7 +560,7 @@
    "activity": {
     "busy": 4,
     "memory": 5,
-    "flow": 1
+    "flow": 2
    }
   },
   {
@@ -576,7 +576,7 @@
    "plain_role": "Works out which parts of preparing a computer job can be shared by all jobs.",
    "activity": {
     "busy": 2,
-    "flow": 4
+    "flow": 2
    }
   },
   {
@@ -1036,8 +1036,8 @@
     {
      "label": "Plan the package, tested from a user's side",
      "state": "running",
-     "on_utc": "2026-12-28T18:00Z",
-     "note": "Note edits: programs and guide ready to be read. The whole package about 7 to 9 January. Estimates"
+     "on_utc": "2027-01-03T18:00Z",
+     "note": "The programs are ready. The guide still needs the real sizes and times of the packed files. Estimate"
     },
     {
      "label": "Copy the files to safe storage and verify the copies",
