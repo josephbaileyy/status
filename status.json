@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-28T00:14:25Z",
+ "heartbeat_utc": "2026-12-28T00:15:57Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -130,9 +130,9 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 2,
-    "memory": 10,
-    "flow": 3
+    "busy": 3,
+    "memory": 3,
+    "flow": 4
    }
   },
   {
@@ -312,8 +312,8 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 4,
-    "memory": 10,
+    "busy": 5,
+    "memory": 3,
     "flow": 3
    }
   },
@@ -573,7 +573,7 @@
    "plain_role": "Works out which parts of preparing a computer job can be shared by all jobs.",
    "activity": {
     "busy": 4,
-    "memory": 8,
+    "memory": 9,
     "flow": 3
    }
   },
