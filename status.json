@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-28T03:27:43Z",
+ "heartbeat_utc": "2026-12-28T03:29:32Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -214,7 +214,7 @@
    "plain": "Finish a data-package update",
    "activity": {
     "busy": 2,
-    "memory": 3,
+    "memory": 4,
     "flow": 1
    }
   },
@@ -576,7 +576,7 @@
    "plain_role": "Works out which parts of preparing a computer job can be shared by all jobs.",
    "activity": {
     "busy": 3,
-    "flow": 3
+    "flow": 4
    }
   },
   {
