@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-28T03:14:41Z",
+ "heartbeat_utc": "2026-12-28T03:19:52Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -116,7 +116,7 @@
    ],
    "activity": {
     "busy": 2,
-    "memory": 9,
+    "memory": 10,
     "flow": 2
    }
   },
@@ -246,13 +246,16 @@
    "doing": ""
   },
   {
-   "name": "rc12-rewrite",
+   "name": "model-choice",
    "role": "lane",
-   "host": "laptop",
-   "controlled_by": "results-director",
-   "state": "closed",
-   "area": "notation for the data release",
-   "doing": ""
+   "host": "omni-fleet",
+   "controlled_by": "ops-director",
+   "state": "running",
+   "area": "which agent settings suit which work",
+   "doing": "",
+   "plain": "Learn which setup suits which task",
+   "plain_name": "Model choice",
+   "plain_role": "Keeps a record of finished tasks and suggests which setup should do the next one."
   },
   {
    "name": "infra",
@@ -572,8 +575,8 @@
    "plain_name": "Shared tools",
    "plain_role": "Works out which parts of preparing a computer job can be shared by all jobs.",
    "activity": {
-    "busy": 2,
-    "flow": 1
+    "busy": 3,
+    "flow": 3
    }
   },
   {
