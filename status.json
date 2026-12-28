@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-28T05:15:49Z",
+ "heartbeat_utc": "2026-12-28T05:25:41Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -93,9 +93,9 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 2,
-    "memory": 9,
-    "flow": 3
+    "busy": 3,
+    "memory": 4,
+    "flow": 4
    }
   },
   {
@@ -117,7 +117,7 @@
    "activity": {
     "busy": 2,
     "memory": 8,
-    "flow": 2
+    "flow": 3
    }
   },
   {
@@ -132,7 +132,7 @@
    "activity": {
     "busy": 2,
     "memory": 8,
-    "flow": 2
+    "flow": 3
    }
   },
   {
@@ -175,8 +175,8 @@
    "plain": "Package a physics-model probe",
    "activity": {
     "busy": 5,
-    "memory": 5,
-    "flow": 3
+    "memory": 6,
+    "flow": 4
    }
   },
   {
@@ -198,9 +198,9 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 2,
-    "memory": 6,
-    "flow": 2
+    "busy": 3,
+    "memory": 8,
+    "flow": 3
    }
   },
   {
@@ -214,7 +214,7 @@
    "plain": "Finish a data-package update",
    "activity": {
     "busy": 1,
-    "memory": 6,
+    "memory": 7,
     "flow": 1
    }
   },
@@ -316,8 +316,8 @@
    "plain": "Build the estimator fix pieces",
    "activity": {
     "busy": 4,
-    "memory": 3,
-    "flow": 3
+    "memory": 9,
+    "flow": 4
    }
   },
   {
@@ -358,7 +358,7 @@
    "activity": {
     "busy": 3,
     "memory": 2,
-    "flow": 3
+    "flow": 4
    }
   },
   {
@@ -374,7 +374,7 @@
    "plain_role": "Goes through the note passage by passage with its author and suggests clearer wording.",
    "activity": {
     "busy": 1,
-    "flow": 2
+    "flow": 1
    }
   },
   {
@@ -406,7 +406,7 @@
    "activity": {
     "busy": 2,
     "memory": 3,
-    "flow": 1
+    "flow": 2
    }
   },
   {
@@ -434,9 +434,9 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 3,
-    "memory": 3,
-    "flow": 1
+    "busy": 4,
+    "memory": 5,
+    "flow": 2
    }
   },
   {
@@ -524,9 +524,9 @@
    "plain_name": "Bias tests",
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
-    "busy": 4,
-    "memory": 5,
-    "flow": 2
+    "busy": 5,
+    "memory": 9,
+    "flow": 3
    }
   },
   {
@@ -542,8 +542,8 @@
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
     "busy": 4,
-    "memory": 2,
-    "flow": 3
+    "memory": 5,
+    "flow": 4
    }
   },
   {
