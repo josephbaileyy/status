@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-28T03:52:20Z",
+ "heartbeat_utc": "2026-12-28T04:15:21Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -24,7 +24,7 @@
   {
    "label": "Version 2 product + tests on main",
    "original_utc": "2026-12-13",
-   "estimate_utc": "2026-12-28T02:00Z",
+   "estimate_utc": "2027-01-05T18:00Z",
    "estimate_note": "",
    "done_utc": "",
    "joseph": false,
@@ -94,7 +94,7 @@
    ],
    "activity": {
     "busy": 1,
-    "memory": 5,
+    "memory": 6,
     "flow": 1
    }
   },
@@ -117,7 +117,7 @@
    "activity": {
     "busy": 3,
     "memory": 5,
-    "flow": 3
+    "flow": 2
    }
   },
   {
@@ -215,7 +215,7 @@
    "activity": {
     "busy": 2,
     "memory": 5,
-    "flow": 1
+    "flow": 2
    }
   },
   {
@@ -278,7 +278,7 @@
    "activity": {
     "busy": 1,
     "memory": 4,
-    "flow": 2
+    "flow": 1
    }
   },
   {
@@ -374,7 +374,7 @@
    "plain_role": "Goes through the note passage by passage with its author and suggests clearer wording.",
    "activity": {
     "busy": 2,
-    "flow": 2
+    "flow": 3
    }
   },
   {
