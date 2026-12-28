@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-28T05:25:41Z",
+ "heartbeat_utc": "2026-12-28T05:27:30Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -160,7 +160,7 @@
    "plain": "Prepare supercomputer safety checks",
    "activity": {
     "busy": 1,
-    "memory": 3,
+    "memory": 4,
     "flow": 1
    }
   },
@@ -199,7 +199,7 @@
    "plain": "Plan the estimator fix work",
    "activity": {
     "busy": 3,
-    "memory": 8,
+    "memory": 9,
     "flow": 3
    }
   },
@@ -255,7 +255,12 @@
    "doing": "",
    "plain": "Learn which setup suits which task",
    "plain_name": "Model choice",
-   "plain_role": "Keeps a record of finished tasks and suggests which setup should do the next one."
+   "plain_role": "Keeps a record of finished tasks and suggests which setup should do the next one.",
+   "activity": {
+    "busy": 0,
+    "memory": 10,
+    "flow": 0
+   }
   },
   {
    "name": "infra",
@@ -315,7 +320,7 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 4,
+    "busy": 5,
     "memory": 9,
     "flow": 4
    }
@@ -526,7 +531,7 @@
    "activity": {
     "busy": 5,
     "memory": 9,
-    "flow": 3
+    "flow": 4
    }
   },
   {
