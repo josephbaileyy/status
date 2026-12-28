@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-28T03:43:34Z",
+ "heartbeat_utc": "2026-12-28T03:52:20Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -116,8 +116,8 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 4,
-    "flow": 2
+    "memory": 5,
+    "flow": 3
    }
   },
   {
@@ -131,8 +131,8 @@
    "plain": "Keep the analysis note up to date",
    "activity": {
     "busy": 2,
-    "memory": 4,
-    "flow": 1
+    "memory": 5,
+    "flow": 2
    }
   },
   {
