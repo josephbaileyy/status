@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-28T06:34:25Z",
+ "heartbeat_utc": "2026-12-28T06:50:33Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -131,7 +131,7 @@
    "plain": "Keep the analysis note up to date",
    "activity": {
     "busy": 1,
-    "memory": 8,
+    "memory": 9,
     "flow": 1
    }
   },
@@ -159,9 +159,9 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 6,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -198,9 +198,9 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 3,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -213,9 +213,9 @@
    "doing": "",
    "plain": "Finish a data-package update",
    "activity": {
-    "busy": 0,
-    "memory": 7,
-    "flow": 0
+    "busy": 1,
+    "memory": 2,
+    "flow": 1
    }
   },
   {
@@ -305,9 +305,9 @@
    "doing": "",
    "plain": "Test a new checking script",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 6,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -320,9 +320,9 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 7,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -361,9 +361,9 @@
    "doing": "",
    "plain": "Check the note's numbers and citations",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 4,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -379,7 +379,7 @@
    "plain_role": "Goes through the note passage by passage with its author and suggests clearer wording.",
    "activity": {
     "busy": 2,
-    "flow": 1
+    "flow": 2
    }
   },
   {
@@ -439,9 +439,9 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 4,
-    "flow": 1
+    "flow": 0
    }
   },
   {
