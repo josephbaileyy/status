@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-28T03:29:32Z",
+ "heartbeat_utc": "2026-12-28T03:43:34Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -130,8 +130,8 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 1,
-    "memory": 3,
+    "busy": 2,
+    "memory": 4,
     "flow": 1
    }
   },
@@ -214,7 +214,7 @@
    "plain": "Finish a data-package update",
    "activity": {
     "busy": 2,
-    "memory": 4,
+    "memory": 5,
     "flow": 1
    }
   },
@@ -278,7 +278,7 @@
    "activity": {
     "busy": 1,
     "memory": 4,
-    "flow": 1
+    "flow": 2
    }
   },
   {
@@ -373,8 +373,8 @@
    "plain_name": "Close reading",
    "plain_role": "Goes through the note passage by passage with its author and suggests clearer wording.",
    "activity": {
-    "busy": 1,
-    "flow": 1
+    "busy": 2,
+    "flow": 2
    }
   },
   {
@@ -575,7 +575,7 @@
    "plain_name": "Shared tools",
    "plain_role": "Works out which parts of preparing a computer job can be shared by all jobs.",
    "activity": {
-    "busy": 3,
+    "busy": 4,
     "flow": 4
    }
   },
