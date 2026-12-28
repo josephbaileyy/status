@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-28T04:15:21Z",
+ "heartbeat_utc": "2026-12-28T04:58:41Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -22,13 +22,22 @@
  ],
  "milestones": [
   {
-   "label": "Version 2 product + tests on main",
+   "label": "Version 2: finished numbers and note",
    "original_utc": "2026-12-13",
    "estimate_utc": "2027-01-05T18:00Z",
    "estimate_note": "",
    "done_utc": "",
    "joseph": false,
-   "plain": "Version 2 of the results"
+   "plain": "Version 2 numbers and text"
+  },
+  {
+   "label": "Version 2 released",
+   "original_utc": "2027-01-08T18:00Z",
+   "estimate_utc": "2027-01-08T18:00Z",
+   "estimate_note": "",
+   "done_utc": "",
+   "joseph": true,
+   "plain": "Release of version 2"
   },
   {
    "label": "Estimator fix study verdict",
@@ -38,15 +47,6 @@
    "done_utc": "2026-12-21T00:05Z",
    "joseph": false,
    "plain": "Verdict on the estimator fix"
-  },
-  {
-   "label": "Fix-study M1 hybrid wiring frozen",
-   "original_utc": "2026-12-24T18:00Z",
-   "estimate_utc": "2026-12-23T07:35Z",
-   "estimate_note": "",
-   "done_utc": "2026-12-23T07:35Z",
-   "joseph": false,
-   "plain": "Fix-study wiring, step 1 fixed"
   },
   {
    "label": "Estimator choice decided",
@@ -95,7 +95,7 @@
    "activity": {
     "busy": 1,
     "memory": 6,
-    "flow": 1
+    "flow": 2
    }
   },
   {
@@ -115,8 +115,8 @@
     "Write a plan for running the agents"
    ],
    "activity": {
-    "busy": 3,
-    "memory": 5,
+    "busy": 1,
+    "memory": 7,
     "flow": 2
    }
   },
@@ -130,8 +130,8 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 2,
-    "memory": 5,
+    "busy": 1,
+    "memory": 7,
     "flow": 2
    }
   },
@@ -169,14 +169,14 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "paused",
+   "state": "running",
    "area": "plans and their changes",
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 0,
-    "memory": 8,
-    "flow": 0
+    "busy": 3,
+    "memory": 3,
+    "flow": 1
    }
   },
   {
@@ -198,9 +198,9 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 0,
-    "memory": 6,
-    "flow": 0
+    "busy": 1,
+    "memory": 2,
+    "flow": 1
    }
   },
   {
@@ -213,9 +213,9 @@
    "doing": "",
    "plain": "Finish a data-package update",
    "activity": {
-    "busy": 2,
-    "memory": 5,
-    "flow": 2
+    "busy": 1,
+    "memory": 6,
+    "flow": 1
    }
   },
   {
@@ -276,9 +276,9 @@
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 4,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -295,14 +295,14 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "paused",
+   "state": "running",
    "area": "energy measurement inputs",
    "doing": "",
    "plain": "Test a new checking script",
    "activity": {
-    "busy": 0,
-    "memory": 6,
-    "flow": 0
+    "busy": 3,
+    "memory": 7,
+    "flow": 1
    }
   },
   {
@@ -310,14 +310,14 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "paused",
+   "state": "running",
    "area": "estimator fix code",
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 0,
-    "memory": 3,
-    "flow": 0
+    "busy": 2,
+    "memory": 6,
+    "flow": 1
    }
   },
   {
@@ -351,14 +351,14 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "note-director",
-   "state": "paused",
+   "state": "running",
    "area": "note edits",
    "doing": "",
    "plain": "Check the note's numbers and citations",
    "activity": {
-    "busy": 0,
-    "memory": 2,
-    "flow": 0
+    "busy": 3,
+    "memory": 7,
+    "flow": 2
    }
   },
   {
@@ -373,8 +373,8 @@
    "plain_name": "Close reading",
    "plain_role": "Goes through the note passage by passage with its author and suggests clearer wording.",
    "activity": {
-    "busy": 2,
-    "flow": 3
+    "busy": 1,
+    "flow": 2
    }
   },
   {
@@ -404,9 +404,9 @@
    "plain_name": "Test builder",
    "plain_role": "Writes the code for a test of the result's error bars.",
    "activity": {
-    "busy": 0,
-    "memory": 6,
-    "flow": 0
+    "busy": 1,
+    "memory": 2,
+    "flow": 1
    }
   },
   {
@@ -423,7 +423,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "ops-director",
-   "state": "paused",
+   "state": "running",
    "area": "machines and tool reviews",
    "doing": "",
    "plain": "Speed up the automatic checks",
@@ -434,9 +434,9 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 0,
-    "memory": 5,
-    "flow": 0
+    "busy": 3,
+    "memory": 10,
+    "flow": 1
    }
   },
   {
@@ -517,16 +517,16 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "paused",
+   "state": "running",
    "area": "plans for a later version",
    "doing": "",
    "plain": "Plan how to improve the next version",
    "plain_name": "Bias tests",
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
-    "busy": 0,
-    "memory": 9,
-    "flow": 0
+    "busy": 3,
+    "memory": 4,
+    "flow": 1
    }
   },
   {
@@ -534,16 +534,16 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "paused",
+   "state": "running",
    "area": "code reviews",
    "doing": "",
    "plain": "Check code before it is used",
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 0,
-    "memory": 10,
-    "flow": 0
+    "busy": 3,
+    "memory": 7,
+    "flow": 1
    }
   },
   {
@@ -551,16 +551,16 @@
    "role": "director",
    "host": "omni-fleet",
    "controlled_by": "-",
-   "state": "paused",
+   "state": "running",
    "area": "why results look the way they do",
    "doing": "",
    "plain": "Find out why results look as they do",
    "plain_name": "Science director",
    "plain_role": "Finds out if a difference comes from a model, the method, physics or the detector.",
    "activity": {
-    "busy": 0,
-    "memory": 8,
-    "flow": 0
+    "busy": 4,
+    "memory": 5,
+    "flow": 1
    }
   },
   {
@@ -575,7 +575,7 @@
    "plain_name": "Shared tools",
    "plain_role": "Works out which parts of preparing a computer job can be shared by all jobs.",
    "activity": {
-    "busy": 4,
+    "busy": 3,
     "flow": 4
    }
   },
@@ -584,16 +584,16 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "paused",
+   "state": "running",
    "area": "new ideas for the method",
    "doing": "",
    "plain": "Test three changes to the method",
    "plain_name": "Method tests",
    "plain_role": "Runs quick, cheap tests on simulated data to see which changes to the method are worth a full test.",
    "activity": {
-    "busy": 0,
+    "busy": 2,
     "memory": 7,
-    "flow": 0
+    "flow": 1
    }
   },
   {
