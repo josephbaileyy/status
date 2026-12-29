@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-29T04:41:54Z",
+ "heartbeat_utc": "2026-12-29T04:45:04Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -160,7 +160,7 @@
    "plain": "Prepare supercomputer safety checks",
    "activity": {
     "busy": 1,
-    "memory": 5,
+    "memory": 6,
     "flow": 1
    }
   },
@@ -361,8 +361,8 @@
    "doing": "",
    "plain": "Check the note's numbers and citations",
    "activity": {
-    "busy": 2,
-    "memory": 4,
+    "busy": 3,
+    "memory": 5,
     "flow": 2
    }
   },
@@ -1004,7 +1004,7 @@
    "name": "Unbinned release",
    "owner": "Director",
    "now": "Weights for each event, for every variation, so other physicists can choose their own bins. They are packed and were checked twice: in new bins, the package gives our uncertainties back to about 1 part in 100 million.",
-   "waits_on": "A look at the log of the upload rehearsal, then the real upload, then the instructions, tested like an outside user.",
+   "waits_on": "The real upload, then the instructions, tested like an outside user.",
    "original_utc": "",
    "end_utc": "",
    "why_moved": "",
@@ -1014,12 +1014,6 @@
      "state": "done",
      "on_utc": "2026-12-23T00:07Z",
      "note": "2,000 replicas, 30 for the running periods and 11 for the detector response"
-    },
-    {
-     "label": "Space needed to save weights in 2D as well",
-     "state": "done",
-     "on_utc": "2026-12-26T02:26Z",
-     "note": "About 300 GB for every run, and there is room for it"
     },
     {
      "label": "New run in 2D, every event's weight saved",
@@ -1049,7 +1043,13 @@
      "label": "Joseph rehearses the upload on a test site",
      "state": "done",
      "on_utc": "2026-12-29T04:41Z",
-     "note": "A short test with a small part of the files; nothing was published by it. The log is read next"
+     "note": "A short test with a small part of the files: all arrived whole, and nothing was published"
+    },
+    {
+     "label": "Joseph uploads the weights as private drafts",
+     "state": "next",
+     "on_utc": "2026-12-31T18:00Z",
+     "note": "Takes about 2 to 4 hours by itself; publishing them is a later decision. Estimate"
     },
     {
      "label": "Rule for the uncertainties in new bins",
