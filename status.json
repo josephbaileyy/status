@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-29T17:25:46Z",
+ "heartbeat_utc": "2026-12-29T18:03:25Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -115,8 +115,8 @@
     "Write a plan for running the agents"
    ],
    "activity": {
-    "busy": 2,
-    "memory": 6,
+    "busy": 3,
+    "memory": 7,
     "flow": 1
    }
   },
@@ -145,8 +145,8 @@
    "doing": "",
    "plain": "List what is ready to merge",
    "activity": {
-    "busy": 2,
-    "flow": 2
+    "busy": 0,
+    "flow": 0
    }
   },
   {
@@ -159,7 +159,7 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 3,
+    "busy": 1,
     "memory": 10,
     "flow": 1
    }
@@ -174,9 +174,9 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 0,
-    "memory": 5,
-    "flow": 0
+    "busy": 1,
+    "memory": 3,
+    "flow": 1
    }
   },
   {
@@ -281,9 +281,9 @@
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 2,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -305,9 +305,9 @@
    "doing": "",
    "plain": "Test a new checking script",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 4,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -320,8 +320,8 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 3,
-    "memory": 7,
+    "busy": 2,
+    "memory": 4,
     "flow": 2
    }
   },
@@ -330,16 +330,16 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "paused",
+   "state": "running",
    "area": "candidate estimators",
    "doing": "",
    "plain": "Prepare three new candidate methods",
    "plain_name": "Estimator builder",
    "plain_role": "Reviews and prepares three candidate methods for the next choice.",
    "activity": {
-    "busy": 0,
-    "memory": 3,
-    "flow": 0
+    "busy": 2,
+    "memory": 4,
+    "flow": 1
    }
   },
   {
@@ -356,14 +356,14 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "note-director",
-   "state": "paused",
+   "state": "running",
    "area": "note edits",
    "doing": "",
    "plain": "Check the note's numbers and citations",
    "activity": {
-    "busy": 0,
-    "memory": 7,
-    "flow": 0
+    "busy": 3,
+    "memory": 8,
+    "flow": 1
    }
   },
   {
@@ -428,7 +428,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "ops-director",
-   "state": "paused",
+   "state": "running",
    "area": "machines and tool reviews",
    "doing": "",
    "plain": "Speed up the automatic checks",
@@ -439,9 +439,9 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 0,
-    "memory": 3,
-    "flow": 0
+    "busy": 2,
+    "memory": 5,
+    "flow": 1
    }
   },
   {
@@ -541,9 +541,9 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 4,
-    "memory": 7,
-    "flow": 2
+    "busy": 2,
+    "memory": 3,
+    "flow": 1
    }
   },
   {
@@ -551,7 +551,7 @@
    "role": "director",
    "host": "omni-fleet",
    "controlled_by": "-",
-   "state": "running",
+   "state": "paused",
    "area": "why results look the way they do",
    "doing": "",
    "plain": "Find out why results look as they do",
@@ -584,7 +584,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "running",
+   "state": "paused",
    "area": "new ideas for the method",
    "doing": "",
    "plain": "Test three changes to the method",
