@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-29T07:05:20Z",
+ "heartbeat_utc": "2026-12-29T08:26:47Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -93,9 +93,9 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 3,
-    "memory": 9,
-    "flow": 3
+    "busy": 2,
+    "memory": 6,
+    "flow": 1
    }
   },
   {
@@ -115,8 +115,8 @@
     "Write a plan for running the agents"
    ],
    "activity": {
-    "busy": 2,
-    "memory": 8,
+    "busy": 1,
+    "memory": 10,
     "flow": 2
    }
   },
@@ -130,9 +130,9 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 2,
-    "memory": 5,
-    "flow": 1
+    "busy": 4,
+    "memory": 9,
+    "flow": 3
    }
   },
   {
@@ -140,7 +140,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "running",
+   "state": "paused",
    "area": "preparing merges and forms",
    "doing": "",
    "plain": "List what is ready to merge",
@@ -159,8 +159,8 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 1,
-    "memory": 8,
+    "busy": 2,
+    "memory": 5,
     "flow": 1
    }
   },
@@ -198,8 +198,8 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 1,
-    "memory": 9,
+    "busy": 2,
+    "memory": 3,
     "flow": 1
    }
   },
@@ -281,9 +281,9 @@
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
    "activity": {
-    "busy": 2,
-    "memory": 5,
-    "flow": 2
+    "busy": 1,
+    "memory": 6,
+    "flow": 1
    }
   },
   {
@@ -305,9 +305,9 @@
    "doing": "",
    "plain": "Test a new checking script",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 6,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -320,9 +320,9 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 4,
-    "memory": 7,
-    "flow": 4
+    "busy": 0,
+    "memory": 8,
+    "flow": 0
    }
   },
   {
@@ -361,9 +361,9 @@
    "doing": "",
    "plain": "Check the note's numbers and citations",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 8,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -378,8 +378,8 @@
    "plain_name": "Close reading",
    "plain_role": "Goes through the note passage by passage with its author and suggests clearer wording.",
    "activity": {
-    "busy": 1,
-    "flow": 1
+    "busy": 2,
+    "flow": 3
    }
   },
   {
@@ -439,8 +439,8 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 2,
-    "memory": 5,
+    "busy": 1,
+    "memory": 3,
     "flow": 1
    }
   },
@@ -500,7 +500,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "ops-director",
-   "state": "running",
+   "state": "paused",
    "area": "tools for outside helpers",
    "doing": "",
    "plain": "Connect helpers to the team",
@@ -524,9 +524,9 @@
    "plain_name": "Bias tests",
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
-    "busy": 3,
-    "memory": 8,
-    "flow": 3
+    "busy": 1,
+    "memory": 2,
+    "flow": 1
    }
   },
   {
@@ -541,9 +541,9 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 4,
+    "busy": 0,
     "memory": 7,
-    "flow": 3
+    "flow": 0
    }
   },
   {
@@ -551,7 +551,7 @@
    "role": "director",
    "host": "omni-fleet",
    "controlled_by": "-",
-   "state": "paused",
+   "state": "running",
    "area": "why results look the way they do",
    "doing": "",
    "plain": "Find out why results look as they do",
@@ -990,6 +990,12 @@
      "state": "next",
      "on_utc": "",
      "note": ""
+    },
+    {
+     "label": "Pion yes or no: plan and price",
+     "state": "next",
+     "on_utc": "2027-01-15T18:00Z",
+     "note": "Whether an event has a pion, as one more thing to measure. After version 2. Estimate"
     }
    ],
    "agents": [
@@ -1212,16 +1218,16 @@
      "note": "Installed four days early. Another agent checked it first"
     },
     {
+     "label": "First assistant runs several jobs at once",
+     "state": "done",
+     "on_utc": "2026-12-29T07:38Z",
+     "note": "Three real jobs ran side by side: two readings and one program"
+    },
+    {
      "label": "A helper for the director starts merging approved work",
      "state": "next",
      "on_utc": "2027-01-04T18:00Z",
      "note": "The director decides then whether it may. So far it prepares work and doesn't merge"
-    },
-    {
-     "label": "First assistant runs several jobs at once",
-     "state": "next",
-     "on_utc": "2026-12-29T18:00Z",
-     "note": "Its agents can work side by side since 26 December. The test with two real jobs waits for its new week, 29 December"
     }
    ]
   },
