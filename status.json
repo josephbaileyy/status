@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-29T07:03:13Z",
+ "heartbeat_utc": "2026-12-29T07:05:20Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -174,7 +174,7 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 6,
     "flow": 1
    }
@@ -321,7 +321,7 @@
    "plain": "Build the estimator fix pieces",
    "activity": {
     "busy": 4,
-    "memory": 6,
+    "memory": 7,
     "flow": 4
    }
   },
@@ -1384,9 +1384,9 @@
    ]
   },
   {
-   "name": "More runs before 19 January",
+   "name": "More runs with the hours we have",
    "owner": "Uncertainty runs",
-   "now": "We're collecting further runs that would answer an open question and could start before 19 January. Version 2 comes first.",
+   "now": "We're collecting further runs that would answer an open question. This year's computing hours very probably last until early February, not 19 January. Version 2 comes first.",
    "waits_on": "Ideas from five agents, then a ranked list.",
    "original_utc": "",
    "end_utc": "2027-01-19",
