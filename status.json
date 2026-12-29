@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-29T16:37:23Z",
+ "heartbeat_utc": "2026-12-29T16:54:04Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -94,7 +94,7 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 7,
+    "memory": 8,
     "flow": 1
    }
   },
@@ -146,7 +146,7 @@
    "plain": "List what is ready to merge",
    "activity": {
     "busy": 2,
-    "flow": 1
+    "flow": 2
    }
   },
   {
@@ -159,9 +159,9 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 0,
-    "memory": 9,
-    "flow": 0
+    "busy": 3,
+    "memory": 10,
+    "flow": 1
    }
   },
   {
@@ -320,9 +320,9 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 0,
-    "memory": 3,
-    "flow": 0
+    "busy": 2,
+    "memory": 5,
+    "flow": 2
    }
   },
   {
@@ -542,8 +542,8 @@
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
     "busy": 3,
-    "memory": 10,
-    "flow": 1
+    "memory": 3,
+    "flow": 2
    }
   },
   {
