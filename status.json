@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-29T05:26:33Z",
+ "heartbeat_utc": "2026-12-29T05:50:28Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -117,7 +117,7 @@
    "activity": {
     "busy": 2,
     "memory": 5,
-    "flow": 2
+    "flow": 1
    }
   },
   {
@@ -198,8 +198,8 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 1,
-    "memory": 5,
+    "busy": 2,
+    "memory": 6,
     "flow": 1
    }
   },
@@ -281,7 +281,7 @@
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 2,
     "flow": 1
    }
@@ -320,8 +320,8 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 0,
-    "memory": 9,
+    "busy": 2,
+    "memory": 3,
     "flow": 1
    }
   },
@@ -361,7 +361,7 @@
    "doing": "",
    "plain": "Check the note's numbers and citations",
    "activity": {
-    "busy": 1,
+    "busy": 2,
     "memory": 5,
     "flow": 1
    }
@@ -1065,9 +1065,9 @@
     },
     {
      "label": "Joseph uploads the weights as private drafts",
-     "state": "next",
-     "on_utc": "2026-12-31T18:00Z",
-     "note": "Runs by itself for one to several hours; publishing them is a later decision. Estimate"
+     "state": "running",
+     "on_utc": "2027-01-01T18:00Z",
+     "note": "Running since 28 December, more slowly than the rehearsal: about two and a half days. Publishing is a later decision"
     },
     {
      "label": "Pack and check the files, with instructions",
