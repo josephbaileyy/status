@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-29T08:36:20Z",
+ "heartbeat_utc": "2026-12-29T08:44:40Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -94,8 +94,8 @@
    ],
    "activity": {
     "busy": 3,
-    "memory": 10,
-    "flow": 3
+    "memory": 5,
+    "flow": 4
    }
   },
   {
@@ -116,7 +116,7 @@
    ],
    "activity": {
     "busy": 2,
-    "memory": 4,
+    "memory": 5,
     "flow": 2
    }
   },
@@ -160,8 +160,8 @@
    "plain": "Prepare supercomputer safety checks",
    "activity": {
     "busy": 3,
-    "memory": 7,
-    "flow": 2
+    "memory": 9,
+    "flow": 3
    }
   },
   {
@@ -175,7 +175,7 @@
    "plain": "Package a physics-model probe",
    "activity": {
     "busy": 0,
-    "memory": 6,
+    "memory": 7,
     "flow": 1
    }
   },
@@ -440,7 +440,7 @@
    ],
    "activity": {
     "busy": 2,
-    "memory": 3,
+    "memory": 4,
     "flow": 1
    }
   },
@@ -524,8 +524,8 @@
    "plain_name": "Bias tests",
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
-    "busy": 2,
-    "memory": 5,
+    "busy": 3,
+    "memory": 9,
     "flow": 2
    }
   },
@@ -584,16 +584,16 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "paused",
+   "state": "running",
    "area": "new ideas for the method",
    "doing": "",
    "plain": "Test three changes to the method",
    "plain_name": "Method tests",
    "plain_role": "Runs quick, cheap tests on simulated data to see which changes to the method are worth a full test.",
    "activity": {
-    "busy": 0,
+    "busy": 2,
     "memory": 5,
-    "flow": 0
+    "flow": 1
    }
   },
   {
