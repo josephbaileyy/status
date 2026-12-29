@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-28T23:25:35Z",
+ "heartbeat_utc": "2026-12-29T01:51:23Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -93,8 +93,8 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 1,
-    "memory": 5,
+    "busy": 2,
+    "memory": 4,
     "flow": 1
    }
   },
@@ -116,8 +116,8 @@
    ],
    "activity": {
     "busy": 1,
-    "memory": 5,
-    "flow": 1
+    "memory": 6,
+    "flow": 2
    }
   },
   {
@@ -125,7 +125,7 @@
    "role": "director",
    "host": "omni-fleet",
    "controlled_by": "-",
-   "state": "running",
+   "state": "paused",
    "area": "note and paper",
    "doing": "",
    "plain": "Keep the analysis note up to date",
@@ -140,13 +140,13 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "paused",
+   "state": "running",
    "area": "preparing merges and forms",
    "doing": "",
    "plain": "List what is ready to merge",
    "activity": {
-    "busy": 0,
-    "flow": 0
+    "busy": 2,
+    "flow": 1
    }
   },
   {
@@ -160,7 +160,7 @@
    "plain": "Prepare supercomputer safety checks",
    "activity": {
     "busy": 1,
-    "memory": 8,
+    "memory": 5,
     "flow": 1
    }
   },
@@ -193,14 +193,14 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "paused",
+   "state": "running",
    "area": "estimator fixes",
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 0,
-    "memory": 7,
-    "flow": 0
+    "busy": 2,
+    "memory": 4,
+    "flow": 1
    }
   },
   {
@@ -282,7 +282,7 @@
    "plain": "Relay Joseph's questions and answers",
    "activity": {
     "busy": 2,
-    "memory": 5,
+    "memory": 6,
     "flow": 1
    }
   },
@@ -320,9 +320,9 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 3,
-    "memory": 9,
-    "flow": 3
+    "busy": 2,
+    "memory": 4,
+    "flow": 1
    }
   },
   {
@@ -356,14 +356,14 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "note-director",
-   "state": "paused",
+   "state": "running",
    "area": "note edits",
    "doing": "",
    "plain": "Check the note's numbers and citations",
    "activity": {
-    "busy": 0,
-    "memory": 7,
-    "flow": 0
+    "busy": 3,
+    "memory": 10,
+    "flow": 1
    }
   },
   {
@@ -378,8 +378,8 @@
    "plain_name": "Close reading",
    "plain_role": "Goes through the note passage by passage with its author and suggests clearer wording.",
    "activity": {
-    "busy": 2,
-    "flow": 1
+    "busy": 0,
+    "flow": 0
    }
   },
   {
@@ -409,9 +409,9 @@
    "plain_name": "Test builder",
    "plain_role": "Writes the code for a test of the result's error bars.",
    "activity": {
-    "busy": 0,
-    "memory": 7,
-    "flow": 0
+    "busy": 1,
+    "memory": 2,
+    "flow": 1
    }
   },
   {
@@ -439,9 +439,9 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 0,
-    "memory": 7,
-    "flow": 0
+    "busy": 2,
+    "memory": 5,
+    "flow": 1
    }
   },
   {
@@ -493,19 +493,14 @@
    "doing": "",
    "plain": "Redesign this status page",
    "plain_name": "Status page",
-   "plain_role": "Designs the page you are looking at.",
-   "activity": {
-    "busy": 0,
-    "memory": 9,
-    "flow": 0
-   }
+   "plain_role": "Designs the page you are looking at."
   },
   {
    "name": "agent-access",
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "ops-director",
-   "state": "running",
+   "state": "paused",
    "area": "tools for outside helpers",
    "doing": "",
    "plain": "Connect helpers to the team",
@@ -522,7 +517,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "running",
+   "state": "paused",
    "area": "plans for a later version",
    "doing": "",
    "plain": "Plan how to improve the next version",
@@ -546,9 +541,9 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 0,
-    "memory": 4,
-    "flow": 0
+    "busy": 2,
+    "memory": 6,
+    "flow": 1
    }
   },
   {
@@ -556,7 +551,7 @@
    "role": "director",
    "host": "omni-fleet",
    "controlled_by": "-",
-   "state": "paused",
+   "state": "running",
    "area": "why results look the way they do",
    "doing": "",
    "plain": "Find out why results look as they do",
@@ -573,15 +568,15 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "paused",
+   "state": "running",
    "area": "shared code",
    "doing": "",
    "plain": "Find out which code all jobs can share",
    "plain_name": "Shared tools",
    "plain_role": "Works out which parts of preparing a computer job can be shared by all jobs.",
    "activity": {
-    "busy": 0,
-    "flow": 0
+    "busy": 2,
+    "flow": 2
    }
   },
   {
@@ -597,7 +592,7 @@
    "plain_role": "Runs quick, cheap tests on simulated data to see which changes to the method are worth a full test.",
    "activity": {
     "busy": 0,
-    "memory": 2,
+    "memory": 5,
     "flow": 0
    }
   },
@@ -1008,8 +1003,8 @@
   {
    "name": "Unbinned release",
    "owner": "Director",
-   "now": "Weights for each event, for every variation, so other physicists can choose their own bins. All sets of repeat runs so far are made and checked.",
-   "waits_on": "Safe copies of the files, and the new runs for version 2. The method stays as it is.",
+   "now": "Weights for each event, for every variation, so other physicists can choose their own bins. They are packed and were checked twice: in new bins, the package gives our uncertainties back to about 1 part in 100 million.",
+   "waits_on": "A rehearsal of the upload, then the instructions, tested like an outside user.",
    "original_utc": "",
    "end_utc": "",
    "why_moved": "",
@@ -1064,15 +1059,15 @@
     },
     {
      "label": "Check every set",
-     "state": "next",
-     "on_utc": "",
-     "note": "Each set passed its own check; a last check comes before packing. Missed events get their own weights first"
+     "state": "done",
+     "on_utc": "2026-12-29T01:50Z",
+     "note": "Repacked and recalculated independently; rounding explains the small differences"
     },
     {
      "label": "Joseph chooses the way to release it",
-     "state": "next",
-     "on_utc": "",
-     "note": "Can be decided at any time before packing"
+     "state": "done",
+     "on_utc": "2026-12-27",
+     "note": "As private drafts first; publishing stays a separate step"
     },
     {
      "label": "Pack and check the files, with instructions",
