@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-29T14:25:46Z",
+ "heartbeat_utc": "2026-12-29T16:35:15Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -93,7 +93,7 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 1,
+    "busy": 3,
     "memory": 7,
     "flow": 1
    }
@@ -115,8 +115,8 @@
     "Write a plan for running the agents"
    ],
    "activity": {
-    "busy": 0,
-    "memory": 4,
+    "busy": 2,
+    "memory": 5,
     "flow": 1
    }
   },
@@ -130,9 +130,9 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 3,
+    "busy": 0,
     "memory": 8,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -145,8 +145,8 @@
    "doing": "",
    "plain": "List what is ready to merge",
    "activity": {
-    "busy": 0,
-    "flow": 0
+    "busy": 1,
+    "flow": 1
    }
   },
   {
@@ -159,9 +159,9 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 9,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -174,9 +174,9 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 3,
-    "memory": 8,
-    "flow": 2
+    "busy": 2,
+    "memory": 5,
+    "flow": 1
    }
   },
   {
@@ -305,7 +305,7 @@
    "doing": "",
    "plain": "Test a new checking script",
    "activity": {
-    "busy": 0,
+    "busy": 2,
     "memory": 4,
     "flow": 1
    }
@@ -320,9 +320,9 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 3,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -378,8 +378,8 @@
    "plain_name": "Close reading",
    "plain_role": "Goes through the note passage by passage with its author and suggests clearer wording.",
    "activity": {
-    "busy": 2,
-    "flow": 1
+    "busy": 0,
+    "flow": 0
    }
   },
   {
@@ -439,9 +439,9 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 3,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -524,9 +524,9 @@
    "plain_name": "Bias tests",
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
-    "busy": 0,
+    "busy": 1,
     "memory": 3,
-    "flow": 0
+    "flow": 1
    }
   },
   {
@@ -541,9 +541,9 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 0,
-    "memory": 4,
-    "flow": 0
+    "busy": 3,
+    "memory": 10,
+    "flow": 1
    }
   },
   {
@@ -558,9 +558,9 @@
    "plain_name": "Science director",
    "plain_role": "Finds out if a difference comes from a model, the method, physics or the detector.",
    "activity": {
-    "busy": 3,
+    "busy": 0,
     "memory": 7,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -591,9 +591,9 @@
    "plain_name": "Method tests",
    "plain_role": "Runs quick, cheap tests on simulated data to see which changes to the method are worth a full test.",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 6,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -733,8 +733,8 @@
   {
    "name": "Estimator choice",
    "owner": "Director; the choice is Joseph's",
-   "now": "Fixes two to four didn't pass. The first fix's full test is finished; its answer is expected about 29 Dec. The search is wider since 25 Dec: four quick tests, three larger ones, and a list of ideas for a second round.",
-   "waits_on": "The answer for the first fix, about 29 Dec.",
+   "now": "All four fixes have been tested and the answers read. The search has been wider since 25 Dec: quick tests, larger ones, and a second round of ideas with rules fixed before any result.",
+   "waits_on": "The quick tests, about 3 January.",
    "original_utc": "2026-12-11",
    "end_utc": "2027-01-07T18:00Z",
    "why_moved": "No candidate had been tested by the first date. If the first fix passes, the choice could come in late December; that estimate was made before the test failed.",
@@ -849,16 +849,16 @@
      "note": ""
     },
     {
-     "label": "Have three fresh readers look at every figure",
-     "state": "next",
-     "on_utc": "2027-01-02T18:00Z",
-     "note": "To make the figures clearer, before Joseph chooses around 4 January. Estimate"
-    },
-    {
      "label": "Choose the best ideas for clearer figures",
      "state": "next",
      "on_utc": "2026-12-31T18:00Z",
      "note": "Estimate"
+    },
+    {
+     "label": "Have three fresh readers look at every figure",
+     "state": "next",
+     "on_utc": "2027-01-02T18:00Z",
+     "note": "To make the figures clearer, before Joseph chooses around 4 January. Estimate"
     },
     {
      "label": "Joseph picks figures, old and new side by side",
@@ -922,16 +922,16 @@
      "note": "All 2,000 are there and passed the check as one set"
     },
     {
-     "label": "Check the installed software",
-     "state": "next",
-     "on_utc": "2026-12-31T18:00Z",
-     "note": "Provisional: waits for version 2, a safety check and an approval"
-    },
-    {
      "label": "Repeat the earlier test run",
      "state": "next",
      "on_utc": "2026-12-31T02:00Z",
      "note": "Provisional: starts after version 2. Two runs and a check follow"
+    },
+    {
+     "label": "Check the installed software",
+     "state": "next",
+     "on_utc": "2026-12-31T18:00Z",
+     "note": "Provisional: waits for version 2, a safety check and an approval"
     }
    ],
    "agents": [
@@ -943,8 +943,8 @@
   {
    "name": "Proton multiplicity",
    "owner": "Design agent",
-   "now": "The first small run is done, but its test couldn't tell us whether the data count protons well enough. A better test comes next. Joseph counts it as more detector information, so it's part of the estimator work.",
-   "waits_on": "The better test, about 8 January.",
+   "now": "The first small run couldn't tell us whether the data count protons well enough. A better test is planned, together with one for pions. Joseph counts both as more detector information, so they're part of the estimator work.",
+   "waits_on": "The rules for the small test, about 19 January.",
    "original_utc": "",
    "end_utc": "",
    "why_moved": "",
@@ -969,15 +969,27 @@
     },
     {
      "label": "Check that the proton data are usable",
-     "state": "running",
-     "on_utc": "2027-01-08T18:00Z",
-     "note": "The first small run is done, but its test couldn't answer the question. A better test comes next"
+     "state": "done",
+     "on_utc": "2026-12-29T14:04Z",
+     "note": "The small run couldn't answer it. What a better test has to measure is written down"
     },
     {
-     "label": "First test",
+     "label": "Pion yes or no: plan and price",
+     "state": "done",
+     "on_utc": "2026-12-29T14:04Z",
+     "note": "Written and accepted two weeks early"
+    },
+    {
+     "label": "Rules for the small test",
      "state": "next",
-     "on_utc": "2027-01-09T18:00Z",
-     "note": "If the check passes. Price and date come with its answer on 8 Jan"
+     "on_utc": "2027-01-19T18:00Z",
+     "note": "A first draft exists. A reviewer reads it, then it is fixed before the run. Estimate"
+    },
+    {
+     "label": "Small test of protons and pions together",
+     "state": "next",
+     "on_utc": "2027-01-26T18:00Z",
+     "note": "Simulation only, one run with a separate answer for each. Estimate"
     },
     {
      "label": "Full run, if the first test passes",
@@ -990,12 +1002,6 @@
      "state": "next",
      "on_utc": "",
      "note": ""
-    },
-    {
-     "label": "Pion yes or no: plan and price",
-     "state": "next",
-     "on_utc": "2027-01-15T18:00Z",
-     "note": "Whether an event has a pion, as one more thing to measure. After version 2. Estimate"
     }
    ],
    "agents": [
@@ -1052,6 +1058,12 @@
      "note": "As private drafts first; publishing stays a separate step"
     },
     {
+     "label": "Joseph uploads the weights as private drafts",
+     "state": "running",
+     "on_utc": "2027-01-01T18:00Z",
+     "note": "Running since 28 December, more slowly than the rehearsal: about two and a half days. Publishing is a later decision"
+    },
+    {
      "label": "New run in 2D, every event's weight saved",
      "state": "next",
      "on_utc": "2027-01-02T18:00Z",
@@ -1064,22 +1076,16 @@
      "note": "The programs are ready. The guide still needs the real sizes and times from the packing at the computing center. Estimate"
     },
     {
-     "label": "Copy the files to safe storage and verify the copies",
-     "state": "next",
-     "on_utc": "2027-01-15T18:00Z",
-     "note": "Now only the fallback: list and tests by 15 January, no date yet for the copy itself. 2,299 files, 302 GB"
-    },
-    {
-     "label": "Joseph uploads the weights as private drafts",
-     "state": "running",
-     "on_utc": "2027-01-01T18:00Z",
-     "note": "Running since 28 December, more slowly than the rehearsal: about two and a half days. Publishing is a later decision"
-    },
-    {
      "label": "Pack and check the files, with instructions",
      "state": "next",
      "on_utc": "2027-01-04T18:00Z",
      "note": "Packed about 2 January, then tested like an outside user. The upload comes after it. Estimate"
+    },
+    {
+     "label": "Copy the files to safe storage and verify the copies",
+     "state": "next",
+     "on_utc": "2027-01-15T18:00Z",
+     "note": "Now only the fallback: list and tests by 15 January, no date yet for the copy itself. 2,299 files, 302 GB"
     },
     {
      "label": "Joseph approves and publishes the release",
@@ -1105,6 +1111,12 @@
      "note": ""
     },
     {
+     "label": "Test the data package on two processors",
+     "state": "next",
+     "on_utc": "2026-12-31T18:00Z",
+     "note": "On a made-up package: once here, bit by bit; once on another processor, within a tolerance fixed beforehand. Estimate"
+    },
+    {
      "label": "Joseph chooses",
      "state": "next",
      "on_utc": "2027-01-02",
@@ -1127,12 +1139,6 @@
      "state": "next",
      "on_utc": "2027-01-08",
      "note": ""
-    },
-    {
-     "label": "Test the data package on two processors",
-     "state": "next",
-     "on_utc": "2026-12-31T18:00Z",
-     "note": "On a made-up package: once here, bit by bit; once on another processor, within a tolerance fixed beforehand. Estimate"
     },
     {
      "label": "Keep a reference set for the next machine",
@@ -1293,6 +1299,18 @@
      "note": "One page for people, one for agents, written together. And a clean branch for readers, filled only by a script. Not public yet. Estimate"
     },
     {
+     "label": "One-page plan for the unfolding programs",
+     "state": "next",
+     "on_utc": "2026-12-30T18:00Z",
+     "note": "To a second agent by 28 December, to the director by the 30th. Separate parts for loading, background, training and so on. Joseph sees it"
+    },
+    {
+     "label": "Try: what breaks without the 3D program?",
+     "state": "next",
+     "on_utc": "2026-12-31T18:00Z",
+     "note": "On a copy, so nothing changes for the others"
+    },
+    {
      "label": "Check it, and try it with a newcomer",
      "state": "next",
      "on_utc": "2027-01-02T18:00Z",
@@ -1305,40 +1323,28 @@
      "note": "And decides whether the clean branch goes public with version 2. Estimate"
     },
     {
-     "label": "Put the new front pages online",
-     "state": "next",
-     "on_utc": "2027-01-05T18:00Z",
-     "note": "The link to the data and a figure follow with the release. Estimate"
-    },
-    {
-     "label": "Publish the clean branch",
-     "state": "next",
-     "on_utc": "2027-01-08T18:00Z",
-     "note": "With version 2, and only if Joseph says yes. The release doesn't wait for it. Estimate"
-    },
-    {
-     "label": "Try: what breaks without the 3D program?",
-     "state": "next",
-     "on_utc": "2026-12-31T18:00Z",
-     "note": "On a copy, so nothing changes for the others"
-    },
-    {
-     "label": "One-page plan for the unfolding programs",
-     "state": "next",
-     "on_utc": "2026-12-30T18:00Z",
-     "note": "To a second agent by 28 December, to the director by the 30th. Separate parts for loading, background, training and so on. Joseph sees it"
-    },
-    {
      "label": "List of all unfolding programs",
      "state": "running",
      "on_utc": "2027-01-03T18:00Z",
      "note": "Used by version 2, needed for older results, or unused. Started on 25 December"
     },
     {
+     "label": "Put the new front pages online",
+     "state": "next",
+     "on_utc": "2027-01-05T18:00Z",
+     "note": "The link to the data and a figure follow with the release. Estimate"
+    },
+    {
      "label": "First use, on the proton work",
      "state": "next",
      "on_utc": "2027-01-05T18:00Z",
      "note": "If it isn't ready, that job copies an older launcher. Afterwards: decide whether to extend it"
+    },
+    {
+     "label": "Publish the clean branch",
+     "state": "next",
+     "on_utc": "2027-01-08T18:00Z",
+     "note": "With version 2, and only if Joseph says yes. The release doesn't wait for it. Estimate"
     },
     {
      "label": "Move to one folder, unused programs taken away",
@@ -1392,17 +1398,17 @@
   {
    "name": "More runs with the hours we have",
    "owner": "Uncertainty runs",
-   "now": "We're collecting further runs that would answer an open question. This year's computing hours very probably last until early February, not 19 January. Version 2 comes first.",
-   "waits_on": "Ideas from five agents, then a ranked list.",
+   "now": "The list of further runs is ranked. Enough computing time is left for all of them; the work of preparing and checking each run sets the pace. Version 2 comes first.",
+   "waits_on": "Each run on its own preparation. The computing center is down from 11 to 16 January.",
    "original_utc": "",
    "end_utc": "2027-01-19",
    "why_moved": "",
    "steps": [
     {
      "label": "Rank the runs we could still do",
-     "state": "next",
-     "on_utc": "2026-12-29T18:00Z",
-     "note": "For each: the question, the computing time, and what is in the way. The chosen runs then get their own steps here"
+     "state": "done",
+     "on_utc": "2026-12-29T16:33Z",
+     "note": "Ranked by the question each run answers. The list stays open"
     }
    ]
   }
