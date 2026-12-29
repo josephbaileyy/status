@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-29T22:34:29Z",
+ "heartbeat_utc": "2026-12-29T23:25:38Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -125,7 +125,7 @@
    "role": "director",
    "host": "omni-fleet",
    "controlled_by": "-",
-   "state": "running",
+   "state": "paused",
    "area": "note and paper",
    "doing": "",
    "plain": "Keep the analysis note up to date",
@@ -159,9 +159,9 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 8,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -198,7 +198,7 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 3,
+    "busy": 0,
     "memory": 9,
     "flow": 1
    }
@@ -281,7 +281,7 @@
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 4,
     "flow": 1
    }
@@ -361,9 +361,9 @@
    "doing": "",
    "plain": "Check the note's numbers and citations",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 4,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -371,7 +371,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "note-director",
-   "state": "running",
+   "state": "paused",
    "area": "wording of the note",
    "doing": "",
    "plain": "Make the note easier to read",
@@ -439,9 +439,9 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 4,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -488,7 +488,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "ops-director",
-   "state": "running",
+   "state": "paused",
    "area": "this status page",
    "doing": "",
    "plain": "Redesign this status page",
@@ -505,7 +505,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "ops-director",
-   "state": "running",
+   "state": "paused",
    "area": "tools for outside helpers",
    "doing": "",
    "plain": "Connect helpers to the team",
@@ -522,7 +522,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "running",
+   "state": "paused",
    "area": "plans for a later version",
    "doing": "",
    "plain": "Plan how to improve the next version",
@@ -546,9 +546,9 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 0,
-    "memory": 8,
-    "flow": 0
+    "busy": 4,
+    "memory": 9,
+    "flow": 3
    }
   },
   {
@@ -596,9 +596,9 @@
    "plain_name": "Method tests",
    "plain_role": "Runs quick, cheap tests on simulated data to see which changes to the method are worth a full test.",
    "activity": {
-    "busy": 4,
-    "memory": 9,
-    "flow": 3
+    "busy": 3,
+    "memory": 6,
+    "flow": 2
    }
   },
   {
