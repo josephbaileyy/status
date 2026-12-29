@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-29T20:56:56Z",
+ "heartbeat_utc": "2026-12-29T22:34:29Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -94,7 +94,7 @@
    ],
    "activity": {
     "busy": 1,
-    "memory": 4,
+    "memory": 7,
     "flow": 1
    }
   },
@@ -115,9 +115,9 @@
     "Write a plan for running the agents"
    ],
    "activity": {
-    "busy": 3,
-    "memory": 6,
-    "flow": 4
+    "busy": 1,
+    "memory": 7,
+    "flow": 1
    }
   },
   {
@@ -130,9 +130,9 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 3,
+    "busy": 0,
     "memory": 9,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -159,9 +159,9 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 2,
-    "memory": 6,
-    "flow": 2
+    "busy": 1,
+    "memory": 8,
+    "flow": 1
    }
   },
   {
@@ -174,9 +174,9 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 2,
-    "memory": 4,
-    "flow": 1
+    "busy": 0,
+    "memory": 9,
+    "flow": 0
    }
   },
   {
@@ -199,7 +199,7 @@
    "plain": "Plan the estimator fix work",
    "activity": {
     "busy": 3,
-    "memory": 8,
+    "memory": 9,
     "flow": 1
    }
   },
@@ -281,7 +281,7 @@
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
    "activity": {
-    "busy": 1,
+    "busy": 2,
     "memory": 4,
     "flow": 1
    }
@@ -305,9 +305,9 @@
    "doing": "",
    "plain": "Test a new checking script",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 5,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -320,9 +320,9 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 3,
-    "memory": 5,
-    "flow": 2
+    "busy": 0,
+    "memory": 9,
+    "flow": 0
    }
   },
   {
@@ -330,7 +330,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "running",
+   "state": "paused",
    "area": "candidate estimators",
    "doing": "",
    "plain": "Prepare three new candidate methods",
@@ -362,7 +362,7 @@
    "plain": "Check the note's numbers and citations",
    "activity": {
     "busy": 2,
-    "memory": 9,
+    "memory": 4,
     "flow": 1
    }
   },
@@ -379,7 +379,7 @@
    "plain_role": "Goes through the note passage by passage with its author and suggests clearer wording.",
    "activity": {
     "busy": 0,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -440,7 +440,7 @@
    ],
    "activity": {
     "busy": 2,
-    "memory": 3,
+    "memory": 4,
     "flow": 1
    }
   },
@@ -512,9 +512,9 @@
    "plain_name": "Agent access",
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 5,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -529,9 +529,9 @@
    "plain_name": "Bias tests",
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 10,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -546,9 +546,9 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 3,
-    "memory": 2,
-    "flow": 2
+    "busy": 0,
+    "memory": 8,
+    "flow": 0
    }
   },
   {
@@ -563,9 +563,9 @@
    "plain_name": "Science director",
    "plain_role": "Finds out if a difference comes from a model, the method, physics or the detector.",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 8,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -596,8 +596,8 @@
    "plain_name": "Method tests",
    "plain_role": "Runs quick, cheap tests on simulated data to see which changes to the method are worth a full test.",
    "activity": {
-    "busy": 3,
-    "memory": 7,
+    "busy": 4,
+    "memory": 9,
     "flow": 3
    }
   },
@@ -1021,7 +1021,7 @@
    "name": "Unbinned release",
    "owner": "Director",
    "now": "Weights for each event, for every variation, so other physicists can choose their own bins. They are packed and were checked twice: in new bins, the package gives our uncertainties back to about 1 part in 100 million.",
-   "waits_on": "The real upload, then the instructions, tested like an outside user.",
+   "waits_on": "The instructions, tested like an outside user, and one short second upload.",
    "original_utc": "",
    "end_utc": "",
    "why_moved": "",
@@ -1057,16 +1057,10 @@
      "note": "Repacked and recalculated independently; rounding explains the small differences"
     },
     {
-     "label": "Joseph chooses the way to release it",
-     "state": "done",
-     "on_utc": "2026-12-27",
-     "note": "As private drafts first; publishing stays a separate step"
-    },
-    {
      "label": "Joseph uploads the weights as private drafts",
-     "state": "running",
-     "on_utc": "2027-01-01T18:00Z",
-     "note": "Running since 28 December, more slowly than the rehearsal: about two and a half days. Publishing is a later decision"
+     "state": "done",
+     "on_utc": "2026-12-29T22:33Z",
+     "note": "201.5 GB in four private drafts, almost three days early. Nothing is published; that stays a later decision"
     },
     {
      "label": "New run in 2D, every event's weight saved",
@@ -1084,7 +1078,13 @@
      "label": "Pack and check the files, with instructions",
      "state": "next",
      "on_utc": "2027-01-04T18:00Z",
-     "note": "Packed about 2 January, then tested like an outside user. The upload comes after it. Estimate"
+     "note": "The weights are uploaded. The guide and the small files follow, tested like an outside user. Estimate"
+    },
+    {
+     "label": "Joseph adds the guide and the small files",
+     "state": "next",
+     "on_utc": "2027-01-05T18:00Z",
+     "note": "One short start of the same program; it also checks every uploaded file again. Estimate"
     },
     {
      "label": "Copy the files to safe storage and verify the copies",
