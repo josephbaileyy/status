@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-29T01:53:02Z",
+ "heartbeat_utc": "2026-12-29T02:25:41Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -94,8 +94,8 @@
    ],
    "activity": {
     "busy": 2,
-    "memory": 4,
-    "flow": 1
+    "memory": 6,
+    "flow": 2
    }
   },
   {
@@ -116,7 +116,7 @@
    ],
    "activity": {
     "busy": 1,
-    "memory": 6,
+    "memory": 7,
     "flow": 2
    }
   },
@@ -125,14 +125,14 @@
    "role": "director",
    "host": "omni-fleet",
    "controlled_by": "-",
-   "state": "paused",
+   "state": "running",
    "area": "note and paper",
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 0,
+    "busy": 2,
     "memory": 5,
-    "flow": 0
+    "flow": 1
    }
   },
   {
@@ -146,7 +146,7 @@
    "plain": "List what is ready to merge",
    "activity": {
     "busy": 2,
-    "flow": 1
+    "flow": 2
    }
   },
   {
@@ -174,9 +174,9 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 0,
-    "memory": 8,
-    "flow": 0
+    "busy": 1,
+    "memory": 2,
+    "flow": 1
    }
   },
   {
@@ -281,7 +281,7 @@
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
    "activity": {
-    "busy": 2,
+    "busy": 1,
     "memory": 6,
     "flow": 1
    }
@@ -361,9 +361,9 @@
    "doing": "",
    "plain": "Check the note's numbers and citations",
    "activity": {
-    "busy": 3,
-    "memory": 10,
-    "flow": 1
+    "busy": 4,
+    "memory": 7,
+    "flow": 2
    }
   },
   {
@@ -378,8 +378,8 @@
    "plain_name": "Close reading",
    "plain_role": "Goes through the note passage by passage with its author and suggests clearer wording.",
    "activity": {
-    "busy": 0,
-    "flow": 0
+    "busy": 2,
+    "flow": 1
    }
   },
   {
@@ -439,9 +439,9 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 5,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -541,9 +541,9 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 2,
-    "memory": 6,
-    "flow": 1
+    "busy": 4,
+    "memory": 5,
+    "flow": 2
    }
   },
   {
@@ -575,8 +575,8 @@
    "plain_name": "Shared tools",
    "plain_role": "Works out which parts of preparing a computer job can be shared by all jobs.",
    "activity": {
-    "busy": 2,
-    "flow": 2
+    "busy": 1,
+    "flow": 1
    }
   },
   {
