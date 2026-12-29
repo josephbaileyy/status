@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-29T05:12:14Z",
+ "heartbeat_utc": "2026-12-29T05:26:33Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -94,7 +94,7 @@
    ],
    "activity": {
     "busy": 1,
-    "memory": 8,
+    "memory": 9,
     "flow": 1
    }
   },
@@ -116,8 +116,8 @@
    ],
    "activity": {
     "busy": 2,
-    "memory": 4,
-    "flow": 1
+    "memory": 5,
+    "flow": 2
    }
   },
   {
@@ -130,9 +130,9 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 2,
-    "memory": 6,
-    "flow": 1
+    "busy": 3,
+    "memory": 9,
+    "flow": 2
    }
   },
   {
@@ -257,8 +257,8 @@
    "plain_name": "Model choice",
    "plain_role": "Keeps a record of finished tasks and suggests which setup should do the next one.",
    "activity": {
-    "busy": 2,
-    "memory": 5,
+    "busy": 3,
+    "memory": 8,
     "flow": 1
    }
   },
@@ -379,7 +379,7 @@
    "plain_role": "Goes through the note passage by passage with its author and suggests clearer wording.",
    "activity": {
     "busy": 2,
-    "flow": 1
+    "flow": 2
    }
   },
   {
@@ -568,7 +568,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "running",
+   "state": "paused",
    "area": "shared code",
    "doing": "",
    "plain": "Find out which code all jobs can share",
