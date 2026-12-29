@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-29T01:51:23Z",
+ "heartbeat_utc": "2026-12-29T01:53:02Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -321,7 +321,7 @@
    "plain": "Build the estimator fix pieces",
    "activity": {
     "busy": 2,
-    "memory": 4,
+    "memory": 5,
     "flow": 1
    }
   },
@@ -1010,12 +1010,6 @@
    "why_moved": "",
    "steps": [
     {
-     "label": "Write up the ways to release it",
-     "state": "done",
-     "on_utc": "2026-12-21",
-     "note": ""
-    },
-    {
      "label": "Make and check the sets of repeat runs",
      "state": "done",
      "on_utc": "2026-12-23T00:07Z",
@@ -1026,6 +1020,12 @@
      "state": "done",
      "on_utc": "2026-12-26T02:26Z",
      "note": "About 300 GB for every run, and there is room for it"
+    },
+    {
+     "label": "Joseph rehearses the upload on a test site",
+     "state": "next",
+     "on_utc": "2026-12-30T18:00Z",
+     "note": "A short test with a small part of the files; nothing is published by it. Estimate"
     },
     {
      "label": "New run in 2D, every event's weight saved",
