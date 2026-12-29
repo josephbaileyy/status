@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-29T11:27:32Z",
+ "heartbeat_utc": "2026-12-29T13:01:07Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -94,8 +94,8 @@
    ],
    "activity": {
     "busy": 2,
-    "memory": 5,
-    "flow": 3
+    "memory": 6,
+    "flow": 1
    }
   },
   {
@@ -115,9 +115,9 @@
     "Write a plan for running the agents"
    ],
    "activity": {
-    "busy": 1,
-    "memory": 9,
-    "flow": 2
+    "busy": 3,
+    "memory": 10,
+    "flow": 1
    }
   },
   {
@@ -130,9 +130,9 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 3,
-    "memory": 7,
-    "flow": 4
+    "busy": 0,
+    "memory": 8,
+    "flow": 0
    }
   },
   {
@@ -140,13 +140,13 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "paused",
+   "state": "running",
    "area": "preparing merges and forms",
    "doing": "",
    "plain": "List what is ready to merge",
    "activity": {
-    "busy": 0,
-    "flow": 0
+    "busy": 2,
+    "flow": 1
    }
   },
   {
@@ -159,9 +159,9 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 4,
+    "busy": 0,
     "memory": 5,
-    "flow": 2
+    "flow": 0
    }
   },
   {
@@ -174,9 +174,9 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 4,
+    "busy": 0,
     "memory": 7,
-    "flow": 3
+    "flow": 0
    }
   },
   {
@@ -198,9 +198,9 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 8,
-    "flow": 2
+    "flow": 0
    }
   },
   {
@@ -276,14 +276,14 @@
    "role": "desk",
    "host": "omni-fleet",
    "controlled_by": "Joseph",
-   "state": "running",
+   "state": "paused",
    "area": "Joseph's front door",
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 9,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -315,14 +315,14 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "paused",
+   "state": "running",
    "area": "estimator fix code",
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 0,
-    "memory": 8,
-    "flow": 0
+    "busy": 2,
+    "memory": 4,
+    "flow": 1
    }
   },
   {
@@ -361,9 +361,9 @@
    "doing": "",
    "plain": "Check the note's numbers and citations",
    "activity": {
-    "busy": 3,
+    "busy": 0,
     "memory": 7,
-    "flow": 2
+    "flow": 0
    }
   },
   {
@@ -378,8 +378,8 @@
    "plain_name": "Close reading",
    "plain_role": "Goes through the note passage by passage with its author and suggests clearer wording.",
    "activity": {
-    "busy": 2,
-    "flow": 4
+    "busy": 0,
+    "flow": 0
    }
   },
   {
@@ -409,9 +409,9 @@
    "plain_name": "Test builder",
    "plain_role": "Writes the code for a test of the result's error bars.",
    "activity": {
-    "busy": 3,
+    "busy": 0,
     "memory": 9,
-    "flow": 2
+    "flow": 0
    }
   },
   {
@@ -439,9 +439,9 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 3,
-    "memory": 10,
-    "flow": 2
+    "busy": 0,
+    "memory": 3,
+    "flow": 0
    }
   },
   {
@@ -524,9 +524,9 @@
    "plain_name": "Bias tests",
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
-    "busy": 3,
+    "busy": 0,
     "memory": 8,
-    "flow": 2
+    "flow": 0
    }
   },
   {
@@ -541,9 +541,9 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 4,
-    "memory": 9,
-    "flow": 3
+    "busy": 2,
+    "memory": 4,
+    "flow": 1
    }
   },
   {
@@ -591,9 +591,9 @@
    "plain_name": "Method tests",
    "plain_role": "Runs quick, cheap tests on simulated data to see which changes to the method are worth a full test.",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 2,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -758,6 +758,12 @@
      "note": "First tests mostly 4 to 12 January, for the next version"
     },
     {
+     "label": "Pass or fail for the first fix",
+     "state": "done",
+     "on_utc": "2026-12-26T08:03Z",
+     "note": "Read on 26 December, three days early"
+    },
+    {
      "label": "First two tries of the stability test",
      "state": "failed",
      "on_utc": "2026-12-24T04:47Z",
@@ -768,12 +774,6 @@
      "state": "failed",
      "on_utc": "2026-12-24T13:12Z",
      "note": "None passed. The fourth was recalculated by a second program, with the same answer"
-    },
-    {
-     "label": "Pass or fail for the first fix",
-     "state": "running",
-     "on_utc": "2026-12-29T18:00Z",
-     "note": "Its last reading is paused at a clean-up step, which is being repaired. That says nothing about the outcome. 3 Jan if a job fails"
     },
     {
      "label": "Try four ideas in quick tests",
@@ -851,8 +851,8 @@
     {
      "label": "Have three fresh readers look at every figure",
      "state": "next",
-     "on_utc": "2026-12-29T18:00Z",
-     "note": "To make the figures clearer. Estimate"
+     "on_utc": "2027-01-02T18:00Z",
+     "note": "To make the figures clearer, before Joseph chooses around 4 January. Estimate"
     },
     {
      "label": "Choose the best ideas for clearer figures",
