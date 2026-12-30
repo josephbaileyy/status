@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-30T11:25:43Z",
+ "heartbeat_utc": "2026-12-30T11:28:49Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -115,7 +115,7 @@
     "Write a plan for running the agents"
    ],
    "activity": {
-    "busy": 0,
+    "busy": 1,
     "memory": 6,
     "flow": 1
    }
@@ -208,7 +208,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "paused",
+   "state": "running",
    "area": "statistical samples",
    "doing": "",
    "plain": "Finish a data-package update",
@@ -546,7 +546,7 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 3,
+    "busy": 2,
     "memory": 7,
     "flow": 1
    }
@@ -589,7 +589,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "running",
+   "state": "paused",
    "area": "new ideas for the method",
    "doing": "",
    "plain": "Test three changes to the method",
