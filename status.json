@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-30T05:12:21Z",
+ "heartbeat_utc": "2026-12-30T05:25:38Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -93,9 +93,9 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 0,
-    "memory": 8,
-    "flow": 0
+    "busy": 3,
+    "memory": 9,
+    "flow": 1
    }
   },
   {
@@ -116,7 +116,7 @@
    ],
    "activity": {
     "busy": 2,
-    "memory": 3,
+    "memory": 4,
     "flow": 1
    }
   },
@@ -175,7 +175,7 @@
    "plain": "Package a physics-model probe",
    "activity": {
     "busy": 2,
-    "memory": 5,
+    "memory": 6,
     "flow": 1
    }
   },
@@ -320,9 +320,9 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 5,
-    "flow": 2
+    "flow": 0
    }
   },
   {
@@ -439,9 +439,9 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 10,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -530,7 +530,7 @@
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
     "busy": 4,
-    "memory": 6,
+    "memory": 8,
     "flow": 2
    }
   },
@@ -546,9 +546,9 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 2,
-    "memory": 6,
-    "flow": 1
+    "busy": 3,
+    "memory": 10,
+    "flow": 2
    }
   },
   {
@@ -580,8 +580,8 @@
    "plain_name": "Shared tools",
    "plain_role": "Works out which parts of preparing a computer job can be shared by all jobs.",
    "activity": {
-    "busy": 2,
-    "flow": 1
+    "busy": 3,
+    "flow": 2
    }
   },
   {
@@ -1299,15 +1299,15 @@
     },
     {
      "label": "Draft the two front pages and a clean branch",
-     "state": "next",
-     "on_utc": "2026-12-30T18:00Z",
-     "note": "One page for people, one for agents, written together. And a clean branch for readers, filled only by a script. Not public yet. Estimate"
+     "state": "done",
+     "on_utc": "2026-12-30T05:22Z",
+     "note": "Both pages are written and checked; Joseph reads them by 3 January. The clean branch is a draft, not public yet"
     },
     {
      "label": "One-page plan for the unfolding programs",
-     "state": "next",
-     "on_utc": "2026-12-30T18:00Z",
-     "note": "To a second agent by 28 December, to the director by the 30th. Separate parts for loading, background, training and so on. Joseph sees it"
+     "state": "done",
+     "on_utc": "2026-12-30T05:22Z",
+     "note": "Written and decided: the director chose how the programs get put together"
     },
     {
      "label": "Try: what breaks without the 3D program?",
