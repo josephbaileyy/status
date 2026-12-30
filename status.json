@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-30T21:00:58Z",
+ "heartbeat_utc": "2026-12-30T23:25:56Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -93,9 +93,9 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 2,
-    "memory": 5,
-    "flow": 2
+    "busy": 1,
+    "memory": 7,
+    "flow": 1
    }
   },
   {
@@ -115,9 +115,9 @@
     "Write a plan for running the agents"
    ],
    "activity": {
-    "busy": 1,
-    "memory": 6,
-    "flow": 1
+    "busy": 0,
+    "memory": 9,
+    "flow": 0
    }
   },
   {
@@ -130,8 +130,8 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 1,
-    "memory": 6,
+    "busy": 2,
+    "memory": 4,
     "flow": 1
    }
   },
@@ -159,9 +159,9 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 3,
-    "memory": 5,
-    "flow": 2
+    "busy": 0,
+    "memory": 9,
+    "flow": 1
    }
   },
   {
@@ -169,14 +169,14 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "paused",
+   "state": "running",
    "area": "plans and their changes",
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 1,
-    "memory": 6,
-    "flow": 1
+    "busy": 4,
+    "memory": 9,
+    "flow": 3
    }
   },
   {
@@ -193,13 +193,13 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "paused",
+   "state": "running",
    "area": "estimator fixes",
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
     "busy": 0,
-    "memory": 7,
+    "memory": 8,
     "flow": 0
    }
   },
@@ -213,9 +213,9 @@
    "doing": "",
    "plain": "Finish a data-package update",
    "activity": {
-    "busy": 3,
+    "busy": 0,
     "memory": 8,
-    "flow": 3
+    "flow": 0
    }
   },
   {
@@ -250,7 +250,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "ops-director",
-   "state": "paused",
+   "state": "running",
    "area": "which agent settings suit which work",
    "doing": "",
    "plain": "Learn which setup suits which task",
@@ -281,8 +281,8 @@
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
    "activity": {
-    "busy": 2,
-    "memory": 3,
+    "busy": 1,
+    "memory": 2,
     "flow": 1
    }
   },
@@ -315,14 +315,14 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "paused",
+   "state": "running",
    "area": "estimator fix code",
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 2,
-    "memory": 6,
-    "flow": 2
+    "busy": 1,
+    "memory": 7,
+    "flow": 1
    }
   },
   {
@@ -378,7 +378,7 @@
    "plain_name": "Close reading",
    "plain_role": "Goes through the note passage by passage with its author and suggests clearer wording.",
    "activity": {
-    "busy": 2,
+    "busy": 1,
     "flow": 1
    }
   },
@@ -440,7 +440,7 @@
    ],
    "activity": {
     "busy": 0,
-    "memory": 4,
+    "memory": 6,
     "flow": 0
    }
   },
@@ -513,7 +513,7 @@
    "plain_role": "Connects the outside helpers to the agent team.",
    "activity": {
     "busy": 0,
-    "memory": 4,
+    "memory": 5,
     "flow": 0
    }
   },
@@ -539,16 +539,16 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "paused",
+   "state": "running",
    "area": "code reviews",
    "doing": "",
    "plain": "Check code before it is used",
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 3,
-    "memory": 7,
-    "flow": 2
+    "busy": 0,
+    "memory": 8,
+    "flow": 0
    }
   },
   {
@@ -556,7 +556,7 @@
    "role": "director",
    "host": "omni-fleet",
    "controlled_by": "-",
-   "state": "running",
+   "state": "paused",
    "area": "why results look the way they do",
    "doing": "",
    "plain": "Find out why results look as they do",
@@ -580,8 +580,8 @@
    "plain_name": "Shared tools",
    "plain_role": "Works out which parts of preparing a computer job can be shared by all jobs.",
    "activity": {
-    "busy": 2,
-    "flow": 1
+    "busy": 0,
+    "flow": 0
    }
   },
   {
@@ -589,16 +589,16 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "paused",
+   "state": "running",
    "area": "new ideas for the method",
    "doing": "",
    "plain": "Test three changes to the method",
    "plain_name": "Method tests",
    "plain_role": "Runs quick, cheap tests on simulated data to see which changes to the method are worth a full test.",
    "activity": {
-    "busy": 0,
-    "memory": 2,
-    "flow": 0
+    "busy": 2,
+    "memory": 4,
+    "flow": 1
    }
   },
   {
@@ -1280,8 +1280,8 @@
   {
    "name": "Simpler repository",
    "owner": "Shared tools",
-   "now": "Joseph has read the new front pages; they go online after their last checks. Now the pages they link to get simpler too. Later, one shared set of programs replaces many. Nothing is taken away before version 2 is out.",
-   "waits_on": "The last automatic checks of the front pages.",
+   "now": "The new front pages are online. Now the pages they link to get simpler too; an agent that doesn't know the project tries them first. Later, one shared set of programs replaces many. Nothing is taken away before version 2 is out.",
+   "waits_on": "The newcomer's test of the linked pages.",
    "original_utc": "",
    "end_utc": "",
    "why_moved": "",
@@ -1304,6 +1304,12 @@
      "note": "Read. Joseph asked for two additions, and they are in"
     },
     {
+     "label": "Put the new front pages online",
+     "state": "done",
+     "on_utc": "2026-12-30T21:46Z",
+     "note": "Online on the project's page. The link to the data and a figure follow with the release"
+    },
+    {
      "label": "Try: what breaks without the 3D program?",
      "state": "next",
      "on_utc": "2026-12-31T18:00Z",
@@ -1320,12 +1326,6 @@
      "state": "running",
      "on_utc": "2027-01-03T18:00Z",
      "note": "Used by version 2, needed for older results, or unused. Started on 25 December"
-    },
-    {
-     "label": "Put the new front pages online",
-     "state": "next",
-     "on_utc": "2027-01-05T18:00Z",
-     "note": "The link to the data and a figure follow with the release. Estimate"
     },
     {
      "label": "First use, on the proton work",
