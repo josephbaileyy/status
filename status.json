@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-30T20:25:49Z",
+ "heartbeat_utc": "2026-12-30T20:51:40Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -93,9 +93,9 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 4,
-    "memory": 9,
-    "flow": 3
+    "busy": 3,
+    "memory": 4,
+    "flow": 2
    }
   },
   {
@@ -115,8 +115,8 @@
     "Write a plan for running the agents"
    ],
    "activity": {
-    "busy": 0,
-    "memory": 5,
+    "busy": 1,
+    "memory": 6,
     "flow": 1
    }
   },
@@ -159,9 +159,9 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 5,
+    "busy": 3,
     "memory": 4,
-    "flow": 4
+    "flow": 3
    }
   },
   {
@@ -214,7 +214,7 @@
    "plain": "Finish a data-package update",
    "activity": {
     "busy": 5,
-    "memory": 7,
+    "memory": 8,
     "flow": 4
    }
   },
@@ -281,9 +281,9 @@
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
    "activity": {
-    "busy": 0,
-    "memory": 6,
-    "flow": 0
+    "busy": 2,
+    "memory": 3,
+    "flow": 1
    }
   },
   {
@@ -320,8 +320,8 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 2,
-    "memory": 4,
+    "busy": 1,
+    "memory": 5,
     "flow": 1
    }
   },
@@ -371,7 +371,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "note-director",
-   "state": "paused",
+   "state": "running",
    "area": "wording of the note",
    "doing": "",
    "plain": "Make the note easier to read",
@@ -547,7 +547,7 @@
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
     "busy": 4,
-    "memory": 3,
+    "memory": 6,
     "flow": 3
    }
   },
@@ -580,8 +580,8 @@
    "plain_name": "Shared tools",
    "plain_role": "Works out which parts of preparing a computer job can be shared by all jobs.",
    "activity": {
-    "busy": 0,
-    "flow": 0
+    "busy": 2,
+    "flow": 1
    }
   },
   {
@@ -1280,8 +1280,8 @@
   {
    "name": "Simpler repository",
    "owner": "Shared tools",
-   "now": "Two parts: a front page and a clean branch that a newcomer can use, and one shared set of programs instead of many. The launch programs are done, the front page comes next. Nothing is taken away before version 2 is out.",
-   "waits_on": "The draft of the front page, and a one-page plan for the unfolding programs. Dates for each cleanup step follow on 29 December.",
+   "now": "The new front pages are written and checked, and Joseph reads them now. After that, the pages they link to get simpler too. Later, one shared set of programs replaces many. Nothing is taken away before version 2 is out.",
+   "waits_on": "Joseph's reading of the front pages, by 3 January.",
    "original_utc": "",
    "end_utc": "",
    "why_moved": "",
@@ -1292,22 +1292,10 @@
    ],
    "steps": [
     {
-     "label": "Table: which program made which result",
-     "state": "done",
-     "on_utc": "2026-12-26T03:36Z",
-     "note": "In the project's front page"
-    },
-    {
      "label": "Draft the two front pages and a clean branch",
      "state": "done",
      "on_utc": "2026-12-30T05:22Z",
      "note": "Both pages are written and checked; Joseph reads them by 3 January. The clean branch is a draft, not public yet"
-    },
-    {
-     "label": "One-page plan for the unfolding programs",
-     "state": "done",
-     "on_utc": "2026-12-30T05:22Z",
-     "note": "Written and decided: the director chose how the programs get put together"
     },
     {
      "label": "Try: what breaks without the 3D program?",
@@ -1346,6 +1334,12 @@
      "note": "If it isn't ready, that job copies an older launcher. Afterwards: decide whether to extend it"
     },
     {
+     "label": "Improve the pages a newcomer opens first",
+     "state": "next",
+     "on_utc": "2027-01-06T18:00Z",
+     "note": "The start page, the guide to the small example and the map of the folders: shorter, in plain words. Estimate"
+    },
+    {
      "label": "Publish the clean branch",
      "state": "next",
      "on_utc": "2027-01-08T18:00Z",
@@ -1356,6 +1350,12 @@
      "state": "next",
      "on_utc": "2027-01-13T18:00Z",
      "note": "After the release. The 3D program goes first, about 9 January; one folder by the 13th; the next removals from the 26th. Estimate"
+    },
+    {
+     "label": "Improve the other pages it links to",
+     "state": "next",
+     "on_utc": "2027-01-15T18:00Z",
+     "note": "After the release: the guide to the 5D programs, a short introduction to the long list of checks, then the pages for agents. Estimate"
     },
     {
      "label": "One program for results in 2D to 5D",
