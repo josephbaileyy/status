@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-29T23:25:38Z",
+ "heartbeat_utc": "2026-12-30T02:25:41Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -93,8 +93,8 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 1,
-    "memory": 7,
+    "busy": 3,
+    "memory": 8,
     "flow": 1
    }
   },
@@ -115,9 +115,9 @@
     "Write a plan for running the agents"
    ],
    "activity": {
-    "busy": 1,
-    "memory": 7,
-    "flow": 1
+    "busy": 0,
+    "memory": 9,
+    "flow": 0
    }
   },
   {
@@ -125,14 +125,14 @@
    "role": "director",
    "host": "omni-fleet",
    "controlled_by": "-",
-   "state": "paused",
+   "state": "running",
    "area": "note and paper",
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 0,
-    "memory": 9,
-    "flow": 0
+    "busy": 3,
+    "memory": 10,
+    "flow": 1
    }
   },
   {
@@ -174,9 +174,9 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 0,
-    "memory": 9,
-    "flow": 0
+    "busy": 1,
+    "memory": 3,
+    "flow": 1
    }
   },
   {
@@ -200,7 +200,7 @@
    "activity": {
     "busy": 0,
     "memory": 9,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -283,7 +283,7 @@
    "activity": {
     "busy": 0,
     "memory": 4,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -305,9 +305,9 @@
    "doing": "",
    "plain": "Test a new checking script",
    "activity": {
-    "busy": 0,
-    "memory": 5,
-    "flow": 0
+    "busy": 3,
+    "memory": 7,
+    "flow": 2
    }
   },
   {
@@ -320,9 +320,9 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 0,
-    "memory": 9,
-    "flow": 0
+    "busy": 2,
+    "memory": 5,
+    "flow": 1
    }
   },
   {
@@ -362,7 +362,7 @@
    "plain": "Check the note's numbers and citations",
    "activity": {
     "busy": 0,
-    "memory": 4,
+    "memory": 7,
     "flow": 0
    }
   },
@@ -371,15 +371,15 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "note-director",
-   "state": "paused",
+   "state": "running",
    "area": "wording of the note",
    "doing": "",
    "plain": "Make the note easier to read",
    "plain_name": "Close reading",
    "plain_role": "Goes through the note passage by passage with its author and suggests clearer wording.",
    "activity": {
-    "busy": 0,
-    "flow": 0
+    "busy": 1,
+    "flow": 1
    }
   },
   {
@@ -439,9 +439,9 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 0,
+    "busy": 2,
     "memory": 4,
-    "flow": 0
+    "flow": 1
    }
   },
   {
@@ -546,9 +546,9 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 4,
-    "memory": 9,
-    "flow": 3
+    "busy": 3,
+    "memory": 7,
+    "flow": 1
    }
   },
   {
@@ -556,7 +556,7 @@
    "role": "director",
    "host": "omni-fleet",
    "controlled_by": "-",
-   "state": "running",
+   "state": "paused",
    "area": "why results look the way they do",
    "doing": "",
    "plain": "Find out why results look as they do",
@@ -596,9 +596,9 @@
    "plain_name": "Method tests",
    "plain_role": "Runs quick, cheap tests on simulated data to see which changes to the method are worth a full test.",
    "activity": {
-    "busy": 3,
-    "memory": 6,
-    "flow": 2
+    "busy": 2,
+    "memory": 5,
+    "flow": 1
    }
   },
   {
