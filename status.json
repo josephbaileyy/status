@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-30T20:51:40Z",
+ "heartbeat_utc": "2026-12-30T21:00:58Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -93,8 +93,8 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 3,
-    "memory": 4,
+    "busy": 2,
+    "memory": 5,
     "flow": 2
    }
   },
@@ -131,7 +131,7 @@
    "plain": "Keep the analysis note up to date",
    "activity": {
     "busy": 1,
-    "memory": 5,
+    "memory": 6,
     "flow": 1
    }
   },
@@ -140,7 +140,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "running",
+   "state": "paused",
    "area": "preparing merges and forms",
    "doing": "",
    "plain": "List what is ready to merge",
@@ -160,8 +160,8 @@
    "plain": "Prepare supercomputer safety checks",
    "activity": {
     "busy": 3,
-    "memory": 4,
-    "flow": 3
+    "memory": 5,
+    "flow": 2
    }
   },
   {
@@ -169,13 +169,13 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "running",
+   "state": "paused",
    "area": "plans and their changes",
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 0,
-    "memory": 5,
+    "busy": 1,
+    "memory": 6,
     "flow": 1
    }
   },
@@ -213,9 +213,9 @@
    "doing": "",
    "plain": "Finish a data-package update",
    "activity": {
-    "busy": 5,
+    "busy": 3,
     "memory": 8,
-    "flow": 4
+    "flow": 3
    }
   },
   {
@@ -315,14 +315,14 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "running",
+   "state": "paused",
    "area": "estimator fix code",
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 1,
-    "memory": 5,
-    "flow": 1
+    "busy": 2,
+    "memory": 6,
+    "flow": 2
    }
   },
   {
@@ -378,8 +378,8 @@
    "plain_name": "Close reading",
    "plain_role": "Goes through the note passage by passage with its author and suggests clearer wording.",
    "activity": {
-    "busy": 0,
-    "flow": 0
+    "busy": 2,
+    "flow": 1
    }
   },
   {
@@ -539,16 +539,16 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "running",
+   "state": "paused",
    "area": "code reviews",
    "doing": "",
    "plain": "Check code before it is used",
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 4,
-    "memory": 6,
-    "flow": 3
+    "busy": 3,
+    "memory": 7,
+    "flow": 2
    }
   },
   {
@@ -1280,8 +1280,8 @@
   {
    "name": "Simpler repository",
    "owner": "Shared tools",
-   "now": "The new front pages are written and checked, and Joseph reads them now. After that, the pages they link to get simpler too. Later, one shared set of programs replaces many. Nothing is taken away before version 2 is out.",
-   "waits_on": "Joseph's reading of the front pages, by 3 January.",
+   "now": "Joseph has read the new front pages; they go online after their last checks. Now the pages they link to get simpler too. Later, one shared set of programs replaces many. Nothing is taken away before version 2 is out.",
+   "waits_on": "The last automatic checks of the front pages.",
    "original_utc": "",
    "end_utc": "",
    "why_moved": "",
@@ -1298,6 +1298,12 @@
      "note": "Both pages are written and checked; Joseph reads them by 3 January. The clean branch is a draft, not public yet"
     },
     {
+     "label": "Joseph reads the new front pages",
+     "state": "done",
+     "on_utc": "2026-12-30T21:00Z",
+     "note": "Read. Joseph asked for two additions, and they are in"
+    },
+    {
      "label": "Try: what breaks without the 3D program?",
      "state": "next",
      "on_utc": "2026-12-31T18:00Z",
@@ -1308,12 +1314,6 @@
      "state": "next",
      "on_utc": "2027-01-02T18:00Z",
      "note": "A second agent checks facts and links in both. An agent that doesn't know the project tries to work with them. Estimate"
-    },
-    {
-     "label": "Joseph reads the new front pages",
-     "state": "next",
-     "on_utc": "2027-01-03T18:00Z",
-     "note": "And decides whether the clean branch goes public with version 2. Estimate"
     },
     {
      "label": "List of all unfolding programs",
@@ -1335,7 +1335,7 @@
     },
     {
      "label": "Improve the pages a newcomer opens first",
-     "state": "next",
+     "state": "running",
      "on_utc": "2027-01-06T18:00Z",
      "note": "The start page, the guide to the small example and the map of the folders: shorter, in plain words. Estimate"
     },
