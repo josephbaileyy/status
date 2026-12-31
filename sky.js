@@ -1647,7 +1647,7 @@ function figures() {
   // Four numbers share one row on a phone, so the longest and its label are written short there.
   put('analyzed', narrow.matches ? ANALYZED[0].replace(' million', 'M') : ANALYZED[0], [narrow.matches ? ANALYZED[1].replace(' analyzed', '') : ANALYZED[1]])
   const since = codeChanges && new Date(codeChanges.since)
-  put('changes', n(codeChanges?.total), since ? ['code changes since ' + since.toLocaleString('en-US', { month: 'long', timeZone: 'UTC', ...(since.getUTCFullYear() === new Date().getUTCFullYear() ? {} : { year: 'numeric' }) })] : [])
+  put('changes', n(codeChanges?.total), since ? ['changes since ' + since.toLocaleString('en-US', { month: 'long', timeZone: 'UTC', ...(since.getUTCFullYear() === new Date().getUTCFullYear() ? {} : { year: 'numeric' }) })] : [])
   box.hidden = storyMode || inTimeline
 }
 // Joseph's own steps start with his name ("Joseph chooses the estimator"); they are drawn in gold.
@@ -1797,7 +1797,7 @@ const inWords = (c) => (owner ? c : { ...c, steps: c.steps.map((s) => {
 const PITCH = {
   'Version 2 of the results': ["Trillions of neutrinos pass through you every second, and almost none ever hit anything. We measure what happens when one does. Version 2 is the corrected result.",
     ANALYZED, ['2,000', 'repeats of the analysis']],
-  'Estimator choice': ['Every detector blurs what it sees, and machine learning sharpens the picture. The agents build better versions of that method and try hard to break each one.',
+  'Estimator choice': ['Every detector blurs what it sees, and machine learning sharpens the picture. The agents build new versions of that method and try hard to break each one.',
     ['4', 'new versions built'], ['200', 'runs to test one of them']],
   'Note and version 1': ['Our first results, and the full story of how we got them.', ANALYZED, ['12', 'data-taking periods']],
   'Energy result': ['When a neutrino hits an atom, how much of its energy ends up where our detector can see it?', ['2,000', 'repeats of the analysis']],
@@ -1807,7 +1807,7 @@ const PITCH = {
   'Missed-event test at 139.57 MeV': ['Some collisions slip past the detector. We tested how well we can correct for the ones it never saw.',
     ['89', 'runs on a supercomputer'], ['67', 'changes to the simulation']],
   // Files in the public research repository when this project started, 27 December 2026.
-  'Simpler repository': ['The agents are tidying up, so anyone can check our work.', ['59,000', 'files when it started']],
+  'Simpler repository': ['The agents are tidying up, so anyone can check our work.', ['About 60,000', 'files when it started']],
   'Another generator comparison': ['Can another theory predict what neutrinos really do?', ['5', 'simulations tested before it']],
 }
 const opening = (c) => brief(c.plain_about, 100) || PITCH[c.name]?.[0] || null
@@ -2051,7 +2051,7 @@ function commitStrip(rows, daily) {
   figures()
   // Visitors see the total in the big numbers, so the chart's title says only what it shows.
   $('stripTotal').textContent = owner
-    ? codeChanges.total.toLocaleString('en-US') + ' code changes since ' + day(keys[0])
+    ? codeChanges.total.toLocaleString('en-US') + ' changes since ' + day(keys[0])
     : 'Code changes, day by day'
   let chosen
   const pick = (k, b) => {
@@ -2134,7 +2134,7 @@ function commitStrip(rows, daily) {
     b.style.setProperty('--h', n ? 8 + (92 * Math.log1p(n)) / Math.log1p(most) + '%' : '0%')
     b.setAttribute(
       'aria-label',
-      day(k) + ', ' + n + (n === 1 ? ' code change' : ' code changes') + (marked.has(k) ? ', research record' : ''),
+      day(k) + ', ' + n + (n === 1 ? ' change' : ' changes') + (marked.has(k) ? ', research record' : ''),
     )
     b.setAttribute('aria-pressed', 'false')
     b.tabIndex = -1
