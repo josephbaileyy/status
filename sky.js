@@ -57,6 +57,8 @@ if (!owner) {
   more.onclick = () => {
     const open = document.body.classList.toggle('projects-open')
     more.setAttribute('aria-expanded', open)
+    // A zoomed map takes every swipe over it, so the way back up from the list would drag it away.
+    agentMap?.whole()
     if (open) $('digest').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
   }
 }
@@ -1405,7 +1407,7 @@ let inTimeline = false,
 const ledes = {
   network: owner
     ? 'Joseph Bailey leads these AI agents on neutrino research, around the clock. Each circle is one agent.'
-    : '',
+    : "Joseph's AI agents measure how neutrinos hit atoms.",
   stories: '',
   timeline: 'Every change to the research code since April.',
 }
@@ -1550,7 +1552,7 @@ function changeView(active) {
   $('map').hidden = storyMode
   $('wall').hidden = !storyMode
   if (!storyMode) tales.hide()
-  // Visitors' Now view opens on the numbers, with no line above them.
+  // Visitors' Now view opens on one line that says what this page is; index.html holds the same words.
   $('lede').textContent = ledes[active] ?? ledes.network
   $('lede').hidden = !$('lede').textContent
   $('map').classList.toggle('chronicle', inTimeline)

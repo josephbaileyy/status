@@ -72,12 +72,15 @@ and movies, and rewrite them in every hourly update so they match `doing`.
   hand: `ANALYZED`, used here and in the opened projects, so change it once.
 - Campaign steps that are Joseph's own start with his name, in `label` and in
   `plain`, like "Joseph chooses the method". The page draws those steps in gold.
-- On phones the public page is one screen: the big numbers, the map and the play
-  bar. "Projects" opens the project list and the code chart below them. The rules
+- One line above the numbers says what the page is (`ledes` in `sky.js`, and the same
+  words in `index.html`). It must fit one line on phones.
+- On phones the public page is one screen: that line, the big numbers, the map and the
+  play bar. "Projects" opens the project list and the code chart below them. The rules
   sit at the end of `sky.css` under `body.visitor`, a class `sky.js` sets only when
   nobody is signed in, so the signed-in page keeps everything in view. Phones also
   leave out the map settings, full screen, the time range and the speed, and a
-  finger moves the map once it is zoomed in.
+  finger moves the map once it is zoomed in. At least one circle always stays in view,
+  and "Projects" shows the whole map again, so a swipe can't lose it.
 - Leave a field out rather than guess. An agent without to-dos shows only
   its duty; a milestone without `plain` shows its `label`.
 
