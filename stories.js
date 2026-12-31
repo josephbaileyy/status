@@ -258,7 +258,7 @@ const PICTURES = {
         text(g, result, x + W / 2, h * 0.93, 17 * s, inside ? GOOD : BAD, 'center', 600, ease(t, found, 0.5))
       }
       test(w * 0.05, 0.1, false, 'June test', 'nothing hidden', 2.7)
-      test(w * 0.57, 4.2, true, 'October test', '82% found', 6.6)
+      test(w * 0.57, 4.2, true, 'October test', 'found', 6.6)
     },
   },
 }

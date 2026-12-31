@@ -256,7 +256,7 @@ export function createTimeline(ui) {
         'p',
         'The chart counts ' +
           fmt(data.rows.length) +
-          ' changes to the public research code, up to ' +
+          ' changes to the public research repository, up to ' +
           dayName(iso(data.rows.at(-1)[0] * 1000)) +
           '. Private conversations are never shown.',
       ),

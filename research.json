@@ -436,7 +436,7 @@
           "state": "recorded",
           "title": "The bump comes back, just",
           "date": "2026-10-13",
-          "summary": "82% of the bump came back. The pass mark was 80%.",
+          "summary": "The method missed by 18%. The limit was 20%.",
           "limit": "One test in one spot. It doesn’t show the method works everywhere.",
           "attribution": "Preregistered plan and recorded outcome; individual execution attribution not specified here. Paper wording remains a human decision.",
           "sources": [
@@ -856,7 +856,7 @@
           "people": []
         },
         {
-          "title": "Two fixes that only worked apart",
+          "title": "Two fixes that only helped apart",
           "line": "Each fix made the error smaller. Together they made it over 40 times bigger.",
           "who": "Testing agent, Aug 9",
           "picture": "fixes",
@@ -925,8 +925,8 @@
           "steps": [
             ["June", "The fake signal went where no data lands, so the test could never fail."],
             ["Oct 12", "An agent noticed. Joseph agreed 24 minutes later to take the claim out of the paper."],
-            ["22 minutes later", "Another agent planned a real test and set the pass mark first: 80%."],
-            ["About 11 hours later", "The method found 82% of the signal. It passed, just."]
+            ["22 minutes later", "Another agent planned a real test and set the limit first: a miss of up to 20%."],
+            ["About 11 hours later", "The method missed by 18%. It passed, just."]
           ],
           "events": [
             { "id": "question", "roles": [] },
