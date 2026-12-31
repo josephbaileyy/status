@@ -109,6 +109,8 @@ def build(args):
     html, n = re.subn(r"  <!-- Joseph's own browser.*?</script>\n", "", html, flags=re.S)
     check(n == 1, "Missing step to the signed-in page")
     html = once(html, '<a id="signin" href="owner.html#signin">Sign in</a>\n    ', "")
+    html, n = re.subn(r"    <!-- Opens the visitor's own AI chat.*?    </div>\n", "", html, flags=re.S)
+    check(n == 1, "Missing Ask AI button")
     css = source("sky.css")
     # The signed-in page may load nothing from outside, so the fonts travel inside it.
     fonts = "\n".join(re.findall(r"@font-face\s*\{[^}]*\}", css))

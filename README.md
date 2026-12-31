@@ -52,6 +52,14 @@ and movies, and rewrite them in every hourly update so they match `doing`.
 - Leave a field out rather than guess. An agent without to-dos shows only
   its duty; a milestone without `plain` shows its `label`.
 
+## Ask AI
+
+"Ask AI" in the header opens the visitor's own ChatGPT, Claude or Perplexity with a question already written, or copies
+the question for any other AI. `question()` in `sky.js` writes it from what is on screen: the open story, or the live
+work with the campaign titles. An AI that opens the page sees little of it, because the browser draws it, so the
+question carries the facts, all of them public. The links in `CHATS` are not official: try them now and then, and take
+out one that stops filling in the question. The signed-in page has no such button.
+
 ## Owner view
 
 Run `python3 tools/build_owner.py --strict` from the site root after updating

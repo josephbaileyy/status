@@ -33,12 +33,12 @@
   <!-- GitHub Pages lets browsers keep files for 10 minutes. Change v in the
        lines below whenever sky.css, sky.js, timeline.js or particles.js changes, so a reload
        picks up the new files at once. -->
-  <link rel="stylesheet" href="sky.css?v=2026-12-27b" />
+  <link rel="stylesheet" href="sky.css?v=2026-12-31a" />
   <!-- Fetch the font and the second script alongside the stylesheet, instead of
        waiting for sky.css and sky.js to ask for them. -->
   <link rel="preload" href="geist.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="modulepreload" href="timeline.js?v=2026-12-27b" />
-  <link rel="modulepreload" href="particles.js?v=2026-12-27b" />
+  <link rel="modulepreload" href="timeline.js?v=2026-12-31a" />
+  <link rel="modulepreload" href="particles.js?v=2026-12-31a" />
   <header>
     <a href="/" class="brand"
       ><svg
@@ -63,7 +63,14 @@
       </button>
     </nav>
     <a id="signin" href="owner.html#signin">Sign in</a>
-    <button id="help"><i data-icon="help"></i>Guide</button>
+    <!-- Opens the visitor's own AI chat with a question about this page. askLinks() in sky.js writes the question. -->
+    <button id="ask" popovertarget="ask-menu"><i data-icon="spark"></i>Ask AI</button>
+    <div id="ask-menu" popover aria-labelledby="ask-title">
+      <h2 id="ask-title">Ask your AI about this</h2>
+      <p id="ask-about"></p>
+      <ul id="ask-links"></ul>
+    </div>
+    <button id="help"><i data-icon="help"></i><span>Guide</span></button>
   </header>
   <main>
     <div class="intro">
@@ -196,5 +203,5 @@
 
     <a href="research.json">Evidence data ↗</a>
   </dialog>
-  <script type="module" src="sky.js?v=2026-12-27b"></script>
+  <script type="module" src="sky.js?v=2026-12-31a"></script>
 </html>

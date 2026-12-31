@@ -3570,6 +3570,26 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media(pointer:coarse){#pm select{font-size:16px}}
 /* The narrowest phones: the four numbers still fit side by side. */
 @media(max-width:340px){#figures:not([hidden]){gap:4px}#figures dt{font-size:10.5px;max-width:68px}}
+/* Ask AI: a button beside Guide, and the short list it opens. */
+#ask{font-size:14px;font-weight:500;color:var(--accent);height:34px;padding:0 13px 0 10px;margin-right:6px;gap:6px;border:1px solid #2c4a6e;border-radius:999px;background:#12233a;white-space:nowrap}
+#ask i svg{width:16px;height:16px;fill:currentColor;stroke:none}
+#ask-menu{position:fixed;inset:auto 3% auto auto;margin:0;width:min(290px,calc(100vw - 40px));box-sizing:border-box;padding:16px 16px 8px;color:#f1f6fc;background:#0b1421;border:1px solid #2c4a6e;border-radius:12px;box-shadow:0 18px 50px #000a}
+#ask-menu h2{margin:0 0 4px;font-size:16px;letter-spacing:-.02em}
+#ask-menu p{margin:0 0 8px;font-size:13.5px;line-height:1.45;color:#a9b9ca}
+#ask-menu ul{margin:0;padding:0;list-style:none}
+#ask-menu li+li{border-top:1px solid var(--line)}
+#ask-menu li>*{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;padding:0;font-size:15px;color:#f1f6fc;text-align:left;text-decoration:none}
+#ask-menu li span{color:#7f93a8}
+#ask-menu li>*:hover{color:var(--accent)}
+@media(max-width:560px){#ask{height:32px;margin-right:0;padding:0 11px 0 8px;position:relative}#ask::after{content:"";position:absolute;inset:-6px -2px}#ask-menu{right:5%}
+/* Three buttons share the row, so Guide shows its question mark alone; its name stays for screen readers. */
+header:has(#ask) #help{padding:0 4px}header:has(#ask) #help span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+header:has(#ask) #signin{margin-right:4px;padding-inline:6px}}
+/* The narrowest phones: no star on Ask AI, so Sign in stays clear of the page's name. */
+@media(max-width:374px){#ask i{display:none}#ask{padding:0 11px}}
+@media(max-width:340px){header:has(#ask) h1{font-size:15px;top:29px}header:has(#ask) .brand{font-size:11.5px}header:has(#ask) #signin{font-size:13px;padding-inline:4px}}
+/* A browser too old for the list's popover would show it open, so there the button and list stay out. */
+@supports not selector(:popover-open){#ask,#ask-menu{display:none}}
 
 /* Owner-only additions inherit the public dashboard's palette and layout. */
 .owner-locked > :not(header), .owner-locked header > :not(#lock) { display: none !important; }
@@ -3703,7 +3723,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
         <i data-icon="ops"></i>Timeline
       </button>
     </nav>
-    <button id="help"><i data-icon="help"></i>Guide</button>
+    <button id="help"><i data-icon="help"></i><span>Guide</span></button>
   </header>
   <main>
     <div class="intro">
@@ -5723,6 +5743,7 @@ const paths = {
   check: 'M3 12l6 6L21 6',
   net: 'M10 5a2 2 0 1 0 4 0a2 2 0 1 0-4 0M3 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0M17 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0M11 7l-5 9m7-9 5 9M7 18h10',
   book: 'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+  spark: 'M12 2.5l2.4 7.1 7.1 2.4-7.1 2.4L12 21.5l-2.4-7.1L2.5 12l7.1-2.4z',
   help: 'M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M9 9a3 3 0 1 1 4 2.8q-1 .4-1 2M12 17h.01',
   fit: 'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5',
   pause: 'M9 6v12m6-12v12',
@@ -7965,6 +7986,77 @@ function strips(c) {
 }
 // Counts story openings, so panels fade in for the first story only.
 let storiesShown = 0
+// "Ask AI" opens the visitor's own chat with a question already written. An AI that opens this address sees little,
+// because the page is drawn in the browser, so the question carries what the visitor sees: the open story, or the
+// live work. Everything in it is public. None of these links is official, so check them now and then; an AI without
+// one (Gemini) is what "Copy the question" is for.
+const CHATS = [
+  ['ChatGPT', 'https://chatgpt.com/?q='],
+  ['Claude', 'https://claude.ai/new?q='],
+  ['Perplexity', 'https://www.perplexity.ai/search?q='],
+]
+function question() {
+  const page = 'https://josephrbailey.com/status/'
+  const code = 'https://github.com/josephbaileyy/MINERvA-OmniFold'
+  const project =
+    'AI agents that Joseph Bailey, a Stanford student, leads on a physics project. They write and run much of the code. Joseph decides things like which method to use and when to publish. ' +
+    'The project measures how neutrinos hit atoms, from ' + ANALYZED[0] + ' collisions recorded by the MINERvA detector at Fermilab.'
+  if (storyMode && chapter?.beats) {
+    const steps = chapter.beats.map((b, i) => i + 1 + '. ' + b.verb + (/[.?!]$/.test(b.verb) ? ' ' : '. ') + b.text)
+    return [
+      'Explain this story to me in plain words. I have no science background.',
+      'It is "' + chapter.title + '" from Mission control (' + page + '), a page about ' + project,
+      steps.join('\n'),
+      'Tell me what went wrong or could have, what the agents did about it, and why it matters. Keep it short, then ask what I would like to know more about.',
+    ].join('\n\n')
+  }
+  const count = latest ? Object.keys(latest.agents).length + ' ' : ''
+  const work = campaigns.filter((c) => !isFinished(c)).map((c) => c.title)
+  return [
+    'Explain what I am looking at in plain words. I have no science background.',
+    'It is Mission control (' + page + '), a live map of the ' + count + project + ' On the map each circle is one agent, the gold one is Joseph, and the moving lights are messages between them.',
+    ...(work.length ? ['Right now they are working on: ' + work.join('; ') + '.'] : []),
+    'The code is public: ' + code,
+    'Tell me what the agents do, what Joseph does, and why anyone would want to know this. Keep it short, then ask what I would like to know more about.',
+  ].join('\n\n')
+}
+function askLinks() {
+  const text = question()
+  $('ask-about').textContent =
+    (storyMode && chapter?.beats ? 'A question about this story' : 'A question about this page') + ' is already written. Pick where to ask it.'
+  const copy = button('Copy the question', async () => {
+    try {
+      await navigator.clipboard.writeText(text)
+      copy.textContent = 'Copied. Paste it into any AI.'
+    } catch {
+      copy.textContent = "Couldn't copy here. Try one above."
+    }
+  })
+  copy.setAttribute('aria-live', 'polite')
+  $('ask-links').replaceChildren(
+    ...CHATS.map(([name, start]) => {
+      const a = el('a', name)
+      a.href = start + encodeURIComponent(text)
+      a.target = '_blank'
+      a.rel = 'noopener noreferrer'
+      const out = el('span', '↗')
+      out.setAttribute('aria-hidden', 'true')
+      a.append(out)
+      return a
+    }).concat(copy).map((item) => {
+      const li = el('li')
+      li.append(item)
+      return li
+    }),
+  )
+}
+// The signed-in page has no such button.
+$('ask-menu')?.addEventListener('beforetoggle', (e) => {
+  if (e.newState !== 'open') return
+  askLinks()
+  // Under its button, wherever the header has scrolled to.
+  $('ask-menu').style.top = $('ask').getBoundingClientRect().bottom + 8 + 'px'
+})
 function visual(v) {
   const fig = el('figure', null, 'vis')
   if (!v) return fig
