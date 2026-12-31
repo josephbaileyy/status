@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-31T00:23:50Z",
+ "heartbeat_utc": "2026-12-31T00:41:30Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -130,9 +130,9 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 2,
-    "memory": 6,
-    "flow": 2
+    "busy": 3,
+    "memory": 8,
+    "flow": 3
    }
   },
   {
@@ -176,7 +176,7 @@
    "activity": {
     "busy": 0,
     "memory": 9,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -320,9 +320,9 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 2,
-    "memory": 6,
-    "flow": 1
+    "busy": 3,
+    "memory": 8,
+    "flow": 2
    }
   },
   {
@@ -378,8 +378,8 @@
    "plain_name": "Close reading",
    "plain_role": "Goes through the note passage by passage with its author and suggests clearer wording.",
    "activity": {
-    "busy": 1,
-    "flow": 2
+    "busy": 2,
+    "flow": 3
    }
   },
   {
@@ -1027,12 +1027,6 @@
    "why_moved": "",
    "steps": [
     {
-     "label": "Redo four starting-shape runs, saving weights",
-     "state": "done",
-     "on_utc": "2026-12-27T12:06Z",
-     "note": "Done and checked twice, four days early"
-    },
-    {
      "label": "Joseph rehearses the upload on a test site",
      "state": "done",
      "on_utc": "2026-12-29T04:41Z",
@@ -1091,6 +1085,12 @@
      "state": "next",
      "on_utc": "2027-01-15T18:00Z",
      "note": "Now only the fallback: list and tests by 15 January, no date yet for the copy itself. 2,299 files, 302 GB"
+    },
+    {
+     "label": "Use MINERvA's pT edges in the weights program",
+     "state": "next",
+     "on_utc": "2027-01-22T18:00Z",
+     "note": "First half a page: what it takes, and how much our numbers would change. The release doesn't wait. Estimate"
     },
     {
      "label": "Joseph approves and publishes the release",
