@@ -7408,6 +7408,9 @@ const TITLES = {
   'Proton multiplicity': 'Counting protons',
   'Unbinned release': 'Public data files',
   'Missed-event test at 139.57 MeV': 'Collisions the detector misses',
+  'Simpler repository': 'Cleaning up our code',
+  'Another generator comparison': 'Testing another theory',
+  'More runs with the hours we have': 'What to find out next',
 }
 const campaignTitle = (c) => (owner ? c.name : plain(c.plain) || TITLES[c.name] || c.name)
 // Plain words for the steps, by the label in the status file. Each entry matches a whole label, so a label the
@@ -7455,6 +7458,26 @@ const WORDS = new Map(Object.entries({
   'Main run: the other 81 parts': 'Run the other 81 parts',
   'Second part: the uncertainties': 'Second part: 67 changes to the simulation',
   'Result': 'Read the result',
+  // Simpler repository
+  'Draft the two front pages and a clean branch': 'Draft new front pages',
+  'Joseph reads the new front pages': 'Joseph reads the front pages',
+  'Put the new front pages online': 'Put the front pages online',
+  'Try: what breaks without the 3D program?': 'Try removing an old program',
+  'Check it, and try it with a newcomer': 'Let a new agent try it out',
+  'List of all unfolding programs': 'List the programs still needed',
+  'First use, on the proton work': 'Try the shared programs',
+  'Improve the pages a newcomer opens first': 'Improve the starting pages',
+  'Publish the clean branch': 'Publish the tidy copy',
+  'Move to one folder, unused programs taken away': 'Remove unused programs',
+  'Improve the other pages it links to': 'Improve the other pages',
+  'One program for results in 2D to 5D': 'Merge programs into one',
+  // Another generator comparison
+  'Compare its published curves': 'Check its predictions',
+  'Make new simulated samples': 'Simulate new collisions',
+  'Finish and check all comparisons': 'Have a second agent check it',
+  'Prepare the pages': 'Write it up',
+  // More runs with the hours we have
+  'Rank the runs we could still do': 'Rank the best next questions',
 }))
 const inWords = (c) => (owner ? c : { ...c, steps: c.steps.map((s) => ({ ...s, label: WORDS.get(s.label) ?? s.label })) })
 // Signed in, a finished campaign can be taken off the list and put back, for all of Joseph's devices. The sign-in service
@@ -7576,6 +7599,10 @@ function campaignCards() {
     'Unbinned release': ['We plan to share the data behind our results, so any physicist can explore it their own way.', ['2,000', 'repeats of the analysis']],
     'Missed-event test at 139.57 MeV': ['Some collisions slip past the detector. We tested how well we can correct for the ones it never saw.',
       ['89', 'runs on a supercomputer'], ['67', 'changes to the simulation']],
+    // Files in the public research repository when this project started, 27 December 2026.
+    'Simpler repository': ['The agents are tidying up, so anyone can check our work.', ['59,000', 'files when it started']],
+    'Another generator comparison': ['Can another theory predict what neutrinos really do?', ['5', 'simulations tested before it']],
+    'More runs with the hours we have': ["There's supercomputer time left over. What should we ask next?"],
   }
   // Every lane shares one column width, so a longer lane means more steps.
   $('camps').style.setProperty('--cols', Math.max(1, ...campaigns.map((c) => c.steps.length)))
