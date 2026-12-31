@@ -15,7 +15,7 @@ class Build(unittest.TestCase):
         self.addCleanup(d.cleanup)
         self.site = Path(d.name)
         root = Path(__file__).resolve().parents[1]
-        for name in ('index.html', 'geist.woff2', 'geist-mono.woff2', 'sky.js', 'sky.css', 'timeline.js', 'particles.js', 'owner.css',
+        for name in ('index.html', 'geist.woff2', 'geist-mono.woff2', 'sky.js', 'sky.css', 'stories.js', 'timeline.js', 'particles.js', 'owner.css',
                      'owner.js', 'tools/build_owner.py', 'tools/daily_counts.py'):
             (self.site / name).parent.mkdir(exist_ok=True)
             shutil.copyfile(root / name, self.site / name)

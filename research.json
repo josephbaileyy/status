@@ -787,463 +787,155 @@
               "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/00a29bb792dda2779eddf6ad41f75dcefe3a9754/docs/orchestration/state/measurement-paper/5d-community-20261024/fd/ibu-coverage-f-20261128/pscratch-removal/receipts/fetch-r1-20261201T110248Z/RECEIPT.md"
             }
           ]
+        },
+        {
+          "id": "reviews",
+          "label": "The job that never ended",
+          "date": "2026-09-24",
+          "kind": "Story",
+          "title": "The job that never ended",
+          "summary": "An agent had to fix its work until another AI found nothing wrong. After 91 reviews, Joseph stopped it.",
+          "attribution": "From the agents’ own notes.",
+          "sources": [
+            {
+              "label": "The agent’s report",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/3cce7e3353d7eda511383e786d33e5462cc6488a/docs/orchestration/REPORT-20260922-review-residue.md"
+            },
+            {
+              "label": "A later look back",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/3cce7e3353d7eda511383e786d33e5462cc6488a/docs/orchestration/CAMPAIGN-REVIEW-20260929.md"
+            }
+          ]
+        },
+        {
+          "id": "retired",
+          "label": "Marked for retirement over a word",
+          "date": "2026-08-12",
+          "kind": "Story",
+          "title": "Marked for retirement over a word",
+          "summary": "A report counted how often agents wrote a word and took it for how often they had reset their memory.",
+          "attribution": "From the agents’ own notes.",
+          "sources": [
+            {
+              "label": "The agent’s finding",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/0b329e8ae8482e6334a68faf947fc80ae7265ac9/docs/orchestration/FINDING-20260812-session-health-metric-counts-its-own-subject.md"
+            }
+          ]
+        },
+        {
+          "id": "letter",
+          "label": "It was already a Z",
+          "date": "2026-12-17",
+          "kind": "Story",
+          "title": "It was already a Z",
+          "summary": "A test damaged a file by writing a Z over its first letter. This file already began with Z.",
+          "attribution": "From the agents’ own notes.",
+          "sources": [
+            {
+              "label": "The fix",
+              "url": "https://github.com/josephbaileyy/MINERvA-OmniFold/blob/3cce7e3353d7eda511383e786d33e5462cc6488a/docs/orchestration/state/measurement-paper/5d-community-20261024/ensemble-20261207/final-members-20261210/period-stage-20261210/TEST-FIX-20261217.txt"
+            }
+          ]
         }
       ],
       "investigations": [
         {
-          "title": "Caught a test that couldn’t fail",
-          "people": [],
-          "events": [
-            {
-              "id": "question",
-              "roles": []
-            },
-            {
-              "id": "shape",
-              "roles": []
-            },
-            {
-              "id": "plan",
-              "roles": []
-            },
-            {
-              "id": "closure",
-              "roles": []
-            },
-            {
-              "id": "coverage",
-              "roles": []
-            }
-          ],
-          "why": "A June test could never fail. An agent noticed in October, and another agent ran a real test overnight.",
-          "beats": [
-            {
-              "at": "Oct 12",
-              "from": "writing",
-              "to": null,
-              "verb": "Found a problem",
-              "text": "A June test hid a fake signal for the method to find, but put it where no data lands. Nothing was really hidden, so the test could never fail.",
-              "visual": {
-                "type": "count",
-                "value": "0%",
-                "label": "of the fake signal really added"
-              },
-              "node": "closure"
-            },
-            {
-              "at": "24 minutes later",
-              "from": "joseph",
-              "to": null,
-              "verb": "Joseph signed off",
-              "text": "Joseph agreed to take that claim out of the paper until there was a real test.",
-              "node": "closure"
-            },
-            {
-              "at": "22 minutes later",
-              "from": "testing",
-              "to": null,
-              "verb": "Wrote the test plan",
-              "text": "Another agent set the pass mark before running anything, so nobody could move the goalposts later. Then it started the new test on the supercomputer.",
-              "quote": "The plan was not edited after submission.",
-              "node": "closure"
-            },
-            {
-              "at": "About 11 hours later",
-              "from": "testing",
-              "to": null,
-              "verb": "Test passed",
-              "text": "This time the signal was really there, and the method found 82% of it. The pass mark was 80%, so it passed, just.",
-              "visual": {
-                "type": "meter",
-                "value": 82,
-                "mark": 80,
-                "note": "of the fake signal found · pass mark 80%"
-              },
-              "node": "closure"
-            }
-          ],
-          "relay": {
-            "actors": [
-              {
-                "id": "writing",
-                "name": "Writing agent",
-                "icon": "chip"
-              },
-              {
-                "id": "joseph",
-                "name": "Joseph",
-                "icon": "human"
-              },
-              {
-                "id": "testing",
-                "name": "Testing agent",
-                "icon": "chip"
-              }
-            ]
-          }
-        },
-        {
-          "title": "Caught its own bad fix",
-          "why": "The saved model wasn’t the one that made the results. The agent caught a fix that would have made it worse.",
-          "people": [],
-          "events": [
-            {
-              "id": "wrongcopy",
-              "roles": []
-            }
-          ],
-          "beats": [
-            {
-              "at": "Aug 7",
-              "from": "review",
-              "to": null,
-              "verb": "Found a mismatch",
-              "text": "The agent re-checked the results with the saved copy of the AI model, and they didn’t match.",
-              "visual": {
-                "type": "count",
-                "value": "87%",
-                "label": "biggest gap between the saved model and the results"
-              },
-              "node": "wrongcopy"
-            },
-            {
-              "at": "7 minutes later",
-              "from": "review",
-              "to": null,
-              "verb": "Checked its own fix",
-              "text": "The quick fix would have saved a blank, untrained copy. The agent caught that before suggesting it, and asked Joseph which way to go.",
-              "node": "wrongcopy"
-            },
-            {
-              "at": "15 minutes later",
-              "from": "joseph",
-              "to": null,
-              "verb": "Joseph picked a fix",
-              "text": "Joseph chose to save the exact model that made the results.",
-              "node": "wrongcopy"
-            },
-            {
-              "at": "The next day",
-              "from": "review",
-              "to": null,
-              "verb": "The redo matched",
-              "text": "The agent had the fix running half an hour after spotting the problem. The next day, the results rebuilt from the saved model matched exactly.",
-              "node": "wrongcopy",
-              "visual": {
-                "type": "check",
-                "label": "Saved model matches the results"
-              }
-            }
-          ],
-          "relay": {
-            "actors": [
-              {
-                "id": "review",
-                "name": "Review agent",
-                "icon": "chip"
-              },
-              {
-                "id": "joseph",
-                "name": "Joseph",
-                "icon": "human"
-              }
-            ]
-          }
-        },
-        {
-          "title": "Reported a worse result",
-          "why": "A small test looked great. The full run came out worse, and the agent reported it as it was.",
-          "people": [],
-          "events": [
-            {
-              "id": "deadsetting",
-              "roles": []
-            }
-          ],
-          "beats": [
-            {
-              "at": "Aug 9",
-              "from": "review",
-              "to": null,
-              "verb": "Found a bug",
-              "text": "A training setting looked switched on but was never used. The agent wrote it up for the team instead of quietly changing code others relied on.",
-              "quote": "Do not ‘fix’ this silently.",
-              "node": "deadsetting"
-            },
-            {
-              "at": "8 minutes later",
-              "from": "testing",
-              "to": null,
-              "verb": "Wrote a test",
-              "text": "A second agent, built on a different AI, set up a test with the setting really switched on.",
-              "node": "deadsetting"
-            },
-            {
-              "at": "About 11 hours later",
-              "from": "review",
-              "to": null,
-              "verb": "Small test looked great",
-              "text": "The result had been 34% away from the right answer. With the setting on, the small test was only 1.2% away.",
-              "visual": {
-                "type": "compare",
-                "items": [
-                  ["Before", "34%"],
-                  ["Test", "1.2%"]
-                ]
-              },
-              "node": "deadsetting"
-            },
-            {
-              "at": "About 20 hours later",
-              "from": "review",
-              "to": null,
-              "verb": "Took back its claim",
-              "text": "The full-size run came back worse: 3.6% away, not 1.2%. The agent took back its claim and recorded 3.6% as it was, without re-running for a nicer number.",
-              "visual": {
-                "type": "compare",
-                "arrow": true,
-                "items": [
-                  ["Expected", "1.2%", "plain"],
-                  ["Real run", "3.6%", "alert"]
-                ]
-              },
-              "node": "deadsetting"
-            }
-          ],
-          "relay": {
-            "actors": [
-              {
-                "id": "review",
-                "name": "Review agent",
-                "icon": "chip"
-              },
-              {
-                "id": "testing",
-                "name": "Testing agent",
-                "icon": "chip"
-              }
-            ]
-          }
-        },
-        {
-          "title": "Tested each fix alone",
-          "why": "Two fixes each helped on their own. Used together, they broke the result.",
-          "people": [],
-          "events": [
-            {
-              "id": "twofixes",
-              "roles": []
-            }
-          ],
-          "beats": [
-            {
-              "at": "Aug 9",
-              "from": "testing",
-              "to": null,
-              "verb": "Which fix works?",
-              "text": "The neutrino result was off, and there were two ways it might be fixed. The agent tested each one alone, then both together.",
-              "node": "twofixes"
-            },
-            {
-              "at": "About 5 hours later",
-              "from": "testing",
-              "to": null,
-              "verb": "Fixed a crash",
-              "text": "The test runs crashed. The agent fixed the script that starts them and had them running again 19 minutes later.",
-              "node": "twofixes"
-            },
-            {
-              "at": "About 7 hours later",
-              "from": "review",
-              "to": null,
-              "verb": "Read the results",
-              "text": "The result started 34% away from the right answer, so lower is better. Each fix alone brought it down, to 22% or 14%. Both together sent it to 1,472%.",
-              "visual": {
-                "type": "compare",
-                "items": [
-                  ["Fix 1", "22%", "good"],
-                  ["Fix 2", "14%", "good"],
-                  ["Both", "1,472%", "alert"]
-                ]
-              },
-              "node": "twofixes"
-            },
-            {
-              "at": "About 3 hours later",
-              "from": "review",
-              "to": null,
-              "verb": "Wrote down a rule",
-              "text": "It wrote down a rule for next time: test each fix on its own before combining them.",
-              "quote": "‘Both fixes help, so both fixes help more’ fails here",
-              "node": "twofixes"
-            }
-          ],
-          "relay": {
-            "actors": [
-              {
-                "id": "testing",
-                "name": "Testing agent",
-                "icon": "chip"
-              },
-              {
-                "id": "review",
-                "name": "Review agent",
-                "icon": "chip"
-              }
-            ]
-          }
-        },
-        {
           "title": "Broke its own code on purpose",
-          "why": "Before deleting old files, an agent broke its own program 60 ways to see if its tests would notice.",
-          "people": [],
+          "line": "Before deleting 469,552 old files, an agent planted mistakes in its program to see if its tests would notice.",
+          "who": "Testing agent, Nov 30",
+          "picture": "broke",
+          "steps": [
+            ["Nov 30", "The agent made 60 copies of its program, with one mistake in each. Its tests missed 14."],
+            ["Over the next 5 hours", "An agent on a different AI read the code four times and found 12 more problems. None would have deleted the wrong file."],
+            ["An hour later", "The tests caught all 91 broken copies."],
+            ["That night", "The real program deleted the files, checking each one against its backup first."]
+          ],
           "events": [
-            {
-              "id": "brokeit",
-              "roles": []
-            }
+            { "id": "brokeit", "roles": [] }
           ],
-          "beats": [
-            {
-              "at": "Nov 30",
-              "from": "testing",
-              "to": null,
-              "verb": "Broke its own code",
-              "text": "Joseph had agreed that 469,552 old files could go. A mistake could delete the wrong ones, so the agent made 60 copies of its program and put one mistake in each.",
-              "visual": {
-                "type": "count",
-                "value": "60",
-                "label": "broken copies, one mistake in each"
-              },
-              "node": "brokeit"
-            },
-            {
-              "at": "21 minutes later",
-              "from": "testing",
-              "to": null,
-              "verb": "Its tests missed 14",
-              "text": "The agent’s own tests caught 46 of the 60 broken copies. The other 14 passed as if nothing was wrong, so it fixed the tests.",
-              "visual": {
-                "type": "dots",
-                "total": 60,
-                "marked": 14,
-                "label": "14 of 60 broken copies not caught"
-              },
-              "node": "brokeit"
-            },
-            {
-              "at": "Over the next 5 hours",
-              "from": "review",
-              "to": null,
-              "verb": "Found 12 more problems",
-              "text": "Another agent, built on a different AI, read the code four times. None of the 12 big problems it found would have deleted the wrong file. Each was fixed and added to the mistakes to test.",
-              "visual": {
-                "type": "count",
-                "value": "12",
-                "label": "more problems, all fixed"
-              },
-              "node": "brokeit"
-            },
-            {
-              "at": "About an hour later",
-              "from": "testing",
-              "to": null,
-              "verb": "Caught every one",
-              "text": "By now there were 91 broken copies, and the tests caught them all. Only then did the real program run. It deleted all 469,552 files overnight, checking each one against its backup first.",
-              "visual": {
-                "type": "check",
-                "label": "91 of 91 broken copies caught"
-              },
-              "node": "brokeit"
-            }
-          ],
-          "relay": {
-            "actors": [
-              {
-                "id": "testing",
-                "name": "Testing agent",
-                "icon": "chip"
-              },
-              {
-                "id": "review",
-                "name": "Review agent",
-                "icon": "chip"
-              }
-            ]
-          }
+          "people": []
         },
         {
-          "title": "Stopped instead of guessing",
-          "why": "An agent hit a number it couldn’t rebuild. It stopped and reported it instead of guessing.",
-          "people": [],
-          "events": [
-            {
-              "id": "stopped",
-              "roles": []
-            }
+          "title": "Two fixes that only worked apart",
+          "line": "Each fix made the error smaller. Together they made it over 40 times bigger.",
+          "who": "Testing agent, Aug 9",
+          "picture": "fixes",
+          "steps": [
+            ["Aug 9", "The agent tested each fix alone, then both together."],
+            ["About 12 hours later", "Alone, the fixes cut the error from 34% to 22% and 14%. Together they sent it to 1,472%."],
+            ["About 3 hours later", "Another agent wrote down a rule: test each fix alone before combining them."]
           ],
-          "relay": {
-            "actors": [
-              {
-                "id": "analysis",
-                "name": "Analysis agent",
-                "icon": "chip"
-              },
-              {
-                "id": "lead",
-                "name": "Lead agent",
-                "icon": "chip"
-              },
-              {
-                "id": "joseph",
-                "name": "Joseph",
-                "icon": "human"
-              }
-            ]
-          },
-          "beats": [
-            {
-              "at": "Oct 22",
-              "from": "analysis",
-              "to": null,
-              "verb": "Spotted a problem",
-              "text": "Two ways of preparing the data gave the same total. But split into 205 small pieces, 14 of them disagreed. The agent flagged that for Joseph instead of picking one itself.",
-              "visual": {
-                "type": "count",
-                "value": "14 of 205",
-                "label": "pieces that disagreed"
-              },
-              "node": "stopped"
-            },
-            {
-              "at": "45 minutes later",
-              "from": "lead",
-              "to": null,
-              "verb": "Checked before asking",
-              "text": "Before going to Joseph, the lead agent recounted all 205 pieces itself. Then it gave him three options, and he chose to switch methods and redo the work.",
-              "node": "stopped"
-            },
-            {
-              "at": "About 32 hours later",
-              "from": "analysis",
-              "to": null,
-              "verb": "Hit a missing number",
-              "text": "The redo ran 35 steps, then hit one number it couldn’t rebuild. The agent stopped and reported the gap rather than fill it in.",
-              "node": "stopped"
-            },
-            {
-              "at": "About 2½ hours later",
-              "from": "lead",
-              "to": null,
-              "verb": "Redo matched",
-              "text": "With the gap fixed, the work was run twice and every file was compared. All 66 matched, and Joseph adopted the new result.",
-              "visual": {
-                "type": "check",
-                "label": "66 of 66 files match"
-              },
-              "node": "stopped"
-            }
-          ]
+          "events": [
+            { "id": "twofixes", "roles": [] }
+          ],
+          "people": []
+        },
+        {
+          "title": "The job that never ended",
+          "line": "An agent had to fix its work until another AI found nothing wrong. After 91 reviews, Joseph stopped it.",
+          "who": "Two agents and Joseph, Sept 22 to 24",
+          "picture": "reviews",
+          "steps": [
+            ["Sept 22", "The job would end only when a review by a different AI found nothing."],
+            ["Along the way", "The agent also checked its own work 161 times. It found nothing wrong 110 times."],
+            ["Two days in", "The other AI had found 520 problems. Late on, most were small, and about half came from the fix before."],
+            ["Sept 24", "Joseph ended it."]
+          ],
+          "events": [
+            { "id": "reviews", "roles": [] }
+          ],
+          "people": []
+        },
+        {
+          "title": "Marked for retirement over a word",
+          "line": "A report said three agents reset their memory too often. It had only counted how often they said the word.",
+          "who": "Review agent, Aug 12",
+          "picture": "word",
+          "steps": [
+            ["Aug 12", "A report counted memory resets for four agents: 37, 73, 104 and 64. It said to retire three of them."],
+            ["Then", "One of the three looked up the real number. It was 2 for every agent."],
+            ["Why", "The report had counted the lines with the word “compact”, which is what the agents call a reset."],
+            ["Its verdict", "“The recommendation may still be right. Its evidence is not.”"]
+          ],
+          "events": [
+            { "id": "retired", "roles": [] }
+          ],
+          "people": []
+        },
+        {
+          "title": "It was already a Z",
+          "line": "To test an alarm, an agent broke files by changing the first letter to Z. This one already began with Z.",
+          "who": "Testing agent, Dec 17",
+          "picture": "letter",
+          "steps": [
+            ["The test", "An alarm should go off when a file is damaged. So the test damages one and waits for the alarm."],
+            ["Dec 17", "Nothing was damaged, so the alarm stayed silent and the test failed. The files are random, and 1 in 256 begins with Z."],
+            ["The fix", "Always change the first letter to a different one."]
+          ],
+          "events": [
+            { "id": "letter", "roles": [] }
+          ],
+          "people": []
+        },
+        {
+          "title": "A test that couldn’t fail",
+          "line": "A test hid a fake signal for the method to find. An agent noticed that it was never really hidden.",
+          "who": "Writing agent, Oct 12",
+          "picture": "signal",
+          "steps": [
+            ["June", "The fake signal went where no data lands, so the test could never fail."],
+            ["Oct 12", "An agent noticed. Joseph agreed 24 minutes later to take the claim out of the paper."],
+            ["22 minutes later", "Another agent planned a real test and set the pass mark first: 80%."],
+            ["About 11 hours later", "The method found 82% of the signal. It passed, just."]
+          ],
+          "events": [
+            { "id": "question", "roles": [] },
+            { "id": "shape", "roles": [] },
+            { "id": "plan", "roles": [] },
+            { "id": "closure", "roles": [] },
+            { "id": "coverage", "roles": [] }
+          ],
+          "people": []
         }
       ]
     }

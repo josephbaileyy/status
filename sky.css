@@ -453,18 +453,6 @@ aside a {
 dialog p {
   margin-bottom: 15px;
 }
-.metric {
-  margin: 14px 0;
-  padding-left: 16px;
-  border-left: 2px solid var(--cyan);
-  font-size: 14px;
-  color: #aebccd;
-}
-.metric b {
-  display: block;
-  font-size: 23px;
-  color: #eee;
-}
 
 @media (max-width: 1080px) {
   #map {
@@ -679,67 +667,6 @@ figure div:last-child span {
     max-width: none;
   }
 }
-#topics:not([hidden]) {
-  display: flex;
-  position: relative;
-  z-index: 2;
-  gap: 6px;
-  margin: 15px 3% 0;
-  flex-wrap: wrap;
-  max-width: 63%;
-}
-#topics button {
-  padding: 6px 11px;
-  border: 1px solid #2e4155;
-  border-radius: 18px;
-  font-size: 13px;
-  color: #bac7d6;
-  background: #0c1623;
-}
-#topics [aria-pressed="true"] {
-  background: #113338;
-  color: var(--cyan);
-  border-color: #337778;
-}
-#map.story {
-  --side: clamp(375px, 30vw, 490px);
-}
-.story #world {
-  top: calc(50% + 85px);
-  width: min(
-    calc(100% - var(--side)),
-    max(595px, calc((100svh - 372px) * 1.66667))
-  );
-}
-.story .intro {
-  max-width: 63%;
-}
-.story #bars i {
-  width: 9px;
-  height: 9px;
-  border-radius: 100%;
-}
-.story .event b {
-  font: 600 1.69cqw var(--mono);
-}
-.story .event[aria-pressed="true"] b {
-  color: #081b22;
-}
-.story .event[aria-pressed="true"] span {
-  color: var(--cyan);
-}
-.story .event span {
-  background: #0a1320b8;
-  padding: 1px 4px;
-  border-radius: 4px;
-}
-.story .node.big span {
-  font-size: clamp(13px, 1.65cqw, 19px);
-}
-.story .node.big i svg {
-  width: 3.2cqw;
-  height: 3.2cqw;
-}
 .core {
   position: absolute;
   top: 48%;
@@ -758,22 +685,6 @@ figure div:last-child span {
 }
 .core p {
   font-size: 14px;
-}
-.exchange {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  color: #778fa8;
-  gap: 8px;
-  margin: 13px 0;
-  font-size: 13px;
-}
-.exchange button:hover {
-  text-decoration: underline;
-}
-.story small {
-  color: #a2b6c8;
-  letter-spacing: 0.7px;
 }
 blockquote {
   margin: 15px 0;
@@ -815,27 +726,6 @@ details a {
 details a {
   color: var(--cyan);
 }
-.story p.caution {
-  border-left: 2px solid #c69153;
-  font-size: 13px;
-  margin-top: 15px;
-  padding-left: 10px;
-  color: #ecc792;
-}
-.probe {
-  margin: 15px 0 5px;
-}
-.probe input,
-.probe select {
-  width: 100%;
-  accent-color: var(--cyan);
-}
-.probe select {
-  background: #192638;
-  border: 1px solid #45586a;
-  border-radius: 6px;
-  padding: 9px;
-}
 output {
   display: block;
   color: var(--cyan);
@@ -873,76 +763,6 @@ output {
   .intro p {
     font-size: 14px;
   }
-  .story aside {
-    max-height: calc(100% - 142px);
-  }
-}
-@media (max-width: 960px) {
-  #topics:not([hidden]) {
-    max-width: none;
-    margin: 12px 5%;
-    gap: 5px;
-  }
-  #topics button {
-    font-size: 12px;
-    padding: 5px 9px;
-  }
-  #map.story {
-    --side: 0px;
-  }
-  .story #world {
-    width: 100%;
-    top: calc(50% - 22px);
-  }
-}
-@media (max-width: 660px) {
-  .story .event b {
-    font-size: 3.3cqw;
-  }
-  .story .node.big span {
-    font-size: 3cqw;
-  }
-  .story .node.big i svg {
-    width: 5cqw;
-    height: 5cqw;
-  }
-  .story .event span {
-    font-size: 2.68cqw;
-  }
-  .story .core strong {
-    font-size: 5cqw;
-  }
-  .story #world {
-    top: calc(50% - 31px);
-  }
-  .story .core p,
-  .story .core small {
-    font-size: 11px;
-  }
-  .story #latest {
-    font-size: 12px;
-  }
-  .story #rail {
-    gap: 9px;
-  }
-  .story #stamp b {
-    font-size: 11px;
-  }
-}
-.axis {
-  margin: 18px auto 8px;
-  width: 76%;
-  height: 8px;
-  position: relative;
-  background: linear-gradient(to right, #465574 47%, #368e89 47%);
-}
-.axis i {
-  position: absolute;
-  top: -7px;
-  width: 3px;
-  height: 22px;
-  background: #fff;
-  box-shadow: 0 0 9px var(--cyan);
 }
 .ticks {
   position: relative;
@@ -964,42 +784,8 @@ output {
 .ticks span:last-child {
   left: 100%;
 }
-
-@media (min-width: 961px) {
-  #topics:not([hidden]) {
-    width: calc(97% - clamp(375px, 30vw, 490px) - 12px);
-  }
-}
-@media (min-width: 961px) and (max-width: 1100px) {
-  #topics button {
-    padding: 5px 8px;
-    font-size: 12px;
-  }
-}
-@media (max-width: 660px) {
-  .story .edge span {
-    right: 0;
-  }
-  .story .core {
-    width: 45%;
-  }
-  .story .core strong {
-    font-size: 4.6cqw;
-  }
-  .story .core p {
-    font-size: 2.75cqw;
-  }
-  .story .core small {
-    font-size: 2.5cqw;
-  }
-}
 #rail {
   scroll-margin-top: 105px;
-}
-.story .node.big span {
-  background: #09152285;
-  padding: 0 3px;
-  border-radius: 4px;
 }
 #range:focus-visible {
   outline-offset: 0;
@@ -1869,17 +1655,6 @@ nav button[hidden] {
   border: 1px solid #5d7389;
   color: #c9d6e3;
 }
-#legend .k-story,
-.story #legend .k-now {
-  display: none;
-}
-.story #legend .k-story {
-  display: flex;
-}
-.story.nopeople #legend .k-story:nth-child(5),
-.story.nopeople #legend .k-story:nth-child(6) {
-  display: none;
-}
 .chronicle #legend {
   display: none;
 }
@@ -1902,35 +1677,12 @@ nav button[hidden] {
     padding: 0 10px;
     font-size: 11px;
   }
-  #legend .k-now:nth-child(3),
-  .story #legend .k-story:nth-child(6) {
+  #legend .k-now:nth-child(3) {
     display: none;
   }
 }
 
 /* Investigation picker reads as navigation, not as status */
-#topics:not([hidden]) {
-  gap: 0;
-  padding: 3px;
-  width: fit-content;
-  border: 1px solid #2a3c4f;
-  border-radius: 11px;
-  background: #0b1421e6;
-}
-#topics button {
-  border: 0;
-  border-radius: 8px;
-  background: none;
-  padding: 7px 13px;
-}
-#topics button:hover {
-  color: #e6eef7;
-}
-#topics [aria-pressed="true"] {
-  background: #133539;
-  color: var(--cyan);
-  box-shadow: inset 0 0 0 1px #2f6d68;
-}
 
 /* Digest: newest first, strip keyed */
 #strip h2 {
@@ -2097,15 +1849,6 @@ aside .shut:hover {
 }
 #map.pop aside .line {
   padding-right: 30px;
-}
-
-@media (min-width: 961px) {
-  .story #legend {
-    bottom: auto;
-    top: 24px;
-    left: auto;
-    right: 3%;
-  }
 }
 
 /* An agent's live work: what it is doing, finished items and next items */
@@ -2304,25 +2047,12 @@ aside .tasks li.next::before {
   background: #b99bff;
 }
 @media (max-width: 960px) {
-  #legend,
-  .story #legend {
+  #legend {
     position: relative;
     inset: auto;
     align-self: flex-start;
     margin: 10px 5% 0;
     height: 36px;
-  }
-}
-
-/* Research swimlanes: alternate step labels above and below so neighbours never touch */
-.story .event.up span {
-  top: auto;
-  bottom: calc(50% + var(--gap));
-}
-
-@media (min-width: 961px) {
-  .story #latest {
-    display: none;
   }
 }
 
@@ -2340,30 +2070,10 @@ aside .tasks li.next::before {
 #changes li.group button {
   display: inline;
 }
-/* Research swimlanes need no zoom or motion controls; the step card follows the map */
-.story .controls,
-.story #motion {
-  display: none;
-}
-@media (max-width: 960px) {
-  .story #legend .k-hint {
-    display: flex;
-    padding-left: 10px;
-  }
-}
-/* With the zoom controls gone, the Research key takes their place, clear of the step card */
-@media (min-width: 961px) {
-  .story #legend {
-    top: auto;
-    bottom: 112px;
-    left: 3%;
-    right: auto;
-  }
-}
 
 /* ===== Event display, sci-fi pass (Dec 2026) =====
    Color means status: running green, paused gray, failed red. The one exception is
-   gold, which always means Joseph: his circle, his story panels and the steps that are his.
+   gold, which always means Joseph: his circle, his line in a story and the steps that are his.
    Accent blue is for links, the active tab, focus, hand-offs and controls.
    Which agent is which shows through icon, size and label, never hue. */
 :root {
@@ -2570,18 +2280,6 @@ aside::after {
   border: 1.5px dashed currentColor;
   box-sizing: border-box;
 }
-#topics button {
-  border-color: var(--line);
-  background: #0b1421;
-}
-#topics [aria-pressed="true"] {
-  background: #12233a;
-  color: var(--accent);
-  border-color: #2c4a6e;
-  box-shadow:
-    inset 0 0 0 1px #2c4a6e,
-    0 0 14px #91c5ff33;
-}
 #days button::before {
   background: #9cacbf8c;
 }
@@ -2595,9 +2293,6 @@ aside::after {
 }
 figure span {
   background: var(--dim);
-}
-.axis {
-  background: linear-gradient(to right, #3a4656 47%, #2c4a6e 47%);
 }
 .trailDot {
   border-color: #91c5ff88;
@@ -2658,10 +2353,6 @@ blockquote {
   border-left-color: var(--dim);
   color: #d5dde6;
 }
-.story p.caution {
-  border-left-color: var(--dim);
-  color: #c9d4df;
-}
 /* The dialog scrolls, so its corner brackets sit just inside its edge
    instead of 1px past it, which had added scrollbars. */
 dialog::before {
@@ -2673,43 +2364,6 @@ dialog::after {
   right: 0;
 }
 
-/* Phone Research view: the step card and its controls sit above the map */
-@media (max-width: 960px) {
-  #map.story:not([hidden]) {
-    display: grid;
-    grid-template-columns: 100%;
-  }
-  .story aside {
-    grid-row: 1;
-    margin-top: 6px;
-  }
-  .story #rail {
-    grid-row: 2;
-  }
-  .story #space {
-    grid-row: 3;
-    margin-top: 8px;
-  }
-  .story .controls,
-  .story #motion {
-    grid-row: 3;
-    position: relative;
-    top: auto;
-    left: auto;
-    bottom: auto;
-    align-self: end;
-    justify-self: start;
-    margin: 0 0 12px 5%;
-    z-index: 2;
-  }
-  .story #motion {
-    margin-left: calc(5% + 134px);
-  }
-  .story #legend {
-    grid-row: 4;
-  }
-}
-
 /* Phone Now view: the map box is capped at 610px tall, so the zoom buttons
    stay inside it rather than running into the map key below. */
 @media (max-width: 660px) {
@@ -2719,43 +2373,10 @@ dialog::after {
   }
 }
 
-/* Research lanes with five or more people: smaller person marks and names */
-.story .node.big.tight i svg {
-  width: 2.1cqw;
-  height: 2.1cqw;
-}
-.story .node.big.tight span {
-  font-size: clamp(11px, 1.3cqw, 15px);
-}
-@media (max-width: 660px) {
-  .story .node.big.tight i svg {
-    width: 3.6cqw;
-    height: 3.6cqw;
-  }
-  .story .node.big.tight.up span {
-    top: auto;
-    bottom: calc(50% + var(--gap));
-  }
-}
-
 /* Phones and tablets: one finger scrolls the page past the map; sideways drags and pinches still move it */
 @media (max-width: 960px) {
   #space {
     touch-action: pan-y;
-  }
-}
-
-/* Wide Research view: when the step card scrolls, its Next button stays in view
-   at the bottom of the card instead of hiding below the fold. */
-@media (min-width: 961px) {
-  .story aside .cta {
-    position: sticky;
-    bottom: 16px;
-    z-index: 1;
-    box-shadow:
-      0 0 16px #91c5ff40,
-      inset 0 0 12px #91c5ff1a,
-      0 16px 0 16px #0b1421;
   }
 }
 
@@ -2792,579 +2413,6 @@ dialog::after {
   }
   aside.sheet .bhead {
     padding-right: 34px;
-  }
-  .story #space,
-  .story #legend {
-    display: none;
-  }
-  .story #rail {
-    grid-row: 1;
-    margin-top: 10px;
-  }
-  .story aside {
-    grid-row: 2;
-    margin-top: 12px;
-  }
-}
-
-/* Research stories: four short panels in a row (a swipeable row on phones).
-   Each panel says who acted, what they did, shows it, and links the record. */
-#comic:not([hidden]) {
-  display: grid;
-  grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
-  gap: 18px;
-  padding: 26px 3% 14px;
-}
-#storyRecord {
-  padding: 0 3% 48px;
-  font-size: 13px;
-}
-#storyRecord a {
-  color: var(--accent);
-  text-decoration: none;
-}
-#storyRecord a:hover {
-  text-decoration: underline;
-}
-.beat {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 20px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--surface);
-  animation: beat-in 0.5s ease both;
-  animation-delay: calc(var(--i) * 0.35s);
-}
-.beat:not(:last-child)::after {
-  content: '';
-  position: absolute;
-  right: -14px;
-  top: 50%;
-  width: 10px;
-  height: 10px;
-  border-top: 2px solid var(--accent);
-  border-right: 2px solid var(--accent);
-  transform: translateY(-50%) rotate(45deg);
-  opacity: 0.7;
-}
-@keyframes beat-in {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-}
-.beat .who {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 13px;
-  color: var(--dim);
-}
-.beat .who i {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  border: 1px solid #2e4155;
-  color: var(--running);
-}
-.beat .who svg {
-  width: 17px;
-  height: 17px;
-}
-.beat h3 {
-  font-size: 22px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-.beat p {
-  font-size: 15px;
-  line-height: 1.45;
-  color: #dbe4ee;
-}
-.beat .record {
-  margin-top: auto;
-  font-size: 13px;
-  color: var(--accent);
-  text-decoration: none;
-}
-.beat .record:hover {
-  text-decoration: underline;
-}
-.vis {
-  margin: 0;
-  min-height: 112px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 8px;
-  padding: 14px;
-  border-radius: 12px;
-  background: #ffffff06;
-}
-.vis small {
-  font-size: 12.5px;
-  color: var(--dim);
-}
-.vis > b {
-  font-size: 40px;
-  line-height: 1;
-  font-weight: 600;
-  letter-spacing: -0.03em;
-}
-.vis.compare {
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-around;
-}
-.vis.compare div {
-  display: grid;
-  gap: 4px;
-  text-align: center;
-}
-.vis.compare b {
-  font-size: 28px;
-}
-.vis.compare .bad b {
-  color: var(--alert);
-  text-decoration: line-through;
-  text-decoration-thickness: 2px;
-}
-.vis.compare .good b {
-  color: var(--running);
-}
-.vis .to {
-  color: var(--dim);
-  font-size: 20px;
-}
-.vis.check i {
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  color: var(--running);
-  background: #3dd6a31c;
-}
-.vis.check i.bad {
-  color: var(--alert);
-  background: #f27a721c;
-}
-.vis.check svg {
-  width: 24px;
-  height: 24px;
-}
-.vis .grid {
-  display: grid;
-  grid-template-columns: repeat(21, 1fr);
-  gap: 3px;
-}
-.vis .grid i {
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #3a4656;
-}
-.vis .grid i.on {
-  background: var(--alert);
-  animation: dot-on 0.6s ease both;
-  animation-delay: calc(var(--i, 0) * 0.35s + 0.4s);
-}
-.beat:first-child .vis .grid i.on {
-  animation-delay: 0.6s;
-}
-@keyframes dot-on {
-  from {
-    background: #3a4656;
-    transform: scale(1);
-  }
-  60% {
-    transform: scale(1.6);
-  }
-}
-.vis .row {
-  display: flex;
-  gap: 8px;
-}
-.vis .row i {
-  width: 30px;
-  height: 30px;
-  display: grid;
-  place-items: center;
-  border-radius: 8px;
-  color: var(--running);
-  background: #3dd6a31c;
-}
-.vis .row i.bad {
-  color: var(--alert);
-  background: #f27a721c;
-}
-.vis .row svg {
-  width: 17px;
-  height: 17px;
-}
-.vis .bar {
-  display: grid;
-  grid-template-columns: 48px 1fr 40px;
-  align-items: center;
-  gap: 8px;
-}
-.vis .bar span {
-  height: 10px;
-  border-radius: 5px;
-  background: var(--paused);
-}
-.vis .bar:nth-of-type(2) span {
-  background: var(--running);
-}
-.vis .bar b {
-  font-size: 13px;
-  text-align: right;
-}
-.vis .cap {
-  margin-top: 4px;
-}
-.vis .track {
-  position: relative;
-  height: 12px;
-  border-radius: 6px;
-  background: #3a4656;
-}
-.vis .track span {
-  position: absolute;
-  inset: 0 auto 0 0;
-  border-radius: 6px;
-  background: var(--running);
-}
-.vis .track i {
-  position: absolute;
-  top: -5px;
-  bottom: -5px;
-  width: 2px;
-  background: #fff;
-}
-.vis.bump svg {
-  width: 100%;
-  max-height: 70px;
-}
-.vis.bump .base {
-  fill: none;
-  stroke: var(--paused);
-  stroke-width: 2;
-}
-.vis.bump .hill {
-  fill: none;
-  stroke: var(--running);
-  stroke-width: 3;
-  stroke-linecap: round;
-}
-/* Undo the generic figure rules (bar charts in the old step card) inside the panels. */
-.vis div {
-  grid-template-columns: none;
-  line-height: 1.3;
-}
-.vis span {
-  height: auto;
-  background: none;
-}
-.vis.compare small {
-  white-space: nowrap;
-}
-@media (max-width: 1100px) {
-  #comic:not([hidden]) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .beat:nth-child(2n)::after {
-    display: none;
-  }
-}
-/* Phones: swipe sideways through the panels; the next one peeks in from the right. */
-@media (max-width: 660px) {
-  #comic:not([hidden]) {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    gap: 12px;
-    padding: 18px 5% 12px;
-    scrollbar-width: none;
-  }
-  .beat {
-    flex: 0 0 84%;
-    scroll-snap-align: center;
-  }
-  .beat::after {
-    display: none;
-  }
-  #storyRecord {
-    padding: 0 5% 32px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .beat,
-  .vis .grid i.on {
-    animation: none;
-  }
-}
-
-/* Story panels. */
-.beat {
-  cursor: default;
-  transition: border-color 0.3s, box-shadow 0.3s;
-}
-.beat .meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 10px;
-  font-size: 12.5px;
-  color: var(--dim);
-}
-.beat .meta time {
-  font-family: var(--mono);
-  color: var(--accent);
-}
-.beat .route {
-  display: inline;
-}
-.beat .route b,
-.beat .route i {
-  display: inline;
-}
-.beat .route b {
-  font-weight: 500;
-  color: #c9d5e2;
-}
-.beat .route i {
-  font-style: normal;
-  margin: 0 5px;
-  color: var(--dim);
-}
-.beat blockquote {
-  margin: 0;
-  padding: 2px 0 2px 12px;
-  border-left: 2px solid var(--accent);
-  font-family: var(--mono);
-  font-size: 12.5px;
-  line-height: 1.5;
-  color: #cfe0f2;
-}
-.vis pre {
-  margin: 0;
-  overflow-x: auto;
-  font-family: var(--mono);
-  font-size: 11.5px;
-  line-height: 1.6;
-  color: #cfe0f2;
-  white-space: pre;
-}
-.vis.code {
-  justify-content: center;
-}
-
-/* Phones: each story reads as a group chat between the agents and Joseph.
-   Messages arrive one after another; Joseph's sit on the right, like your own texts. */
-.beat .meta .av {
-  display: none;
-}
-.beat.me {
-  border-color: #6b5f27;
-}
-.beat.me .route b {
-  color: var(--joseph);
-}
-@media (max-width: 660px) {
-  #topics:not([hidden]) {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    width: auto;
-    scrollbar-width: none;
-  }
-  #topics button {
-    flex: none;
-  }
-  #comic:not([hidden]) {
-    flex-direction: column;
-    overflow: visible;
-    scroll-snap-type: none;
-    gap: 12px;
-    padding: 14px 5% 12px;
-  }
-  .beat {
-    flex: none;
-    align-self: flex-start;
-    width: auto;
-    max-width: 90%;
-    gap: 8px;
-    padding: 12px 14px 14px;
-    border-radius: 4px 18px 18px 18px;
-    animation-delay: calc(var(--i) * 0.9s);
-  }
-  .beat.me {
-    align-self: flex-end;
-    border-radius: 18px 4px 18px 18px;
-    background: #221f0e;
-  }
-  .beat .meta {
-    flex-wrap: nowrap;
-    align-items: center;
-    gap: 8px;
-  }
-  .beat .meta .av {
-    display: grid;
-    place-items: center;
-    flex: none;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    border: 1px solid #2e4155;
-    color: var(--running);
-  }
-  .beat.me .meta .av {
-    border-color: #8a7a33;
-    color: var(--joseph);
-  }
-  .beat .meta .av svg {
-    width: 15px;
-    height: 15px;
-  }
-  .beat .meta time {
-    order: 3;
-    margin-left: auto;
-    white-space: nowrap;
-    font-size: 11.5px;
-  }
-  .beat .route {
-    font-size: 12.5px;
-    line-height: 1.3;
-  }
-  .beat h3 {
-    margin: 2px 0 0;
-    font-size: 17px;
-  }
-  .beat p {
-    font-size: 14.5px;
-  }
-  .vis {
-    min-height: 0;
-    padding: 10px 12px;
-  }
-  .vis > b {
-    font-size: 28px;
-  }
-}
-
-/* Story review fixes: a side-by-side result can mark the one that went wrong; the next
-   story waits where the reader finishes; the phone picker fades only where names hide. */
-.vis.compare {
-  gap: 14px;
-}
-.vis.compare .alert b {
-  color: var(--alert);
-}
-#storyRecord {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 22px;
-}
-#storyRecord .next {
-  min-height: 44px;
-  padding: 0 18px;
-  border: 1px solid #3b6ea0;
-  border-radius: 999px;
-  background: #10263d;
-  color: #dbe8f5;
-  font: inherit;
-  font-size: 14px;
-  cursor: pointer;
-}
-#storyRecord .next:hover {
-  background: #163250;
-}
-@media (max-width: 660px) {
-  #storyRecord .next {
-    order: -1;
-    flex: 1 1 100%;
-  }
-  #topics.more-right {
-    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
-    mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
-  }
-  #topics.more-left {
-    -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent);
-    mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent);
-  }
-  #topics.more-left.more-right {
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent);
-    mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent);
-  }
-}
-
-/* UX laws review fixes (Dec 20): a short result reads as short, three results fit
-   their box, and all five story names sit on one row on desktop. */
-.vis.meter.short .track span {
-  background: var(--alert);
-}
-.vis.compare.many {
-  align-items: flex-start;
-}
-.vis.compare.many b {
-  font-size: 24px;
-}
-.vis.compare.many small {
-  white-space: normal;
-}
-@media (min-width: 661px) {
-  #topics:not([hidden]) {
-    max-width: none;
-  }
-}
-
-/* UX laws review, round 2 (Dec 20): panels fade in for the first story only, a quote on
-   Joseph's panels says it comes from the agent's notes, long result labels read in
-   sentence case, and on desktop the next story waits on the right, above the fold. */
-#comic.settled .beat {
-  animation: none;
-}
-.beat blockquote cite {
-  display: block;
-  margin-top: 4px;
-  font-family: Geist, system-ui, sans-serif;
-  font-size: 11.5px;
-  font-style: normal;
-  color: var(--dim);
-}
-.vis > small {
-  text-transform: none;
-  letter-spacing: 0.02em;
-}
-@media (min-width: 661px) {
-  #storyRecord .next {
-    margin-left: auto;
-  }
-  #comic:not([hidden]) {
-    padding-top: 16px;
-  }
-  .beat {
-    gap: 10px;
-  }
-  .beat h3 {
-    margin: 4px 0 0;
-  }
-}
-@media (min-width: 661px) and (max-width: 1400px) {
-  .beat {
-    padding: 18px;
-  }
-  .beat h3 {
-    font-size: 20px;
-  }
-  .beat .meta {
-    font-size: 12px;
-    gap: 4px 8px;
   }
 }
 
@@ -3527,10 +2575,7 @@ nav button::after,#signin::after,#help::after,#dayinfo a::after,#dayinfo button:
 nav button::after{inset:0 -8px}
 #dayinfo a::after,#dayinfo button::after{inset:-12px -3px}
 #dayinfo{line-height:1.9}
-#topics button{min-height:44px}
 }
-/* Back on Now, the last story's Next button leaves with the story. */
-#storyRecord[hidden]{display:none}
 /* The page's name sits in the header beside Joseph's, like a path: his name leads home, the page's name is where you are. */
 header h1{font-size:17px;line-height:1.2;letter-spacing:-.6px;font-weight:570;margin:0 auto 0 0;color:#f1f6fc;white-space:nowrap}
 header h1::before{content:"/";content:"/" / "";margin:0 10px;color:#4b6076;font-weight:400}
@@ -3592,4 +2637,200 @@ body.visitor #pm .p-tools,body.visitor #pm .p-key,body.visitor #pm .p-crew,body.
 body.visitor #pm .p-part,body.visitor #pm .p-crew:not([hidden])~.p-part{bottom:136px}
 body.visitor #pm:not(.is-live) .p-key{display:none}
 body.visitor #pm .p-latest{position:absolute;left:106px;top:-52px;height:44px}
+}
+
+/* Stories: six pictures at once, resting on their last moment, so a glance is enough. Pressing one opens it large. */
+#wall:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  max-width: 1760px;
+  margin: 0 auto;
+  padding: 18px 3% 26px;
+}
+.tale {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.tale canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 8.6;
+}
+.tale h2,
+#tale h2 {
+  margin: 2px 20px 0;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+/* The whole card takes the press, and the title is its button. */
+.tale h2 button {
+  text-align: left;
+}
+/* A filter here would shrink the pressable area to the title. */
+.tale h2 button:hover {
+  filter: none;
+}
+.tale h2 button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 15px;
+}
+.tale h2 button:focus-visible {
+  outline: none;
+}
+.tale h2 button:focus-visible::after {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
+.tale p {
+  margin: 6px 20px 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: #dbe4ee;
+}
+.tale footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding: 10px 20px 16px;
+  font-size: 13px;
+  color: var(--dim);
+}
+.tale footer span {
+  color: var(--accent);
+}
+@media (hover: hover) {
+  .tale:hover {
+    border-color: #4a6a8c;
+  }
+  .tale:hover footer span {
+    text-decoration: underline;
+  }
+}
+#tale {
+  width: min(680px, 94vw);
+  max-width: none;
+  max-height: 92svh;
+  padding: 0 0 22px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#tale canvas {
+  display: block;
+  width: 100%;
+  height: min(52vw, 340px);
+}
+#tale h2 {
+  margin: 0;
+  font-size: 24px;
+}
+#tale p {
+  margin: 8px 26px 0;
+  font-size: 16px;
+  line-height: 1.45;
+  color: #dbe4ee;
+}
+#tale ol {
+  display: grid;
+  gap: 12px;
+  margin: 20px 26px 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+#tale li {
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr);
+  gap: 14px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: #dbe4ee;
+}
+#tale li b {
+  font-weight: 500;
+  color: var(--accent);
+}
+#tale footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 10px 26px 0;
+}
+#tale footer a,
+#tale .again {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+  color: var(--accent);
+}
+#tale::before {
+  z-index: 2;
+}
+/* The title and the way out stay in sight while a long story scrolls. */
+#tale .top {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px 10px 26px;
+  background: #0b1421f2;
+}
+#tale .shut {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 26px;
+}
+@media (max-width: 1000px) {
+  #wall:not([hidden]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 660px) {
+  #wall:not([hidden]) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 14px 4% 28px;
+  }
+  .tale h2 {
+    margin-inline: 16px;
+    font-size: 19px;
+  }
+  .tale p {
+    margin-inline: 16px;
+  }
+  .tale footer {
+    padding-inline: 16px;
+  }
+  #tale .top {
+    padding-left: 18px;
+  }
+  #tale p,
+  #tale ol,
+  #tale footer {
+    margin-inline: 18px;
+  }
+  #tale h2 {
+    font-size: 21px;
+  }
+  #tale li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
 }

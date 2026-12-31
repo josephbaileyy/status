@@ -117,8 +117,8 @@ keyboard and screen readers. In an agent's details its work comes first; the
 memory reading and its graph show only on the signed-in page. `CLEARER` in
 `sky.js` gives visitors clearer names for agents that are easy to mix up.
 
-The template is `index.html`. Both pages use `sky.js`, `timeline.js`,
-`particles.js` and `sky.css`. Edit those sources and the owner additions in `owner.js` and
+The template is `index.html`. Both pages use `sky.js`, `stories.js`,
+`timeline.js`, `particles.js` and `sky.css`. Edit those sources and the owner additions in `owner.js` and
 `owner.css`, then rebuild. The builder verifies the original fcd2210 sign-in
 block (its hash is in the builder) and packs one page with its fonts, public research, replay history
 and UTC counts computed from `commits.json`. Only public data belongs in
@@ -128,6 +128,24 @@ For a review checkout without the archive, use
 `python3 tools/build_owner.py --strict --counts ../example/daily-counts.json`
 with an approved public counts snapshot. Omitting `--strict` permits a
 preview with missing snapshots, with links back to the public page.
+
+## The stories
+
+The Stories view shows six true stories at once. Each is a picture that moves, a title and one or two
+short sentences. The pictures play one at a time as they come into view and rest on their last moment,
+which must tell the story by itself. Pressing one opens it large (`#brokeit`, for example), with its
+steps and a link to the agents' notes.
+
+- Words are in `research.json`, under `investigations`: `title` (under 35 characters), `line` (one or
+  two sentences, under 25 words), `who` (who acted and when), `steps` (up to four, `[when, what]`),
+  and `picture`, a name in `PICTURES` in `stories.js`. The first of its `events` is the story's
+  address, and that record's first GitHub source is the link to the notes.
+- A picture is one function of time, `draw(g, w, h, t)`, that looks the same after `lasts` seconds.
+  Numbers in it are the real ones, on one scale; what is made up says so ("example files").
+  Green is good, red is bad, and gold is Joseph.
+- Pick stories that someone outside physics would retell to a friend, and keep six: a new one takes
+  the place of the weakest. Check every fact in the public research repository first.
+- Links to stories no longer shown open the Stories view.
 
 "Sign in" on the public page asks for the passkey there (`signIn` in `sky.js`) and opens `owner.html`, which shows itself as `/status/`, once the service has accepted it. A browser that can't ask there gets the lock screen (`owner.html#signin`). The sign-in and the private data come from
 `https://api.josephrbailey.com`; the file holds no private data. Locking, or a session that has ended, leads back to the public page.
