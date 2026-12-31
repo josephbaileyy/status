@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-31T08:25:38Z",
+ "heartbeat_utc": "2026-12-31T10:02:29Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -94,7 +94,7 @@
    ],
    "activity": {
     "busy": 1,
-    "memory": 8,
+    "memory": 5,
     "flow": 1
    }
   },
@@ -116,7 +116,7 @@
    ],
    "activity": {
     "busy": 2,
-    "memory": 6,
+    "memory": 8,
     "flow": 2
    }
   },
@@ -130,9 +130,9 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 4,
-    "memory": 7,
-    "flow": 2
+    "busy": 1,
+    "memory": 6,
+    "flow": 1
    }
   },
   {
@@ -140,13 +140,13 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "paused",
+   "state": "running",
    "area": "preparing merges and forms",
    "doing": "",
    "plain": "List what is ready to merge",
    "activity": {
-    "busy": 0,
-    "flow": 0
+    "busy": 2,
+    "flow": 1
    }
   },
   {
@@ -159,7 +159,7 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 4,
     "flow": 1
    }
@@ -174,9 +174,9 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 3,
-    "memory": 8,
-    "flow": 1
+    "busy": 0,
+    "memory": 10,
+    "flow": 0
    }
   },
   {
@@ -250,16 +250,16 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "ops-director",
-   "state": "paused",
+   "state": "running",
    "area": "which agent settings suit which work",
    "doing": "",
    "plain": "Learn which setup suits which task",
    "plain_name": "Model choice",
    "plain_role": "Keeps a record of finished tasks and suggests which setup should do the next one.",
    "activity": {
-    "busy": 0,
-    "memory": 8,
-    "flow": 0
+    "busy": 1,
+    "memory": 2,
+    "flow": 1
    }
   },
   {
@@ -282,8 +282,8 @@
    "plain": "Relay Joseph's questions and answers",
    "activity": {
     "busy": 2,
-    "memory": 4,
-    "flow": 2
+    "memory": 3,
+    "flow": 3
    }
   },
   {
@@ -300,7 +300,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "paused",
+   "state": "running",
    "area": "energy measurement inputs",
    "doing": "",
    "plain": "Test a new checking script",
@@ -320,9 +320,9 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 0,
-    "memory": 4,
-    "flow": 0
+    "busy": 1,
+    "memory": 7,
+    "flow": 1
    }
   },
   {
@@ -330,7 +330,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "paused",
+   "state": "running",
    "area": "candidate estimators",
    "doing": "",
    "plain": "Prepare three new candidate methods",
@@ -338,7 +338,7 @@
    "plain_role": "Reviews and prepares three candidate methods for the next choice.",
    "activity": {
     "busy": 0,
-    "memory": 4,
+    "memory": 9,
     "flow": 0
    }
   },
@@ -361,9 +361,9 @@
    "doing": "",
    "plain": "Check the note's numbers and citations",
    "activity": {
-    "busy": 2,
-    "memory": 3,
-    "flow": 2
+    "busy": 0,
+    "memory": 6,
+    "flow": 0
    }
   },
   {
@@ -378,8 +378,8 @@
    "plain_name": "Close reading",
    "plain_role": "Goes through the note passage by passage with its author and suggests clearer wording.",
    "activity": {
-    "busy": 2,
-    "flow": 2
+    "busy": 1,
+    "flow": 1
    }
   },
   {
@@ -439,9 +439,9 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 3,
-    "memory": 10,
-    "flow": 3
+    "busy": 2,
+    "memory": 8,
+    "flow": 2
    }
   },
   {
@@ -488,16 +488,16 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "ops-director",
-   "state": "paused",
+   "state": "running",
    "area": "this status page",
    "doing": "",
    "plain": "Redesign this status page",
    "plain_name": "Status page",
    "plain_role": "Designs the page you are looking at.",
    "activity": {
-    "busy": 0,
-    "memory": 9,
-    "flow": 0
+    "busy": 2,
+    "memory": 4,
+    "flow": 1
    }
   },
   {
@@ -546,9 +546,9 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 3,
-    "memory": 2,
-    "flow": 2
+    "busy": 2,
+    "memory": 4,
+    "flow": 1
    }
   },
   {
@@ -564,7 +564,7 @@
    "plain_role": "Finds out if a difference comes from a model, the method, physics or the detector.",
    "activity": {
     "busy": 0,
-    "memory": 10,
+    "memory": 4,
     "flow": 0
    }
   },
@@ -589,7 +589,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "running",
+   "state": "paused",
    "area": "new ideas for the method",
    "doing": "",
    "plain": "Test three changes to the method",
