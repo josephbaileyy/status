@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2026-12-31T05:25:43Z",
+ "heartbeat_utc": "2026-12-31T08:25:38Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -93,8 +93,8 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 4,
-    "memory": 6,
+    "busy": 1,
+    "memory": 8,
     "flow": 1
    }
   },
@@ -116,8 +116,8 @@
    ],
    "activity": {
     "busy": 2,
-    "memory": 4,
-    "flow": 1
+    "memory": 6,
+    "flow": 2
    }
   },
   {
@@ -131,8 +131,8 @@
    "plain": "Keep the analysis note up to date",
    "activity": {
     "busy": 4,
-    "memory": 5,
-    "flow": 1
+    "memory": 7,
+    "flow": 2
    }
   },
   {
@@ -159,9 +159,9 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 0,
-    "memory": 10,
-    "flow": 0
+    "busy": 2,
+    "memory": 4,
+    "flow": 1
    }
   },
   {
@@ -175,8 +175,8 @@
    "plain": "Package a physics-model probe",
    "activity": {
     "busy": 3,
-    "memory": 3,
-    "flow": 2
+    "memory": 8,
+    "flow": 1
    }
   },
   {
@@ -281,9 +281,9 @@
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
    "activity": {
-    "busy": 0,
+    "busy": 2,
     "memory": 4,
-    "flow": 0
+    "flow": 2
    }
   },
   {
@@ -315,13 +315,13 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "paused",
+   "state": "running",
    "area": "estimator fix code",
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
     "busy": 0,
-    "memory": 8,
+    "memory": 4,
     "flow": 0
    }
   },
@@ -362,7 +362,7 @@
    "plain": "Check the note's numbers and citations",
    "activity": {
     "busy": 2,
-    "memory": 5,
+    "memory": 3,
     "flow": 2
    }
   },
@@ -378,8 +378,8 @@
    "plain_name": "Close reading",
    "plain_role": "Goes through the note passage by passage with its author and suggests clearer wording.",
    "activity": {
-    "busy": 1,
-    "flow": 1
+    "busy": 2,
+    "flow": 2
    }
   },
   {
@@ -439,9 +439,9 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 0,
-    "memory": 5,
-    "flow": 0
+    "busy": 3,
+    "memory": 10,
+    "flow": 3
    }
   },
   {
@@ -529,9 +529,9 @@
    "plain_name": "Bias tests",
    "plain_role": "Plans tests that could improve a later version of the result.",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 2,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -547,7 +547,7 @@
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
     "busy": 3,
-    "memory": 8,
+    "memory": 2,
     "flow": 2
    }
   },
@@ -563,9 +563,9 @@
    "plain_name": "Science director",
    "plain_role": "Finds out if a difference comes from a model, the method, physics or the detector.",
    "activity": {
-    "busy": 3,
+    "busy": 0,
     "memory": 10,
-    "flow": 2
+    "flow": 0
    }
   },
   {
@@ -597,7 +597,7 @@
    "plain_role": "Runs quick, cheap tests on simulated data to see which changes to the method are worth a full test.",
    "activity": {
     "busy": 0,
-    "memory": 5,
+    "memory": 6,
     "flow": 0
    }
   },
@@ -745,12 +745,6 @@
    "why_moved": "No candidate had been tested by the first date. If the first fix passes, the choice could come in late December; that estimate was made before the test failed.",
    "steps": [
     {
-     "label": "Show that the test can tell good from bad",
-     "state": "done",
-     "on_utc": "2026-12-20T16:56Z",
-     "note": "The current estimator fails the stability limits, as expected"
-    },
-    {
      "label": "Stability test, third try",
      "state": "done",
      "on_utc": "2026-12-24T21:06Z",
@@ -815,6 +809,12 @@
      "state": "next",
      "on_utc": "2027-01-08T18:00Z",
      "note": "About 8 Jan, four days earlier than last planned"
+    },
+    {
+     "label": "Check whether the method's settings matter",
+     "state": "next",
+     "on_utc": "2027-02-02T18:00Z",
+     "note": "Learning rate, trees, iterations. Simulation only. Plan and price by 12 January. Estimate"
     }
    ],
    "agents": [
@@ -1117,9 +1117,9 @@
     },
     {
      "label": "Test the data package on two processors",
-     "state": "next",
-     "on_utc": "2026-12-31T18:00Z",
-     "note": "On a made-up package: once here, bit by bit; once on another processor, within a tolerance fixed beforehand. Estimate"
+     "state": "done",
+     "on_utc": "2026-12-31T05:31Z",
+     "note": "The part with the event weights: bit by bit the same here, and within the limit fixed beforehand on another processor"
     },
     {
      "label": "Joseph chooses",
