@@ -31,14 +31,15 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <!-- GitHub Pages lets browsers keep files for 10 minutes. Change v in the
-       lines below whenever sky.css, sky.js, timeline.js or particles.js changes, so a reload
+       lines below whenever sky.css, sky.js, stories.js, timeline.js or particles.js changes, so a reload
        picks up the new files at once. -->
-  <link rel="stylesheet" href="sky.css?v=2026-12-31d" />
+  <link rel="stylesheet" href="sky.css?v=2026-12-31e" />
   <!-- Fetch the font and the second script alongside the stylesheet, instead of
        waiting for sky.css and sky.js to ask for them. -->
   <link rel="preload" href="geist.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="modulepreload" href="timeline.js?v=2026-12-31d" />
-  <link rel="modulepreload" href="particles.js?v=2026-12-31d" />
+  <link rel="modulepreload" href="stories.js?v=2026-12-31e" />
+  <link rel="modulepreload" href="timeline.js?v=2026-12-31e" />
+  <link rel="modulepreload" href="particles.js?v=2026-12-31e" />
   <header>
     <a href="/" class="brand"
       ><svg
@@ -94,7 +95,6 @@
         <option value="0.4">0.4× speed</option>
       </select>
     </div>
-    <div id="topics" hidden role="group" aria-label="Choose an investigation"></div>
     <div id="map">
       <section id="space" aria-label="Interactive research map">
         <div id="world">
@@ -127,9 +127,6 @@
         <span class="k-now"><i class="k-dot"></i>Running</span
         ><span class="k-now"><i class="k-dot off"></i>Paused</span
         ><span class="k-now"><i class="k-line"></i>Reports to</span
-        ><span class="k-story"><i class="k-step">1</i>Step</span
-        ><span class="k-story"><i class="k-dot big"></i>Person</span
-        ><span class="k-story"><i class="k-arrow"></i>Hand-off</span
         ><span class="k-hint">Tap a circle</span>
         <span class="usage-key"><svg viewBox="0 0 24 14" aria-hidden="true"><circle cx="4" cy="7" r="2.5" /><circle cx="16" cy="7" r="6" /></svg>Bigger circle: more memory · More dots: busier<br />Bigger dots: more reading and writing</span>
       </div>
@@ -156,8 +153,7 @@
         ><button id="latest">Latest <i data-icon="end"></i></button>
       </div>
     </div>
-    <section id="comic" hidden aria-label="Story"></section>
-    <p id="storyRecord" hidden></p>
+    <section id="wall" hidden aria-label="Stories"></section>
     <noscript><a href="research.json">Read the research records</a></noscript>
   </main>
   <section id="digest" hidden aria-label="Campaigns and recent changes">
@@ -190,12 +186,13 @@
     <p>In the project list, each row is a project and each circle one of its steps, finished ones first. Gold steps are Joseph's. Open a row to read the steps and light up its agents on the map.</p>
     <h3>Stories</h3>
     <p>
-      Each story shows agents finding and fixing a real problem. The link
-      under it opens the agents’ own notes.
+      Each picture is a true story about the agents. Press one to see how it
+      went, with a link to the agents’ own notes.
     </p>
     <div id="coverage"></div>
 
     <a href="research.json">Evidence data ↗</a>
   </dialog>
-  <script type="module" src="sky.js?v=2026-12-31d"></script>
+  <dialog id="tale" aria-labelledby="taleTitle"></dialog>
+  <script type="module" src="sky.js?v=2026-12-31e"></script>
 </html>

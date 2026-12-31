@@ -6,6 +6,9 @@ const { createTimeline, taskMap, lateHours, lateWords } = await import(
 const { particleMap, joinPast } = await import(
   './particles.js' + new URL(import.meta.url).search
 )
+const { createStories } = await import(
+  './stories.js' + new URL(import.meta.url).search
+)
 // The offline build supplies these two values at the same entry point.
 const owner = null
 const snapshots = null
@@ -1079,11 +1082,11 @@ function updateBars(index) {
   $('bars').replaceChildren(...bars)
 }
 // Going to another view or story adds a step to the browser's history, so Back returns to the one before.
-// Everything else (a newer check-in, a step inside a story) keeps the same place.
+// Everything else (a newer check-in) keeps the same place.
 let visiting = false
-function visit(open) {
-  history.replaceState({ y: scrollY }, '', location.href)
-  visiting = true
+function visit(open, kind) {
+  history.replaceState({ ...history.state, y: scrollY }, '', location.href)
+  visiting = kind || true
   open()
   visiting = false
 }
@@ -1095,7 +1098,8 @@ function returned() {
 }
 function address(url) {
   const moved = new URL(url, location.href).href !== location.href
-  history[visiting && moved ? 'pushState' : 'replaceState'](null, '', url)
+  if (visiting && moved) history.pushState({ story: visiting === 'story' }, '', url)
+  else history.replaceState(moved ? null : history.state, '', url)
 }
 function show(index) {
   if (storyMode || inTimeline) return
@@ -1167,27 +1171,13 @@ function stop() {
     'aria-label',
     inTimeline
       ? 'Play history'
-      : storyMode
-        ? 'Play investigation'
-        : 'Replay updates',
+      : 'Replay updates',
   )
 }
 $('play').onclick = () => {
   if (timer) return stop()
   if (inTimeline) {
     timeline.play()
-    return
-  }
-  if (storyMode) {
-    if (!chapter) return
-    if (moment === chapter.events.length - 1 || person) scene(0)
-    $('play').innerHTML = '<i>' + icon('pause') + '</i>'
-    $('play').setAttribute('aria-label', 'Pause investigation')
-    timer = setInterval(() => {
-      if (document.hidden || document.querySelector('dialog').open) return
-      scene(moment + 1)
-      if (moment === chapter.events.length - 1) stop()
-    }, 11000)
     return
   }
   if (frames.length < 2) return
@@ -1202,13 +1192,11 @@ $('play').onclick = () => {
 $('range').oninput = (e) => {
   stop()
   if (inTimeline) timeline.scrub(+e.target.value)
-  else if (storyMode && chapter) scene(+e.target.value)
   else if (frames.length) show(+e.target.value)
 }
 $('latest').onclick = () => {
   stop()
   if (inTimeline) timeline.open()
-  else if (storyMode && chapter) scene((moment + 1) % chapter.events.length)
   else if (frames.length) show(frames.length - 1)
 }
 // A short everyday line from the status file, or nothing; plains reads a list of them.
@@ -1413,41 +1401,13 @@ wide.onchange = () => {
 }
 let inTimeline = false,
   storyMode = false,
-  chapters = [],
-  chapter,
-  moment = 0,
-  person = null
-// Joseph is gold; agents stay neutral and are told apart by icon and label.
-const hue = (name) =>
-  chapter.people.includes(name)
-    ? /joseph/i.test(name)
-      ? '#fedd4d'
-      : '#9cacbf'
-    : '#91c5ff'
-const date = (n) =>
-  n.date
-    ? new Date(n.date).toLocaleDateString('en-US', {
-        month: 'short',
-        day: 'numeric',
-        year: 'numeric',
-        timeZone: 'UTC',
-      })
-    : 'Overview'
+  chapters = []
 const ledes = {
   network: owner
     ? 'Joseph Bailey leads these AI agents on neutrino research, around the clock. Each circle is one agent.'
     : '',
-  stories: 'Real examples from the agents’ records.',
+  stories: '',
   timeline: 'Every change to the research code since April.',
-}
-// Why each story matters, in one line. It replaces the lede while the
-// story is open; a title not listed here keeps the general lede for stories.
-const whys = {
-  'The pion mass': 'The code used the wrong particle mass. Did it change the result?',
-  'Hidden bias': 'A result can look right overall and still be wrong in the details.',
-  'A hidden signal': 'Can the method find a signal hidden on purpose?',
-  'Testing the tests': 'Would the checks notice if the code were broken?',
-  'Beam intensity': 'The result looked too certain. A missing factor was why.',
 }
 new IntersectionObserver((seen) =>
   $('pulse').classList.toggle('away', !seen.at(-1).isIntersecting),
@@ -1584,18 +1544,16 @@ function changeView(active) {
   $('stories').setAttribute('aria-pressed', storyMode)
   $('network').setAttribute('aria-pressed', active === 'network')
   $('calendar').hidden = !inTimeline
-  $('topics').hidden = !storyMode
   $('pulse').hidden = $('digest').hidden = active !== 'network'
   figures()
-  // Stories shows each one as a short row of panels, not the lane map.
   if (owner) $('attention').hidden = active !== 'network'
   $('map').hidden = storyMode
-  $('comic').hidden = $('storyRecord').hidden = !storyMode
+  $('wall').hidden = !storyMode
+  if (!storyMode) tales.hide()
   // Visitors' Now view opens on the numbers, with no line above them.
   $('lede').textContent = ledes[active] ?? ledes.network
   $('lede').hidden = !$('lede').textContent
   $('map').classList.toggle('chronicle', inTimeline)
-  $('map').classList.toggle('story', storyMode)
   if (!inTimeline) {
     $('axisLabels').replaceChildren()
     $('map').classList.remove('team')
@@ -2234,637 +2192,25 @@ function sessions(ref) {
   }
   fit()
 }
+// Stories: all of them on one page. With the id of a story, or of an old story's step, that story opens large.
+const tales = createStories({
+  el,
+  wall: $('wall'),
+  dialog: $('tale'),
+  open: (id) => visit(() => openStory(id), 'story'),
+  close() {
+    tales.hide()
+    // Opened from this page, Back leads to it; opened by a link, the stories stay in its place.
+    if (history.state?.story) history.back()
+    else address('#all-stories')
+  },
+})
 function openStory(id) {
   changeView('stories')
-  chapter =
-    chapters.find((c) => c.events.some((n) => n.id === id)) || chapters[0]
-  if (!chapter) {
-    sessions()
-    return
-  }
-
-  $('lede').textContent = chapter.why || whys[chapter.title] || ledes.stories
-  $('lede').hidden = false
-  strips(chapter)
-  $('range').setAttribute('aria-label', 'Investigation step')
-  for (const [i, b] of [...$('topics').children].entries())
-    b.setAttribute('aria-pressed', chapters[i] === chapter)
-  // On phones the picker scrolls sideways: keep the open story's name in view.
-  const tabs = $('topics'),
-    on = tabs.querySelector('[aria-pressed=true]')
-  if (on && tabs.scrollWidth > tabs.clientWidth)
-    tabs.scrollLeft = on.offsetLeft - (tabs.clientWidth - on.offsetWidth) / 2
-  topicsEdge()
-  scene(
-    Math.max(
-      0,
-      chapter.events.findIndex((n) => n.id === id),
-    ),
-  )
-  fit()
-}
-// On phones the picker fades at an edge only while more story names sit past it.
-function topicsEdge() {
-  const t = $('topics')
-  t.classList.toggle('more-right', t.scrollLeft + t.clientWidth < t.scrollWidth - 4)
-  t.classList.toggle('more-left', t.scrollLeft > 4)
-}
-$('topics').addEventListener('scroll', topicsEdge, { passive: true })
-// A story as four short panels: who did what, a picture of it, and the record behind it.
-function strips(c) {
-  const box = $('comic')
-  if (!c.beats) return box.replaceChildren()
-  const nodes = new Map(chapters.flatMap((ch) => ch.events).map((n) => [n.id, n]))
-  const actors = new Map((c.relay?.actors || []).map((a) => [a.id, a]))
-  const name = (id) => actors.get(id)?.name || id
-  box.style.setProperty('--n', c.beats.length)
-  // Panels fade in one by one for the first story only; later switches show them at once.
-  box.classList.toggle('settled', storiesShown++ > 0)
-  box.replaceChildren(
-    ...c.beats.map((b, i) => {
-      const card = el('article', null, 'beat')
-      card.style.setProperty('--i', i)
-      if (c.relay) {
-        // When it happened and who acted, named by their job; the computers are places, not people.
-        const meta = el('div', null, 'meta')
-        // On phones the story reads as a group chat: the sender's picture starts each message.
-        const av = el('i', null, 'av')
-        av.innerHTML = icon(actors.get(b.from)?.icon || 'chip')
-        card.classList.toggle('me', b.from === 'joseph')
-        meta.append(av, el('time', b.at))
-        const route = el('span', null, 'route')
-        route.append(el('b', name(b.from)))
-        meta.append(route)
-        card.append(meta, el('h3', b.verb))
-        if (b.visual) card.append(visual(b.visual))
-        if (b.quote) {
-          const q = el('blockquote', '“' + b.quote + '”')
-          // On Joseph's panels the quote is the agent's record of his decision, not his own words.
-          if (b.from === 'joseph') q.append(el('cite', 'From the agent’s notes'))
-          card.append(q)
-        }
-        card.append(el('p', b.text))
-      } else {
-        const who = el('div', null, 'who')
-        who.innerHTML = '<i>' + icon(b.icon || 'chip') + '</i>'
-        who.append(el('span', b.who))
-        card.append(who, el('h3', b.verb), visual(b.visual), el('p', b.text))
-      }
-      return card
-    }),
-  )
-  box.scrollLeft = 0
-  // One quiet link per story to the agents' own notes, from the first panel that has one.
-  const src = c.beats
-    .map((b) => nodes.get(b.node)?.sources || [])
-    .flat()
-    .find((s) => ['https://github.com', 'https://arxiv.org'].includes(new URL(s.url).origin))
-  const line = $('storyRecord')
-  line.replaceChildren()
-  if (src) {
-    const a = el('a', 'See the agents’ notes ↗')
-    a.href = src.url
-    a.target = '_blank'
-    a.rel = 'noopener'
-    line.append(a)
-  }
-  // The next story sits where the reader finishes, so nobody has to go back up to the picker.
-  const next = chapters[(chapters.indexOf(c) + 1) % chapters.length]
-  if (next && next !== c) {
-    // Say where the button goes; after the last story it leads to the live map.
-    const last = chapters.indexOf(next) === 0
-    // It also says where the next story sits in the set, so readers know how many are left.
-    const place = ' (' + (chapters.indexOf(next) + 1) + ' of ' + chapters.length + ')'
-    const b = el('button', last ? 'See the agents live →' : 'Next: ' + next.title + place + ' →', 'next')
-    b.type = 'button'
-    b.onclick = () => {
-      visit(() => (last ? sessions() : openStory(next.events[0].id)))
-      scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
-    }
-    line.append(b)
-  }
-}
-// Counts story openings, so panels fade in for the first story only.
-let storiesShown = 0
-function visual(v) {
-  const fig = el('figure', null, 'vis')
-  if (!v) return fig
-  fig.classList.add(v.type)
-  if (v.type === 'compare') {
-    // Items may carry their own tone (side by side, no arrows); otherwise it's before → after.
-    // A pair that keeps its own tones can still read as before → after (arrow: true).
-    if (v.items.length > 2) fig.classList.add('many')
-    v.items.forEach(([k, val, tone], i) => {
-      if (i && (!tone || v.arrow)) fig.append(el('span', '→', 'to'))
-      const d = el('div', null, tone || (i ? 'good' : 'bad'))
-      d.append(el('b', val), el('small', k))
-      fig.append(d)
-    })
-  } else if (v.type === 'count') {
-    fig.append(el('b', v.value), el('small', v.label))
-  } else if (v.type === 'check') {
-    const mark = el('i', null, v.bad ? 'bad' : 'good')
-    mark.innerHTML = icon(v.bad ? 'lens' : 'check')
-    fig.append(mark, el('small', v.label))
-  } else if (v.type === 'dots') {
-    const grid = el('div', null, 'grid')
-    // Spread the marked pieces through the grid so they read as scattered, not a block.
-    const step = v.total / v.marked
-    const marked = new Set(Array.from({ length: v.marked }, (_, k) => Math.floor(k * step + step / 2)))
-    for (let k = 0; k < v.total; k++) grid.append(el('i', null, marked.has(k) ? 'on' : ''))
-    fig.append(grid, el('small', v.label))
-  } else if (v.type === 'boxes') {
-    const row = el('div', null, 'row')
-    for (let k = 0; k < v.caught + v.missed; k++) {
-      const caught = k < v.caught
-      const box = el('i', null, caught ? 'good' : 'bad')
-      box.innerHTML = icon(caught ? 'check' : 'help')
-      row.append(box)
-    }
-    fig.append(row, el('small', v.caught + ' caught · ' + v.missed + ' missed'))
-  } else if (v.type === 'bars') {
-    for (const [k, val] of v.rows) {
-      const r = el('div', null, 'bar')
-      const fill = el('span')
-      fill.style.width = val + '%'
-      r.append(el('small', k), fill, el('b', Math.round(val) + '%'))
-      fig.append(r)
-    }
-    fig.append(el('small', v.label, 'cap'))
-  } else if (v.type === 'meter') {
-    const track = el('div', null, 'track')
-    const fill = el('span')
-    fill.style.width = v.value + '%'
-    const mark = el('i')
-    mark.style.left = v.mark + '%'
-    track.append(fill, mark)
-    // A result that falls short of its mark must not look like a pass.
-    fig.classList.toggle('short', v.value < v.mark)
-    fig.append(el('b', v.value + '%'), track, el('small', v.note || v.label + ' · pass mark ' + v.mark + '%'))
-  } else if (v.type === 'code') {
-    const pre = el('pre')
-    pre.textContent = v.lines.join('\n')
-    fig.append(pre, el('small', v.label))
-  } else if (v.type === 'bump') {
-    fig.innerHTML =
-      '<svg viewBox="0 0 120 50" aria-hidden="true"><path class="base" d="M4 44 C30 40 40 18 60 16 C80 18 90 40 116 44"/>' +
-      '<path class="hill" d="M52 18 q8 -14 16 0"/></svg>'
-    fig.append(el('small', 'a small planted bump'))
-  }
-  return fig
-}
-function go(i) {
-  stop()
-  scene(i)
-}
-function scene(i) {
-  if (!chapter) return
-  person = null
-  moment = i
-  const n = chapter.events[i],
-    count = chapter.events.length
-  address('#' + n.id)
-  $('stamp').replaceChildren(el('b', chapter.title), date(n))
-  $('totals').textContent = 'Step ' + (i + 1) + ' of ' + count
-  $('bars').replaceChildren(
-    ...chapter.events.map((e, j) => el('i', null, j <= i ? 'past' : '')),
-  )
-  $('range').max = count - 1
-  $('range').value = i
-  $('range').setAttribute('aria-valuetext', n.label + ', ' + date(n))
-  $('latest').innerHTML =
-    (i === count - 1 ? 'Restart' : 'Next') + ' <i>' + icon('next') + '</i>'
-  orbit()
-  evidence(n)
-}
-function reveal() {
-  if (innerWidth <= 960) $('rail').scrollIntoView({ block: 'start' })
-}
-function follow(name) {
-  stop()
-  person = name
-  orbit()
-  const box = $('inspector')
-  box.style.setProperty('--c', hue(name))
-  box.replaceChildren(
-    el('div', name === 'Joseph Bailey' ? 'Researcher' : 'AI session', 'tag'),
-    el('h2', name),
-    el(
-      'p',
-      chapter.events.filter((e) => e.roles.includes(name)).length +
-        ' of ' +
-        chapter.events.length +
-        ' steps in this investigation. Select a step to see the evidence.',
-    ),
-  )
-  chapter.events.forEach((n, i) => {
-    if (n.roles.includes(name))
-      box.append(button(i + 1 + ' · ' + n.label, () => go(i), 'row', 'next'))
-  })
-  box.append(button('Return to step ' + (moment + 1), () => go(moment), 'cta'))
-  box.scrollTop = 0
-  reveal()
-}
-function orbit() {
-  const [w, h] = viewport(),
-    mobile = narrow.matches
-  const { events, people } = chapter,
-    n = events[moment],
-    count = events.length
-  // The key lists people and hand-offs only when this investigation has them.
-  $('map').classList.toggle('nopeople', !people.length)
-  // Swimlanes: one lane per participant, steps in order along the lanes. On a wide
-  // screen lanes are rows and time runs left to right; on a phone lanes are columns
-  // and time runs down.
-  const lanes = Math.max(1, people.length),
-    lane = (k) =>
-      lanes === 1
-        ? mobile ? w / 2 : h / 2
-        : mobile
-          ? 90 + (k * (w - 180)) / (lanes - 1)
-          : 120 + (k * (h - 230)) / (lanes - 1),
-    // With no lanes there are no people at the top, so on a phone the steps start high.
-    start = mobile ? (people.length ? 150 : 70) : 230,
-    // The last step keeps room for its label before the step card.
-    stop = mobile ? h - 50 : w - 80,
-    laneOf = (name) => Math.max(0, people.indexOf(name)),
-    // On a phone a step's label sits below it, so a step that stays in the same lane
-    // as the one before gets extra room to keep the label clear of the next node.
-    steps = events.reduce(
-      (acc, e, i) => {
-        if (i)
-          acc.push(
-            acc[i - 1] +
-              (mobile && people.length && laneOf(e.roles[0]) === laneOf(events[i - 1].roles[0]) ? 1.6 : 1),
-          )
-        return acc
-      },
-      [0],
-    ),
-    along = (i) => (count === 1 ? (start + stop) / 2 : start + (steps[i] * (stop - start)) / steps[count - 1]),
-    at = (t, k) => (mobile ? [lane(k), t] : [t, lane(k)])
-  const participants = people.map((name, i) => {
-    const total = events.filter((e) => e.roles.includes(name)).length
-    return {
-      name,
-      xy: mobile ? [lane(i), 62] : [92, lane(i)],
-      r: 14 + 3 * Math.sqrt(total),
-      total,
-      c: hue(name),
-    }
-  })
-  const spots = events.map((e, i) =>
-    people.length ? at(along(i), laneOf(e.roles[0])) : mobile ? [60, along(i)] : [along(i), h - 110],
-  )
-  const hubs = participants.map(({ xy, c, r }, j) => ['role' + j, ...xy, c, 2.4 * r])
-  if (!hubs.length) hubs.push(['focus', w / 2, h / 2 - 40, '#2b5fa0', mobile ? 210 : 260])
-  let { svg, circle, ring } = backdrop(hubs)
-  const nodes = $('nodes'),
-    focused = nodes.contains(document.activeElement)
-  nodes.replaceChildren()
-  // Lane lines.
-  for (const [k, p] of participants.entries()) {
-    const on = person ? p.name === person : n.roles.includes(p.name)
-    const [a, b] = at(start - 40, k),
-      [c, d] = at(stop + 20, k)
-    svg +=
-      '<line x1="' + a + '" y1="' + b + '" x2="' + c + '" y2="' + d +
-      '" stroke="' + p.c + '" stroke-opacity="' + (on ? 0.4 : 0.14) + '" stroke-dasharray="2 6"/>'
-  }
-  // The order of steps, brighter up to the current one.
-  for (let i = 1; i < count; i++) {
-    const [a, b] = spots[i - 1],
-      [c, d] = spots[i]
-    svg +=
-      '<path d="M' + [a, b] + ' C' + (mobile ? [a, (b + d) / 2] : [(a + c) / 2, b]) + ' ' +
-      (mobile ? [c, (b + d) / 2] : [(a + c) / 2, d]) + ' ' + [c, d] +
-      '" fill="none" stroke="#91c5ff" stroke-opacity="' + (i <= moment ? 0.6 : 0.22) +
-      '" stroke-width="' + (i <= moment ? 1.6 : 1.1) + '"/>'
-  }
-  // Who took part in each step: a short line across the lanes involved.
-  for (const [i, e] of events.entries()) {
-    if (e.roles.length < 2 || !people.length) continue
-    const active = person ? e.roles.includes(person) : i === moment
-    const t = along(i),
-      ks = e.roles.map(laneOf),
-      [a, b] = at(t, Math.min(...ks)),
-      [c, d] = at(t, Math.max(...ks))
-    svg +=
-      '<line x1="' + a + '" y1="' + b + '" x2="' + c + '" y2="' + d + '" stroke="' +
-      (e.exchange ? '#91c5ff' : '#9cacbf') + '" stroke-opacity="' + (active ? 0.9 : 0.25) + '" stroke-width="' +
-      (active ? 2 : 1.2) + '"/>'
-    for (const k of ks.slice(1)) {
-      const [x, y] = at(t, k)
-      svg += circle(x, y, active ? 5 : 3.5, hue(people[k]), active ? 1 : 0.5)
-    }
-    if (active && !person && e.exchange) {
-      const [x0, y0] = at(t, ks[0]),
-        [x1, y1] = at(t, ks[1])
-      const angle = (Math.atan2(y1 - y0, x1 - x0) * 180) / Math.PI
-      svg +=
-        '<path d="M-6,-5 L3,0 -6,5" stroke="#91c5ff' +
-        '" fill="none" stroke-width="2.4" transform="translate(' + (x0 + x1) / 2 + ' ' +
-        (y0 + y1) / 2 + ') rotate(' + angle + ')"/>'
-    }
-  }
-  function mark([x, y], c, gap, title, action, active, iconName) {
-    const b = button(
-      null,
-      action,
-      'node ' + (iconName ? 'big' : 'event'),
-      iconName,
-    )
-    b.style.cssText =
-      'left:' +
-      (x * 100) / w +
-      '%;top:' +
-      (y * 100) / h +
-      '%;--c:' +
-      c +
-      ';--gap:' +
-      (gap * 100) / w +
-      'cqw'
-    b.append(el('span', title))
-    b.setAttribute('aria-pressed', active)
-    nodes.append(b)
-    return b
-  }
-  for (const [i, e] of events.entries()) {
-    const [x, y] = spots[i],
-      active = person ? e.roles.includes(person) : i === moment
-    const c = active ? '#91c5ff' : i < moment ? '#9cacbf' : '#5b6673'
-    if (active)
-      svg +=
-        circle(x, y, 38, c, 0.14) +
-        ring(x, y, 29, c, 0.85, '5 4').replace('<circle', '<circle class="orbit"')
-    svg +=
-      circle(x, y, 19, c) + circle(x, y, 18, active ? '#91c5ff' : '#0b1421')
-    const b = mark(
-      spots[i],
-      c,
-      active ? 31 : 24,
-      e.label,
-      () => {
-        go(i)
-        reveal()
-      },
-      active,
-    )
-    if (mobile && spots[i][0] > 528) b.classList.add('edge')
-    if (!mobile && i % 2) b.classList.add('up')
-    b.prepend(el('b', String(i + 1).padStart(2, '0')))
-    b.setAttribute('aria-label', i + 1 + ' · ' + e.label)
-  }
-  // With five or more lanes, the people shrink so each name clears its
-  // neighbours. On a phone, where the lanes are columns, every other name
-  // also sits above its mark.
-  const tight = lanes > 4
-  for (const [j, { name, xy, c, r: size, total }] of participants.entries()) {
-    const [x, y] = xy,
-      r = tight ? Math.min(size, 11) : size,
-      active = person ? name === person : n.roles.includes(name)
-    svg +=
-      (tight ? '' : ring(x, y, r + 16, c, active ? 0.86 : 0.35, '1 4')) +
-      ring(x, y, r + 8, c, active ? 0.85 : 0.35) +
-      circle(x, y, r + 1, c) +
-      circle(x, y, r, '#0b1624') +
-      circle(x, y, r - 1, c, active ? 0.25 : 0.09)
-    if (active) svg += ring(x, y, r + (tight ? 12 : 21), c, 0.6, '15 24')
-    const glyph =
-      name === 'Joseph Bailey'
-        ? 'human'
-        : name.includes('eview')
-          ? 'lens'
-          : j === 1
-            ? 'net'
-            : 'chip'
-    const b = mark(
-      xy,
-      c,
-      r + (tight ? 11 : 17),
-      name,
-      () => follow(name),
-      name === person,
-      glyph,
-    )
-    if (tight) b.classList.add('tight')
-    if (tight && mobile && j % 2) b.classList.add('up')
-    b.title = name + ' · ' + total + ' steps'
-  }
-  // Story steps without a headline figure (the hand-off stories) draw no centre card.
-  if (!participants.length && n.display) {
-    const card = el('div', null, 'core')
-    const [label, value, caption] = n.display
-    card.append(el('small', label), el('strong', value), el('p', caption))
-    if (n.demo === 'shape' || n.demo === 'plan') {
-      const axis = el('div', null, 'axis'),
-        mark = el('i')
-      mark.style.left = (n.demo === 'shape' ? 15 : 61.5) + '%'
-      axis.append(mark)
-      const ticks = el('div', null, 'ticks')
-      ticks.append(el('span', '0'), el('span', '0.94'), el('span', '2 GeV'))
-      card.append(axis, ticks)
-    }
-    nodes.append(card)
-  }
-  $('sky').innerHTML = svg
-  $('sky').setCurrentTime(0)
-  if (focused)
-    nodes
-      .querySelector(
-        person ? '.big[aria-pressed=true]' : '.event[aria-pressed=true]',
-      )
-      ?.focus({ preventScroll: true })
-  motion()
-}
-function evidence(n) {
-  const box = $('inspector')
-  box.style.setProperty('--c', 'var(--cyan)')
-  const top = el('div', null, 'line')
-  top.append(el('div', n.kind, 'tag'), el('small', date(n)))
-  box.replaceChildren(top, el('h2', n.title))
-  if (n.roles.length) {
-    const flow = el('div', null, 'exchange')
-    n.roles.forEach((name, i) => {
-      if (i) flow.append(n.exchange ? '→' : '·')
-      const b = button(name, () => follow(name))
-      b.style.color = hue(name)
-      flow.append(b)
-    })
-    box.append(flow)
-  }
-  box.append(el('p', n.summary))
-  if (n.quote) box.append(el('blockquote', '“' + n.quote + '” — Joseph Bailey'))
-  if (n.values) {
-    const row = el('div', null, 'numbers')
-    for (const [k, v] of n.values) {
-      const a = el('div', k)
-      a.append(el('b', v))
-      row.append(a)
-    }
-    box.append(row)
-  }
-  if (n.plot) {
-    const plot = el('figure')
-    plot.append(el('figcaption', n.plot.caption))
-    for (const [key, value] of n.plot.bars) {
-      const row = el('div', key),
-        bar = el('span')
-      bar.style.width = (value / n.plot.maximum) * 100 + '%'
-      row.append(bar, el('b', value + '%'))
-      plot.append(row)
-    }
-    box.append(plot)
-  }
-  for (const m of n.metrics || []) {
-    const line = el('div', m.label, 'metric')
-    line.prepend(el('b', m.value))
-    box.append(line)
-  }
-  if (n.cells || n.shifts || ['mutations', 'pions', 'flux'].includes(n.demo))
-    box.append(probe(n))
-  if (n.limit) box.append(el('p', n.limit, 'caution'))
-  const info = el('details')
-  info.append(el('summary', 'Evidence & limits'))
-  if (n.detail) info.append(el('p', n.detail))
-  info.append(el('p', n.attribution))
-  for (const s of n.sources) {
-    const url = new URL(s.url)
-    if (!['https://github.com', 'https://arxiv.org'].includes(url.origin))
-      continue
-    const link = el('a', s.label + ' ↗')
-    link.href = url
-    link.target = '_blank'
-    link.rel = 'noopener'
-    info.append(link)
-  }
-  info.ontoggle = () => {
-    if (info.open) {
-      stop()
-      box.scrollTop = info.offsetTop - 18
-    }
-  }
-  const next = chapter.events[moment + 1],
-    other = chapters[(chapters.indexOf(chapter) + 1) % chapters.length]
-  box.append(
-    info,
-    button(
-      next ? 'Next · ' + next.label : 'Explore · ' + other.title,
-      () => {
-        if (next) go(moment + 1)
-        else openStory(other.events[0].id)
-        reveal()
-      },
-      'cta',
-      'arrow',
-    ),
-  )
-  box.scrollTop = 0
-}
-function probe(n) {
-  const fig = el('figure', null, 'probe'),
-    out = el('output')
-  fig.onpointerdown = stop
-  fig.onkeydown = stop
-  if (n.cells || n.shifts) {
-    const data = n.cells || n.shifts
-    const chart = el('section', null, 'chart')
-    const cells = !!n.cells
-    fig.append(
-      el(
-        'figcaption',
-        cells
-          ? 'The 14 pieces that disagreed'
-          : '16 regions · simulated weight change',
-      ),
-    )
-    const baseline = cells ? 85 : 35
-    chart.style.setProperty('--base', baseline + '%')
-    const buttons = data.map((item, i) => {
-      const b = button(null, () => pick(i))
-      const vals = cells ? item.slice(3) : [item]
-      vals.forEach((v, j) => {
-        const line = el('i')
-        const h = Math.abs(v) * (cells ? 13 : 46)
-        line.style.cssText =
-          'top:' + (baseline - (v > 0 ? h : 0)) + '%;height:' + h + '%'
-        line.style.background = (cells ? j : v > 0) ? '#91c5ff' : '#9cacbf'
-        b.append(line)
-      })
-      b.setAttribute('aria-label', cells ? 'Region ' + item[0] : 'Region R' + i)
-      chart.append(b)
-      return b
-    })
-    function pick(i) {
-      const a = data[i]
-      buttons.forEach((b, j) => b.setAttribute('aria-pressed', j === i))
-      out.textContent = cells
-        ? 'Piece ' + a[0] + ' · off by ' + a[3] + ' error bars before, ' + a[4] + ' after'
-        : 'R' +
-          String(i).padStart(2, '0') +
-          ' · ' +
-          (a > 0 ? '+' : '') +
-          a.toFixed(3) +
-          '%'
-    }
-    pick(cells ? 8 : 6)
-    fig.append(
-      chart,
-      el(
-        'figcaption',
-        cells
-          ? 'Gray · before     /     Blue · after'
-          : 'Select a bar to inspect the change',
-      ),
-    )
-  } else if (n.demo === 'mutations') {
-    const list = el('select')
-    list.setAttribute('aria-label', 'Planted change')
-    for (const t of [
-      'Fewer passes',
-      'Far less training data',
-      'Much longer training',
-      'Squash the grid into one box',
-      'Loosen a tolerance',
-      'Swap two labels',
-    ])
-      list.add(new Option(t))
-    list.onchange = () =>
-      (out.textContent =
-        list.selectedIndex < 4
-          ? 'Missed · the tests still passed'
-          : 'Caught · the tests failed')
-    list.onchange()
-    fig.append(list)
-  } else {
-    const pion = n.demo === 'pions',
-      range = el('input')
-    range.type = 'range'
-    range.min = pion ? 0 : 80
-    range.max = pion ? 5 : 120
-    range.value = pion ? 1 : 110
-    const label = pion
-      ? 'Heavy pions in one collision'
-      : 'Beam strength (% of original)'
-    range.setAttribute('aria-label', label)
-    range.oninput = () => {
-      if (!pion)
-        $('nodes').querySelector('.core strong').textContent =
-          (100 / range.value).toFixed(3) + '×'
-      out.textContent = pion
-        ? range.value +
-          (range.value === '1' ? ' pion → ' : ' pions → ') +
-          (4.57 * range.value).toFixed(2) +
-          ' MeV less energy'
-        : range.value +
-          '% beam → result × ' +
-          (100 / range.value).toFixed(3)
-    }
-    range.oninput()
-    fig.append(el('figcaption', label), range)
-  }
-  fig.append(out)
-  return fig
+  const story = chapters.find((c) => c.events.some((n) => n.id === id))
+  address('#' + (story ? story.events[0].id : 'all-stories'))
+  if (story) tales.show(story)
+  else tales.hide()
 }
 narrow.onchange = () => {
   figures()
@@ -2872,11 +2218,7 @@ narrow.onchange = () => {
     timeline.redraw()
     return
   }
-  if (storyMode && chapter) {
-    orbit()
-    if (chapter.events[moment].demo === 'flux')
-      $('inspector').querySelector('input')?.oninput()
-  } else if (current?.tasks) inspector()
+  if (current?.tasks) inspector()
   else if (current) draw()
 }
 
@@ -2912,11 +2254,12 @@ const timeline = createTimeline({
     timer = setTimeout(fn, ms)
   },
 })
+// Every record in research.json, also those of stories no longer shown: links to them open the stories.
+let recorded = new Set()
 function route() {
   const id = location.hash.slice(1)
   if (id === 'sessions' || id.startsWith('check-')) sessions(id.slice(6))
-  else if (chapters.some((c) => c.events.some((n) => n.id === id)))
-    openStory(id)
+  else if (id === 'all-stories' || recorded.has(id)) openStory(id)
   else sessions()
 }
 async function load() {
@@ -2933,8 +2276,8 @@ async function load() {
   // is drawn first; the replay history and commit archive fill in when they land.
   const hash = location.hash.slice(1)
   const early = !hash || hash === 'sessions'
-  // A link to a story's step shows Stories from the first frame, not the Now map,
-  // and opens the step as soon as the small research file lands.
+  // A link to a story shows Stories from the first frame, not the Now map,
+  // and opens the story as soon as the small research file lands.
   let opened = false
   if (!early && !/^(check-|commit-|latest$|\d{4}-)/.test(hash)) changeView('stories')
   const researchReady = researchP.then((data) => {
@@ -2945,13 +2288,10 @@ async function load() {
         ...c,
         events: c.events.map((e) => ({ ...byId.get(e.id), ...e })),
       }))
-      // The clearest story opens first: two fixes that each helped and together broke the result.
-      const lead = chapters.findIndex((c) => c.events.some((e) => e.id === 'twofixes'))
-      if (lead > 0) chapters.unshift(...chapters.splice(lead, 1))
-      for (const c of chapters)
-        $('topics').append(button(c.title, () => visit(() => openStory(c.events[0].id))))
-      $('stories').onclick = () => visit(() => openStory(chapter?.events[moment].id))
-      if (storyMode && chapters.some((c) => c.events.some((n) => n.id === hash))) {
+      recorded = new Set(byId.keys())
+      tales.fill(chapters)
+      $('stories').onclick = () => visit(() => openStory())
+      if (storyMode && (hash === 'all-stories' || recorded.has(hash))) {
         openStory(hash)
         opened = true
       }
@@ -3012,7 +2352,7 @@ async function load() {
     else sessions()
     await refresh()
   } else {
-    // A step opened early stays as the visitor left it.
+    // A story opened early stays as the visitor left it.
     if (!opened) route()
     window.onhashchange = returned
     await refresh()

@@ -148,6 +148,9 @@ def build(args):
     particles = source("particles.js").replace("export function ", "function ")
     imports, = re.findall(r"const \{ particleMap, joinPast \} = await import\(.*?\n\)", sky, re.S)
     sky = once(sky, imports, "const { particleMap, joinPast } = (() => {\n" + particles + "\nreturn {particleMap, joinPast}\n})()")
+    stories = source("stories.js").replace("export function ", "function ")
+    imports, = re.findall(r"const \{ createStories \} = await import\(.*?\n\)", sky, re.S)
+    sky = once(sky, imports, "const { createStories } = (() => {\n" + stories + "\nreturn {createStories}\n})()")
     sky = once(sky, "const owner = null", source("owner.js") + "\nconst owner = createOwner()")
     sky = once(sky, "const snapshots = null", "const snapshots = " + inputs(args))
     check("</script" not in sky.lower() and not re.search(r"\bimport\s*\(", sky),
