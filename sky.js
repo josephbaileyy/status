@@ -1405,7 +1405,7 @@ let inTimeline = false,
 const ledes = {
   network: owner
     ? 'Joseph Bailey leads these AI agents on neutrino research, around the clock. Each circle is one agent.'
-    : '',
+    : "Joseph's AI agents measure how neutrinos hit atoms.",
   stories: '',
   timeline: 'Every change to the research code since April.',
 }
@@ -1550,7 +1550,7 @@ function changeView(active) {
   $('map').hidden = storyMode
   $('wall').hidden = !storyMode
   if (!storyMode) tales.hide()
-  // Visitors' Now view opens on the numbers, with no line above them.
+  // Visitors' Now view opens on one line that says what this page is; index.html holds the same words.
   $('lede').textContent = ledes[active] ?? ledes.network
   $('lede').hidden = !$('lede').textContent
   $('map').classList.toggle('chronicle', inTimeline)
