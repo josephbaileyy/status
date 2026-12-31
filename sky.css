@@ -2601,6 +2601,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media(pointer:coarse){#pm select{font-size:16px}}
 /* The narrowest phones: the four numbers still fit side by side. */
 @media(max-width:340px){#figures:not([hidden]){gap:4px}#figures dt{font-size:10.5px;max-width:68px}}
+/* For visitors, one line above the numbers says what the page is. It takes the place of the update time, which the play bar's
+   "Live" covers; the time returns when the last check-in is old. */
+body.visitor #lede{max-width:none;margin:0 0 14px;font-size:17px;line-height:1.35;color:#dce7f2}
+@media(max-width:660px){body.visitor #lede{margin-bottom:9px;font-size:clamp(12.5px,3.55vw,15px)}}
+body.visitor.particles #pulse:not(:has(.late,.off,.paused)){display:none}
 /* Phones, for visitors: the numbers, the map and the play bar fill one screen. "Projects" opens the list below them. */
 #pm .p-projects{display:none}
 @media(max-width:660px){
@@ -2608,8 +2613,6 @@ body.visitor.particles main:has(>#map:not([hidden])){display:flex;flex-direction
 body.visitor.particles #map:not([hidden]){flex:1;height:auto;min-height:0}
 body.visitor.particles:not(.projects-open) #digest{display:none}
 body.visitor.particles #digest{scroll-margin-top:8px}
-/* "Latest" stands in the play bar already; the line returns when the last check-in is old. */
-body.visitor.particles #pulse:not(:has(.late,.off,.paused)){display:none}
 body.visitor #pm .p-key span:not(.k-one,.k-light),body.visitor #pm .p-gear,body.visitor #pm .p-full,body.visitor #pm .p-span,body.visitor #pm .p-speed,body.visitor .not-phones{display:none}
 body.visitor #pm .p-tools{bottom:142px}
 body.visitor #pm .p-tools button:has(+.p-full){border-right:0}

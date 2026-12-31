@@ -2615,6 +2615,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media(pointer:coarse){#pm select{font-size:16px}}
 /* The narrowest phones: the four numbers still fit side by side. */
 @media(max-width:340px){#figures:not([hidden]){gap:4px}#figures dt{font-size:10.5px;max-width:68px}}
+/* For visitors, one line above the numbers says what the page is. It takes the place of the update time, which the play bar's
+   "Live" covers; the time returns when the last check-in is old. */
+body.visitor #lede{max-width:none;margin:0 0 14px;font-size:17px;line-height:1.35;color:#dce7f2}
+@media(max-width:660px){body.visitor #lede{margin-bottom:9px;font-size:clamp(12.5px,3.55vw,15px)}}
+body.visitor.particles #pulse:not(:has(.late,.off,.paused)){display:none}
 /* Phones, for visitors: the numbers, the map and the play bar fill one screen. "Projects" opens the list below them. */
 #pm .p-projects{display:none}
 @media(max-width:660px){
@@ -2622,8 +2627,6 @@ body.visitor.particles main:has(>#map:not([hidden])){display:flex;flex-direction
 body.visitor.particles #map:not([hidden]){flex:1;height:auto;min-height:0}
 body.visitor.particles:not(.projects-open) #digest{display:none}
 body.visitor.particles #digest{scroll-margin-top:8px}
-/* "Latest" stands in the play bar already; the line returns when the last check-in is old. */
-body.visitor.particles #pulse:not(:has(.late,.off,.paused)){display:none}
 body.visitor #pm .p-key span:not(.k-one,.k-light),body.visitor #pm .p-gear,body.visitor #pm .p-full,body.visitor #pm .p-span,body.visitor #pm .p-speed,body.visitor .not-phones{display:none}
 body.visitor #pm .p-tools{bottom:142px}
 body.visitor #pm .p-tools button:has(+.p-full){border-right:0}
@@ -2985,7 +2988,7 @@ body.visitor #pm .p-latest{position:absolute;left:106px;top:-52px;height:44px}
   </header>
   <main>
     <div class="intro">
-      <p id="lede" hidden></p>
+      <p id="lede">Joseph's AI agents measure how neutrinos hit atoms.</p>
       <!-- The places are kept while the files load, so nothing below moves when the numbers arrive. figures() in sky.js fills them. -->
       <dl id="figures">
         <div id="fig-agents" class="wait"><dt>AI agents</dt><dd>0</dd></div>
@@ -6822,7 +6825,7 @@ let inTimeline = false,
 const ledes = {
   network: owner
     ? 'Joseph Bailey leads these AI agents on neutrino research, around the clock. Each circle is one agent.'
-    : '',
+    : "Joseph's AI agents measure how neutrinos hit atoms.",
   stories: '',
   timeline: 'Every change to the research code since April.',
 }
@@ -6967,7 +6970,7 @@ function changeView(active) {
   $('map').hidden = storyMode
   $('wall').hidden = !storyMode
   if (!storyMode) tales.hide()
-  // Visitors' Now view opens on the numbers, with no line above them.
+  // Visitors' Now view opens on one line that says what this page is; index.html holds the same words.
   $('lede').textContent = ledes[active] ?? ledes.network
   $('lede').hidden = !$('lede').textContent
   $('map').classList.toggle('chronicle', inTimeline)
