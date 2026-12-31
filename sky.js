@@ -45,6 +45,18 @@ document
   .forEach((i) => (i.innerHTML = icon(i.dataset.icon)))
 $('help').onclick = () => document.querySelector('dialog').showModal()
 $('close').onclick = () => document.querySelector('dialog').close()
+// Phones: the live map fills one screen, and the project list waits below it until "Projects" is pressed.
+// The signed-in page keeps the list in view, so it gets neither the class nor the button.
+if (!owner) {
+  document.body.classList.add('visitor')
+  const more = document.querySelector('#pm .p-projects')
+  more.hidden = false
+  more.onclick = () => {
+    const open = document.body.classList.toggle('projects-open')
+    more.setAttribute('aria-expanded', open)
+    if (open) $('digest').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+  }
+}
 function el(tag, text, cls) {
   const e = document.createElement(tag)
   if (text) e.textContent = text
