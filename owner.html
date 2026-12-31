@@ -3570,6 +3570,43 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media(pointer:coarse){#pm select{font-size:16px}}
 /* The narrowest phones: the four numbers still fit side by side. */
 @media(max-width:340px){#figures:not([hidden]){gap:4px}#figures dt{font-size:10.5px;max-width:68px}}
+/* Phones, for visitors: the numbers, the map and the play bar fill one screen. "Projects" opens the list below them. */
+#pm .p-projects{display:none}
+@media(max-width:660px){
+body.visitor.particles main:has(>#map:not([hidden])){display:flex;flex-direction:column;height:calc(100svh - 90px);min-height:530px}
+body.visitor.particles #map:not([hidden]){flex:1;height:auto;min-height:0}
+body.visitor.particles:not(.projects-open) #digest{display:none}
+body.visitor.particles #digest{scroll-margin-top:8px}
+/* "Latest" stands in the play bar already; the line returns when the last check-in is old. */
+body.visitor.particles #pulse:not(:has(.late,.off,.paused)){display:none}
+body.visitor #pm .p-key span:not(.k-one,.k-light),body.visitor #pm .p-gear,body.visitor #pm .p-full,body.visitor #pm .p-span,body.visitor #pm .p-speed,body.visitor .not-phones{display:none}
+body.visitor #pm .p-tools{bottom:142px}
+body.visitor #pm .p-tools button:has(+.p-full){border-right:0}
+body.visitor #pm .p-key{left:116px;right:96px;bottom:142px;height:46px;grid-template-columns:auto;color:#c3d0de}
+body.visitor #pm .p-key svg{width:26px;margin-right:6px}
+body.visitor #pm .p-projects{display:block;position:absolute;right:10px;bottom:142px;height:46px;padding:0 6px;font-size:14px;color:var(--accent)}
+body.visitor #pm .p-projects::after{content:" \25BE";content:" \25BE" / ""}
+body.visitor #pm .p-projects[aria-expanded=true]::after{content:" \25B4";content:" \25B4" / ""}
+/* The name of an opened project takes the key's place while its agents are lit. */
+body.visitor #pm:has(.p-crew:not([hidden])) .p-key{display:none}
+body.visitor #pm .p-crew{left:116px;right:96px;bottom:142px}
+body.visitor #pm .p-part,body.visitor #pm .p-crew:not([hidden])~.p-part{left:14px;right:14px;bottom:192px;height:auto}
+body.visitor #pm.zoomed .p-c{touch-action:none}
+}
+@media(max-width:375px){body.visitor #pm .p-key{left:108px;font-size:12px}}
+/* The narrowest phones: pinching zooms, and the key gets the buttons' place. */
+@media(max-width:350px){body.visitor #pm .p-tools{visibility:hidden}body.visitor #pm .p-key,body.visitor #pm .p-crew{left:14px}}
+/* A phone's browser bars leave little height: the play bar becomes one row, and "Go live" stands in the key's place during a replay. */
+@media(max-width:660px) and (max-height:760px){
+body.visitor #pm .p-bar{flex-wrap:nowrap;gap:10px;padding:6px 10px}
+body.visitor #pm .p-when{flex:none;width:88px;font-size:13px}
+body.visitor #pm .p-when small{font-size:10.5px;letter-spacing:0;white-space:nowrap}
+body.visitor #pm .p-line{flex:1;order:0}
+body.visitor #pm .p-tools,body.visitor #pm .p-key,body.visitor #pm .p-crew,body.visitor #pm .p-projects{bottom:86px}
+body.visitor #pm .p-part,body.visitor #pm .p-crew:not([hidden])~.p-part{bottom:136px}
+body.visitor #pm:not(.is-live) .p-key{display:none}
+body.visitor #pm .p-latest{position:absolute;left:106px;top:-52px;height:44px}
+}
 
 /* Owner-only additions inherit the public dashboard's palette and layout. */
 .owner-locked > :not(header), .owner-locked header > :not(#lock) { display: none !important; }
@@ -3748,6 +3785,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
         <div class="p-list" role="group" aria-label="Agents on the map. Arrow keys move between them."></div>
         <div class="p-tools"><button class="p-plus" aria-label="Zoom in">+</button><button class="p-minus" aria-label="Zoom out">−</button><button class="p-full" aria-label="Full screen"></button><button class="p-gear" aria-label="Map settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9m5 0h2M4 17h2m5 0h9M13 7a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M6 17a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0"/></svg></button></div>
         <div class="p-key" aria-hidden="true"><span><svg viewBox="0 0 26 14" fill="none" stroke="#91c5ff"><circle cx="4" cy="7" r="2.6"/><circle cx="18" cy="7" r="6"/></svg>Bigger: more memory</span><span><svg viewBox="0 0 14 14"><radialGradient id="busy-key"><stop stop-color="#f4faff"/><stop offset=".3" stop-color="#c4e0ff" stop-opacity=".9"/><stop offset=".65" stop-color="#91c5ff" stop-opacity=".4"/><stop offset="1" stop-color="#91c5ff" stop-opacity=".12"/></radialGradient><circle cx="7" cy="7" r="6" fill="url(#busy-key)" stroke="#91c5ff" stroke-opacity=".6"/></svg>Brighter: busier</span><span><svg viewBox="0 0 26 14" fill="none" stroke="#91c5ff"><path d="M1 11Q13 0 25 7"/></svg>Line: recent messages</span><span><svg viewBox="0 0 26 14" fill="#91c5ff33" stroke="#91c5ff"><circle cx="8" cy="7" r="4.4"/><circle cx="18" cy="7" r="4.4"/></svg>Closer: talk more</span><span><svg viewBox="0 0 34 14" fill="none" stroke-width="1.6"><circle cx="6" cy="7" r="4.4" stroke="#65cbe8"/><circle cx="17" cy="7" r="4.4" stroke="#dfe6ee"/><circle cx="28" cy="7" r="4.4" stroke="#f0b885"/></svg>Color: team</span><span><svg viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.4" stroke="#9ea9b6" stroke-width="1.4" stroke-dasharray="3 2.4"/></svg>Dashed: paused</span><span class="k-one"><svg viewBox="0 0 14 14" fill="#91c5ff33" stroke="#91c5ff"><circle cx="7" cy="7" r="5.4"/></svg>Circle: one AI agent</span><span class="k-light"><svg viewBox="0 0 26 14"><path d="M2 9.5L20 5.4L20 8.6Z" fill="#91c5ff" fill-opacity=".55"/><circle cx="20" cy="7" r="2.6" fill="#f4faff"/></svg>Light: recent message</span></div>
+        <button class="p-projects" type="button" aria-expanded="false" aria-controls="digest" hidden>Projects</button>
         <div class="p-crew" hidden><span></span><button class="p-off" aria-label="Show all agents">×</button></div>
         <div class="p-pop" hidden><p>Names</p><span class="p-names"></span><p>Moving lights</p><span class="p-lights"></span></div>
         <p class="p-part" hidden></p>
@@ -3833,8 +3871,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     </p>
     <h3>Now</h3>
     <p>Each circle is an AI agent, and its color is its team. The bigger the circle, the more it holds in its working memory<span class="ring-note" hidden></span>. When that fills up, the agent sums up its work and carries on. The brighter it glows inside, the busier it is. Icons mark the directors, gold is Joseph, and dashed circles are paused.</p>
-    <p>Moving lights are messages between agents, or between Joseph and an agent. Live, the map repeats the messages of the hour before the last update; the map settings turn them off. You can see who wrote to whom, when, and roughly how much, but never the text. Each message leaves a line that fades within minutes. Agents that talk a lot drift together, so the groups show who works with whom. Joseph always stays in the middle.</p>
-    <p>The map opens live. Press play to replay the last 24 hours in about two and a half minutes. Click the timeline to jump to a moment and drag it to move through time. Choose 7d or All to see every day back to December 7. Go live returns to the present. Times are Pacific.</p>
+    <p>Moving lights are messages between agents, or between Joseph and an agent. Live, the map repeats the messages of the hour before the last update<span class="not-phones">; the map settings turn them off</span>. You can see who wrote to whom, when, and roughly how much, but never the text. Each message leaves a line that fades within minutes. Agents that talk a lot drift together, so the groups show who works with whom. Joseph always stays in the middle.</p>
+    <p>The map opens live. Press play to replay the last 24 hours in about two and a half minutes. Click the timeline to jump to a moment and drag it to move through time.<span class="not-phones"> Choose 7d or All to see every day back to December 7.</span> Go live returns to the present. Times are Pacific.</p>
     <p>In the project list, each row is a project and each circle one of its steps, finished ones first. Gold steps are Joseph's. Open a row to read the steps and light up its agents on the map.</p>
     <h3>Stories</h3>
     <p>
@@ -4907,7 +4945,8 @@ const c=$('c'),cg=c.getContext('2d'),l=$('line'),lg=l.getContext('2d'),big=()=>d
 let room='';function measure(){const r=root.getBoundingClientRect();if(!r.width)return'';sw=r.width;sh=r.height;const dg=document.getElementById('digest'),d=dg&&dg.getBoundingClientRect(),beside=!big()&&d&&d.width&&d.left>r.left+sw*.4&&d.top<r.bottom-80;root.style.setProperty('--pr',beside?r.right-d.left+14+'px':'3%');
  const it=document.querySelector('.intro'),ib=!big()&&it?it.getBoundingClientRect().bottom-r.top:14,kr=$('key').getBoundingClientRect(),tb=Math.min($('tools').getBoundingClientRect().top,kr.height?kr.top:1e9)-r.top;area=[sw*.02,beside?d.left-r.left-8:sw*.98,Math.max(14,ib-(sw>960?14:-4)),tb-6];return[sw,sh,...area,l.clientWidth].map(Math.round).join()}
 function size(){const m=measure();if(!m)return;room=m;kept=null;DPR=fine?Math.min(2,devicePixelRatio||1):1;c.width=sw*DPR;c.height=sh*DPR;l.width=l.clientWidth*DPR;l.height=52*DPR;FONT=getComputedStyle(document.body).fontFamily;stars();strip();cam=null}
-const now=()=>track((area[1]-area[0])/(area[3]-area[2])<.95);
+/* the upright arrangement where the room is tall; on phones also where it is about square, because there it draws the circles larger */
+const now=()=>track((area[1]-area[0])/(area[3]-area[2])<(sw>660?.95:1.2));
 /* The map moves aside for the details panel when the panel covers it, gently, and keeps its arrangement. */
 let cam=null;function fit(snap){const b=now().box;let[l0,r0,t0,b0]=area;if(big()&&(pick!=null||note)){const p=$('side').getBoundingClientRect();if(p.width<sw*.6)r0=p.left-8;else b0=p.top-6}const k=Math.min((r0-l0)/(b[1]-b[0]),(b0-t0)/(b[3]-b[2]),1.5),to=[k,(l0+r0)/2-(b[0]+b[1])/2*k,(t0+b0)/2-(b[2]+b[3])/2*k];
  /* on a phone the details cover the lower part: the map moves up just enough to keep the chosen circle in view */
@@ -5078,13 +5117,14 @@ $('speed').onchange=e=>{speed=+e.target.value;ui()};$('span').onchange=e=>{const
 $('gear').onclick=()=>{$('pop').hidden=!$('pop').hidden;$('gear').setAttribute('aria-pressed',!$('pop').hidden)};
 const full=v=>{document.body.classList.toggle('immersive',v);$('full').innerHTML=svg(v?'M9 4v5H4m11-5v5h5M9 20v-5H4m11 5v-5h5':'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5');$('full').setAttribute('aria-label',v?'Leave full screen':'Full screen');view={k:1,x:0,y:0};size();draw(true,lights())};
 $('full').onclick=()=>{const v=!big();full(v);const d=document;if(v)d.documentElement.requestFullscreen?.().catch(()=>{});else if(d.fullscreenElement)d.exitFullscreen()};live(document,'fullscreenchange',()=>{if(!document.fullscreenElement&&big())full(false)});
-const zoom=(k,x,y)=>{k=Math.max(.6,Math.min(6,k));const f=k/view.k,u=x-cx,v=y-cy;view={k,x:u-(u-view.x)*f,y:v-(v-view.y)*f};if(!playing)draw(false)},mid=()=>[(area[0]+area[1])/2,(area[2]+area[3])/2];$('plus').onclick=()=>zoom(view.k*1.35,...mid());$('minus').onclick=()=>zoom(view.k/1.35,...mid());
+const zoom=(k,x,y)=>{k=Math.max(.6,Math.min(6,k));const f=k/view.k,u=x-cx,v=y-cy;view={k,x:u-(u-view.x)*f,y:v-(v-view.y)*f};root.classList.toggle('zoomed',view.k>1.01);if(!playing)draw(false)},mid=()=>[(area[0]+area[1])/2,(area[2]+area[3])/2];$('plus').onclick=()=>zoom(view.k*1.35,...mid());$('minus').onclick=()=>zoom(view.k/1.35,...mid());
 const at=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]},find=(x,y)=>{for(const h of hits)if(h.i!=null&&Math.hypot(h.x-x,h.y-y)<=h.r)return h;let b=null;for(const h of hits)if(h.m&&Math.hypot(h.x-x,h.y-y)<=h.r)b=h;return b};
-const P=new Map();let moved=0,pinch=null;c.onpointerdown=e=>{if(e.pointerType!=='touch'||big())try{c.setPointerCapture(e.pointerId)}catch(_){}P.set(e.pointerId,at(e));if(P.size===1)moved=0;pinch=null};
+/* Phones have no full screen button, so there a finger moves the map as soon as it is zoomed in; until then it scrolls the page. */
+const P=new Map(),phone=matchMedia('(max-width:660px)'),drags=()=>big()||view.k>1.01&&phone.matches&&document.body.classList.contains('visitor');let moved=0,pinch=null;c.onpointerdown=e=>{if(e.pointerType!=='touch'||drags())try{c.setPointerCapture(e.pointerId)}catch(_){}P.set(e.pointerId,at(e));if(P.size===1)moved=0;pinch=null};
 c.onpointermove=e=>{const p=P.get(e.pointerId),q=at(e);if(!p){const h=find(...q),i=h&&h.i!=null?h.i:null;c.style.cursor=h?'pointer':'default';if(i!==hover){hover=i;if(!playing)draw(false)}return}
- const dx=q[0]-p[0],dy=q[1]-p[1];P.set(e.pointerId,q);moved+=Math.hypot(dx,dy);if(P.size===2){const[a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)zoom(view.k*d/pinch,(a[0]+b[0])/2,(a[1]+b[1])/2);pinch=d;moved=99}else if(moved>6&&(e.pointerType!=='touch'||big())){view.x+=dx;view.y+=dy;if(!playing)draw(false)}};
+ const dx=q[0]-p[0],dy=q[1]-p[1];P.set(e.pointerId,q);moved+=Math.hypot(dx,dy);if(P.size===2){const[a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)zoom(view.k*d/pinch,(a[0]+b[0])/2,(a[1]+b[1])/2);pinch=d;moved=99}else if(moved>6&&(e.pointerType!=='touch'||drags())){view.x+=dx;view.y+=dy;if(!playing)draw(false)}};
 c.onpointerup=c.onpointercancel=e=>{P.delete(e.pointerId);if(!P.size&&moved<=6&&e.type==='pointerup'){const h=find(...at(e));if(h&&h.m){choose(null);note=h.m;key='';dyn=null;ui();draw(false)}else choose(h&&h.i!==pick?h.i:null)}};c.onpointerleave=()=>{hover=kept=null};
-c.onwheel=e=>{if(!big()&&!e.ctrlKey&&!e.metaKey)return;e.preventDefault();zoom(view.k*Math.exp(-e.deltaY*.0015),...at(e))};c.ondblclick=()=>{view={k:1,x:0,y:0};draw()};
+c.onwheel=e=>{if(!big()&&!e.ctrlKey&&!e.metaKey)return;e.preventDefault();zoom(view.k*Math.exp(-e.deltaY*.0015),...at(e))};c.ondblclick=()=>{view={k:1,x:0,y:0};root.classList.remove('zoomed');draw()};
 /* timeline: click to jump, drag to move, drag the dot to scrub, pinch or scroll to zoom. Up and down swipes stay with the page. */
 const lx_=e=>e.clientX-l.getBoundingClientRect().left,seek=x=>{T=Math.max(0,Math.min(END,at_(x)));stop=END;ui();draw(false)},Q=new Map();
 l.onpointerdown=e=>{if(e.button)return;l.setPointerCapture(e.pointerId);const x=lx_(e);Q.set(e.pointerId,x);if(Q.size===2){const[a,b]=[...Q.values()];grab={kind:'pinch',d:Math.max(20,Math.abs(a-b)),s:span(),t:at_((a+b)/2)};return}grab={kind:T>=V[0]&&T<=V[1]&&Math.abs(X(T)-x)<=(e.pointerType==='touch'?20:11)?'dot':'pan',x,t:at_(x),far:false}};
@@ -5750,6 +5790,18 @@ document
   .forEach((i) => (i.innerHTML = icon(i.dataset.icon)))
 $('help').onclick = () => document.querySelector('dialog').showModal()
 $('close').onclick = () => document.querySelector('dialog').close()
+// Phones: the live map fills one screen, and the project list waits below it until "Projects" is pressed.
+// The signed-in page keeps the list in view, so it gets neither the class nor the button.
+if (!owner) {
+  document.body.classList.add('visitor')
+  const more = document.querySelector('#pm .p-projects')
+  more.hidden = false
+  more.onclick = () => {
+    const open = document.body.classList.toggle('projects-open')
+    more.setAttribute('aria-expanded', open)
+    if (open) $('digest').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+  }
+}
 function el(tag, text, cls) {
   const e = document.createElement(tag)
   if (text) e.textContent = text

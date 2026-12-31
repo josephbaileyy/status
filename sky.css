@@ -3556,3 +3556,40 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media(pointer:coarse){#pm select{font-size:16px}}
 /* The narrowest phones: the four numbers still fit side by side. */
 @media(max-width:340px){#figures:not([hidden]){gap:4px}#figures dt{font-size:10.5px;max-width:68px}}
+/* Phones, for visitors: the numbers, the map and the play bar fill one screen. "Projects" opens the list below them. */
+#pm .p-projects{display:none}
+@media(max-width:660px){
+body.visitor.particles main:has(>#map:not([hidden])){display:flex;flex-direction:column;height:calc(100svh - 90px);min-height:530px}
+body.visitor.particles #map:not([hidden]){flex:1;height:auto;min-height:0}
+body.visitor.particles:not(.projects-open) #digest{display:none}
+body.visitor.particles #digest{scroll-margin-top:8px}
+/* "Latest" stands in the play bar already; the line returns when the last check-in is old. */
+body.visitor.particles #pulse:not(:has(.late,.off,.paused)){display:none}
+body.visitor #pm .p-key span:not(.k-one,.k-light),body.visitor #pm .p-gear,body.visitor #pm .p-full,body.visitor #pm .p-span,body.visitor #pm .p-speed,body.visitor .not-phones{display:none}
+body.visitor #pm .p-tools{bottom:142px}
+body.visitor #pm .p-tools button:has(+.p-full){border-right:0}
+body.visitor #pm .p-key{left:116px;right:96px;bottom:142px;height:46px;grid-template-columns:auto;color:#c3d0de}
+body.visitor #pm .p-key svg{width:26px;margin-right:6px}
+body.visitor #pm .p-projects{display:block;position:absolute;right:10px;bottom:142px;height:46px;padding:0 6px;font-size:14px;color:var(--accent)}
+body.visitor #pm .p-projects::after{content:" \25BE";content:" \25BE" / ""}
+body.visitor #pm .p-projects[aria-expanded=true]::after{content:" \25B4";content:" \25B4" / ""}
+/* The name of an opened project takes the key's place while its agents are lit. */
+body.visitor #pm:has(.p-crew:not([hidden])) .p-key{display:none}
+body.visitor #pm .p-crew{left:116px;right:96px;bottom:142px}
+body.visitor #pm .p-part,body.visitor #pm .p-crew:not([hidden])~.p-part{left:14px;right:14px;bottom:192px;height:auto}
+body.visitor #pm.zoomed .p-c{touch-action:none}
+}
+@media(max-width:375px){body.visitor #pm .p-key{left:108px;font-size:12px}}
+/* The narrowest phones: pinching zooms, and the key gets the buttons' place. */
+@media(max-width:350px){body.visitor #pm .p-tools{visibility:hidden}body.visitor #pm .p-key,body.visitor #pm .p-crew{left:14px}}
+/* A phone's browser bars leave little height: the play bar becomes one row, and "Go live" stands in the key's place during a replay. */
+@media(max-width:660px) and (max-height:760px){
+body.visitor #pm .p-bar{flex-wrap:nowrap;gap:10px;padding:6px 10px}
+body.visitor #pm .p-when{flex:none;width:88px;font-size:13px}
+body.visitor #pm .p-when small{font-size:10.5px;letter-spacing:0;white-space:nowrap}
+body.visitor #pm .p-line{flex:1;order:0}
+body.visitor #pm .p-tools,body.visitor #pm .p-key,body.visitor #pm .p-crew,body.visitor #pm .p-projects{bottom:86px}
+body.visitor #pm .p-part,body.visitor #pm .p-crew:not([hidden])~.p-part{bottom:136px}
+body.visitor #pm:not(.is-live) .p-key{display:none}
+body.visitor #pm .p-latest{position:absolute;left:106px;top:-52px;height:44px}
+}
