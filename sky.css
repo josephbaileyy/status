@@ -2606,6 +2606,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body.visitor #lede{max-width:none;margin:0 0 14px;font-size:17px;line-height:1.35;color:#dce7f2}
 @media(max-width:660px){body.visitor #lede{margin-bottom:9px;font-size:clamp(12.5px,3.55vw,15px)}}
 body.visitor.particles #pulse:not(:has(.late,.off,.paused)){display:none}
+/* Over Stories the line is two sentences, so it needs no room for numbers below and may wrap on phones. */
+@media(max-width:660px){body.visitor main:has(#map[hidden]) #lede{margin-bottom:0;font-size:15px}}
+body.visitor main:has(#map[hidden]) #lede{margin-bottom:0}body.visitor main:has(#map[hidden]) .intro{width:auto;max-width:none;right:0}
+/* The time of the last update isn't a sign of anything running, so it isn't green. */
+body.visitor #pm.is-live .p-when span{color:inherit}
 /* Phones, for visitors: the numbers, the map and the play bar fill one screen. "Projects" opens the list below them. */
 #pm .p-projects{display:none}
 @media(max-width:660px){

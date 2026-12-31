@@ -840,6 +840,23 @@
       ],
       "investigations": [
         {
+          "title": "The job that never ended",
+          "line": "An agent had to fix its work until another AI found nothing wrong. After 91 reviews, Joseph stopped it.",
+          "twist": "The fixes caused new problems. Near the end, about half came from the fix before.",
+          "who": "Two agents and Joseph, Sept 22 to 24",
+          "picture": "reviews",
+          "steps": [
+            ["Sept 22", "The job would end only when a review by a different AI found nothing."],
+            ["Along the way", "The agent also checked its own work 161 times. It found nothing wrong 110 times."],
+            ["Two days in", "The other AI had found 520 problems. Late on, most were small."],
+            ["Sept 24", "Joseph ended it."]
+          ],
+          "events": [
+            { "id": "reviews", "roles": [] }
+          ],
+          "people": []
+        },
+        {
           "title": "Broke its own code on purpose",
           "line": "Before deleting 469,552 old files, an agent planted mistakes in its program to see if its tests would notice.",
           "who": "Testing agent, Nov 30",
@@ -867,22 +884,6 @@
           ],
           "events": [
             { "id": "twofixes", "roles": [] }
-          ],
-          "people": []
-        },
-        {
-          "title": "The job that never ended",
-          "line": "An agent had to fix its work until another AI found nothing wrong. After 91 reviews, Joseph stopped it.",
-          "who": "Two agents and Joseph, Sept 22 to 24",
-          "picture": "reviews",
-          "steps": [
-            ["Sept 22", "The job would end only when a review by a different AI found nothing."],
-            ["Along the way", "The agent also checked its own work 161 times. It found nothing wrong 110 times."],
-            ["Two days in", "The other AI had found 520 problems. Late on, most were small, and about half came from the fix before."],
-            ["Sept 24", "Joseph ended it."]
-          ],
-          "events": [
-            { "id": "reviews", "roles": [] }
           ],
           "people": []
         },

@@ -33,13 +33,13 @@
   <!-- GitHub Pages lets browsers keep files for 10 minutes. Change v in the
        lines below whenever sky.css, sky.js, stories.js, timeline.js or particles.js changes, so a reload
        picks up the new files at once. -->
-  <link rel="stylesheet" href="sky.css?v=2026-12-31h" />
+  <link rel="stylesheet" href="sky.css?v=2026-12-31i" />
   <!-- Fetch the font and the second script alongside the stylesheet, instead of
        waiting for sky.css and sky.js to ask for them. -->
   <link rel="preload" href="geist.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="modulepreload" href="stories.js?v=2026-12-31h" />
-  <link rel="modulepreload" href="timeline.js?v=2026-12-31h" />
-  <link rel="modulepreload" href="particles.js?v=2026-12-31h" />
+  <link rel="modulepreload" href="stories.js?v=2026-12-31i" />
+  <link rel="modulepreload" href="timeline.js?v=2026-12-31i" />
+  <link rel="modulepreload" href="particles.js?v=2026-12-31i" />
   <header>
     <a href="/" class="brand"
       ><svg
@@ -55,10 +55,10 @@
     >
     <h1>Mission control</h1>
     <nav>
-      <button id="network" aria-pressed="true">
-        <i data-icon="chip"></i>Now</button
-      ><button id="stories" aria-pressed="false">
+      <button id="stories" aria-pressed="true">
         <i data-icon="net"></i>Stories</button
+      ><button id="network" aria-pressed="false">
+        <i data-icon="chip"></i>Now</button
       ><button id="timeline" aria-pressed="false" hidden>
         <i data-icon="ops"></i>Timeline
       </button>
@@ -68,13 +68,12 @@
   </header>
   <main>
     <div class="intro">
-      <p id="lede">Joseph's AI agents measure how neutrinos hit atoms.</p>
+      <p id="lede">Joseph's AI agents measure how neutrinos hit atoms. Joseph checks their work and decides what gets published.</p>
       <!-- The places are kept while the files load, so nothing below moves when the numbers arrive. figures() in sky.js fills them. -->
-      <dl id="figures">
+      <dl id="figures" hidden>
         <div id="fig-agents" class="wait"><dt>AI agents</dt><dd>0</dd></div>
         <div id="fig-messages" class="wait"><dt>messages in 24 hours</dt><dd>0</dd></div>
         <div id="fig-analyzed" class="wait"><dt>neutrino collisions analyzed</dt><dd>0</dd></div>
-        <div id="fig-changes" class="wait"><dt>changes since April</dt><dd>0</dd></div>
       </dl>
       <div id="pulse" hidden></div>
     </div>
@@ -95,7 +94,7 @@
         <option value="0.4">0.4× speed</option>
       </select>
     </div>
-    <div id="map">
+    <div id="map" hidden>
       <section id="space" aria-label="Interactive research map">
         <div id="world">
           <div class="scan" aria-hidden="true"></div>
@@ -153,7 +152,7 @@
         ><button id="latest">Latest <i data-icon="end"></i></button>
       </div>
     </div>
-    <section id="wall" hidden aria-label="Stories"></section>
+    <section id="wall" aria-label="Stories"></section>
     <noscript><a href="research.json">Read the research records</a></noscript>
   </main>
   <section id="digest" hidden aria-label="Campaigns and recent changes">
@@ -179,20 +178,20 @@
       machine-learning method, works backwards from those traces to what the
       neutrino did.
     </p>
-    <h3>Now</h3>
-    <p>Each circle is an AI agent, and its color is its team. The bigger the circle, the more it holds in its working memory<span class="ring-note" hidden></span>. When that fills up, the agent sums up its work and carries on. The brighter it glows inside, the more it is talking. Icons mark the directors, gold is Joseph, and dashed circles are paused.</p>
-    <p>Moving lights are messages between agents, or between Joseph and an agent. Live, the map repeats the messages of the hour before the last update<span class="not-phones">; the map settings turn them off</span>. You can see who wrote to whom, when, and roughly how much, but never the text. Each message leaves a line that slowly fades. Agents that talk a lot drift together, so the groups show who works with whom. Joseph always stays in the middle.</p>
-    <p>The map opens live. Press play to replay the last 24 hours in about two and a half minutes. Click the timeline to jump to a moment and drag it to move through time.<span class="not-phones"> Choose All to see every day back to December 7.</span> Go live returns to the present. Times on the map are Pacific.</p>
-    <p>In the project list, each row is a project and each circle one of its steps, finished ones first. Gold steps are Joseph's. Open a row to read the steps and light up its agents on the map.</p>
     <h3>Stories</h3>
     <p>
       Each picture is a true story about the agents. Press one to see how it
       went, with a link to the agents’ own notes.
     </p>
+    <h3>Now</h3>
+    <p>Each circle is an AI agent, and its color is its team. The bigger the circle, the more it holds in its working memory<span class="ring-note" hidden></span>. When that fills up, the agent sums up its work and carries on. The brighter it glows inside, the more it is talking. Icons mark the directors, gold is Joseph, and dashed circles are paused.</p>
+    <p>Moving lights are messages between agents, or between Joseph and an agent. At first, the map repeats the messages of the hour before the last update, which comes about once an hour<span class="not-phones">; the map settings turn them off</span>. You can see who wrote to whom, when, and roughly how much, but never the text. Each message leaves a line that slowly fades. Agents that talk a lot drift together, so the groups show who works with whom. Joseph always stays in the middle.</p>
+    <p>Press play to replay the last 24 hours in about two and a half minutes. Click the timeline to jump to a moment and drag it to move through time.<span class="not-phones"> Choose All to see every day back to December 7.</span> Latest returns to the last update. Times on the map are Pacific.</p>
+    <p>In the project list, each row is a project and each circle one of its steps, finished ones first. Gold steps are Joseph's. Open a row to read the steps and light up its agents on the map.</p>
     <div id="coverage"></div>
 
     <a href="research.json">Evidence data ↗</a>
   </dialog>
   <dialog id="tale" aria-labelledby="taleTitle"></dialog>
-  <script type="module" src="sky.js?v=2026-12-31h"></script>
+  <script type="module" src="sky.js?v=2026-12-31i"></script>
 </html>
