@@ -397,7 +397,7 @@ export function createStories({ el, wall, dialog, open, close }) {
     if (!calm.matches) foot.append(again)
     const head = el('div', null, 'top')
     head.append(title, shut)
-    dialog.replaceChildren(head, tile.canvas, el('p', story.line), steps, foot)
+    dialog.replaceChildren(head, tile.canvas, el('p', story.twist || story.line), steps, foot)
     if (!dialog.open) dialog.showModal()
     dialog.scrollTop = 0
     rest(tile)

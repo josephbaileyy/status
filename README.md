@@ -66,14 +66,18 @@ and movies, and rewrite them in every hourly update so they match `doing`.
   `plain_about` there.
 - The big numbers under the title fill themselves in (`figures()` in `sky.js`):
   agents and how many are active from the newest check-in, messages from the
-  last 24 hours of `replay.json`, code changes from `commits.json`. "Active
+  last 24 hours of `replay.json`. "Active
   now" becomes "active at last update" ("were active" on phones) once a check-in is two hours old, and a
   number whose file is missing is left out. Only the collisions are typed by
   hand: `ANALYZED`, used here and in the opened projects, so change it once.
 - Campaign steps that are Joseph's own start with his name, in `label` and in
   `plain`, like "Joseph chooses the method". The page draws those steps in gold.
-- One line above the numbers says what the page is (`ledes` in `sky.js`, and the same
-  words in `index.html`). It must fit one line on phones.
+- Visitors arrive on Stories (`/status/`); the map is one press away (`/status/#now`). The
+  signed-in page opens on the map. `HOME` in `sky.js` holds both addresses.
+- Words above each view say what the page is (`ledes` in `sky.js`; the ones above Stories are
+  also in `index.html`). Over the map they must fit one line on phones.
+- The play bar shows the time of the last update, never "Live": the moving lights repeat the
+  hour before it.
 - On phones the public page is one screen: that line, the big numbers, the map and the
   play bar. "Projects" opens the project list and the code chart below them. The rules
   sit at the end of `sky.css` under `body.visitor`, a class `sky.js` sets only when
@@ -161,6 +165,7 @@ steps and a link to the agents' notes.
 - A picture is one function of time, `draw(g, w, h, t)`, that looks the same after `lasts` seconds.
   Numbers in it are the real ones, on one scale; what is made up says so ("example files").
   Green is good, red is bad, and gold is Joseph.
+- `twist` (optional) replaces `line` when the story is opened, so the opened story starts with something new.
 - Pick stories that someone outside physics would retell to a friend, and keep six: a new one takes
   the place of the weakest. Check every fact in the public research repository first.
 - Links to stories no longer shown open the Stories view.

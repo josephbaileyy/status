@@ -50,6 +50,8 @@ $('help').onclick = () => document.querySelector('dialog').showModal()
 $('close').onclick = () => document.querySelector('dialog').close()
 // Phones: the live map fills one screen, and the project list waits below it until "Projects" is pressed.
 // The signed-in page keeps the list in view, so it gets neither the class nor the button.
+// Signed in, the page opens on the map, so its button comes first there.
+if (owner) $('stories').before($('network'))
 if (!owner) {
   document.body.classList.add('visitor')
   const more = document.querySelector('#pm .p-projects')
@@ -1086,6 +1088,8 @@ function updateBars(index) {
 // Going to another view or story adds a step to the browser's history, so Back returns to the one before.
 // Everything else (a newer check-in) keeps the same place.
 let visiting = false
+// The page's own address belongs to the view it opens on: Stories for visitors, the map when signed in.
+const HOME = owner ? { network: location.pathname, stories: '#all-stories' } : { network: '#now', stories: location.pathname }
 function visit(open, kind) {
   history.replaceState({ ...history.state, y: scrollY }, '', location.href)
   visiting = kind || true
@@ -1108,7 +1112,7 @@ function show(index) {
   current = frames[index]
   if (current.tasks) $('legend').classList.remove('measured')
   const slider = $('range')
-  address(current.rev && current !== latest ? '#check-' + current.rev : location.pathname)
+  address(current.rev && current !== latest ? '#check-' + current.rev : HOME.network)
   slider.max = frames.length - 1
   slider.value = index
   slider.setAttribute('aria-valuetext', time(current))
@@ -1408,7 +1412,7 @@ const ledes = {
   network: owner
     ? 'Joseph Bailey leads these AI agents on neutrino research, around the clock. Each circle is one agent.'
     : "Joseph's AI agents measure how neutrinos hit atoms.",
-  stories: '',
+  stories: owner ? '' : "Joseph's AI agents measure how neutrinos hit atoms. Joseph checks their work and decides what gets published.",
   timeline: 'Every change to the research code since April.',
 }
 new IntersectionObserver((seen) =>
@@ -1453,7 +1457,10 @@ function markMode(chip) {
     chip.textContent = mapState
     chip.classList.add(mapState === 'Replay paused' ? 'paused' : 'past')
   }
-  agentMap?.word(old || chip.dataset.label !== 'Live' ? 'Latest' : 'Live')
+  // Visitors read when the last update came in: the lights repeat the hour before it, so "Live" would promise too much.
+  const end = (replay.start + replay.end) * 1000
+  if (owner) agentMap?.word(old || chip.dataset.label !== 'Live' ? 'Latest' : 'Live')
+  else agentMap?.word(ptClock(end), 'last update' + (Date.now() - end > 72000000 ? ', ' + ptDay(end) : ''))
 }
 // The first day the replay holds, in Pacific time.
 const REPLAY_FROM = '2026-12-07'
@@ -1552,7 +1559,7 @@ function changeView(active) {
   $('map').hidden = storyMode
   $('wall').hidden = !storyMode
   if (!storyMode) tales.hide()
-  // Visitors' Now view opens on one line that says what this page is; index.html holds the same words.
+  // One line says what this page is; index.html holds the same words as the visitors' stories.
   $('lede').textContent = ledes[active] ?? ledes.network
   $('lede').hidden = !$('lede').textContent
   $('map').classList.toggle('chronicle', inTimeline)
@@ -1614,8 +1621,7 @@ function summary() {
   campaignCards()
 }
 // The big numbers visitors see first. Each is counted from the page's own data files, so it stays true by itself:
-// agents from the last check-in, messages from the 24 hours up to the last update of replay.json, code changes from
-// the commit archive. A number whose file is missing is left out, never guessed. ANALYZED is a settled fact.
+// agents from the last check-in, and messages from the 24 hours up to the last update of replay.json. A number whose file is missing is left out, never guessed. ANALYZED is a settled fact.
 const ANALYZED = ['4.1 million', 'neutrino collisions analyzed']
 let codeChanges = null
 // Settled: the file has arrived or is known to be missing. Until then the number's place stays empty.
@@ -1641,13 +1647,14 @@ function figures() {
   const active = el('span', ', ')
   if (now) active.append(el('b', running(now) + (live ? ' active now' : narrow.matches ? ' were active' : ' active at last update'), live ? 'on' : ''))
   put('agents', n(all), ['AI agents', active])
+  // Over Stories the numbers are away, so the line there counts the agents itself.
+  if (all) ledes.stories = ledes.stories.replace(/^Joseph's (\d+ )?AI/, "Joseph's " + all + ' AI')
+  if (storyMode) $('lede').textContent = ledes.stories
   let sent = 0
   if (recent) for (const list of [recent.messages, recent.joseph || []]) for (const m of list) if (m[0] > recent.end - 86400) sent++
   put('messages', n(sent), ['messages in 24 hours'])
-  // Four numbers share one row on a phone, so the longest and its label are written short there.
+  // The numbers share one row on a phone, so the longest and its label are written short there.
   put('analyzed', narrow.matches ? ANALYZED[0].replace(' million', 'M') : ANALYZED[0], [narrow.matches ? ANALYZED[1].replace(' analyzed', '') : ANALYZED[1]])
-  const since = codeChanges && new Date(codeChanges.since)
-  put('changes', n(codeChanges?.total), since ? ['changes since ' + since.toLocaleString('en-US', { month: 'long', timeZone: 'UTC', ...(since.getUTCFullYear() === new Date().getUTCFullYear() ? {} : { year: 'numeric' }) })] : [])
   box.hidden = storyMode || inTimeline
 }
 // Joseph's own steps start with his name ("Joseph chooses the estimator"); they are drawn in gold.
@@ -2204,13 +2211,13 @@ const tales = createStories({
     tales.hide()
     // Opened from this page, Back leads to it; opened by a link, the stories stay in its place.
     if (history.state?.story) history.back()
-    else address('#all-stories')
+    else address(HOME.stories)
   },
 })
 function openStory(id) {
   changeView('stories')
   const story = chapters.find((c) => c.events.some((n) => n.id === id))
-  address('#' + (story ? story.events[0].id : 'all-stories'))
+  address(story ? '#' + story.events[0].id : HOME.stories)
   if (story) tales.show(story)
   else tales.hide()
 }
@@ -2261,7 +2268,7 @@ let recorded = new Set()
 function route() {
   const id = location.hash.slice(1)
   if (id === 'sessions' || id.startsWith('check-')) sessions(id.slice(6))
-  else if (id === 'all-stories' || recorded.has(id)) openStory(id)
+  else if (id === 'all-stories' || recorded.has(id) || (!id && !owner)) openStory(id)
   else sessions()
 }
 async function load() {
@@ -2277,7 +2284,9 @@ async function load() {
   // The live map needs only the small status feed, so on the plain Now view it
   // is drawn first; the replay history and commit archive fill in when they land.
   const hash = location.hash.slice(1)
-  const early = !hash || hash === 'sessions'
+  const early = hash === 'now' || hash === 'sessions' || (!hash && !!owner)
+  // index.html is laid out for Stories, where visitors arrive.
+  if (early) changeView('network')
   // A link to a story shows Stories from the first frame, not the Now map,
   // and opens the story as soon as the small research file lands.
   let opened = false
@@ -2293,13 +2302,14 @@ async function load() {
       recorded = new Set(byId.keys())
       tales.fill(chapters)
       $('stories').onclick = () => visit(() => openStory())
-      if (storyMode && (hash === 'all-stories' || recorded.has(hash))) {
+      if (storyMode && (!hash || hash === 'all-stories' || recorded.has(hash))) {
         openStory(hash)
         opened = true
       }
     } else $('stories').disabled = true
   })
-  if (early) await refresh()
+  // Behind Stories it loads too, so that the map is ready when "Now" is pressed.
+  if (early || !owner) await refresh()
   try {
     openMap(await mapReady)
   } catch (err) {
@@ -2314,6 +2324,7 @@ async function load() {
     // The check-in counts and change list stay hidden until the history lands.
     if (frames.length) sessions()
   }
+  $('network').onclick = () => visit(() => sessions())
   await researchReady
   // The commit archive is over half a megabyte, so it waits until the first view
   // is on screen and the small files have landed; on a phone it would slow them.
@@ -2340,11 +2351,10 @@ async function load() {
   }
   if (archive) timeline.init(archive, frames, chapters)
   else $('timeline').disabled = true
-  $('network').onclick = () => visit(() => sessions())
   $('timeline').onclick = () => timeline.open()
   // The early check-in is folded into the full history by refreshing again.
   latest = null
-  if (early && current && !storyMode && !inTimeline) {
+  if ((early || !owner) && current && !storyMode && !inTimeline) {
     current = null
     await refresh()
     window.onhashchange = returned
