@@ -57,6 +57,8 @@ if (!owner) {
   more.onclick = () => {
     const open = document.body.classList.toggle('projects-open')
     more.setAttribute('aria-expanded', open)
+    // A zoomed map takes every swipe over it, so the way back up from the list would drag it away.
+    agentMap?.whole()
     if (open) $('digest').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
   }
 }

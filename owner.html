@@ -4171,13 +4171,13 @@ let V=[Math.max(0,END-DAY),END],all=false,loading=null,trouble='',grab=null;cons
 /* speeds that make sense for that stretch, and the usual one */
 const fits=()=>{const s=span();return s<=DAY/2?[1,600,60]:s<=2*DAY?[1,3600,600]:s<=10*DAY?[600,14400,3600]:[600,14400,14400]},suit=()=>{const[a,b,c]=fits();if(speed<a||speed>b)speed=c};
 /* it opens on the newest moment; a replay starts only on a press of play, at a speed that shows a day in about two and a half minutes */
-let T=END,speed=600,playing=false,names=0,pick=null,note=null,hover=null,stop=END,hits=[],view={k:1,x:0,y:0},fine=true,slow=0,shown=true,crew=null,word='Live';
+let T=END,speed=600,playing=false,names=0,pick=null,note=null,hover=null,stop=END,hits=[],places=[],view={k:1,x:0,y:0},fine=true,slow=0,shown=true,crew=null,word='Live';
 /* Live, the lights of the hour before the update travel in half a minute, over and over, so the newest picture isn't a still one. Nothing else changes: circles, places and lines
    stay those of the newest moment. Visitors who ask for less motion get the still picture, and the map settings turn the lights on or off. */
 const HOUR=3600;let moving=!matchMedia('(prefers-reduced-motion: reduce)').matches,seen=true,/* it starts with the latest twenty minutes */hour=2400,drawn=0,ring=null;/* Fast replays: from one hour per second on, one picture covers a minute or more, so single steps would jump and flash. There, places, sizes and pauses are averaged over
    about a third of a second of viewing, light and lines rise and fade softly, and the messages of a pair become one line, wider the more they write. All of it follows from
    the moment shown. Up to 10 minutes per second everything is exact, and a paused replay always shows the exact places and sizes. */
-const calm=matchMedia('(prefers-reduced-motion: reduce)'),SOFT=.3,ease3=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)},mix=(a,b,f)=>a+(b-a)*f,HANN=Array.from({length:16},(_,j)=>{const u=(j+.5)/8-1;return[u,(1+Math.cos(Math.PI*u))/16]});
+const calm=matchMedia('(prefers-reduced-motion: reduce)'),phone=matchMedia('(max-width:660px)'),SOFT=.3,ease3=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)},mix=(a,b,f)=>a+(b-a)*f,HANN=Array.from({length:16},(_,j)=>{const u=(j+.5)/8-1;return[u,(1+Math.cos(Math.PI*u))/16]});
 let pace=speed,blend=0;const fast=()=>Math.max(0,Math.min(1,Math.log(pace/600)/Math.log(6))),steady=(v,t,h,a,b)=>{if(!h)return v(t);let s=0;for(const[u,w]of HANN)s+=w*v(Math.max(a,Math.min(b,t+u*h)));return s};
 const lights=()=>moving&&!playing&&T>=END&&!note&&M.length>0;
 const c=$('c'),cg=c.getContext('2d'),l=$('line'),lg=l.getContext('2d'),big=()=>document.body.classList.contains('immersive');let g=cg,sw=0,sh=0,S,cx,cy,DPR,area,sky=null,FONT='system-ui';
@@ -4225,7 +4225,7 @@ function draw(snap=true,keep=false){if(!sw)return;if(snap){pace=speed;blend=play
  hits=[];
  for(let i=0;i<N;i++){const from=Math.max(0,A[i].born),to=Math.max(from,Math.min(END,A[i].gone||END)),p=k=>steady(t=>spot(2*i+k,t),T,half,from,to);X[i]=[cx+view.x+p(0)*z,cy+view.y+p(1)*z];
   const grow=A[i].born>0?Math.max(0,Math.min(1,(T-A[i].born)/(1.4*pace))):1,go=A[i].gone?Math.max(0,Math.min(1,(A[i].gone+1.4*pace-T)/(1.4*pace))):1,e=alive(i,T)||(A[i].gone&&T<A[i].gone+1.4*pace)?ease3(grow)*mix(go,ease3(go),F):0;E[i]=e;R[i]=steady(t=>rad(ctx(i,t)),T,half,from,to)*z*(.25+.75*e);W[i]=steady(t=>awake(i,t),T,half,from,to)}
- const J=[cx+view.x,cy+view.y],jr=JR*z;JP=[...J,jr+15*z];X[JO]=J;R[JO]=jr;E[JO]=1;
+ const J=[cx+view.x,cy+view.y],jr=JR*z;JP=[...J,jr+15*z];X[JO]=J;R[JO]=jr;E[JO]=1;/* where the circles in play are, measured from Joseph */places=[[0,0],...X.filter((_,i)=>E[i]>.5).map(p=>[(p[0]-J[0])/view.k,(p[1]-J[1])/view.k])];
  const near=new Map();if(pick!=null){const back=Math.max(10800,1.5*soft*pace),w=age=>soft?mix(1,ease3(age/(.5*pace))*ease3((back-age)/(.5*pace)),soft):1;for(let k=first(T-back);k<M.length&&M[k][0]<=T;k++){const m=M[k],j=m[1]===pick?m[2]:m[2]===pick?m[1]:null;if(j!=null)near.set(j,(near.get(j)||0)+w(T-m[0]))}}
  const dim=i=>crew?crew.on.has(i)?1:.14:pick==null||i===pick?1:near.has(i)?mix(.16,.8,Math.min(1,near.get(i))):.16;
  const act=new Float64Array(N),neb=new Float64Array(N),nt=Math.max(600,mix(3,1.5,F)*pace),nw=mix(1,Math.min(1,1200/nt),F),aw=Math.max(600,mix(1,1.5,F)*pace);for(let k=first(T-4*nt);k<M.length&&M[k][0]<=T;k++){const m=M[k],age=T-m[0];if(!inPlay(m))continue;const up=rise(age),e=nw*up*Math.exp(-age/nt);neb[m[1]]+=e;neb[m[2]]+=e;if(age<aw){const v=up*(1-age/aw)*mix(600,470,F)/aw;act[m[1]]+=v;act[m[2]]+=v}}
@@ -4357,14 +4357,16 @@ $('speed').onchange=e=>{speed=+e.target.value;ui()};$('span').onchange=e=>{const
 $('gear').onclick=()=>{$('pop').hidden=!$('pop').hidden;$('gear').setAttribute('aria-pressed',!$('pop').hidden)};
 const full=v=>{document.body.classList.toggle('immersive',v);$('full').innerHTML=svg(v?'M9 4v5H4m11-5v5h5M9 20v-5H4m11 5v-5h5':'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5');$('full').setAttribute('aria-label',v?'Leave full screen':'Full screen');view={k:1,x:0,y:0};size();draw(true,lights())};
 $('full').onclick=()=>{const v=!big();full(v);const d=document;if(v)d.documentElement.requestFullscreen?.().catch(()=>{});else if(d.fullscreenElement)d.exitFullscreen()};live(document,'fullscreenchange',()=>{if(!document.fullscreenElement&&big())full(false)});
-const zoom=(k,x,y)=>{k=Math.max(.6,Math.min(6,k));const f=k/view.k,u=x-cx,v=y-cy;view={k,x:u-(u-view.x)*f,y:v-(v-view.y)*f};root.classList.toggle('zoomed',view.k>1.01);if(!playing)draw(false)},mid=()=>[(area[0]+area[1])/2,(area[2]+area[3])/2];$('plus').onclick=()=>zoom(view.k*1.35,...mid());$('minus').onclick=()=>zoom(view.k/1.35,...mid());
+/* On a phone the map can't be lost: zoomed out it goes back to its middle, and zoomed in, at least one circle stays in view. */
+const hold=()=>{if(!phone.matches)return;if(view.k<=1.01){view.x=view.y=0;return}let near=null;for(const[u,v]of places){const x=cx+view.x+u*view.k,y=cy+view.y+v*view.k,dx=x-Math.max(area[0]+30,Math.min(area[1]-30,x)),dy=y-Math.max(area[2]+30,Math.min(area[3]-30,y)),d=Math.hypot(dx,dy);if(!near||d<near[0])near=[d,dx,dy]}if(near){view.x-=near[1];view.y-=near[2]}},whole=()=>{view={k:1,x:0,y:0};root.classList.remove('zoomed');draw()};
+const zoom=(k,x,y)=>{k=Math.max(.6,Math.min(6,k));const f=k/view.k,u=x-cx,v=y-cy;view={k,x:u-(u-view.x)*f,y:v-(v-view.y)*f};hold();root.classList.toggle('zoomed',view.k>1.01);if(!playing)draw(false)},mid=()=>[(area[0]+area[1])/2,(area[2]+area[3])/2];$('plus').onclick=()=>zoom(view.k*1.35,...mid());$('minus').onclick=()=>zoom(view.k/1.35,...mid());
 const at=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]},find=(x,y)=>{for(const h of hits)if(h.i!=null&&Math.hypot(h.x-x,h.y-y)<=h.r)return h;let b=null;for(const h of hits)if(h.m&&Math.hypot(h.x-x,h.y-y)<=h.r)b=h;return b};
 /* Phones have no full screen button, so there a finger moves the map as soon as it is zoomed in; until then it scrolls the page. */
-const P=new Map(),phone=matchMedia('(max-width:660px)'),drags=()=>big()||view.k>1.01&&phone.matches&&document.body.classList.contains('visitor');let moved=0,pinch=null;c.onpointerdown=e=>{if(e.pointerType!=='touch'||drags())try{c.setPointerCapture(e.pointerId)}catch(_){}P.set(e.pointerId,at(e));if(P.size===1)moved=0;pinch=null};
+const P=new Map(),drags=()=>big()||view.k>1.01&&phone.matches&&document.body.classList.contains('visitor');let moved=0,pinch=null;c.onpointerdown=e=>{if(e.pointerType!=='touch'||drags())try{c.setPointerCapture(e.pointerId)}catch(_){}P.set(e.pointerId,at(e));if(P.size===1)moved=0;pinch=null};
 c.onpointermove=e=>{const p=P.get(e.pointerId),q=at(e);if(!p){const h=find(...q),i=h&&h.i!=null?h.i:null;c.style.cursor=h?'pointer':'default';if(i!==hover){hover=i;if(!playing)draw(false)}return}
- const dx=q[0]-p[0],dy=q[1]-p[1];P.set(e.pointerId,q);moved+=Math.hypot(dx,dy);if(P.size===2){const[a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)zoom(view.k*d/pinch,(a[0]+b[0])/2,(a[1]+b[1])/2);pinch=d;moved=99}else if(moved>6&&(e.pointerType!=='touch'||drags())){view.x+=dx;view.y+=dy;if(!playing)draw(false)}};
+ const dx=q[0]-p[0],dy=q[1]-p[1];P.set(e.pointerId,q);moved+=Math.hypot(dx,dy);if(P.size===2){const[a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)zoom(view.k*d/pinch,(a[0]+b[0])/2,(a[1]+b[1])/2);pinch=d;moved=99}else if(moved>6&&(e.pointerType!=='touch'||drags())){view.x+=dx;view.y+=dy;hold();if(!playing)draw(false)}};
 c.onpointerup=c.onpointercancel=e=>{P.delete(e.pointerId);if(!P.size&&moved<=6&&e.type==='pointerup'){const h=find(...at(e));if(h&&h.m){choose(null);note=h.m;key='';dyn=null;ui();draw(false)}else choose(h&&h.i!==pick?h.i:null)}};c.onpointerleave=()=>{hover=kept=null};
-c.onwheel=e=>{if(!big()&&!e.ctrlKey&&!e.metaKey)return;e.preventDefault();zoom(view.k*Math.exp(-e.deltaY*.0015),...at(e))};c.ondblclick=()=>{view={k:1,x:0,y:0};root.classList.remove('zoomed');draw()};
+c.onwheel=e=>{if(!big()&&!e.ctrlKey&&!e.metaKey)return;e.preventDefault();zoom(view.k*Math.exp(-e.deltaY*.0015),...at(e))};c.ondblclick=whole;
 /* timeline: click to jump, drag to move, drag the dot to scrub, pinch or scroll to zoom. Up and down swipes stay with the page. */
 const lx_=e=>e.clientX-l.getBoundingClientRect().left,seek=x=>{T=Math.max(0,Math.min(END,at_(x)));stop=END;ui();draw(false)},Q=new Map();
 l.onpointerdown=e=>{if(e.button)return;l.setPointerCapture(e.pointerId);const x=lx_(e);Q.set(e.pointerId,x);if(Q.size===2){const[a,b]=[...Q.values()];grab={kind:'pinch',d:Math.max(20,Math.abs(a-b)),s:span(),t:at_((a+b)/2)};return}grab={kind:T>=V[0]&&T<=V[1]&&Math.abs(X(T)-x)<=(e.pointerType==='touch'?20:11)?'dot':'pan',x,t:at_(x),far:false}};
@@ -4383,7 +4385,7 @@ const io=new IntersectionObserver(e=>{seen=e.at(-1).isIntersecting});io.observe(
 let last=0;function tick(t){if(off.signal.aborted)return;const real=t-last,dt=Math.min(.1,real/1000);last=t;const turn=glide(dt);if(shown&&playing){const in_=T>=V[0]&&T<=V[1];T+=dt*speed;if(in_&&T>V[1]&&V[1]<END&&!grab)setV(T-span()*.1,span());if(T>=stop){T=stop;playing=false}ui();draw(false);
   ease(real,t)}else if(shown&&seen&&lights()){hour=(hour+dt*120)%HOUR;/* no waiting through a quiet stretch */{const m=M[first(END-HOUR+hour)];if(m&&m[0]>END-HOUR+hour+200)hour=m[0]-END+HOUR-200}/* thirty pictures a second are enough here */if(busy||turn||t-drawn>30){drawn=t;draw(false,!turn)}ease(real,t)}else if(shown&&(busy||turn))draw(false);requestAnimationFrame(tick)}
 full(host.big||false);ui();requestAnimationFrame(t=>{last=t;tick(t)});
-return{get A(){return A},get N(){return N},get D(){return D},get M(){return M},get HUB(){return HUB},get END(){return END},get V(){return V},get all(){return all},take,range,day,JO,track,rad,ctx,alive,draw,full,pick:choose,team,replay,word:t=>{if(t!==word){word=t;ui();draw()}},get crew(){return crew&&crew.name},at:t=>{T=t;playing=false;ui();draw()},set:o=>{if(o.speed)speed=o.speed;if(o.names!=null)names=o.names;if(o.light!=null)LIGHT=o.light;if(o.fine!=null){fine=o.fine;size()}ui();draw()},
+return{get A(){return A},get N(){return N},get D(){return D},get M(){return M},get HUB(){return HUB},get END(){return END},get V(){return V},get all(){return all},take,range,day,whole,JO,track,rad,ctx,alive,draw,full,pick:choose,team,replay,word:t=>{if(t!==word){word=t;ui();draw()}},get crew(){return crew&&crew.name},at:t=>{T=t;playing=false;ui();draw()},set:o=>{if(o.speed)speed=o.speed;if(o.names!=null)names=o.names;if(o.light!=null)LIGHT=o.light;if(o.fine!=null){fine=o.fine;size()}ui();draw()},
  show:v=>{shown=v;if(!v&&big())full(false);if(v){size();draw()}},hits:()=>hits,labels:()=>labels,geo:()=>last_,play:v=>{playing=v;ui()},get T(){return T},get fine(){return fine},
  /* safe to swap for newer data: at the end, with nothing open */
  idle:()=>!playing&&T>=END&&V[1]>=END-1&&!grab&&!loading&&pick==null&&!note&&!crew&&!big()&&view.k===1,close:()=>{off.abort();ro.disconnect();io.disconnect();$('names').replaceChildren();$('lights').replaceChildren();li.replaceChildren()}}}
@@ -5473,6 +5475,8 @@ if (!owner) {
   more.onclick = () => {
     const open = document.body.classList.toggle('projects-open')
     more.setAttribute('aria-expanded', open)
+    // A zoomed map takes every swipe over it, so the way back up from the list would drag it away.
+    agentMap?.whole()
     if (open) $('digest').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
   }
 }
