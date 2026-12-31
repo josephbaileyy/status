@@ -4,6 +4,21 @@ Public status page for the MINERvA OmniFold agent lanes, served at https://josep
 `index.html` is the public page and renders `status.json`; `owner.html` is the signed-in page, packed by the builder. `research.html` only forwards old links. The director session updates `status.json` (later, the hub VM pushes it hourly).
 The page is "stale" when the last check-in is older than two heartbeat intervals.
 
+## Design philosophy: visitors glance
+
+Most people look at a page for a few seconds and don't read it. So every part of this
+site should make sense at a glance:
+
+1. **Show it first.** Start with a picture, a number or something that moves.
+2. **Say it in one short line.** Use everyday words, and only words that add something
+   the picture doesn't show.
+3. **Put the rest behind a tap.** Longer text, sources and details stay available, folded
+   or on their own page, for the people who want them.
+
+Before adding anything, ask what a visitor would get from it in three seconds. If the
+answer is "nothing yet", make it a picture, shorten it or leave it out. Simpler never
+means less true: numbers stay exact, and simulated data and illustrations say so.
+
 ## Writing the public lines
 
 Mission control shows visitors only the fields below, never `doing`, `area`
