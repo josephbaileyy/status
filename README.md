@@ -31,24 +31,32 @@ and movies, and rewrite them in every hourly update so they match `doing`.
   "Was expected". Without it, the card says "By" and `end_utc`.
 - Campaign steps can stay in the order of the plan. The page shows the ended
   ones (done or failed) first, then the running ones, then the rest.
-- Campaign steps: `label`, under 48 characters, in the same everyday words and
-  starting with a verb, like "Test the first fix again". Say "method", not
+- **Visitors see only plain wording.** A campaign step without `plain` (or an
+  entry in `WORDS`) shows just its circle, and a campaign without an opening
+  line isn't on the public page at all. The signed-in page shows everything.
+- A new campaign: `plain` (its title) and `plain_about`, one opening line of at
+  most 100 characters that says what the agents do or ask, like "The agents are
+  tidying up, so anyone can check our work." Longer lines are left out.
+- Campaign steps: `plain`, two to six words, at most 48 characters, in the same
+  everyday words and starting with a verb, like "Test the first fix again".
+  Write it with every new step and whenever a `label` changes. `label` itself
+  stays the working name. Say "method", not
   estimator; "fix", not candidate; "repeat runs", not replicas. `WORDS` in
-  `sky.js` gives older labels plain words by their whole text, so leave those
-  labels as they are unless the step itself changes.
+  `sky.js` gives older labels plain words by their whole text, so a changed
+  label needs a `plain`.
 - An opened project shows visitors one opening line and up to three figures
   (`PITCH` in `sky.js`), then its steps. Use only figures that stay true, like
   runs already made. `now`, `waits_on`, `why_moved`, the owner, the original
-  date and the step notes show on the signed-in page. A new project shows `now` until
-  it has an opening line, so write that one plainly too.
+  date and the step notes show on the signed-in page. A new project shows its
+  `plain_about` there.
 - The big numbers under the title fill themselves in (`figures()` in `sky.js`):
   agents and how many are active from the newest check-in, messages from the
   last 24 hours of `replay.json`, code changes from `commits.json`. "Active
   now" becomes "active at last update" ("were active" on phones) once a check-in is two hours old, and a
   number whose file is missing is left out. Only the collisions are typed by
   hand: `ANALYZED`, used here and in the opened projects, so change it once.
-- Campaign steps that are Joseph's own start with his name, like "Joseph
-  chooses the method". The page draws those steps in gold.
+- Campaign steps that are Joseph's own start with his name, in `label` and in
+  `plain`, like "Joseph chooses the method". The page draws those steps in gold.
 - Leave a field out rather than guess. An agent without to-dos shows only
   its duty; a milestone without `plain` shows its `label`.
 

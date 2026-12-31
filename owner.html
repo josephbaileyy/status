@@ -6927,7 +6927,7 @@ async function refresh() {
       .filter(
         (c) => c && typeof c.name === 'string' && typeof c.now === 'string' && Array.isArray(c.steps),
       )
-    if (!owner) campaigns = campaigns.filter(c => !ownerCampaigns.has(c.name))
+    if (!owner) campaigns = campaigns.filter(forVisitors)
     campaigns = campaigns.map(inWords).map((c) => ({ ...c, title: campaignTitle(c), steps: inOrder(c.steps) }))
     const agents = {}, readings = new Map()
     // Visitors see only an agent's plain to-dos (done, now, next), written for someone who
@@ -7408,6 +7408,8 @@ const TITLES = {
   'Proton multiplicity': 'Counting protons',
   'Unbinned release': 'Public data files',
   'Missed-event test at 139.57 MeV': 'Collisions the detector misses',
+  'Simpler repository': 'Cleaning up our code',
+  'Another generator comparison': 'Testing another theory',
 }
 const campaignTitle = (c) => (owner ? c.name : plain(c.plain) || TITLES[c.name] || c.name)
 // Plain words for the steps, by the label in the status file. Each entry matches a whole label, so a label the
@@ -7424,6 +7426,8 @@ const WORDS = new Map(Object.entries({
   'Follow-up figures, last checks and finished text on main': 'Finish the figures, checks and text',
   'Version 2 ready for release: text, files and checks': 'Get version 2 ready to release',
   'Release of version 2': 'Release version 2',
+  'Copy the 62 input files to safe storage': 'Copy the files to safe storage',
+  'Update the text of the write-up': 'Update the write-up',
   // Estimator choice
   'Stability test of the first fix': 'Test if the first fix gives steady results',
   'Trial run with the new job layout': 'Try a new way to split up the work',
@@ -7434,14 +7438,37 @@ const WORDS = new Map(Object.entries({
   'Code for the third and fourth candidates': 'Write the code for the third and fourth fixes',
   'Trial runs of the third and fourth candidates': 'Do short trials of the third and fourth fixes',
   'Joseph chooses the estimator': 'Joseph chooses the method',
+  'Stability test, third try': 'Test the first fix, third try',
+  'List the ideas for a second round, with prices': 'List new ideas to try',
+  'First two tries of the stability test': 'Test the first fix, first two tries',
+  'Test the second, third and fourth fixes': 'Test three more fixes',
+  'Try four ideas in quick tests': 'Try four new ideas',
+  "Find the weakest of the method's three parts": "Find the method's weakest part",
+  'Test larger trees and two other variants': 'Test three other versions',
+  'Pre-test the number of protons as an input': 'See if counting protons helps',
+  'Joseph chooses the final estimator': 'Joseph chooses the method',
+  "Check whether the method's settings matter": 'Check if the settings matter',
   // Note and version 1
   'Sign-offs and funding text': 'Get sign-offs and add the funding statement',
   'Joseph publishes the data record and posts the write-up': 'Joseph publishes the data and the write-up',
   'Clean-up of the write-up after the release': 'Tidy the write-up after the release',
+  'Measure the last two corrections': 'Measure the last two corrections',
+  'Correct the write-up': 'Correct the write-up',
+  'Update the shared version': 'Update the shared copy',
+  'Choose the best ideas for clearer figures': 'Choose ideas for clearer figures',
+  'Have three fresh readers look at every figure': 'Let three new readers judge every figure',
+  'Joseph picks figures, old and new side by side': 'Joseph picks the figures',
+  'Put the chosen figures into the write-up': 'Add the chosen figures',
   // Proton multiplicity
   'Build the data-check code': 'Write a program to check the data',
   'Fix the matching of events and review it': 'Fix how the program matches events',
   'Full run, if the first test passes': 'If the first test passes, do the full run',
+  'Write the plan': 'Write the plan',
+  'Check that the proton data are usable': 'Check if the data are good enough',
+  'Pion yes or no: plan and price': 'Plan a test for another particle, the pion',
+  'Rules for the small test': 'Set the rules for a small test',
+  'Small test of protons and pions together': 'Test both particles together',
+  'Joseph decides if the paper reports it': 'Joseph decides if we report it',
   // Unbinned release
   'Write up the ways to release it': 'List the ways to release the files',
   'Make the 2,000 statistical replicas': 'Measure the effect of chance with 2,000 repeats',
@@ -7449,14 +7476,75 @@ const WORDS = new Map(Object.entries({
   'Make the detector-response set': 'Test how much detector errors could matter',
   'Check every set': 'Check all the results once more',
   'Copy the files to safe storage and verify the copies': 'Copy the files to safe storage and check them',
+  'Joseph rehearses the upload on a test site': 'Joseph rehearses the upload',
+  'Rule for the uncertainties in new bins': 'Set the rule for the uncertainties',
+  'Joseph uploads the weights as private drafts': 'Joseph uploads the files privately',
+  "New run in 2D, every event's weight saved": 'Run a simpler version of the analysis',
+  "Plan the package, tested from a user's side": 'Plan what users will download',
+  'Pack and check the files, with instructions': 'Pack the files with instructions',
+  'Joseph adds the guide and the small files': 'Joseph adds the guide',
+  'Calculate how our results are correlated': 'Work out how the results are linked',
+  "Use MINERvA's pT edges in the weights program": 'Try grouping the data like MINERvA',
+  'Joseph approves and publishes the release': 'Joseph publishes the files',
   // Missed-event test
   'Write the plan and the rules for reading it': 'Write the plan and how to judge the result',
   'First run: a short trial at NERSC': 'Do a short trial on the supercomputer',
   'Main run: the other 81 parts': 'Run the other 81 parts',
   'Second part: the uncertainties': 'Second part: 67 changes to the simulation',
   'Result': 'Read the result',
+  // Energy result
+  'Check two finished sets of results': 'Check two sets of results',
+  'Combine the 2,000 repeat results': 'Combine the 2,000 repeats',
+  'Repeat the earlier test run': 'Repeat the earlier test run',
+  'Check the installed software': 'Check the software',
+  // Simpler repository
+  'Draft the two front pages and a clean branch': 'Draft new front pages',
+  'Joseph reads the new front pages': 'Joseph reads the front pages',
+  'Put the new front pages online': 'Put the front pages online',
+  'Try: what breaks without the 3D program?': 'Try removing an old program',
+  'Check it, and try it with a newcomer': 'Let a new agent try it out',
+  'List of all unfolding programs': 'List the programs still needed',
+  'First use, on the proton work': 'Try the shared programs',
+  'Improve the pages a newcomer opens first': 'Improve the starting pages',
+  'Publish the clean branch': 'Publish the tidy copy',
+  'Move to one folder, unused programs taken away': 'Remove unused programs',
+  'Improve the other pages it links to': 'Improve the other pages',
+  'One program for results in 2D to 5D': 'Merge programs into one',
+  // Another generator comparison
+  'Compare its published curves': 'Check its predictions',
+  'Make new simulated samples': 'Simulate new collisions',
+  'Finish and check all comparisons': 'Have a second agent check it',
+  'Prepare the pages': 'Write it up',
 }))
-const inWords = (c) => (owner ? c : { ...c, steps: c.steps.map((s) => ({ ...s, label: WORDS.get(s.label) ?? s.label })) })
+// Visitors read only wording made for them: a step's own "plain" or its entry above, a project's own "plain_about" or
+// its line in PITCH below. A step without words keeps its circle and no more; a project without an opening line isn't
+// shown (forVisitors). So the agents' working notes never reach the public page, whatever an update brings.
+const brief = (v, most) => { const line = plain(v); return line && line.length <= most ? line : null }
+const stepWords = (s) => brief(s.plain, 48) || WORDS.get(s.label) || null
+const inWords = (c) => (owner ? c : { ...c, steps: c.steps.map((s) => {
+  const words = stepWords(s)
+  return { ...s, told: !!words, label: words || (isJosephs(s) ? 'Joseph' : '') }
+}) })
+// The public page's opening line for each project, and up to three figures. The figures are fixed facts from the
+// research records (events in the analysis, runs made, versions built), so they don't age between updates.
+const PITCH = {
+  'Version 2 of the results': ["Trillions of neutrinos pass through you every second, and almost none ever hit anything. We measure what happens when one does. Version 2 is the corrected result.",
+    ANALYZED, ['2,000', 'repeats of the analysis']],
+  'Estimator choice': ['Every detector blurs what it sees, and machine learning sharpens the picture. The agents build better versions of that method and try hard to break each one.',
+    ['4', 'new versions built'], ['200', 'runs to test one of them']],
+  'Note and version 1': ['Our first results, and the full story of how we got them.', ANALYZED, ['12', 'data-taking periods']],
+  'Energy result': ['When a neutrino hits an atom, how much of its energy ends up where our detector can see it?', ['2,000', 'repeats of the analysis']],
+  'Proton multiplicity': ["A collision can knock protons loose. We're finding out if we can count them, which would give us something new to measure.",
+    ['483,000', 'simulated collisions checked']],
+  'Unbinned release': ['We plan to share the data behind our results, so any physicist can explore it their own way.', ['2,000', 'repeats of the analysis']],
+  'Missed-event test at 139.57 MeV': ['Some collisions slip past the detector. We tested how well we can correct for the ones it never saw.',
+    ['89', 'runs on a supercomputer'], ['67', 'changes to the simulation']],
+  // Files in the public research repository when this project started, 27 December 2026.
+  'Simpler repository': ['The agents are tidying up, so anyone can check our work.', ['59,000', 'files when it started']],
+  'Another generator comparison': ['Can another theory predict what neutrinos really do?', ['5', 'simulations tested before it']],
+}
+const opening = (c) => brief(c.plain_about, 100) || PITCH[c.name]?.[0] || null
+const forVisitors = (c) => !ownerCampaigns.has(c.name) && !!opening(c) && !!(PITCH[c.name] || plain(c.plain))
 // Signed in, a finished campaign can be taken off the list and put back, for all of Joseph's devices. The sign-in service
 // keeps a number made from its name and its count of steps, never the name; with a new step the campaign shows again.
 const REMOVED = 'removed-campaigns' // the list one device kept for itself until 2026-12-26; sent once, then deleted
@@ -7562,21 +7650,6 @@ function campaignCards() {
     'Unbinned release': 'Planned data files that would let other physicists choose their own bins when they use the results.',
     'Missed-event test at 139.57 MeV': 'The detector misses some events. This tests how much the correction for them depends on the simulation used.',
   }
-  // The public page's opening line for each project, and up to three figures. The figures are fixed facts from the
-  // research records (events in the analysis, runs made, versions built), so they don't age between updates.
-  const PITCH = {
-    'Version 2 of the results': ["Trillions of neutrinos pass through you every second, and almost none ever hit anything. We measure what happens when one does. Version 2 is the corrected result.",
-      ANALYZED, ['2,000', 'repeats of the analysis']],
-    'Estimator choice': ['Every detector blurs what it sees, and machine learning sharpens the picture. The agents build better versions of that method and try hard to break each one.',
-      ['4', 'new versions built'], ['200', 'runs to test one of them']],
-    'Note and version 1': ['Our first results, and the full story of how we got them.', ANALYZED, ['12', 'data-taking periods']],
-    'Energy result': ['When a neutrino hits an atom, how much of its energy ends up where our detector can see it?', ['2,000', 'repeats of the analysis']],
-    'Proton multiplicity': ["A collision can knock protons loose. We're finding out if we can count them, which would give us something new to measure.",
-      ['483,000', 'simulated collisions checked']],
-    'Unbinned release': ['We plan to share the data behind our results, so any physicist can explore it their own way.', ['2,000', 'repeats of the analysis']],
-    'Missed-event test at 139.57 MeV': ['Some collisions slip past the detector. We tested how well we can correct for the ones it never saw.',
-      ['89', 'runs on a supercomputer'], ['67', 'changes to the simulation']],
-  }
   // Every lane shares one column width, so a longer lane means more steps.
   $('camps').style.setProperty('--cols', Math.max(1, ...campaigns.map((c) => c.steps.length)))
   $('camps').replaceChildren(
@@ -7597,11 +7670,12 @@ function campaignCards() {
         }),
       )
       const failedStep = c.steps.find((s) => s.state === 'failed')
-      const running = c.steps.find((s) => s.state === 'running')
+      const running = c.steps.find((s) => s.state === 'running' && s.told) || c.steps.find((s) => s.state === 'running')
       const next = c.steps.find((s) => s.state === 'next')
       const step = running || failedStep || next
       const finished = isFinished(c)
-      const caption = step ? (running ? 'Now: ' : failedStep ? 'Failed: ' : 'Next: ') + step.label
+      const caption = step && !owner && !step.told ? (running ? 'In progress' : failedStep ? 'A step failed' : 'More to come')
+        : step ? (running ? 'Now: ' : failedStep ? 'Failed: ' : 'Next: ') + step.label
         : finished ? 'All steps done' : 'No update yet'
       head.append(
         el('b', c.title),
@@ -7632,7 +7706,7 @@ function campaignCards() {
         }), el('small', 'All messages between these agents, whatever they were about'))
       }
       const list = el('ol')
-      for (const s of c.steps) {
+      for (const s of owner ? c.steps : c.steps.filter((s) => s.told)) {
         const li = el('li', null, stepClass(s))
         const on = date(s.on_utc)
         li.append(
@@ -7646,7 +7720,7 @@ function campaignCards() {
         list.append(li)
       }
       // Visitors get the idea, the figures and the steps. The status lines, notes and dates behind them are for the signed-in page.
-      const [pitch, ...figures] = (!owner && PITCH[c.name]) || [ABOUT[c.name]]
+      const figures = owner ? [] : (PITCH[c.name] || []).slice(1)
       if (!owner) {
         const facts = el('dl', null, 'facts')
         facts.append(...figures.map(([n, what]) => {
@@ -7654,7 +7728,7 @@ function campaignCards() {
           f.append(el('dt', what), el('dd', n))
           return f
         }))
-        box.append(head, ...(pitch ? [el('p', pitch, 'about')] : [el('p', c.now, 'said')]), ...(figures.length ? [facts] : []), ...(c.agents?.length ? [who] : []), list)
+        box.append(head, el('p', opening(c), 'about'), ...(figures.length ? [facts] : []), ...(c.agents?.length ? [who] : []), list)
         return box
       }
       box.append(head, ...(ABOUT[c.name] ? [el('p', ABOUT[c.name], 'about')] : []), el('p', c.now, 'said'), ...(c.agents?.length ? [who] : []), list)
