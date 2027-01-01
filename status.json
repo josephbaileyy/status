@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2027-01-01T09:12:14Z",
+ "heartbeat_utc": "2027-01-01T11:26:04Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -51,10 +51,10 @@
   {
    "label": "Estimator choice decided",
    "original_utc": "2026-12-11",
-   "estimate_utc": "2027-01-07T18:00Z",
+   "estimate_utc": "2027-04-30T18:00Z",
    "estimate_note": "",
    "done_utc": "",
-   "joseph": true,
+   "joseph": false,
    "plain": "Choice of estimator"
   },
   {
@@ -94,7 +94,7 @@
    ],
    "activity": {
     "busy": 4,
-    "memory": 10,
+    "memory": 9,
     "flow": 4
    }
   },
@@ -116,7 +116,7 @@
    ],
    "activity": {
     "busy": 4,
-    "memory": 7,
+    "memory": 10,
     "flow": 4
    }
   },
@@ -131,7 +131,7 @@
    "plain": "Keep the analysis note up to date",
    "activity": {
     "busy": 3,
-    "memory": 7,
+    "memory": 10,
     "flow": 4
    }
   },
@@ -140,7 +140,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "running",
+   "state": "paused",
    "area": "preparing merges and forms",
    "doing": "",
    "plain": "List what is ready to merge",
@@ -160,8 +160,8 @@
    "plain": "Prepare supercomputer safety checks",
    "activity": {
     "busy": 3,
-    "memory": 10,
-    "flow": 3
+    "memory": 6,
+    "flow": 4
    }
   },
   {
@@ -174,9 +174,9 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 3,
-    "memory": 3,
-    "flow": 2
+    "busy": 2,
+    "memory": 5,
+    "flow": 3
    }
   },
   {
@@ -198,9 +198,9 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 4,
-    "flow": 2
+    "flow": 0
    }
   },
   {
@@ -214,7 +214,7 @@
    "plain": "Finish a data-package update",
    "activity": {
     "busy": 0,
-    "memory": 6,
+    "memory": 2,
     "flow": 0
    }
   },
@@ -257,9 +257,9 @@
    "plain_name": "Model choice",
    "plain_role": "Keeps a record of finished tasks and suggests which setup should do the next one.",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 4,
-    "flow": 2
+    "flow": 0
    }
   },
   {
@@ -281,9 +281,9 @@
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
    "activity": {
-    "busy": 3,
-    "memory": 6,
-    "flow": 4
+    "busy": 2,
+    "memory": 3,
+    "flow": 2
    }
   },
   {
@@ -305,8 +305,8 @@
    "doing": "",
    "plain": "Test a new checking script",
    "activity": {
-    "busy": 4,
-    "memory": 6,
+    "busy": 2,
+    "memory": 2,
     "flow": 2
    }
   },
@@ -320,9 +320,9 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 2,
-    "memory": 6,
-    "flow": 1
+    "busy": 0,
+    "memory": 7,
+    "flow": 0
    }
   },
   {
@@ -339,7 +339,7 @@
    "activity": {
     "busy": 2,
     "memory": 5,
-    "flow": 2
+    "flow": 1
    }
   },
   {
@@ -361,9 +361,9 @@
    "doing": "",
    "plain": "Check the note's numbers and citations",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 5,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -387,7 +387,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "running",
+   "state": "paused",
    "area": "reading job results",
    "doing": "",
    "plain": "Run supercomputer jobs and read results",
@@ -409,9 +409,9 @@
    "plain_name": "Test builder",
    "plain_role": "Writes the code for a test of the result's error bars.",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 4,
-    "flow": 2
+    "flow": 0
    }
   },
   {
@@ -439,9 +439,9 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 4,
-    "memory": 7,
-    "flow": 2
+    "busy": 3,
+    "memory": 10,
+    "flow": 3
    }
   },
   {
@@ -495,9 +495,9 @@
    "plain_name": "Status page",
    "plain_role": "Designs the page you are looking at.",
    "activity": {
-    "busy": 3,
+    "busy": 0,
     "memory": 3,
-    "flow": 3
+    "flow": 0
    }
   },
   {
@@ -505,7 +505,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "ops-director",
-   "state": "running",
+   "state": "paused",
    "area": "tools for outside helpers",
    "doing": "",
    "plain": "Connect helpers to the team",
@@ -522,7 +522,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "running",
+   "state": "paused",
    "area": "plans for a later version",
    "doing": "",
    "plain": "Plan how to improve the next version",
@@ -546,8 +546,8 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 3,
-    "memory": 10,
+    "busy": 2,
+    "memory": 9,
     "flow": 1
    }
   },
@@ -556,7 +556,7 @@
    "role": "director",
    "host": "omni-fleet",
    "controlled_by": "-",
-   "state": "running",
+   "state": "paused",
    "area": "why results look the way they do",
    "doing": "",
    "plain": "Find out why results look as they do",
@@ -580,8 +580,8 @@
    "plain_name": "Shared tools",
    "plain_role": "Works out which parts of preparing a computer job can be shared by all jobs.",
    "activity": {
-    "busy": 3,
-    "flow": 4
+    "busy": 1,
+    "flow": 1
    }
   },
   {
@@ -589,7 +589,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "running",
+   "state": "paused",
    "area": "new ideas for the method",
    "doing": "",
    "plain": "Test three changes to the method",
@@ -737,12 +737,12 @@
   },
   {
    "name": "Estimator choice",
-   "owner": "Director; the choice is Joseph's",
+   "owner": "The directors",
    "now": "All four fixes have been tested and the answers read. The search has been wider since 25 Dec: quick tests, larger ones, and a second round of ideas with rules fixed before any result.",
    "waits_on": "The quick tests, about 3 January.",
    "original_utc": "2026-12-11",
-   "end_utc": "2027-01-07T18:00Z",
-   "why_moved": "No candidate had been tested by the first date. If the first fix passes, the choice could come in late December; that estimate was made before the test failed.",
+   "end_utc": "2027-04-30T18:00Z",
+   "why_moved": "No candidate had been tested by the first date. A second round of ideas is tested first, with its rules fixed before any result; the choice comes after it.",
    "steps": [
     {
      "label": "Stability test, third try",
@@ -783,32 +783,33 @@
     {
      "label": "Find the weakest of the method's three parts",
      "state": "next",
-     "on_utc": "2027-01-05T18:00Z",
-     "note": "First step, second step, or the events the detector missed. Half a page by the science director"
+     "on_utc": "2027-01-20T18:00Z",
+     "note": "First step, second step, or the events the detector missed. The written record comes after the release"
     },
     {
      "label": "Test larger trees and two other variants",
      "state": "next",
-     "on_utc": "2027-01-06T18:00Z",
-     "note": "Larger trees, more iterations, and a direct fit to the counts. About 6 Jan"
+     "on_utc": "2027-02-02T18:00Z",
+     "note": "Larger trees, more iterations, and a direct fit to the counts. Runs with the second round of ideas"
     },
     {
      "label": "Pre-test the number of protons as an input",
      "state": "next",
-     "on_utc": "2027-01-07T18:00Z",
-     "note": "A small one"
+     "on_utc": "2027-02-02T18:00Z",
+     "note": "A small one, with the second round of ideas"
     },
     {
-     "label": "Joseph chooses the final estimator",
+     "label": "Choose the method for later versions",
      "state": "next",
-     "on_utc": "2027-01-07T18:00Z",
-     "note": "For the results after version 2, which keeps today's method. The search goes on after the choice"
+     "on_utc": "2027-04-30T18:00Z",
+     "note": "For the results after version 2, which keeps today's method. After the second round's tests. Estimate",
+     "plain": "Choose the method for later versions"
     },
     {
      "label": "Trial on real data, if it passes",
      "state": "next",
-     "on_utc": "2027-01-08T18:00Z",
-     "note": "About 8 Jan, four days earlier than last planned"
+     "on_utc": "",
+     "note": "After the choice; no date yet"
     },
     {
      "label": "Check whether the method's settings matter",
@@ -1052,9 +1053,9 @@
     },
     {
      "label": "New run in 2D, every event's weight saved",
-     "state": "next",
-     "on_utc": "2027-01-02T18:00Z",
-     "note": "First run about 29 December, a complete uncertainty about 2 January. Estimates"
+     "state": "done",
+     "on_utc": "2026-12-31T19:14Z",
+     "note": "Finished and checked; the weights go into the release"
     },
     {
      "label": "Plan the package, tested from a user's side",
@@ -1306,8 +1307,8 @@
     {
      "label": "Try: what breaks without the 3D program?",
      "state": "next",
-     "on_utc": "2027-01-12T18:00Z",
-     "note": "On a copy, so nothing changes for the others"
+     "on_utc": "2027-01-29T18:00Z",
+     "note": "On a copy, so nothing changes for the others. After the release"
     },
     {
      "label": "Check it, and try it with a newcomer",
@@ -1318,14 +1319,15 @@
     {
      "label": "List of all unfolding programs",
      "state": "running",
-     "on_utc": "2027-01-03T18:00Z",
-     "note": "Used by version 2, needed for older results, or unused. Started on 25 December"
+     "on_utc": "2027-01-22T18:00Z",
+     "note": "Used by version 2, needed for older results, or unused. Goes on after the release"
     },
     {
-     "label": "First use, on the proton work",
+     "label": "First use: compare with version 2 on real files",
      "state": "next",
-     "on_utc": "2027-01-05T18:00Z",
-     "note": "If it isn't ready, that job copies an older launcher. Afterwards: decide whether to extend it"
+     "on_utc": "2027-01-18T18:00Z",
+     "note": "The new package has to give the same numbers as the programs of version 2",
+     "plain": "Use the new package for the first time"
     },
     {
      "label": "Improve the pages a newcomer opens first",
@@ -1342,8 +1344,8 @@
     {
      "label": "Move to one folder, unused programs taken away",
      "state": "next",
-     "on_utc": "2027-01-13T18:00Z",
-     "note": "After the release. The 3D program goes first, about 9 January; one folder by the 13th; the next removals from the 26th. Estimate"
+     "on_utc": "2027-02-26T18:00Z",
+     "note": "After the list and the try without the 3D program. Estimate"
     },
     {
      "label": "Improve the other pages it links to",
