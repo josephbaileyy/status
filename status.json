@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2027-01-01T08:26:04Z",
+ "heartbeat_utc": "2027-01-01T09:09:02Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -93,9 +93,9 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 2,
-    "memory": 7,
-    "flow": 2
+    "busy": 4,
+    "memory": 9,
+    "flow": 4
    }
   },
   {
@@ -115,9 +115,9 @@
     "Write a plan for running the agents"
    ],
    "activity": {
-    "busy": 2,
-    "memory": 4,
-    "flow": 2
+    "busy": 4,
+    "memory": 6,
+    "flow": 4
    }
   },
   {
@@ -130,9 +130,9 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 2,
-    "memory": 9,
-    "flow": 2
+    "busy": 3,
+    "memory": 7,
+    "flow": 4
    }
   },
   {
@@ -159,9 +159,9 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 1,
-    "memory": 10,
-    "flow": 1
+    "busy": 3,
+    "memory": 8,
+    "flow": 3
    }
   },
   {
@@ -174,8 +174,8 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 0,
-    "memory": 6,
+    "busy": 3,
+    "memory": 3,
     "flow": 1
    }
   },
@@ -198,9 +198,9 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 0,
+    "busy": 2,
     "memory": 4,
-    "flow": 0
+    "flow": 2
    }
   },
   {
@@ -257,9 +257,9 @@
    "plain_name": "Model choice",
    "plain_role": "Keeps a record of finished tasks and suggests which setup should do the next one.",
    "activity": {
-    "busy": 0,
-    "memory": 3,
-    "flow": 0
+    "busy": 2,
+    "memory": 4,
+    "flow": 2
    }
   },
   {
@@ -281,9 +281,9 @@
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
    "activity": {
-    "busy": 2,
-    "memory": 4,
-    "flow": 3
+    "busy": 3,
+    "memory": 6,
+    "flow": 4
    }
   },
   {
@@ -305,9 +305,9 @@
    "doing": "",
    "plain": "Test a new checking script",
    "activity": {
-    "busy": 2,
-    "memory": 4,
-    "flow": 1
+    "busy": 4,
+    "memory": 5,
+    "flow": 2
    }
   },
   {
@@ -320,9 +320,9 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 0,
+    "busy": 2,
     "memory": 5,
-    "flow": 0
+    "flow": 1
    }
   },
   {
@@ -337,9 +337,9 @@
    "plain_name": "Estimator builder",
    "plain_role": "Reviews and prepares three candidate methods for the next choice.",
    "activity": {
-    "busy": 0,
-    "memory": 3,
-    "flow": 0
+    "busy": 2,
+    "memory": 5,
+    "flow": 2
    }
   },
   {
@@ -361,9 +361,9 @@
    "doing": "",
    "plain": "Check the note's numbers and citations",
    "activity": {
-    "busy": 0,
+    "busy": 2,
     "memory": 5,
-    "flow": 0
+    "flow": 1
    }
   },
   {
@@ -378,8 +378,8 @@
    "plain_name": "Close reading",
    "plain_role": "Goes through the note passage by passage with its author and suggests clearer wording.",
    "activity": {
-    "busy": 1,
-    "flow": 1
+    "busy": 0,
+    "flow": 0
    }
   },
   {
@@ -409,9 +409,9 @@
    "plain_name": "Test builder",
    "plain_role": "Writes the code for a test of the result's error bars.",
    "activity": {
-    "busy": 0,
-    "memory": 5,
-    "flow": 0
+    "busy": 2,
+    "memory": 4,
+    "flow": 1
    }
   },
   {
@@ -439,9 +439,9 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 0,
-    "memory": 9,
-    "flow": 1
+    "busy": 4,
+    "memory": 7,
+    "flow": 2
    }
   },
   {
@@ -449,7 +449,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "ops-director",
-   "state": "running",
+   "state": "closed",
    "area": "lane kit and tooling",
    "doing": "",
    "plain": "Build tools for the outside helpers"
@@ -459,7 +459,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "ops-director",
-   "state": "running",
+   "state": "closed",
    "area": "code-writer queue",
    "doing": "",
    "plain": "Write code for queued fix-study tasks"
@@ -469,7 +469,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "ops-director",
-   "state": "paused",
+   "state": "closed",
    "area": "second code-writer",
    "doing": ""
   },
@@ -478,7 +478,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "note-director",
-   "state": "running",
+   "state": "closed",
    "area": "note reads",
    "doing": "",
    "plain": "Read note sections on request"
@@ -495,9 +495,9 @@
    "plain_name": "Status page",
    "plain_role": "Designs the page you are looking at.",
    "activity": {
-    "busy": 0,
-    "memory": 6,
-    "flow": 0
+    "busy": 3,
+    "memory": 2,
+    "flow": 2
    }
   },
   {
@@ -546,9 +546,9 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 0,
-    "memory": 9,
-    "flow": 0
+    "busy": 3,
+    "memory": 10,
+    "flow": 1
    }
   },
   {
@@ -580,8 +580,8 @@
    "plain_name": "Shared tools",
    "plain_role": "Works out which parts of preparing a computer job can be shared by all jobs.",
    "activity": {
-    "busy": 1,
-    "flow": 1
+    "busy": 3,
+    "flow": 4
    }
   },
   {
@@ -1292,12 +1292,6 @@
    ],
    "steps": [
     {
-     "label": "Draft the two front pages and a clean branch",
-     "state": "done",
-     "on_utc": "2026-12-30T05:22Z",
-     "note": "Both pages are written and checked; Joseph reads them by 3 January. The clean branch is a draft, not public yet"
-    },
-    {
      "label": "Joseph reads the new front pages",
      "state": "done",
      "on_utc": "2026-12-30T21:00Z",
@@ -1358,10 +1352,18 @@
      "note": "After the release: the guide to the 5D programs, a short introduction to the long list of checks, then the pages for agents. Estimate"
     },
     {
-     "label": "One program for results in 2D to 5D",
+     "label": "One small package for results in 2D to 5D",
      "state": "next",
      "on_utc": "2027-01-22T18:00Z",
-     "note": "Version 2's own 5D program takes over, in small steps. After each one the results must stay the same to the last digit. Estimate"
+     "note": "About six files that a reader can follow, written new. The results must stay the same to the last digit. Estimate",
+     "plain": "Write one small package of programs"
+    },
+    {
+     "label": "Trial: ten results, each with its command",
+     "plain": "Show how ten results are made",
+     "state": "next",
+     "on_utc": "2027-01-22T18:00Z",
+     "note": "For ten figures, tables or numbers of the note: the command that gives them, or why a reader can't run it. Estimate"
     }
    ]
   },
