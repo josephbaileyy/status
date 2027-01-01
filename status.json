@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2027-01-01T09:09:02Z",
+ "heartbeat_utc": "2027-01-01T09:12:14Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -94,7 +94,7 @@
    ],
    "activity": {
     "busy": 4,
-    "memory": 9,
+    "memory": 10,
     "flow": 4
    }
   },
@@ -116,7 +116,7 @@
    ],
    "activity": {
     "busy": 4,
-    "memory": 6,
+    "memory": 7,
     "flow": 4
    }
   },
@@ -160,7 +160,7 @@
    "plain": "Prepare supercomputer safety checks",
    "activity": {
     "busy": 3,
-    "memory": 8,
+    "memory": 10,
     "flow": 3
    }
   },
@@ -176,7 +176,7 @@
    "activity": {
     "busy": 3,
     "memory": 3,
-    "flow": 1
+    "flow": 2
    }
   },
   {
@@ -306,7 +306,7 @@
    "plain": "Test a new checking script",
    "activity": {
     "busy": 4,
-    "memory": 5,
+    "memory": 6,
     "flow": 2
    }
   },
@@ -321,7 +321,7 @@
    "plain": "Build the estimator fix pieces",
    "activity": {
     "busy": 2,
-    "memory": 5,
+    "memory": 6,
     "flow": 1
    }
   },
@@ -347,7 +347,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "independent (audit)",
-   "state": "paused",
+   "state": "closed",
    "area": "code audits",
    "doing": ""
   },
@@ -411,7 +411,7 @@
    "activity": {
     "busy": 2,
     "memory": 4,
-    "flow": 1
+    "flow": 2
    }
   },
   {
@@ -496,8 +496,8 @@
    "plain_role": "Designs the page you are looking at.",
    "activity": {
     "busy": 3,
-    "memory": 2,
-    "flow": 2
+    "memory": 3,
+    "flow": 3
    }
   },
   {
