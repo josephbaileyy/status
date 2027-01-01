@@ -10,8 +10,8 @@ const path=key=>{const p=read(P[key],n),q=read(D[key],m),rows=[],u=p.length/(2*n
  return rows.flatMap((r,i)=>i?r.map((x,k)=>x-rows[i-1][k]):r)};
 return{...P,end:off+D.end,agents:A,messages:P.messages.filter(x=>x[0]<=P.end).concat(later(D.messages,x=>[x[0]+off,ix[x[1]],ix[x[2]],x[3]])),...(D.joseph&&P.joseph?{joseph:P.joseph.concat(later(D.joseph,x=>[x[0]+off,ix[x[1]],x[2],x[3]]))}:{}),wide:path('wide'),tall:path('tall')}}
 export function particleMap(root,D,host){
-const $=k=>root.querySelector('.p-'+k),COL={science:[173,154,239],compute:[101,203,232],writing:[240,184,133],operations:[223,230,238],assistant:[233,147,183]},GOLD=[254,221,77];
-const ICON={human:'M8 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0M4 21v-2a8 6 0 0 1 16 0v2',compute:'M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 19v3m6-3v3',operations:'M2 12h5l3-8 4 16 3-8h5',writing:'M4 20l1-5L17 3l4 4L9 19zM14 6l4 4',science:'M9 3h6M10 3v6L4.6 18.6A1.6 1.6 0 0 0 6 21h12a1.6 1.6 0 0 0 1.4-2.4L14 9V3M7.4 14.5h9.2',assistant:'M10 5a2 2 0 1 0 4 0a2 2 0 1 0-4 0M3 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0M17 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0M11 7l-5 9m7-9 5 9M7 18h10'},PATHS=Object.fromEntries(Object.entries(ICON).map(([k,v])=>[k,new Path2D(v)]));
+const $=k=>root.querySelector('.p-'+k),COL={science:[173,154,239],compute:[101,203,232],writing:[240,184,133],operations:[223,230,238],assistant:[233,147,183],platform:[168,216,112]},GOLD=[254,221,77];
+const ICON={human:'M8 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0M4 21v-2a8 6 0 0 1 16 0v2',compute:'M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 19v3m6-3v3',operations:'M2 12h5l3-8 4 16 3-8h5',writing:'M4 20l1-5L17 3l4 4L9 19zM14 6l4 4',science:'M9 3h6M10 3v6L4.6 18.6A1.6 1.6 0 0 0 6 21h12a1.6 1.6 0 0 0 1.4-2.4L14 9V3M7.4 14.5h9.2',assistant:'M10 5a2 2 0 1 0 4 0a2 2 0 1 0-4 0M3 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0M17 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0M11 7l-5 9m7-9 5 9M7 18h10',platform:'M12 3l9 4.5-9 4.5-9-4.5zM3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5'},PATHS=Object.fromEntries(Object.entries(ICON).map(([k,v])=>[k,new Path2D(v)]));
 const off=new AbortController(),live=(t,k,f)=>t.addEventListener(k,f,{signal:off.signal}),JO=-1;let A,N,HUB,STEP,END,RGB,TALK,M;
 /* Joseph is number -1. Their messages, if the file has them: [time, agent, 1 = from Joseph, size]. */
 function setup(){A=D.agents;N=A.length;HUB=A.map(a=>!!a.lead);STEP=D.step;END=D.end;RGB=A.map(a=>COL[a.team]||[160,172,186]);TALK=!!D.joseph;RGB[JO]=GOLD;M=TALK?D.messages.concat(D.joseph.map(([t,i,out,n])=>out?[t,JO,i,n]:[t,i,JO,n])).sort((a,b)=>a[0]-b[0]):D.messages}setup();const called=i=>i===JO?'Joseph':host.name?.(A[i].name)||A[i].name;
@@ -19,7 +19,7 @@ const REST_RING=[158,169,182];
 /* Area follows context tokens, for agents and for messages, each on its own scale. */
 const rad=c=>Math.max(6.5,.041*Math.sqrt(c)),mrad=t=>Math.max(1.5,.13*Math.sqrt(t)),JR=25;
 /* Context is measured about every 15 minutes. Growth between two readings is drawn as a straight line; a drop as a quick contraction halfway. */
-function ctx(i,t){const L=A[i].log;let lo=0,hi=L.length-1;if(hi<0)return 0;while(lo<hi){const m=(lo+hi+1)>>1;L[m][0]<=t?lo=m:hi=m-1}
+function ctx(i,t){const L=A[i].log;let lo=0,hi=L.length-1;if(hi<0)return HUB[i]?25e4:0;/* a director whose memory isn't measured is drawn as large as a usual one */while(lo<hi){const m=(lo+hi+1)>>1;L[m][0]<=t?lo=m:hi=m-1}
  const p=L[lo],q=L[lo+1];if(t<p[0]-1800)return 9e4;if(!q||t<p[0]||q[0]-p[0]>3600)return p[1];const f=(t-p[0])/(q[0]-p[0]);if(q[1]>=p[1])return p[1]+(q[1]-p[1])*f;const s=Math.max(0,Math.min(1,(f-.42)/.16));return p[1]+(q[1]-p[1])*s*s*(3-2*s)}
 const alive=(i,t)=>t>=A[i].born&&!(A[i].gone&&t>=A[i].gone);
 function awake(i,t){let s=0,at=-1e9;for(const[u,p]of A[i].paused){if(u>t)break;if(p!==s){s=p;at=u}}const f=Math.min(1,(t-at)/900);return s?1-f:f}
@@ -29,11 +29,11 @@ function track(tall){const key=tall?'tall':'wide';if(cache[key])return cache[key
  let x0=-60,x1=60,y0=-60,y1=60;for(let u=0,n=d.length/(2*N);u<n;u++)for(let i=0;i<N;i++)if(alive(i,D.t0+u*STEP)){const x=out[u*2*N+2*i],y=out[u*2*N+2*i+1];x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
  out.box=[x0-44,x1+44,y0-34,y1+50];return cache[key]=out}
 /* ---- state ---- */
-const RATES=[[1,'Real time','in real time'],[60,'1 min/s','1 minute per second'],[600,'10 min/s','10 minutes per second'],[3600,'1 h/s','1 hour per second'],[14400,'4 h/s','4 hours per second']],DAY=86400,SPANS=[[21600,'6h'],[DAY,'24h'],[7*DAY,'7d'],['all','All']];
+const DAY=86400,RATES=[[1,'Real time','in real time'],[60,'1 min/s','1 minute per second'],[600,'10 min/s','10 minutes per second'],[3600,'1 h/s','1 hour per second'],[14400,'4 h/s','4 hours per second'],[43200,'12 h/s','12 hours per second'],[DAY,'24 h/s','24 hours per second']],SPANS=[[21600,'6h'],[DAY,'24h'],[7*DAY,'7d'],['all','All']];
 /* the stretch of time on the timeline, in seconds from the start of the data; at first the last 24 hours */
 let V=[Math.max(0,END-DAY),END],all=false,loading=null,trouble='',grab=null;const span=()=>V[1]-V[0],old=t=>t<END-DAY;
 /* speeds that make sense for that stretch, and the usual one */
-const fits=()=>{const s=span();return s<=DAY/2?[1,600,60]:s<=2*DAY?[1,3600,600]:s<=10*DAY?[600,14400,3600]:[600,14400,14400]},suit=()=>{const[a,b,c]=fits();if(speed<a||speed>b)speed=c};
+const fits=()=>{const s=span();return s<=DAY/2?[1,600,60]:s<=2*DAY?[1,3600,600]:s<=10*DAY?[600,43200,14400]:[3600,DAY,43200]},suit=()=>{const[a,b,c]=fits();if(speed<a||speed>b)speed=c};
 /* it opens on the newest moment; a replay starts only on a press of play, at a speed that shows a day in about two and a half minutes */
 let T=END,speed=600,playing=false,names=0,pick=null,note=null,hover=null,stop=END,hits=[],places=[],view={k:1,x:0,y:0},fine=true,slow=0,shown=true,crew=null,word='Live',wordUnder='';
 /* Live, the lights of the hour before the update travel in half a minute, over and over, so the newest picture isn't a still one. Nothing else changes: circles, places and lines

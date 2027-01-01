@@ -326,7 +326,10 @@ function createOwner() {
   }
   /* ---------- Codex and agy agents: signed-in data only, joined to the page's own list and map after sign-in ---------- */
   const DAY_MS = 86400000;
-  const TEAMS = ["science", "compute", "writing", "operations", "assistant"];
+  const TEAMS = ["science", "compute", "writing", "operations", "assistant", "platform"];
+  // As on the public map, a group has the color of the director it reports to.
+  const LED = { science: "science", "results-director": "compute", "note-director": "writing", "ops-director": "operations", desk: "assistant", "platform-director": "platform" };
+  const teamOf = a => LED[a.id] || LED[a.boss] || (TEAMS.includes(a.team) ? a.team : null);
   let taken = new Map(), known = new Map(); // names on the page, each with its agent, and the other way round
   function otherAgents() {
     const o = priv?.others, rows = [], names = new Map(taken), ids = new Set();
@@ -353,7 +356,7 @@ function createOwner() {
       if (a.state === "ended") continue;
       // The map knows running and paused. The details say when a state isn't known.
       const state = a.state === "running" ? "running" : "paused", entry = listed.find(x => x.name === a.id);
-      if (entry) Object.assign(entry, { state, other: a });
+      if (entry) Object.assign(entry, { state, other: a, controlled_by: str(a.boss) || entry.controlled_by });
       else {
         // The page may still list it as closed; the newer entry replaces that one.
         const before = status.hierarchy.findIndex(x => x?.name === a.id);
@@ -383,15 +386,16 @@ function createOwner() {
     // An agent the public map has already keeps its place and its past there, and takes its present state from here.
     data = { ...data, agents: data.agents.map(x => {
       const a = byName.get(x.name);
-      return !a || a.state === "ended" ? x : { ...x, gone: null, quiet: 0, paused: x.paused.filter(p => p[0] < data.end - 900).concat([[data.end - 900, a.state === "running" ? 0 : 1]]) };
+      return !a || a.state === "ended" ? x : { ...x, gone: null, quiet: 0, team: teamOf(a) || x.team, paused: x.paused.filter(p => p[0] < data.end - 900).concat([[data.end - 900, a.state === "running" ? 0 : 1]]) };
     }) };
     const rows = every.filter(a => !data.agents.some(x => x.name === a.name)).sort((a, b) => !!b.lead - !!a.lead);
     if (!every.length) return data;
     const n = data.agents.length, all = n + rows.length, secs = iso => Math.round(Date.parse(iso) / 1000) - data.start;
     const agents = data.agents.concat(rows.map(a => {
       const born = secs(a.enrolled_utc), gone = secs(a.end_utc), seen = secs(a.last_observed_utc);
-      return { name: a.name, team: TEAMS.includes(a.team) ? a.team : null, lead: a.lead ? 1 : 0, quiet: 0,
-        born: Number.isFinite(born) ? born : -86400, gone: a.state === "ended" && Number.isFinite(gone) ? gone : null, log: [],
+      return { name: a.name, team: teamOf(a), lead: a.lead ? 1 : 0, quiet: 0,
+        born: Number.isFinite(born) ? born : -86400, // Ended means off the map now, also when it ended after the map's last moment.
+        gone: a.state === "ended" ? Math.min(Number.isFinite(gone) ? gone : data.end, data.end - 900) : null, log: [],
         // The circle takes 15 minutes to turn dashed, so a stop seen at the last check starts that much earlier.
         paused: a.state === "stopped" && Number.isFinite(seen) ? [[Math.min(seen, data.end) - 900, 1]] : a.state === "unknown" ? [[-1e6, 1]] : [] };
     }));
@@ -410,16 +414,17 @@ function createOwner() {
       for (let i = 2 * n; i < x.length; i++) x[i] += x[i - 2 * n];
       const last = (steps - 1) * 2 * n, spots = [], busy = [];
       for (let u = 0; u < steps; u += 24) for (let i = 0; i < n; i++) busy.push([x[u * 2 * n + 2 * i], x[u * 2 * n + 2 * i + 1]]);
-      for (let i = 0; i < n; i++) busy.push([x[last + 2 * i], x[last + 2 * i + 1], data.agents[i].lead ? 84 : 62]);
+      for (let i = 0; i < n; i++) busy.push([x[last + 2 * i], x[last + 2 * i + 1], data.agents[i].lead ? 88 : 62]);
       const edge = [0, 1].map(k => busy.reduce((m, p) => Math.max(m, Math.abs(p[k])), 0));
       rows.forEach((a, r) => {
         const place = i => i < n ? [x[last + 2 * i], x[last + 2 * i + 1]] : spots[i - n];
         const near = [], boss = find(a.boss);
-        if (boss != null && place(boss)) near.push([...place(boss), 3]);
-        for (const [, from, to] of added) {
+                for (const [, from, to] of added) {
           const other = from === n + r ? to : to === n + r ? from : null;
           if (other != null && place(other)) near.push([...place(other), 1]);
         }
+        // Close to its director, and on the side of those it writes with.
+        if (boss != null && place(boss)) near.push([...place(boss), 3 + near.length]);
         const weight = near.reduce((s, p) => s + p[2], 0) || 1, aim = [0, 1].map(k => near.reduce((s, p) => s + p[k] * p[2], 0) / weight);
         let best = null, least = Infinity;
         for (let ring = 0; ring <= 640; ring += 16) for (let turn = 0; turn < 24; turn++) {
@@ -427,8 +432,8 @@ function createOwner() {
           let cost = ring + 3 * Math.max(0, Math.abs(p[0]) - edge[0]) + 3 * Math.max(0, Math.abs(p[1]) - edge[1]);
           if (cost >= least) continue;
           cost += 20 * Math.max(0, 92 - Math.hypot(...p));
-          for (const q of busy) { const gap = Math.hypot(p[0] - q[0], p[1] - q[1]); const free = q[2] || 50; if (gap < free) cost += 4 * (free - gap); }
-          for (const q of spots) { const gap = Math.hypot(p[0] - q[0], p[1] - q[1]); if (gap < 72) cost += 30 * (72 - gap); }
+          for (const q of busy) { const gap = Math.hypot(p[0] - q[0], p[1] - q[1]); const free = (q[2] || 50) + (a.lead ? 34 : 0); if (gap < free) cost += 4 * (free - gap); }
+          spots.forEach((q, j) => { const gap = Math.hypot(p[0] - q[0], p[1] - q[1]), free = rows[j].lead ? 84 : 66; if (gap < free) cost += 30 * (free - gap); });
           if (cost < least) { least = cost; best = p; }
         }
         spots.push(best.map(Math.round));
