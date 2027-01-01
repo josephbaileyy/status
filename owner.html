@@ -5161,14 +5161,16 @@ function createOwner() {
   /* ---------- Codex and agy agents: signed-in data only, joined to the page's own list and map after sign-in ---------- */
   const DAY_MS = 86400000;
   const TEAMS = ["science", "compute", "writing", "operations", "assistant"];
-  let taken = new Map(); // names on the page, each with its agent
+  let taken = new Map(), known = new Map(); // names on the page, each with its agent, and the other way round
   function otherAgents() {
     const o = priv?.others, rows = [], names = new Map(taken), ids = new Set();
     if (!o || !Array.isArray(o.agents)) return rows;
     // A list that is no longer renewed says nothing about now.
     const old = !(Date.now() - Date.parse(o.as_of_utc) < 7200000);
+    const words = id => id.replace(/-/g, " ").replace(/^./, c => c.toUpperCase()).replace(/^Pr /, "PR ").replace(/^Gibuu /, "GiBUU ");
     for (const a of o.agents) {
-      const name = plain(a?.name);
+      // An agent that is on the page already keeps its name there. A bare id reads as words.
+      const given = plain(a?.name), name = known.get(a?.id) || (/^[a-z0-9-]+$/.test(given || "") ? words(given) : given);
       // Two agents of one name would stop the whole map, so the second one stays out.
       if (!name || name.length > 40 || !/^[a-z0-9][a-z0-9-]{1,39}$/.test(a.id) || (names.get(name) ?? a.id) !== a.id || ids.has(a.id)) continue;
       names.set(name, a.id); ids.add(a.id);
@@ -5180,13 +5182,19 @@ function createOwner() {
   function addOthers(status) {
     const listed = status.hierarchy.filter(x => x && ["running", "paused"].includes(x.state));
     taken = new Map(listed.map(x => [Object.hasOwn(roles, x.name) && !roles[x.name].auto ? label(x.name) : plain(x.plain_name) || x.name.replace(/-/g, " ").replace(/^./, c => c.toUpperCase()), x.name]));
+    known = new Map([...taken].map(([name, id]) => [id, name]));
     for (const a of otherAgents()) {
       if (a.state === "ended") continue;
       // The map knows running and paused. The details say when a state isn't known.
       const state = a.state === "running" ? "running" : "paused", entry = listed.find(x => x.name === a.id);
       if (entry) Object.assign(entry, { state, other: a });
-      else status.hierarchy.push({ name: a.id, controlled_by: str(a.boss), state,
+      else {
+        // The page may still list it as closed; the newer entry replaces that one.
+        const before = status.hierarchy.findIndex(x => x?.name === a.id);
+        if (before >= 0) status.hierarchy.splice(before, 1);
+        status.hierarchy.push({ name: a.id, controlled_by: str(a.boss), state,
         plain_name: a.name, plain_role: str(a.role), other: a });
+      }
     }
   }
   // Messages with these agents in the last 24 hours: [seconds since 1970, sender, receiver, size in tokens]. No text.
@@ -5205,9 +5213,14 @@ function createOwner() {
   // Adds them to the map's data. An agent stands near those it writes with, on a spot that stayed free all day.
   function join(data) {
     if (!data) return data;
-    // An agent the public map has already stays as it is there.
-    const rows = otherAgents().filter(a => !data.agents.some(x => x.name === a.name)).sort((a, b) => !!b.lead - !!a.lead);
-    if (!rows.length) return data;
+    const every = otherAgents(), byName = new Map(every.map(a => [a.name, a]));
+    // An agent the public map has already keeps its place and its past there, and takes its present state from here.
+    data = { ...data, agents: data.agents.map(x => {
+      const a = byName.get(x.name);
+      return !a || a.state === "ended" ? x : { ...x, gone: null, quiet: 0, paused: x.paused.filter(p => p[0] < data.end - 900).concat([[data.end - 900, a.state === "running" ? 0 : 1]]) };
+    }) };
+    const rows = every.filter(a => !data.agents.some(x => x.name === a.name)).sort((a, b) => !!b.lead - !!a.lead);
+    if (!every.length) return data;
     const n = data.agents.length, all = n + rows.length, secs = iso => Math.round(Date.parse(iso) / 1000) - data.start;
     const agents = data.agents.concat(rows.map(a => {
       const born = secs(a.enrolled_utc), gone = secs(a.end_utc), seen = secs(a.last_observed_utc);
@@ -5216,12 +5229,14 @@ function createOwner() {
         // The circle takes 15 minutes to turn dashed, so a stop seen at the last check starts that much earlier.
         paused: a.state === "stopped" && Number.isFinite(seen) ? [[Math.min(seen, data.end) - 900, 1]] : a.state === "unknown" ? [[-1e6, 1]] : [] };
     }));
-    const index = new Map(agents.map((a, i) => [a.name, i])), own = new Map(rows.map(a => [a.id, a.name]));
+    const index = new Map(agents.map((a, i) => [a.name, i])), own = new Map(every.map(a => [a.id, a.name])), here = new Set(every.map(a => index.get(a.name)));
     const find = id => index.get(own.get(id) ?? agentName(renamed(str(id))));
     const added = [];
     for (const [t, from, to, size] of otherMessages()) {
       const at = t - data.start, a = find(from), b = find(to);
-      if (at >= 0 && at <= data.end && a != null && b != null && a !== b && Math.max(a, b) >= n) added.push([at, a, b, size]);
+      if (at >= 0 && at <= data.end && a != null && b != null && a !== b && (here.has(a) || here.has(b)) &&
+        // Between two agents of the public map, a message may be there already.
+        (Math.max(a, b) >= n || !data.messages.some(m => m[1] === a && m[2] === b && Math.abs(m[0] - at) < 90))) added.push([at, a, b, size]);
     }
     const out = { ...data, agents, messages: data.messages.concat(added).sort((a, b) => a[0] - b[0]) };
     for (const key of ["wide", "tall"]) {
@@ -5275,7 +5290,9 @@ function createOwner() {
     line("agent-rate", "Messages in 24 h: " + sent + " sent, " + received + " received");
     if (a.last_restart_utc) line("m", "Last restart " + show(when(a.last_restart_utc)));
     if (a.last_activity_utc) line("m", "Last work " + show(when(a.last_activity_utc)));
-    const gaps = Array.isArray(a.history_gaps) ? a.history_gaps : [];
+    // One missed check is a quarter of an hour; only longer gaps are worth a line.
+    const gaps = (Array.isArray(a.history_gaps) ? a.history_gaps : []).filter(g => g[1] > g[0]);
+    if (a.state === "running") line("m", a.family === "agy" ? "Running means it can be woken. It starts only for a task." : "Running means its service is up, not that it's working right now.");
     if (gaps.length) line("m", "Not checked: " + gaps.slice(-3).map(g => show(when(g[0])) + (g[1] === g[0] ? "" : " to " + show(when(g[1])))).join("; "));
     accountBars(d, a.account);
     line("m", [a.account || a.family, a.model].map(str).filter(Boolean).join(" · "));
@@ -5303,7 +5320,7 @@ function createOwner() {
       more.appendChild(table(ended, ["Agent", "Ended"], a => [show(when(a.end_utc)) || "—"]));
       box.appendChild(more);
     }
-    box.appendChild(el("p", "u-key", "Messages in 24 hours. State checked " + (ago(priv.others.as_of_utc) || "at an unknown time") + "."));
+    box.appendChild(el("p", "u-key", "Running: the agent's service is up, or it can be woken for a task. Messages in 24 hours. State checked " + (ago(priv.others.as_of_utc) || "at an unknown time") + "."));
   }
   // The approved meter file, when the signed-in data has one, is the only source of the meters: an account taken out of it is gone here too.
   function approvedMeters() {
