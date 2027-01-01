@@ -4341,7 +4341,7 @@ function panel(){const s=$('side'),who=[pick,note&&note.join()].join(),k=who+(pl
  if(note||pick===JO&&!TALK)return;dyn.replaceChildren();const i=pick,L=[];for(let q=first(T-10800);q<M.length&&M[q][0]<=T;q++)if(M[q][1]===i||M[q][2]===i)L.push(M[q]);const by=new Map();let sent=0;for(const m of L){const j=m[1]===i?m[2]:m[1];by.set(j,(by.get(j)||0)+1);sent+=m[1]===i}
  if(i!==JO){if(!alive(i,T)){el(dyn,'p',T<A[i].born?'Not started yet at this moment.':'Closed.');return}
  /* the memory reading and its graph are for the signed-in page */
- if(!host.memory){if(awake(i,T)<.5)el(dyn,'p','Paused.');if(!A[i].log.length)el(dyn,'p','Its memory isn\'t measured yet, so its circle has a middle size.')}else el(dyn,'p',A[i].log.length&&T>=A[i].log[0][0]-900?'Context: about '+Math.round(ctx(i,T)/1000)+'k tokens'+(awake(i,T)<.5?' · paused':''):'Context: not measured');if(A[i].quiet){el(dyn,'p','Its messages aren\'t recorded.');return}
+ if(!host.memory){if(awake(i,T)<.5)el(dyn,'p','Paused.');}else el(dyn,'p',A[i].log.length&&T>=A[i].log[0][0]-900?'Context: about '+Math.round(ctx(i,T)/1000)+'k tokens'+(awake(i,T)<.5?' · paused':''):'Context: not measured yet, so the circle has a middle size');if(A[i].quiet){el(dyn,'p','Its messages aren\'t recorded.');return}
  if(host.memory){const cv=el(dyn,'canvas',null,'p-mini');cv.setAttribute('aria-label','Context over the time on the timeline, with messages below');cv.onclick=e=>{const r=cv.getBoundingClientRect();T=Math.max(0,Math.min(END,V[0]+(e.clientX-r.left)/r.width*span()));stop=END;ui();draw()}}}
  el(dyn,'h3','Messages in the last 3 hours');el(dyn,'p',sent+' sent, '+(L.length-sent)+' received');const b=el(dyn,'button','Replay these 3 hours','p-go');b.onclick=()=>{stop=T;T=Math.max(0,i===JO?0:A[i].born,T-10800);playing=true;see();ui()};if(by.size)el(dyn,'h3','Most with');
  for(const[j,q]of[...by].sort((a,b)=>b[1]-a[1]).slice(0,6)){const e=el(dyn,'button',null,'p-l');el(e,'b',called(j));el(e,'span',q);e.onclick=()=>choose(j)}}
@@ -5037,7 +5037,13 @@ function createOwner() {
     return left > 0 && left < 1 ? "<1%" : Math.round(left) + "%";
   }
   function limitKeys(values) {
-    return values.geminiSession || values.geminiWeekly ? ["geminiSession", "geminiWeekly"] : ["session", "weekly"];
+    // An account with limits per model names them like nameSession and nameWeekly.
+    const own = Object.keys(values).map(k => /^(?!non[A-Z])(.+)(Session|Weekly)$/.exec(k)).find(m => m && values[m[0]]);
+    return own ? [own[1] + "Session", own[1] + "Weekly"] : ["session", "weekly"];
+  }
+  function limitName(key) {
+    const m = /^(non(?=[A-Z]))?(.+?)(Session|Weekly)$/.exec(key), word = s => s.replace(/^./, c => c.toUpperCase());
+    return key === "session" ? "5-hour" : key === "weekly" ? "Weekly" : m ? (m[1] ? "Other" : word(m[2])) + (m[3] === "Session" ? " 5h" : " weekly") : word(key) + " weekly";
   }
   function renderUsage() {
     const box = $("usage"), a = priv.accounts;
@@ -5045,8 +5051,6 @@ function createOwner() {
     $("usage-s").hidden = !a?.meters;
     if (!a?.meters) return;
     $("usage-age").textContent = ago(a.written_utc);
-    const names = { geminiSession: "Gemini 5h", geminiWeekly: "Gemini weekly", nonGeminiSession: "Other 5h",
-      nonGeminiWeekly: "Other weekly", session: "5-hour", weekly: "Weekly", fable: "Fable weekly" };
     const now = Date.now(), projections = a.projections || [];
     const accounts = Object.entries(a.meters).map(([account, values]) => {
       const meters = new Map();
@@ -5057,7 +5061,7 @@ function createOwner() {
         const m = meter(value, p, now);
         meters.set(key, m);
         if (m.warning && (!worst || m.warning > worst.warning ||
-            (m.warning === worst.warning && m.cap < worst.cap))) worst = { ...m, name: names[key] || key };
+            (m.warning === worst.warning && m.cap < worst.cap))) worst = { ...m, name: limitName(key) };
       }
       return { account, meters, worst, severity: worst?.warning || 0 };
     }).sort((x, y) => y.severity - x.severity || x.worst?.cap - y.worst?.cap);
@@ -5086,7 +5090,7 @@ function createOwner() {
       all.appendChild(el("div", "u-acct", account));
       for (const [key, m] of meters) {
         const line = el("div", "u-row");
-        line.append(el("span", "u-name", names[key] || key), meterBar(m),
+        line.append(el("span", "u-name", limitName(key)), meterBar(m),
           el("span", "u-pct", percent(m) + (Number.isFinite(m.used) ? " left" : "")));
         const read = Number.isFinite(m.used) ? "" : ago(a.meters[account][key]?.read_utc);
         if (read) line.appendChild(el("div", "u-sub", "Last read " + read));
@@ -5158,7 +5162,7 @@ function createOwner() {
     });
     if (line.childElementCount) box.appendChild(line);
   }
-  /* ---------- Codex and agy agents: signed-in data only, joined to the page's own list and map after sign-in ---------- */
+  /* ---------- Agents run by other programs: signed-in data only, joined to the page's own list and map after sign-in ---------- */
   const DAY_MS = 86400000;
   const TEAMS = ["science", "compute", "writing", "operations", "assistant", "platform"];
   // As on the public map, a group has the color of the director it reports to.
@@ -5297,7 +5301,7 @@ function createOwner() {
     if (a.last_activity_utc) line("m", "Last work " + show(when(a.last_activity_utc)));
     // One missed check is a quarter of an hour; only longer gaps are worth a line.
     const gaps = (Array.isArray(a.history_gaps) ? a.history_gaps : []).filter(g => g[1] > g[0]);
-    if (a.state === "running") line("m", a.family === "agy" ? "Running means it can be woken. It starts only for a task." : "Running means its service is up, not that it's working right now.");
+    if (a.state === "running") line("m", !a.start_utc ? "Running means it can be woken. It starts only for a task." : "Running means its service is up, not that it's working right now.");
     if (gaps.length) line("m", "Not checked: " + gaps.slice(-3).map(g => show(when(g[0])) + (g[1] === g[0] ? "" : " to " + show(when(g[1])))).join("; "));
     accountBars(d, a.account);
     line("m", [a.account || a.family, a.model].map(str).filter(Boolean).join(" · "));
@@ -5309,6 +5313,7 @@ function createOwner() {
     s.hidden = !rows.length;
     if (!rows.length) return;
     const now = rows.filter(a => a.state !== "ended"), ended = rows.filter(a => a.state === "ended");
+    $("others-kind").textContent = [...new Set(rows.map(a => str(a.family)).filter(Boolean))].join(" and ") + " agents";
     $("others-count").textContent = now.filter(a => a.state === "running").length + "/" + now.length + " running";
     function table(items, titles, cells) {
       const grid = el("table", "agent-stats"), head = grid.createTHead().insertRow(), body = grid.createTBody();
@@ -5578,9 +5583,9 @@ function createOwner() {
   }
 
   function init() {
-    const others = el("div"), list = el("details"), title = el("summary", null, "Codex and agy agents "), body = el("div");
+    const others = el("div"), list = el("details"), title = el("summary"), body = el("div");
     others.id = "others-s"; others.hidden = true; body.id = "others";
-    const count = el("small"); count.id = "others-count"; title.appendChild(count);
+    const count = el("small"), kind = el("span"); count.id = "others-count"; kind.id = "others-kind"; title.append(kind, " ", count);
     list.append(title, body); others.appendChild(list); $("health-s").before(others);
     document.querySelector(".ring-note").textContent = ", and the ring shows how full it is";
     $("legend").querySelector(".usage-key").replaceChildren("Size and ring: context", el("br"), "Dots: turns/h · Bigger dots: more new tokens/h");
