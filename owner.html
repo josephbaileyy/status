@@ -5090,7 +5090,7 @@ function createOwner() {
       all.appendChild(el("div", "u-acct", account));
       for (const [key, m] of meters) {
         const line = el("div", "u-row");
-        line.append(el("span", "u-name", names[key] || key), meterBar(m),
+        line.append(el("span", "u-name", limitName(key)), meterBar(m),
           el("span", "u-pct", percent(m) + (Number.isFinite(m.used) ? " left" : "")));
         const read = Number.isFinite(m.used) ? "" : ago(a.meters[account][key]?.read_utc);
         if (read) line.appendChild(el("div", "u-sub", "Last read " + read));
