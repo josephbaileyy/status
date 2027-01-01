@@ -1,11 +1,11 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2027-01-01T14:25:45Z",
+ "heartbeat_utc": "2027-01-01T17:06:57Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
   "state": "slipping",
-  "sentence": "Version 2's results are merged as preliminary, and its new 5D uncertainties are accepted. Release estimated for 8 January."
+  "sentence": "Version 2's results are merged as preliminary, and its new 5D uncertainties are accepted. Release estimated for 6 January."
  },
  "running": [
   {
@@ -33,7 +33,7 @@
   {
    "label": "Version 2 released",
    "original_utc": "2027-01-08T18:00Z",
-   "estimate_utc": "2027-01-08T18:00Z",
+   "estimate_utc": "2027-01-06T18:00Z",
    "estimate_note": "",
    "done_utc": "",
    "joseph": true,
@@ -93,9 +93,9 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 3,
-    "memory": 8,
-    "flow": 3
+    "busy": 2,
+    "memory": 4,
+    "flow": 1
    }
   },
   {
@@ -115,9 +115,9 @@
     "Write a plan for running the agents"
    ],
    "activity": {
-    "busy": 3,
-    "memory": 7,
-    "flow": 3
+    "busy": 2,
+    "memory": 4,
+    "flow": 1
    }
   },
   {
@@ -130,9 +130,9 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 2,
-    "memory": 5,
-    "flow": 2
+    "busy": 0,
+    "memory": 4,
+    "flow": 0
    }
   },
   {
@@ -140,7 +140,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "paused",
+   "state": "running",
    "area": "preparing merges and forms",
    "doing": "",
    "plain": "List what is ready to merge",
@@ -160,7 +160,7 @@
    "plain": "Prepare supercomputer safety checks",
    "activity": {
     "busy": 2,
-    "memory": 4,
+    "memory": 3,
     "flow": 1
    }
   },
@@ -174,9 +174,9 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 3,
+    "busy": 0,
     "memory": 4,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -198,9 +198,9 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 0,
+    "busy": 2,
     "memory": 5,
-    "flow": 0
+    "flow": 1
    }
   },
   {
@@ -208,7 +208,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "running",
+   "state": "paused",
    "area": "statistical samples",
    "doing": "",
    "plain": "Finish a data-package update",
@@ -258,7 +258,7 @@
    "plain_role": "Keeps a record of finished tasks and suggests which setup should do the next one.",
    "activity": {
     "busy": 0,
-    "memory": 2,
+    "memory": 8,
     "flow": 0
    }
   },
@@ -281,9 +281,9 @@
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 3,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -305,9 +305,9 @@
    "doing": "",
    "plain": "Test a new checking script",
    "activity": {
-    "busy": 4,
-    "memory": 4,
-    "flow": 2
+    "busy": 0,
+    "memory": 8,
+    "flow": 0
    }
   },
   {
@@ -320,9 +320,9 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 3,
-    "memory": 8,
-    "flow": 2
+    "busy": 2,
+    "memory": 3,
+    "flow": 1
    }
   },
   {
@@ -330,7 +330,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "running",
+   "state": "paused",
    "area": "candidate estimators",
    "doing": "",
    "plain": "Prepare three new candidate methods",
@@ -361,9 +361,9 @@
    "doing": "",
    "plain": "Check the note's numbers and citations",
    "activity": {
-    "busy": 3,
+    "busy": 0,
     "memory": 7,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -371,7 +371,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "note-director",
-   "state": "running",
+   "state": "paused",
    "area": "wording of the note",
    "doing": "",
    "plain": "Make the note easier to read",
@@ -409,9 +409,9 @@
    "plain_name": "Test builder",
    "plain_role": "Writes the code for a test of the result's error bars.",
    "activity": {
-    "busy": 2,
-    "memory": 3,
-    "flow": 1
+    "busy": 0,
+    "memory": 5,
+    "flow": 0
    }
   },
   {
@@ -439,9 +439,9 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 3,
-    "memory": 3,
-    "flow": 1
+    "busy": 0,
+    "memory": 5,
+    "flow": 0
    }
   },
   {
@@ -495,9 +495,9 @@
    "plain_name": "Status page",
    "plain_role": "Designs the page you are looking at.",
    "activity": {
-    "busy": 3,
+    "busy": 0,
     "memory": 7,
-    "flow": 2
+    "flow": 0
    }
   },
   {
@@ -546,9 +546,9 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 5,
-    "memory": 4,
-    "flow": 3
+    "busy": 0,
+    "memory": 9,
+    "flow": 0
    }
   },
   {
@@ -556,7 +556,7 @@
    "role": "director",
    "host": "omni-fleet",
    "controlled_by": "-",
-   "state": "paused",
+   "state": "running",
    "area": "why results look the way they do",
    "doing": "",
    "plain": "Find out why results look as they do",
@@ -564,7 +564,7 @@
    "plain_role": "Finds out if a difference comes from a model, the method, physics or the detector.",
    "activity": {
     "busy": 0,
-    "memory": 2,
+    "memory": 5,
     "flow": 0
    }
   },
@@ -573,7 +573,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "running",
+   "state": "paused",
    "area": "shared code",
    "doing": "",
    "plain": "Find out which code all jobs can share",
@@ -772,10 +772,10 @@
   {
    "name": "Version 2 of the results",
    "owner": "Director",
-   "now": "The results and the finished text are merged. The new 5D uncertainties are calculated and accepted; now the text and figures follow. Release estimated for 8 January.",
+   "now": "The results and the finished text are merged. The new 5D uncertainties are calculated and accepted; now the text and figures follow. Release estimated for 6 January.",
    "waits_on": "The write-up with the new uncertainties, and the data package. Releasing version 2 stays Joseph's decision.",
    "original_utc": "2026-12-13",
-   "expected_utc": "2027-01-08T18:00Z",
+   "expected_utc": "2027-01-06T18:00Z",
    "end_utc": "2027-01-12T18:00Z",
    "why_moved": "Version 2 now also gets better 5D uncertainties and the unbinned uncertainties. They were ready a week early, so the date moved forward. 12 January is the date if a step has to be repeated.",
    "steps": [
@@ -848,8 +848,8 @@
     {
      "label": "Release of version 2",
      "state": "next",
-     "on_utc": "2027-01-08T18:00Z",
-     "note": "Joseph reads it first. Estimate; 12 January if a step has to be repeated"
+     "on_utc": "2027-01-06T18:00Z",
+     "note": "Joseph reads it first. Estimate; if an answer comes later, the second day after it"
     }
    ],
    "agents": [
@@ -1468,7 +1468,7 @@
     {
      "label": "Publish the clean branch",
      "state": "next",
-     "on_utc": "2027-01-08T18:00Z",
+     "on_utc": "2027-01-06T18:00Z",
      "note": "With version 2, and only if Joseph says yes. The release doesn't wait for it. Estimate"
     },
     {
