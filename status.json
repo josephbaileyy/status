@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2027-01-01T11:26:04Z",
+ "heartbeat_utc": "2027-01-01T14:00:59Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -93,9 +93,9 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 4,
-    "memory": 9,
-    "flow": 4
+    "busy": 2,
+    "memory": 4,
+    "flow": 1
    }
   },
   {
@@ -115,9 +115,9 @@
     "Write a plan for running the agents"
    ],
    "activity": {
-    "busy": 4,
-    "memory": 10,
-    "flow": 4
+    "busy": 2,
+    "memory": 6,
+    "flow": 2
    }
   },
   {
@@ -130,9 +130,9 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 3,
-    "memory": 10,
-    "flow": 4
+    "busy": 2,
+    "memory": 5,
+    "flow": 1
    }
   },
   {
@@ -159,9 +159,9 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 3,
-    "memory": 6,
-    "flow": 4
+    "busy": 2,
+    "memory": 4,
+    "flow": 1
    }
   },
   {
@@ -174,9 +174,9 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 2,
-    "memory": 5,
-    "flow": 3
+    "busy": 3,
+    "memory": 9,
+    "flow": 1
    }
   },
   {
@@ -199,7 +199,7 @@
    "plain": "Plan the estimator fix work",
    "activity": {
     "busy": 0,
-    "memory": 4,
+    "memory": 5,
     "flow": 0
    }
   },
@@ -214,7 +214,7 @@
    "plain": "Finish a data-package update",
    "activity": {
     "busy": 0,
-    "memory": 2,
+    "memory": 3,
     "flow": 0
    }
   },
@@ -258,7 +258,7 @@
    "plain_role": "Keeps a record of finished tasks and suggests which setup should do the next one.",
    "activity": {
     "busy": 0,
-    "memory": 4,
+    "memory": 2,
     "flow": 0
    }
   },
@@ -281,9 +281,9 @@
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 3,
-    "flow": 2
+    "flow": 0
    }
   },
   {
@@ -305,9 +305,9 @@
    "doing": "",
    "plain": "Test a new checking script",
    "activity": {
-    "busy": 2,
-    "memory": 2,
-    "flow": 2
+    "busy": 3,
+    "memory": 8,
+    "flow": 1
    }
   },
   {
@@ -320,9 +320,9 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 0,
-    "memory": 7,
-    "flow": 0
+    "busy": 2,
+    "memory": 6,
+    "flow": 2
    }
   },
   {
@@ -337,9 +337,9 @@
    "plain_name": "Estimator builder",
    "plain_role": "Reviews and prepares three candidate methods for the next choice.",
    "activity": {
-    "busy": 2,
-    "memory": 5,
-    "flow": 1
+    "busy": 0,
+    "memory": 6,
+    "flow": 0
    }
   },
   {
@@ -361,9 +361,9 @@
    "doing": "",
    "plain": "Check the note's numbers and citations",
    "activity": {
-    "busy": 0,
-    "memory": 5,
-    "flow": 0
+    "busy": 3,
+    "memory": 7,
+    "flow": 1
    }
   },
   {
@@ -409,9 +409,9 @@
    "plain_name": "Test builder",
    "plain_role": "Writes the code for a test of the result's error bars.",
    "activity": {
-    "busy": 0,
-    "memory": 4,
-    "flow": 0
+    "busy": 1,
+    "memory": 2,
+    "flow": 1
    }
   },
   {
@@ -441,7 +441,7 @@
    "activity": {
     "busy": 3,
     "memory": 10,
-    "flow": 3
+    "flow": 1
    }
   },
   {
@@ -495,9 +495,9 @@
    "plain_name": "Status page",
    "plain_role": "Designs the page you are looking at.",
    "activity": {
-    "busy": 0,
-    "memory": 3,
-    "flow": 0
+    "busy": 2,
+    "memory": 6,
+    "flow": 1
    }
   },
   {
@@ -546,8 +546,8 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 2,
-    "memory": 9,
+    "busy": 4,
+    "memory": 6,
     "flow": 1
    }
   },
@@ -580,8 +580,8 @@
    "plain_name": "Shared tools",
    "plain_role": "Works out which parts of preparing a computer job can be shared by all jobs.",
    "activity": {
-    "busy": 1,
-    "flow": 1
+    "busy": 0,
+    "flow": 0
    }
   },
   {
@@ -606,36 +606,166 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "note-director",
-   "state": "paused",
-   "area": "wording of the note",
+   "state": "running",
+   "area": "the write-up",
    "doing": "",
    "plain": "Suggest clearer wording for the note",
    "plain_name": "Note wording",
-   "plain_role": "Suggests shorter and clearer wording for the analysis note."
+   "plain_role": "Proposes clearer wording for open passages of the note."
   },
   {
    "name": "code-writer",
    "role": "lane",
    "host": "omni-fleet",
-   "controlled_by": "ops-director",
-   "state": "paused",
-   "area": "writing programs",
+   "controlled_by": "platform-director",
+   "state": "running",
+   "area": "programs and tools",
    "doing": "",
    "plain": "Write programs for the other agents",
    "plain_name": "Program writer",
-   "plain_role": "Writes programs that other agents then read, test and correct."
+   "plain_role": "Small programs and tests, read by another agent."
   },
   {
    "name": "program-reader",
    "role": "lane",
    "host": "omni-fleet",
-   "controlled_by": "ops-director",
-   "state": "closed",
-   "area": "reading programs and their physics",
+   "controlled_by": "platform-director",
+   "state": "running",
+   "area": "programs and tools",
    "doing": "",
    "plain": "Read programs, check the physics",
    "plain_name": "Program reader",
-   "plain_role": "Reads other agents' programs and checks the physics in them."
+   "plain_role": "Reads programs and reports mistakes."
+  },
+  {
+   "name": "analysis-package",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "results-director",
+   "state": "running",
+   "area": "research",
+   "doing": "",
+   "plain_role": "Writes the one small package of analysis programs.",
+   "plain_name": "Analysis package"
+  },
+  {
+   "name": "bench",
+   "role": "desk",
+   "host": "omni-fleet",
+   "controlled_by": "Joseph",
+   "state": "running",
+   "area": "helping Joseph",
+   "doing": "",
+   "plain_role": "Joseph's assistant for trying things out."
+  },
+  {
+   "name": "compute-prep",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "results-director",
+   "state": "running",
+   "area": "research",
+   "doing": "",
+   "plain_role": "Prepares packages for runs at the computing centre.",
+   "plain_name": "Compute prep"
+  },
+  {
+   "name": "estimator-ideas",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "results-director",
+   "state": "running",
+   "area": "research",
+   "doing": "",
+   "plain_role": "Collects ideas for the analysis method.",
+   "plain_name": "Estimator ideas"
+  },
+  {
+   "name": "first-helper",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "platform-director",
+   "state": "running",
+   "area": "programs and tools",
+   "doing": "",
+   "plain_role": "Small programs and texts with made-up data.",
+   "plain_name": "First helper"
+  },
+  {
+   "name": "gibuu-carbon",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "science",
+   "state": "running",
+   "area": "research",
+   "doing": "",
+   "plain_role": "Works on a simulation of carbon.",
+   "plain_name": "Carbon simulation"
+  },
+  {
+   "name": "literature",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "science",
+   "state": "running",
+   "area": "research",
+   "doing": "",
+   "plain_role": "Finds and sums up published papers."
+  },
+  {
+   "name": "map-builder",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "platform-director",
+   "state": "running",
+   "area": "programs and tools",
+   "doing": "",
+   "plain_role": "Builds parts of this page.",
+   "plain_name": "Map builder"
+  },
+  {
+   "name": "note-editor",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "note-director",
+   "state": "running",
+   "area": "the write-up",
+   "doing": "",
+   "plain_role": "Edits the wording of the note with Joseph.",
+   "plain_name": "Note editor"
+  },
+  {
+   "name": "platform-director",
+   "role": "director",
+   "host": "omni-fleet",
+   "controlled_by": "-",
+   "state": "running",
+   "area": "programs and tools",
+   "doing": "",
+   "plain_role": "Leads a group of agents that build, test and read small programs.",
+   "plain_name": "Platform director"
+  },
+  {
+   "name": "pr-reader",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "platform-director",
+   "state": "running",
+   "area": "programs and tools",
+   "doing": "",
+   "plain_role": "Reads changes before they go into the repository.",
+   "plain_name": "Change reader"
+  },
+  {
+   "name": "study-helper",
+   "role": "lane",
+   "host": "omni-fleet",
+   "controlled_by": "platform-director",
+   "state": "running",
+   "area": "research",
+   "doing": "",
+   "plain_role": "Reads the new package and runs small simulations.",
+   "plain_name": "Study helper"
   }
  ],
  "campaigns": [
