@@ -38,7 +38,7 @@
 .sev2 .ac-v { color: #e6edf3; }
 .ac-v svg { width: 14px; height: 14px; margin-right: 5px; vertical-align: -2px; }
 #alerts .alert { padding-left: 10px; border-left: 2px solid; margin-top: 8px; }
-#usage-age, #agent-age { float: right; font-size: 11px; font-weight: 400; }
+#usage-age, #agent-age, #others-count { float: right; font-size: 11px; font-weight: 400; }
 .run, .hl, .ac, .log-entry, .ndetail { margin-top: 7px; padding-top: 7px; border-top: 1px solid var(--line); }
 .run-head, .u-row, .ac { display: grid; gap: 4px 10px; grid-template-columns: 1fr auto; }
 .u-row { grid-template-columns: minmax(0,1fr) 30% 6em; align-items: center; }
@@ -69,18 +69,18 @@
 .ac-meter .u-track { flex: 1; }
 .ac-meter .u-pct { min-width: 3.2em; }
 .u-fill.full { background: #ff9d8f; }
-#agent-usage-s, .agent-rate { font-size: 12px; line-height: 1.45; }
+#agent-usage-s, #others-s, .agent-rate { font-size: 12px; line-height: 1.45; }
 .agent-rate { color: var(--cyan); }
 .agent-stats { border-collapse: collapse; width: 100%; margin-top: 8px; font-variant-numeric: tabular-nums; }
 .agent-stats :is(th, td) { padding: 4px 0 4px 4px; text-align: right; white-space: nowrap; }
 .agent-stats :is(th, td):first-child { padding-left: 0; text-align: left; max-width: 10em; text-overflow: ellipsis; overflow: hidden; }
 .agent-stats td { border-top: 1px solid var(--line); }
-#agent-usage details { margin-top: 5px; }
+#agent-usage details, #others details { margin-top: 5px; }
 #agent-usage summary { padding-top: 7px; }
-#agent-usage .u-key { margin-top: 9px; }
+#agent-usage .u-key, #others .u-key { margin-top: 9px; }
 
-#agent-usage-s > details { margin: 0; border: 0; }
-#agent-usage-s > details > summary { padding: 0; font-size: 14px; font-weight: 560; }
+#agent-usage-s > details, #others-s > details { margin: 0; border: 0; }
+#agent-usage-s > details > summary, #others-s > details > summary { padding: 0; font-size: 14px; font-weight: 560; }
 .agent-limits { display: flex; gap: 14px; margin: 6px 0; }
 .agent-limit { flex: 1; font-size: 12px; color: #c5dcf2; }
 .agent-limit .u-track { margin: 4px 0; }
@@ -104,3 +104,4 @@
 /* While the session is checked there is no button yet, so the lock card stays out of sight, unless the answer takes long. */
 #lock.big:not(:has(#unlock)) { animation: lock-late 0s 2s both; }
 @keyframes lock-late { from { visibility: hidden; } to { visibility: visible; } }
+.p-now > .ndetail:first-child { border: 0; margin: 0; padding: 0; }

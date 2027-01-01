@@ -254,6 +254,8 @@ function createOwner() {
         const line = el("div", "u-row");
         line.append(el("span", "u-name", names[key] || key), meterBar(m),
           el("span", "u-pct", percent(m) + (Number.isFinite(m.used) ? " left" : "")));
+        const read = Number.isFinite(m.used) ? "" : ago(a.meters[account][key]?.read_utc);
+        if (read) line.appendChild(el("div", "u-sub", "Last read " + read));
         if (Number.isFinite(m.reset)) line.appendChild(el("div", "u-sub", "Resets " + at(m.reset)));
         all.appendChild(line);
       }
@@ -302,6 +304,7 @@ function createOwner() {
     const add = (name, n) => { if (name !== id && Number.isFinite(n) && n > 0) totals.set(name, (totals.get(name) || 0) + n); };
     for (const [name, n] of Object.entries(received(id))) add(name, n);
     for (const name of Object.keys(lanes)) if (Object.hasOwn(received(name), id)) add(name, received(name)[id]);
+    for (const [t, from, to] of otherMessages()) if (t * 1000 >= Date.now() - DAY_MS && (renamed(from) === id || renamed(to) === id)) add(renamed(from) === id ? renamed(to) : renamed(from), 1);
     return [...totals].map(([id, count]) => ({ id, count })).sort((a, b) => b.count - a.count || a.id.localeCompare(b.id));
   }
   function accountBars(box, account) {
@@ -320,6 +323,166 @@ function createOwner() {
       line.appendChild(cell);
     });
     if (line.childElementCount) box.appendChild(line);
+  }
+  /* ---------- Codex and agy agents: signed-in data only, joined to the page's own list and map after sign-in ---------- */
+  const DAY_MS = 86400000;
+  const TEAMS = ["science", "compute", "writing", "operations", "assistant"];
+  let taken = new Map(); // names on the page, each with its agent
+  function otherAgents() {
+    const o = priv?.others, rows = [], names = new Map(taken), ids = new Set();
+    if (!o || !Array.isArray(o.agents)) return rows;
+    // A list that is no longer renewed says nothing about now.
+    const old = !(Date.now() - Date.parse(o.as_of_utc) < 7200000);
+    for (const a of o.agents) {
+      const name = plain(a?.name);
+      // Two agents of one name would stop the whole map, so the second one stays out.
+      if (!name || name.length > 40 || !/^[a-z0-9][a-z0-9-]{1,39}$/.test(a.id) || (names.get(name) ?? a.id) !== a.id || ids.has(a.id)) continue;
+      names.set(name, a.id); ids.add(a.id);
+      const state = ["running", "stopped", "ended"].includes(a.state) ? a.state : "unknown";
+      rows.push({ ...a, name, state: old && state !== "ended" ? "unknown" : state });
+    }
+    return rows;
+  }
+  function addOthers(status) {
+    const listed = status.hierarchy.filter(x => x && ["running", "paused"].includes(x.state));
+    taken = new Map(listed.map(x => [Object.hasOwn(roles, x.name) && !roles[x.name].auto ? label(x.name) : plain(x.plain_name) || x.name.replace(/-/g, " ").replace(/^./, c => c.toUpperCase()), x.name]));
+    for (const a of otherAgents()) {
+      if (a.state === "ended") continue;
+      // The map knows running and paused. The details say when a state isn't known.
+      const state = a.state === "running" ? "running" : "paused", entry = listed.find(x => x.name === a.id);
+      if (entry) Object.assign(entry, { state, other: a });
+      else status.hierarchy.push({ name: a.id, controlled_by: str(a.boss), state,
+        plain_name: a.name, plain_role: str(a.role), other: a });
+    }
+  }
+  // Messages with these agents in the last 24 hours: [seconds since 1970, sender, receiver, size in tokens]. No text.
+  function otherMessages() {
+    const list = priv?.others?.messages;
+    return (Array.isArray(list) ? list : []).filter(m => Array.isArray(m) && Number.isInteger(m[0]) && m[1] !== m[2] && m[3] > 0);
+  }
+  function traffic(id) {
+    let sent = 0, received = 0;
+    for (const [t, from, to] of otherMessages()) {
+      if (t * 1000 < Date.now() - DAY_MS) continue;
+      if (from === id) sent++; else if (to === id) received++;
+    }
+    return [sent, received];
+  }
+  // Adds them to the map's data. An agent stands near those it writes with, on a spot that stayed free all day.
+  function join(data) {
+    if (!data) return data;
+    // An agent the public map has already stays as it is there.
+    const rows = otherAgents().filter(a => !data.agents.some(x => x.name === a.name)).sort((a, b) => !!b.lead - !!a.lead);
+    if (!rows.length) return data;
+    const n = data.agents.length, all = n + rows.length, secs = iso => Math.round(Date.parse(iso) / 1000) - data.start;
+    const agents = data.agents.concat(rows.map(a => {
+      const born = secs(a.enrolled_utc), gone = secs(a.end_utc), seen = secs(a.last_observed_utc);
+      return { name: a.name, team: TEAMS.includes(a.team) ? a.team : null, lead: a.lead ? 1 : 0, quiet: 0,
+        born: Number.isFinite(born) ? born : -86400, gone: a.state === "ended" && Number.isFinite(gone) ? gone : null, log: [],
+        // The circle takes 15 minutes to turn dashed, so a stop seen at the last check starts that much earlier.
+        paused: a.state === "stopped" && Number.isFinite(seen) ? [[Math.min(seen, data.end) - 900, 1]] : a.state === "unknown" ? [[-1e6, 1]] : [] };
+    }));
+    const index = new Map(agents.map((a, i) => [a.name, i])), own = new Map(rows.map(a => [a.id, a.name]));
+    const find = id => index.get(own.get(id) ?? agentName(renamed(str(id))));
+    const added = [];
+    for (const [t, from, to, size] of otherMessages()) {
+      const at = t - data.start, a = find(from), b = find(to);
+      if (at >= 0 && at <= data.end && a != null && b != null && a !== b && Math.max(a, b) >= n) added.push([at, a, b, size]);
+    }
+    const out = { ...data, agents, messages: data.messages.concat(added).sort((a, b) => a[0] - b[0]) };
+    for (const key of ["wide", "tall"]) {
+      const d = data[key], steps = d.length / (2 * n), x = Float64Array.from(d);
+      for (let i = 2 * n; i < x.length; i++) x[i] += x[i - 2 * n];
+      const last = (steps - 1) * 2 * n, spots = [], busy = [];
+      for (let u = 0; u < steps; u += 24) for (let i = 0; i < n; i++) busy.push([x[u * 2 * n + 2 * i], x[u * 2 * n + 2 * i + 1]]);
+      for (let i = 0; i < n; i++) busy.push([x[last + 2 * i], x[last + 2 * i + 1], data.agents[i].lead ? 84 : 62]);
+      const edge = [0, 1].map(k => busy.reduce((m, p) => Math.max(m, Math.abs(p[k])), 0));
+      rows.forEach((a, r) => {
+        const place = i => i < n ? [x[last + 2 * i], x[last + 2 * i + 1]] : spots[i - n];
+        const near = [], boss = find(a.boss);
+        if (boss != null && place(boss)) near.push([...place(boss), 3]);
+        for (const [, from, to] of added) {
+          const other = from === n + r ? to : to === n + r ? from : null;
+          if (other != null && place(other)) near.push([...place(other), 1]);
+        }
+        const weight = near.reduce((s, p) => s + p[2], 0) || 1, aim = [0, 1].map(k => near.reduce((s, p) => s + p[k] * p[2], 0) / weight);
+        let best = null, least = Infinity;
+        for (let ring = 0; ring <= 640; ring += 16) for (let turn = 0; turn < 24; turn++) {
+          const p = [aim[0] + ring * Math.cos(turn * Math.PI / 12), aim[1] + ring * Math.sin(turn * Math.PI / 12)];
+          let cost = ring + 3 * Math.max(0, Math.abs(p[0]) - edge[0]) + 3 * Math.max(0, Math.abs(p[1]) - edge[1]);
+          if (cost >= least) continue;
+          cost += 20 * Math.max(0, 92 - Math.hypot(...p));
+          for (const q of busy) { const gap = Math.hypot(p[0] - q[0], p[1] - q[1]); const free = q[2] || 50; if (gap < free) cost += 4 * (free - gap); }
+          for (const q of spots) { const gap = Math.hypot(p[0] - q[0], p[1] - q[1]); if (gap < 72) cost += 30 * (72 - gap); }
+          if (cost < least) { least = cost; best = p; }
+        }
+        spots.push(best.map(Math.round));
+      });
+      const wide = [];
+      for (let u = 0; u < steps; u++) {
+        for (let k = 0; k < 2 * n; k++) wide.push(d[u * 2 * n + k]);
+        for (const p of spots) wide.push(u ? 0 : p[0], u ? 0 : p[1]);
+      }
+      out[key] = wide;
+    }
+    return out;
+  }
+  function lasted(iso) {
+    const h = (Date.now() - Date.parse(iso)) / 3600000;
+    return !(h >= 0) ? "" : h < 1 ? Math.round(h * 60) + " min" : h < 48 ? Math.round(h) + " h" : Math.round(h / 24) + " days";
+  }
+  const STATE = { running: "Running", stopped: "Stopped", unknown: "Not known", ended: "Ended" };
+  function otherDetail(a) {
+    const d = el("div", "ndetail"), line = (cls, text) => { if (text) d.appendChild(el("p", cls, text)); };
+    const seen = show(when(a.last_observed_utc));
+    line("agent-rate", a.state === "running" ? "Running" + (lasted(a.start_utc) ? " for " + lasted(a.start_utc) + ", since " + show(when(a.start_utc)) : "")
+      : a.state === "stopped" ? "Stopped" + (seen ? ", seen " + seen : "") : "State not known" + (seen ? ", last seen " + seen : ""));
+    const [sent, received] = traffic(a.id);
+    line("agent-rate", "Messages in 24 h: " + sent + " sent, " + received + " received");
+    if (a.last_restart_utc) line("m", "Last restart " + show(when(a.last_restart_utc)));
+    if (a.last_activity_utc) line("m", "Last work " + show(when(a.last_activity_utc)));
+    const gaps = Array.isArray(a.history_gaps) ? a.history_gaps : [];
+    if (gaps.length) line("m", "Not checked: " + gaps.slice(-3).map(g => show(when(g[0])) + (g[1] === g[0] ? "" : " to " + show(when(g[1])))).join("; "));
+    accountBars(d, a.account);
+    line("m", [a.account || a.family, a.model].map(str).filter(Boolean).join(" · "));
+    return d;
+  }
+  function renderOthers() {
+    const s = $("others-s"), box = $("others"), rows = otherAgents();
+    box.replaceChildren();
+    s.hidden = !rows.length;
+    if (!rows.length) return;
+    const now = rows.filter(a => a.state !== "ended"), ended = rows.filter(a => a.state === "ended");
+    $("others-count").textContent = now.filter(a => a.state === "running").length + "/" + now.length + " running";
+    function table(items, titles, cells) {
+      const grid = el("table", "agent-stats"), head = grid.createTHead().insertRow(), body = grid.createTBody();
+      for (const title of titles) head.appendChild(el("th", null, title));
+      for (const a of items) { const row = body.insertRow(); for (const v of [a.name, ...cells(a)]) row.insertCell().textContent = v; }
+      return grid;
+    }
+    const order = ["running", "stopped", "unknown"];
+    now.sort((a, b) => order.indexOf(a.state) - order.indexOf(b.state) || a.name.localeCompare(b.name));
+    box.appendChild(table(now, ["Agent", "State", "Up for", "Sent", "Received"],
+      a => [STATE[a.state], a.state === "running" && lasted(a.start_utc) || "—", ...traffic(a.id)]));
+    if (ended.length) {
+      const more = fold("ended", "fold", ended.length + " ended");
+      more.appendChild(table(ended, ["Agent", "Ended"], a => [show(when(a.end_utc)) || "—"]));
+      box.appendChild(more);
+    }
+    box.appendChild(el("p", "u-key", "Messages in 24 hours. State checked " + (ago(priv.others.as_of_utc) || "at an unknown time") + "."));
+  }
+  // The approved meter file, when the signed-in data has one, is the only source of the meters: an account taken out of it is gone here too.
+  function approvedMeters() {
+    if (!priv || !Object.hasOwn(priv, "usage")) return;
+    const u = priv.usage, meters = {};
+    if (!u || u.schema !== 1) { priv.accounts = null; return; }
+    for (const [account, a] of Object.entries(u.accounts || {})) {
+      meters[account] = {};
+      for (const [key, m] of Object.entries(a?.meters || {}))
+        if (m?.unit === "percent-used") meters[account][key] = { resets_utc: m.resets_utc, window_s: m.window_s, read_utc: m.reading_utc,
+          used_pct: Number.isFinite(m.value) && Date.parse(m.current_until_utc) > Date.now() ? m.value : null };
+    }
+    priv.accounts = { ...priv.accounts, written_utc: u.source_utc, meters };
   }
   function agentName(id) {
     const entry = pub.hierarchy.find(x => x.name === id);
@@ -537,6 +700,7 @@ function createOwner() {
   function panels(status) {
     pub = status;
     if (!priv) return [];
+    section("others", "others", function () { approvedMeters(); addOthers(status); renderOthers(); });
     section("needs", "needs", renderNeeds);
     section("jobs", "running", renderRunning);
     section("usage", "usage", renderUsage);
@@ -551,11 +715,17 @@ function createOwner() {
     if (!priv || !pub) return;
     const lane = pub.hierarchy.find(x => x.name === id);
     if (!lane) return;
-    headline(box, lane);
-    box.appendChild(detail(lane));
+    // The map's panel has the name and role above already.
+    if (lane.other && box.closest(".p-side")) box.querySelectorAll(".bhead, .brole").forEach(e => e.remove());
+    else headline(box, lane);
+    box.appendChild(lane.other ? otherDetail(lane.other) : detail(lane));
   }
 
   function init() {
+    const others = el("div"), list = el("details"), title = el("summary", null, "Codex and agy agents "), body = el("div");
+    others.id = "others-s"; others.hidden = true; body.id = "others";
+    const count = el("small"); count.id = "others-count"; title.appendChild(count);
+    list.append(title, body); others.appendChild(list); $("health-s").before(others);
     document.querySelector(".ring-note").textContent = ", and the ring shows how full it is";
     $("legend").querySelector(".usage-key").replaceChildren("Size and ring: context", el("br"), "Dots: turns/h · Bigger dots: more new tokens/h");
     $("legend").appendChild(el("span", "talk-key", "Blue lines: messages in 24 h, thicker is more"));
@@ -596,5 +766,5 @@ function createOwner() {
       renderConnection();
     }
   }
-  return { init, panels, agent, poll, mapStyle, talks };
+  return { init, panels, agent, poll, mapStyle, talks, join };
 }

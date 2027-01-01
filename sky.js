@@ -2311,7 +2311,8 @@ async function load() {
   // Behind Stories it loads too, so that the map is ready when "Now" is pressed.
   if (early || !owner) await refresh()
   try {
-    openMap(await mapReady)
+    const day = await mapReady
+    openMap(owner ? owner.join(day) : day)
   } catch (err) {
     console.warn('Showing the old map: ' + err.message)
     agentMap = null
