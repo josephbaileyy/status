@@ -1089,7 +1089,8 @@ function updateBars(index) {
 // Everything else (a newer check-in) keeps the same place.
 let visiting = false
 // The page's own address belongs to the view it opens on: Stories for visitors, the map when signed in.
-const HOME = owner ? { network: location.pathname, stories: '#all-stories' } : { network: '#now', stories: location.pathname }
+// Signed in, the file is owner.html, but the address on the screen stays /status/.
+const HOME = owner ? { network: location.pathname.replace(/owner\.html$/, ''), stories: '#all-stories' } : { network: '#now', stories: location.pathname }
 function visit(open, kind) {
   history.replaceState({ ...history.state, y: scrollY }, '', location.href)
   visiting = kind || true
@@ -2311,7 +2312,8 @@ async function load() {
   // Behind Stories it loads too, so that the map is ready when "Now" is pressed.
   if (early || !owner) await refresh()
   try {
-    openMap(await mapReady)
+    const day = await mapReady
+    openMap(owner ? owner.join(day) : day)
   } catch (err) {
     console.warn('Showing the old map: ' + err.message)
     agentMap = null
