@@ -19,7 +19,7 @@ const REST_RING=[158,169,182];
 /* Area follows context tokens, for agents and for messages, each on its own scale. */
 const rad=c=>Math.max(6.5,.041*Math.sqrt(c)),mrad=t=>Math.max(1.5,.13*Math.sqrt(t)),JR=25;
 /* Context is measured about every 15 minutes. Growth between two readings is drawn as a straight line; a drop as a quick contraction halfway. */
-function ctx(i,t){const L=A[i].log;let lo=0,hi=L.length-1;if(hi<0)return HUB[i]?25e4:0;/* a director whose memory isn't measured is drawn as large as a usual one */while(lo<hi){const m=(lo+hi+1)>>1;L[m][0]<=t?lo=m:hi=m-1}
+function ctx(i,t){const L=A[i].log;let lo=0,hi=L.length-1;if(hi<0)return HUB[i]?25e4:12e4;/* memory not measured: a middle size, for a director as large as a usual one */while(lo<hi){const m=(lo+hi+1)>>1;L[m][0]<=t?lo=m:hi=m-1}
  const p=L[lo],q=L[lo+1];if(t<p[0]-1800)return 9e4;if(!q||t<p[0]||q[0]-p[0]>3600)return p[1];const f=(t-p[0])/(q[0]-p[0]);if(q[1]>=p[1])return p[1]+(q[1]-p[1])*f;const s=Math.max(0,Math.min(1,(f-.42)/.16));return p[1]+(q[1]-p[1])*s*s*(3-2*s)}
 const alive=(i,t)=>t>=A[i].born&&!(A[i].gone&&t>=A[i].gone);
 function awake(i,t){let s=0,at=-1e9;for(const[u,p]of A[i].paused){if(u>t)break;if(p!==s){s=p;at=u}}const f=Math.min(1,(t-at)/900);return s?1-f:f}
@@ -200,7 +200,7 @@ function panel(){const s=$('side'),who=[pick,note&&note.join()].join(),k=who+(pl
  if(note||pick===JO&&!TALK)return;dyn.replaceChildren();const i=pick,L=[];for(let q=first(T-10800);q<M.length&&M[q][0]<=T;q++)if(M[q][1]===i||M[q][2]===i)L.push(M[q]);const by=new Map();let sent=0;for(const m of L){const j=m[1]===i?m[2]:m[1];by.set(j,(by.get(j)||0)+1);sent+=m[1]===i}
  if(i!==JO){if(!alive(i,T)){el(dyn,'p',T<A[i].born?'Not started yet at this moment.':'Closed.');return}
  /* the memory reading and its graph are for the signed-in page */
- if(!host.memory){if(awake(i,T)<.5)el(dyn,'p','Paused.')}else el(dyn,'p',A[i].log.length&&T>=A[i].log[0][0]-900?'Context: about '+Math.round(ctx(i,T)/1000)+'k tokens'+(awake(i,T)<.5?' · paused':''):'Context: not measured');if(A[i].quiet){el(dyn,'p','Its messages aren\'t recorded.');return}
+ if(!host.memory){if(awake(i,T)<.5)el(dyn,'p','Paused.');if(!A[i].log.length)el(dyn,'p','Its memory isn\'t measured yet, so its circle has a middle size.')}else el(dyn,'p',A[i].log.length&&T>=A[i].log[0][0]-900?'Context: about '+Math.round(ctx(i,T)/1000)+'k tokens'+(awake(i,T)<.5?' · paused':''):'Context: not measured');if(A[i].quiet){el(dyn,'p','Its messages aren\'t recorded.');return}
  if(host.memory){const cv=el(dyn,'canvas',null,'p-mini');cv.setAttribute('aria-label','Context over the time on the timeline, with messages below');cv.onclick=e=>{const r=cv.getBoundingClientRect();T=Math.max(0,Math.min(END,V[0]+(e.clientX-r.left)/r.width*span()));stop=END;ui();draw()}}}
  el(dyn,'h3','Messages in the last 3 hours');el(dyn,'p',sent+' sent, '+(L.length-sent)+' received');const b=el(dyn,'button','Replay these 3 hours','p-go');b.onclick=()=>{stop=T;T=Math.max(0,i===JO?0:A[i].born,T-10800);playing=true;see();ui()};if(by.size)el(dyn,'h3','Most with');
  for(const[j,q]of[...by].sort((a,b)=>b[1]-a[1]).slice(0,6)){const e=el(dyn,'button',null,'p-l');el(e,'b',called(j));el(e,'span',q);e.onclick=()=>choose(j)}}
