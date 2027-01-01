@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2027-01-01T17:06:57Z",
+ "heartbeat_utc": "2027-01-01T17:25:45Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -116,7 +116,7 @@
    ],
    "activity": {
     "busy": 2,
-    "memory": 4,
+    "memory": 5,
     "flow": 1
    }
   },
@@ -130,9 +130,9 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 0,
+    "busy": 2,
     "memory": 4,
-    "flow": 0
+    "flow": 1
    }
   },
   {
@@ -159,8 +159,8 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 2,
-    "memory": 3,
+    "busy": 1,
+    "memory": 4,
     "flow": 1
    }
   },
@@ -169,7 +169,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "running",
+   "state": "paused",
    "area": "plans and their changes",
    "doing": "",
    "plain": "Package a physics-model probe",
@@ -198,9 +198,9 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 5,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -281,9 +281,9 @@
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
    "activity": {
-    "busy": 0,
+    "busy": 2,
     "memory": 3,
-    "flow": 0
+    "flow": 1
    }
   },
   {
@@ -321,7 +321,7 @@
    "plain": "Build the estimator fix pieces",
    "activity": {
     "busy": 2,
-    "memory": 3,
+    "memory": 4,
     "flow": 1
    }
   },
