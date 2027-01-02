@@ -1,11 +1,11 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2027-01-02T02:25:59Z",
+ "heartbeat_utc": "2027-01-02T03:42:54Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
   "state": "slipping",
-  "sentence": "Version 2's results are merged as preliminary, and its new 5D uncertainties are accepted. Release estimated for 6 January."
+  "sentence": "Version 2's results are merged as preliminary. One simulation input is being corrected. Release estimated for 9 January."
  },
  "running": [
   {
@@ -24,7 +24,7 @@
   {
    "label": "Version 2: finished numbers and note",
    "original_utc": "2026-12-13",
-   "estimate_utc": "2027-01-05T18:00Z",
+   "estimate_utc": "2027-01-08T18:00Z",
    "estimate_note": "",
    "done_utc": "",
    "joseph": false,
@@ -33,7 +33,7 @@
   {
    "label": "Version 2 released",
    "original_utc": "2027-01-08T18:00Z",
-   "estimate_utc": "2027-01-06T18:00Z",
+   "estimate_utc": "2027-01-09T18:00Z",
    "estimate_note": "",
    "done_utc": "",
    "joseph": true,
@@ -94,8 +94,8 @@
    ],
    "activity": {
     "busy": 2,
-    "memory": 4,
-    "flow": 1
+    "memory": 8,
+    "flow": 3
    }
   },
   {
@@ -117,7 +117,7 @@
    "activity": {
     "busy": 3,
     "memory": 6,
-    "flow": 3
+    "flow": 4
    }
   },
   {
@@ -130,8 +130,8 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 2,
-    "memory": 3,
+    "busy": 3,
+    "memory": 7,
     "flow": 1
    }
   },
@@ -159,9 +159,9 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 0,
-    "memory": 5,
-    "flow": 1
+    "busy": 1,
+    "memory": 6,
+    "flow": 2
    }
   },
   {
@@ -174,9 +174,9 @@
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 1,
-    "memory": 3,
-    "flow": 1
+    "busy": 3,
+    "memory": 9,
+    "flow": 2
    }
   },
   {
@@ -198,9 +198,9 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 0,
-    "memory": 7,
-    "flow": 0
+    "busy": 3,
+    "memory": 8,
+    "flow": 1
    }
   },
   {
@@ -257,9 +257,9 @@
    "plain_name": "Model choice",
    "plain_role": "Keeps a record of finished tasks and suggests which setup should do the next one.",
    "activity": {
-    "busy": 2,
-    "memory": 3,
-    "flow": 1
+    "busy": 3,
+    "memory": 7,
+    "flow": 2
    }
   },
   {
@@ -281,9 +281,9 @@
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
    "activity": {
-    "busy": 2,
-    "memory": 4,
-    "flow": 2
+    "busy": 1,
+    "memory": 2,
+    "flow": 1
    }
   },
   {
@@ -305,9 +305,9 @@
    "doing": "",
    "plain": "Test a new checking script",
    "activity": {
-    "busy": 0,
+    "busy": 3,
     "memory": 10,
-    "flow": 0
+    "flow": 3
    }
   },
   {
@@ -320,9 +320,9 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 0,
-    "memory": 9,
-    "flow": 0
+    "busy": 3,
+    "memory": 10,
+    "flow": 4
    }
   },
   {
@@ -356,14 +356,14 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "note-director",
-   "state": "paused",
+   "state": "running",
    "area": "note edits",
    "doing": "",
    "plain": "Check the note's numbers and citations",
    "activity": {
-    "busy": 0,
-    "memory": 7,
-    "flow": 0
+    "busy": 2,
+    "memory": 5,
+    "flow": 2
    }
   },
   {
@@ -387,14 +387,14 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "paused",
+   "state": "running",
    "area": "reading job results",
    "doing": "",
    "plain": "Run supercomputer jobs and read results",
    "activity": {
-    "busy": 0,
-    "memory": 4,
-    "flow": 0
+    "busy": 1,
+    "memory": 3,
+    "flow": 1
    }
   },
   {
@@ -402,16 +402,16 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "paused",
+   "state": "running",
    "area": "code for a new test",
    "doing": "",
    "plain": "Write the code for a new test",
    "plain_name": "Test builder",
    "plain_role": "Writes the code for a test of the result's error bars.",
    "activity": {
-    "busy": 0,
-    "memory": 2,
-    "flow": 0
+    "busy": 3,
+    "memory": 7,
+    "flow": 1
    }
   },
   {
@@ -439,9 +439,9 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 4,
-    "memory": 9,
-    "flow": 3
+    "busy": 3,
+    "memory": 7,
+    "flow": 2
    }
   },
   {
@@ -546,9 +546,9 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 0,
-    "memory": 9,
-    "flow": 0
+    "busy": 2,
+    "memory": 4,
+    "flow": 1
    }
   },
   {
@@ -573,15 +573,15 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "paused",
+   "state": "running",
    "area": "shared code",
    "doing": "",
    "plain": "Find out which code all jobs can share",
    "plain_name": "Shared tools",
    "plain_role": "Works out which parts of preparing a computer job can be shared by all jobs.",
    "activity": {
-    "busy": 0,
-    "flow": 0
+    "busy": 1,
+    "flow": 1
    }
   },
   {
@@ -772,12 +772,12 @@
   {
    "name": "Version 2 of the results",
    "owner": "Director",
-   "now": "The results and the finished text are merged. The new 5D uncertainties are calculated and accepted; now the text and figures follow. Release estimated for 6 January.",
+   "now": "One simulation input is corrected, and the evaluations that use it are repeated. Then tables, figures, text and the data package follow. Release estimated for 9 January.",
    "waits_on": "The write-up with the new uncertainties, and the data package. Releasing version 2 stays Joseph's decision.",
    "original_utc": "2026-12-13",
-   "expected_utc": "2027-01-06T18:00Z",
+   "expected_utc": "2027-01-09T18:00Z",
    "end_utc": "2027-01-12T18:00Z",
-   "why_moved": "Version 2 now also gets better 5D uncertainties and the unbinned uncertainties. They were ready a week early, so the date moved forward. 12 January is the date if a step has to be repeated.",
+   "why_moved": "From 6 to 9 January: one simulation input is corrected, and the evaluations that use it are repeated. 12 January is the date if a step has to be repeated.",
    "steps": [
     {
      "label": "Acceptance checks on the finished sets",
@@ -834,22 +834,22 @@
      "note": "The interim text is in the repository. The release itself stays on hold"
     },
     {
-     "label": "Correct one simulation input",
+     "label": "Correct one simulation input; repeat the evaluations that use it",
      "state": "running",
-     "on_utc": "2027-01-04T18:00Z",
-     "note": "Estimate; checked before the text and files are finished",
-     "plain": "Correct one simulation input"
+     "on_utc": "2027-01-07T12:00Z",
+     "note": "Estimate; the text, figures and files wait for it",
+     "plain": "Correct one simulation input, repeat evaluation"
     },
     {
      "label": "Version 2 ready for release: text, files and checks",
      "state": "next",
-     "on_utc": "2027-01-05T18:00Z",
-     "note": "Data package about 3 January, finished write-up about the 5th. Estimate"
+     "on_utc": "2027-01-08T18:00Z",
+     "note": "Data package about 7 January, finished write-up about the 8th. Estimate"
     },
     {
      "label": "Release of version 2",
      "state": "next",
-     "on_utc": "2027-01-06T18:00Z",
+     "on_utc": "2027-01-09T18:00Z",
      "note": "Joseph reads it first. Estimate; if an answer comes later, the second day after it"
     }
    ],
@@ -1012,7 +1012,7 @@
     {
      "label": "Clean-up of the write-up after the release",
      "state": "next",
-     "on_utc": "2027-01-09T18:00Z",
+     "on_utc": "2027-01-12T18:00Z",
      "note": ""
     },
     {
@@ -1197,13 +1197,13 @@
     {
      "label": "Pack and check the files, with instructions",
      "state": "next",
-     "on_utc": "2027-01-04T18:00Z",
+     "on_utc": "2027-01-07T20:00Z",
      "note": "The weights are uploaded. The guide and the small files follow, tested like an outside user. Estimate"
     },
     {
      "label": "Joseph adds the guide and the small files",
      "state": "next",
-     "on_utc": "2027-01-05T18:00Z",
+     "on_utc": "2027-01-07T18:00Z",
      "note": "One short start of the same program; it also checks every uploaded file again. Estimate"
     },
     {
@@ -1469,7 +1469,7 @@
     {
      "label": "Publish the clean branch",
      "state": "next",
-     "on_utc": "2027-01-06T18:00Z",
+     "on_utc": "2027-01-09T18:00Z",
      "note": "With version 2, and only if Joseph says yes. The release doesn't wait for it. Estimate"
     },
     {
