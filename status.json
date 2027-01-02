@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2027-01-01T23:25:44Z",
+ "heartbeat_utc": "2027-01-02T02:25:59Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -93,9 +93,9 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 4,
+    "busy": 2,
     "memory": 4,
-    "flow": 4
+    "flow": 1
    }
   },
   {
@@ -115,9 +115,9 @@
     "Write a plan for running the agents"
    ],
    "activity": {
-    "busy": 5,
-    "memory": 4,
-    "flow": 4
+    "busy": 3,
+    "memory": 6,
+    "flow": 3
    }
   },
   {
@@ -131,7 +131,7 @@
    "plain": "Keep the analysis note up to date",
    "activity": {
     "busy": 2,
-    "memory": 6,
+    "memory": 3,
     "flow": 1
    }
   },
@@ -159,9 +159,9 @@
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 3,
-    "memory": 7,
-    "flow": 3
+    "busy": 0,
+    "memory": 5,
+    "flow": 1
    }
   },
   {
@@ -175,7 +175,7 @@
    "plain": "Package a physics-model probe",
    "activity": {
     "busy": 1,
-    "memory": 8,
+    "memory": 3,
     "flow": 1
    }
   },
@@ -198,9 +198,9 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 5,
+    "busy": 0,
     "memory": 7,
-    "flow": 4
+    "flow": 0
    }
   },
   {
@@ -258,8 +258,8 @@
    "plain_role": "Keeps a record of finished tasks and suggests which setup should do the next one.",
    "activity": {
     "busy": 2,
-    "memory": 6,
-    "flow": 3
+    "memory": 3,
+    "flow": 1
    }
   },
   {
@@ -282,8 +282,8 @@
    "plain": "Relay Joseph's questions and answers",
    "activity": {
     "busy": 2,
-    "memory": 9,
-    "flow": 3
+    "memory": 4,
+    "flow": 2
    }
   },
   {
@@ -305,9 +305,9 @@
    "doing": "",
    "plain": "Test a new checking script",
    "activity": {
-    "busy": 4,
-    "memory": 2,
-    "flow": 3
+    "busy": 0,
+    "memory": 10,
+    "flow": 0
    }
   },
   {
@@ -320,9 +320,9 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 3,
-    "memory": 5,
-    "flow": 3
+    "busy": 0,
+    "memory": 9,
+    "flow": 0
    }
   },
   {
@@ -371,7 +371,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "note-director",
-   "state": "paused",
+   "state": "running",
    "area": "wording of the note",
    "doing": "",
    "plain": "Make the note easier to read",
@@ -402,7 +402,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "running",
+   "state": "paused",
    "area": "code for a new test",
    "doing": "",
    "plain": "Write the code for a new test",
@@ -439,9 +439,9 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 2,
+    "busy": 4,
     "memory": 9,
-    "flow": 2
+    "flow": 3
    }
   },
   {
@@ -488,16 +488,16 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "ops-director",
-   "state": "running",
+   "state": "paused",
    "area": "this status page",
    "doing": "",
    "plain": "Redesign this status page",
    "plain_name": "Status page",
    "plain_role": "Designs the page you are looking at.",
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 4,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -546,9 +546,9 @@
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 2,
-    "memory": 6,
-    "flow": 1
+    "busy": 0,
+    "memory": 9,
+    "flow": 0
    }
   },
   {
@@ -564,8 +564,8 @@
    "plain_role": "Finds out if a difference comes from a model, the method, physics or the detector.",
    "activity": {
     "busy": 0,
-    "memory": 2,
-    "flow": 1
+    "memory": 7,
+    "flow": 0
    }
   },
   {
