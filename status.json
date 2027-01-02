@@ -1,6 +1,6 @@
 {
  "schema": "omnifold-status/3",
- "heartbeat_utc": "2027-01-02T11:25:53Z",
+ "heartbeat_utc": "2027-01-02T14:25:48Z",
  "heartbeat_interval_min": 60,
  "private_url": "",
  "top_line": {
@@ -93,9 +93,9 @@
     "Approve the next version 2 test run"
    ],
    "activity": {
-    "busy": 2,
-    "memory": 9,
-    "flow": 4
+    "busy": 0,
+    "memory": 3,
+    "flow": 0
    }
   },
   {
@@ -115,9 +115,9 @@
     "Write a plan for running the agents"
    ],
    "activity": {
-    "busy": 1,
-    "memory": 8,
-    "flow": 2
+    "busy": 0,
+    "memory": 3,
+    "flow": 0
    }
   },
   {
@@ -130,9 +130,9 @@
    "doing": "",
    "plain": "Keep the analysis note up to date",
    "activity": {
-    "busy": 3,
+    "busy": 0,
     "memory": 7,
-    "flow": 2
+    "flow": 0
    }
   },
   {
@@ -154,14 +154,14 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "running",
+   "state": "paused",
    "area": "safety checks for shared storage",
    "doing": "",
    "plain": "Prepare supercomputer safety checks",
    "activity": {
-    "busy": 3,
+    "busy": 0,
     "memory": 9,
-    "flow": 3
+    "flow": 0
    }
   },
   {
@@ -169,14 +169,14 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "running",
+   "state": "paused",
    "area": "plans and their changes",
    "doing": "",
    "plain": "Package a physics-model probe",
    "activity": {
-    "busy": 4,
+    "busy": 0,
     "memory": 2,
-    "flow": 2
+    "flow": 0
    }
   },
   {
@@ -198,9 +198,9 @@
    "doing": "",
    "plain": "Plan the estimator fix work",
    "activity": {
-    "busy": 3,
+    "busy": 0,
     "memory": 4,
-    "flow": 4
+    "flow": 0
    }
   },
   {
@@ -276,7 +276,7 @@
    "role": "desk",
    "host": "omni-fleet",
    "controlled_by": "Joseph",
-   "state": "running",
+   "state": "paused",
    "area": "Joseph's front door",
    "doing": "",
    "plain": "Relay Joseph's questions and answers",
@@ -319,9 +319,9 @@
    "doing": "",
    "plain": "Build the estimator fix pieces",
    "activity": {
-    "busy": 3,
+    "busy": 0,
     "memory": 8,
-    "flow": 2
+    "flow": 0
    }
   },
   {
@@ -362,7 +362,7 @@
    "activity": {
     "busy": 0,
     "memory": 8,
-    "flow": 1
+    "flow": 0
    }
   },
   {
@@ -386,7 +386,7 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "running",
+   "state": "paused",
    "area": "reading job results",
    "doing": "",
    "plain": "Run supercomputer jobs and read results",
@@ -401,16 +401,16 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "running",
+   "state": "paused",
    "area": "code for a new test",
    "doing": "",
    "plain": "Write the code for a new test",
    "plain_name": "Test builder",
    "plain_role": "Writes the code for a test of the result's error bars.",
    "activity": {
-    "busy": 1,
+    "busy": 0,
     "memory": 7,
-    "flow": 2
+    "flow": 0
    }
   },
   {
@@ -438,9 +438,9 @@
     "Time one test suite again"
    ],
    "activity": {
-    "busy": 2,
+    "busy": 0,
     "memory": 8,
-    "flow": 2
+    "flow": 0
    }
   },
   {
@@ -538,16 +538,16 @@
    "role": "lane",
    "host": "omni-fleet",
    "controlled_by": "results-director",
-   "state": "running",
+   "state": "paused",
    "area": "code reviews",
    "doing": "",
    "plain": "Check code before it is used",
    "plain_name": "Code reviewer",
    "plain_role": "Reads code that other agents wrote before it is used.",
    "activity": {
-    "busy": 3,
+    "busy": 0,
     "memory": 5,
-    "flow": 2
+    "flow": 0
    }
   },
   {
@@ -555,7 +555,7 @@
    "role": "director",
    "host": "omni-fleet",
    "controlled_by": "-",
-   "state": "running",
+   "state": "paused",
    "area": "why results look the way they do",
    "doing": "",
    "plain": "Find out why results look as they do",
